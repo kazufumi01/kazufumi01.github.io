@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>モジュレーション・スタディノート｜Modulation Lab</title>
+<meta name="description" content="コーラス・フランジャー・フェイザー・トレモロの違いを、LFOの揺れと周波数特性（コム／ノッチ）のアニメーションで見て聴いて学ぶWebアプリ。">
+<link rel="stylesheet" href="/note-kit/kit.css">
+<style>
+.md-wrap{max-width:1200px;margin:0 auto;padding:16px}
+.md-tp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.md-btn,.md-sel{font:inherit;font-size:12.5px;padding:5px 11px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);border-radius:2px;cursor:pointer}
+.md-btn.play{background:var(--nk-blue);color:var(--nk-on);border-color:var(--nk-blue);font-weight:700}
+.md-btn[aria-pressed="true"]{background:var(--nk-red);color:var(--nk-on);border-color:var(--nk-red)}
+.md-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.md-head h2{margin:0;font-size:14px}
+.md-ctl{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--nk-rule)}
+.md-ctl:last-child{border-bottom:0;margin-bottom:0}
+.md-ctl .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:4px}
+.md-ctl output{font-family:var(--nk-mono);font-weight:600;color:var(--nk-blue)}
+.md-ctl input[type=range]{width:100%;accent-color:var(--nk-blue)}
+.md-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.md-seg button{font:inherit;font-size:12px;padding:6px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);cursor:pointer;border-radius:2px}
+.md-seg button[aria-pressed="true"]{background:var(--nk-blue);color:var(--nk-on);border-color:var(--nk-blue);font-weight:700}
+.md-obs{background:var(--nk-blue);color:var(--nk-on);padding:10px 12px;border-radius:2px;margin-bottom:10px;font-size:12.5px;line-height:1.6}
+.md-obs b{display:block;font-family:var(--nk-serif);font-size:14px;margin-bottom:4px}
+.md-tries{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.md-tries button{text-align:left;font:inherit;font-size:12px;padding:7px 10px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);cursor:pointer;border-radius:2px;font-weight:600}
+.md-tries button:hover{border-color:var(--nk-red);color:var(--nk-red)}
+</style>
+</head>
+<body>
+<div class="md-wrap" id="app">
+  <div class="md-tp">
+    <button class="md-btn play" id="play" type="button">▶ 再生</button>
+    <select class="md-sel" id="src" aria-label="音源">
+      <option value="chord">エレピコード（揺れの質感）</option>
+      <option value="noise">ピンクノイズ（ノッチの動き観察）</option>
+      <option value="arp">シンセアルペジオ</option>
+    </select>
+    <button class="md-btn" id="reset" type="button">初期化</button>
+  </div>
+
+  <section class="card" id="p-lfo">
+    <div class="md-head"><h2>① LFO（揺れの波形と今の位置）</h2></div>
+    <canvas id="cvLfo"></canvas>
+  </section>
+
+  <section class="card" id="p-spec">
+    <div class="md-head"><h2>② 周波数特性の揺れ（コム／ノッチの動き）</h2></div>
+    <canvas id="cvSpec"></canvas>
+  </section>
+
+  <div id="ctrls">
+    <div class="md-ctl">
+      <div class="top"><span>方式（Type）</span><output id="oType">コーラス</output></div>
+      <div class="md-seg" id="typeSeg">
+        <button type="button" data-v="chorus" aria-pressed="true">コーラス</button>
+        <button type="button" data-v="flanger" aria-pressed="false">フランジャー</button>
+        <button type="button" data-v="phaser" aria-pressed="false">フェイザー</button>
+        <button type="button" data-v="tremolo" aria-pressed="false">トレモロ</button>
+      </div>
+    </div>
+    <div class="md-ctl">
+      <div class="top"><label for="rate">Rate（揺れの速さ）</label><output id="oRate">0.8 Hz</output></div>
+      <input type="range" id="rate" min="0.1" max="6" step="0.1" value="0.8">
+    </div>
+    <div class="md-ctl">
+      <div class="top"><label for="depth">Depth（揺れの深さ）</label><output id="oDepth">60 %</output></div>
+      <input type="range" id="depth" min="0" max="100" step="2" value="60">
+    </div>
+    <div class="md-ctl">
+      <div class="top"><label for="fb">Feedback（うねりのクセ）</label><output id="oFb">25 %</output></div>
+      <input type="range" id="fb" min="0" max="85" step="1" value="25">
+    </div>
+    <div class="md-ctl">
+      <div class="top"><label for="mix">Mix（混ぜ具合）</label><output id="oMix">50 %</output></div>
+      <input type="range" id="mix" min="0" max="100" step="2" value="50">
+    </div>
+  </div>
+
+  <div id="notes">
+    <div class="md-obs"><b>いま起きていること</b><span id="obsText"></span></div>
+    <h4>定番プリセット（押すと設定が変わります）</h4>
+    <div class="md-tries" id="tries">
+      <button type="button" data-p="chorus">1. 定番コーラス（12ms前後・厚みと広がり）</button>
+      <button type="button" data-p="flanger">2. ジェット・フランジャー（1〜4ms＋強Feedback）</button>
+      <button type="button" data-p="phaser">3. 4段フェイザー（オールパスの深い谷が移動）</button>
+      <button type="button" data-p="tremolo">4. トレモロ（音色ではなく音量だけを揺らす）</button>
+    </div>
+    <h4>4つの違いの覚え方</h4>
+    <ul>
+      <li><b>コーラス</b>：約 8〜25 ms の遅れを揺らし、何人かで弾いている厚みを出す。</li>
+      <li><b>フランジャー</b>：0.5〜5 ms の極短ディレイ＋フィードバックで、等間隔の強い山谷（ジェット音）を作る。</li>
+      <li><b>フェイザー</b>：ディレイではなく「オールパスフィルター」で位相を回し、非等間隔の深い谷を動かす。</li>
+      <li><b>トレモロ</b>：周波数は変えず、音量だけを周期的に上下させる。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const NAMES = { chorus:'コーラス', flanger:'フランジャー', phaser:'フェイザー', tremolo:'トレモロ' };
+  const S = { play:false, src:'chord', type:'chorus', rate:0.8, depth:60, fb:25, mix:50 };
+  let ctx=null, node=null, lfoPh=0, lastT=performance.now();
+
+  function applyPreset(p){
+    S.type = p;
+    if(p==='chorus'){ S.rate=0.8; S.depth=60; S.fb=15; S.mix=50; }
+    if(p==='flanger'){ S.rate=0.3; S.depth=80; S.fb=72; S.mix=50; }
+    if(p==='phaser'){ S.rate=0.5; S.depth=75; S.fb=55; S.mix=50; }
+    if(p==='tremolo'){ S.rate=4.2; S.depth=70; S.fb=0; S.mix=100; }
+    syncUI();
+  }
+
+  function syncUI(){
+    $('#src').value = S.src;
+    $('#oType').textContent = NAMES[S.type];
+    $('#typeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===S.type)));
+    $('#rate').value = S.rate; $('#oRate').textContent = S.rate.toFixed(1) + ' Hz';
+    $('#depth').value = S.depth; $('#oDepth').textContent = S.depth + ' %';
+    $('#fb').value = S.fb; $('#oFb').textContent = S.fb + ' %';
+    $('#mix').value = S.mix; $('#oMix').textContent = S.mix + ' %';
+    let obs = '';
+    if(S.type==='chorus') obs = 'コーラス：約12msの遅延を ±' + (S.depth*0.05).toFixed(1) + 'ms 揺らし、細かい山谷で厚みを足しています。';
+    if(S.type==='flanger') obs = 'フランジャー：極短ディレイ(1〜4ms)＋Feedback ' + S.fb + '% で等間隔の鋭いピークがうねっています。';
+    if(S.type==='phaser') obs = 'フェイザー：4段のオールパスで位相を回し、特徴的な2本の深いノッチがスイープしています。';
+    if(S.type==='tremolo') obs = 'トレモロ：周波数特性は平らなまま、音量だけが ' + S.rate.toFixed(1) + ' Hz で上下しています。';
+    $('#obsText').textContent = obs;
+  }
+
+  function prep(cv, h){
+    h = window.NK_H ? NK_H(cv, h) : h;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth || 500;
+    cv.style.height = h + 'px'; cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c, w, h };
+  }
+
+  function drawAll(now){
+    const dt = (now - lastT) / 1000; lastT = now;
+    lfoPh = (lfoPh + dt * S.rate) % 1;
+    const lfoVal = Math.sin(lfoPh * Math.PI * 2);
+
+    // 1. LFO Canvas
+    {
+      const { c, w, h } = prep($('#cvLfo'), 145);
+      c.clearRect(0, 0, w, h);
+      const mid = h / 2, amp = h * 0.34 * (S.depth / 100);
+      c.strokeStyle = '#d2c6af'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(0, mid); c.lineTo(w, mid); c.stroke();
+      c.strokeStyle = '#2c4a6e'; c.lineWidth = 2; c.beginPath();
+      for(let i=0;i<160;i++){
+        const p = i / 159;
+        const y = mid - Math.sin((lfoPh + p * 2) * Math.PI * 2) * amp;
+        i===0 ? c.moveTo(0, y) : c.lineTo(p*w, y);
+      }
+      c.stroke();
+      const dotY = mid - lfoVal * amp;
+      c.fillStyle = '#a5472a'; c.beginPath(); c.arc(w*0.04, dotY, 5, 0, Math.PI*2); c.fill();
+    }
+
+    // 2. Frequency Response Canvas
+    {
+      const { c, w, h } = prep($('#cvSpec'), 190);
+      c.clearRect(0, 0, w, h);
+      const padL = 34, padR = 12, padT = 12, padB = 22;
+      const gw = w - padL - padR, gh = h - padT - padB;
+      const dbToY = db => padT + (1 - (Math.max(-24, Math.min(12, db)) + 24) / 36) * gh;
+      c.strokeStyle = '#e5dbc8'; c.fillStyle = '#776d60'; c.font = '10px monospace';
+      [-18,-12,-6,0,6].forEach(db => { const y = dbToY(db); c.beginPath(); c.moveTo(padL,y); c.lineTo(w-padR,y); c.stroke(); c.fillText((db>0?'+':'')+db, 4, y+3); });
+      [50,100,200,500,1000,2000,5000,10000].forEach(f => { const x = padL + (Math.log10(f/20)/Math.log10(1000))*gw; c.beginPath(); c.moveTo(x,padT); c.lineTo(x,h-padB); c.stroke(); c.fillText(f>=1000?(f/1000)+'k':f, x-8, h-6); });
+
+      const wet = S.mix / 100, dry = 1 - wet * 0.5, fb = S.fb / 100, mod = (lfoVal * 0.5 + 0.5) * (S.depth / 100);
+      c.strokeStyle = '#a5472a'; c.lineWidth = 2.2; c.beginPath();
+      const N = 220;
+      for(let i=0;i<N;i++){
+        const f = 20 * Math.pow(1000, i/(N-1));
+        let mag = 1;
+        if(S.type === 'tremolo'){
+          mag = 1 - (S.depth/100) * 0.6 * (0.5 - 0.5 * lfoVal);
+        } else if(S.type === 'chorus' || S.type === 'flanger'){
+          const dMs = S.type === 'chorus' ? (10 + mod * 8) : (0.7 + mod * 3.5);
+          const phi = -2 * Math.PI * f * (dMs / 1000);
+          // Comb with feedback
+          const denomRe = 1 - fb * Math.cos(phi), denomIm = -fb * Math.sin(phi);
+          const wetRe = Math.cos(phi), wetIm = Math.sin(phi);
+          const d2 = denomRe*denomRe + denomIm*denomIm;
+          const hRe = (wetRe*denomRe + wetIm*denomIm)/d2, hIm = (wetIm*denomRe - wetRe*denomIm)/d2;
+          mag = Math.hypot(dry + wet * hRe, wet * hIm);
+        } else if(S.type === 'phaser'){
+          const fc = 300 * Math.pow(8, mod);
+          const phi = -4 * 2 * Math.atan2(f / fc, 1); // 4-stage allpass
+          const re = dry + wet * Math.cos(phi) / (1 - fb * 0.6 * Math.cos(phi));
+          const im = wet * Math.sin(phi);
+          mag = Math.hypot(re, im);
+        }
+        const db = 20 * Math.log10(Math.max(0.05, mag));
+        const x = padL + (i/(N-1))*gw, y = dbToY(db);
+        i===0 ? c.moveTo(x,y) : c.lineTo(x,y);
+      }
+      c.stroke();
+    }
+    requestAnimationFrame(drawAll);
+  }
+
+  function toggleAudio(){
+    if(!S.play){
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if(ctx.state === 'suspended') ctx.resume();
+      node = ctx.createScriptProcessor(2048, 0, 2);
+      const ring = new Float32Array(8192); let ri=0, b0=0, b1=0, b2=0, ph1=0, ph2=0, ph3=0, aPh=0;
+      let ap=[0,0,0,0], apY=[0,0,0,0], fbMem=0;
+      node.onaudioprocess = e => {
+        const L = e.outputBuffer.getChannelData(0), R = e.outputBuffer.getChannelData(1), sr = ctx.sampleRate;
+        const wet = S.mix / 100, fb = S.fb / 100, dep = S.depth / 100;
+        for(let i=0;i<L.length;i++){
+          let x = 0;
+          if(S.src==='pink'){ const w=Math.random()*2-1; b0=0.99765*b0+w*0.099046; b1=0.963*b1+w*0.2965164; b2=0.57*b2+w*1.0526913; x=(b0+b1+b2+w*0.1848)*0.06; }
+          else if(S.src==='chord'){
+            ph1=(ph1+220/sr)%1; ph2=(ph2+277.18/sr)%1; ph3=(ph3+329.63/sr)%1;
+            x = (Math.sin(2*Math.PI*ph1) + 0.7*Math.sin(2*Math.PI*ph2) + 0.6*Math.sin(2*Math.PI*ph3) + 0.25*Math.sin(4*Math.PI*ph1)) * 0.08;
+          } else {
+            ph1=(ph1+330/sr)%1; x = (2*ph1 - 1) * 0.09;
+          }
+          aPh = (aPh + S.rate / sr) % 1;
+          const mod = 0.5 + 0.5 * Math.sin(aPh * Math.PI * 2) * dep;
+          let y = x;
+          if(S.type==='tremolo'){
+            y = x * (1 - dep * 0.75 * (0.5 - 0.5 * Math.sin(aPh * Math.PI * 2)));
+          } else if(S.type==='chorus' || S.type==='flanger'){
+            const dMs = S.type==='chorus' ? (10 + mod*8) : (0.7 + mod*3.5);
+            const dSamp = Math.max(1, Math.min(4000, dMs / 1000 * sr));
+            const idx = (ri - Math.floor(dSamp) + 8192) & 8191;
+            const dVal = ring[idx];
+            ring[ri] = x + fbMem * fb * 0.85;
+            fbMem = dVal;
+            y = x * (1 - wet * 0.5) + dVal * wet;
+          } else if(S.type==='phaser'){
+            const fc = 300 * Math.pow(8, mod), w0 = 2 * Math.PI * fc / sr, a = (Math.tan(w0/2)-1)/(Math.tan(w0/2)+1);
+            let s = x + fbMem * fb * 0.6;
+            for(let k=0;k<4;k++){ const o = a*s + ap[k] - a*apY[k]; ap[k]=s; apY[k]=o; s=o; }
+            fbMem = s;
+            y = x * (1 - wet * 0.5) + s * wet;
+          }
+          L[i] = y; R[i] = y; ri = (ri + 1) & 8191;
+        }
+      };
+      node.connect(ctx.destination);
+      S.play=true; $('#play').textContent='■ 停止'; $('#play').setAttribute('aria-pressed','true');
+    } else {
+      if(node){ node.disconnect(); node=null; }
+      S.play=false; $('#play').textContent='▶ 再生'; $('#play').setAttribute('aria-pressed','false');
+    }
+  }
+
+  $('#play').addEventListener('click', toggleAudio);
+  $('#src').addEventListener('change', e => { S.src = e.target.value; });
+  $('#typeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; S.type = b.dataset.v; syncUI(); });
+  $('#rate').addEventListener('input', e => { S.rate = +e.target.value; syncUI(); });
+  $('#depth').addEventListener('input', e => { S.depth = +e.target.value; syncUI(); });
+  $('#fb').addEventListener('input', e => { S.fb = +e.target.value; syncUI(); });
+  $('#mix').addEventListener('input', e => { S.mix = +e.target.value; syncUI(); });
+  $('#reset').addEventListener('click', () => applyPreset('chorus'));
+  $('#tries').addEventListener('click', e => { const b = e.target.closest('button'); if(b) applyPreset(b.dataset.p); });
+
+  syncUI();
+  requestAnimationFrame(drawAll);
+})();
+</script>
+<script>window.NK={"key": "mod", "lang": "ja", "mount": "#app", "title": "モジュレーション・スタディノート", "sub": "Modulation Lab", "links": [["← 目次", "https://kazufumi01.github.io/ja/"], ["English", "./en/", "hreflang=\"en\" lang=\"en\""]], "transport": [".md-tp"], "graphs": [{"sel": "#p-lfo", "area": "lf", "fill": ["#cvLfo"]}, {"sel": "#p-spec", "area": "sp", "fill": ["#cvSpec"]}], "areas": "\"lf\" \"sp\"", "cols": "minmax(0,1fr)", "rows": "minmax(0,1fr) minmax(0,1.35fr)", "cw": "300px", "ctrls": ["#ctrls"], "notes": [{"sel": "#notes", "label": "実験・解説"}], "about": "", "hide": ""};</script>
+<script src="/note-kit/kit.js"></script>
+</body>
+</html>

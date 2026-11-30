@@ -108,6 +108,34 @@ a.app:hover::after{border-color:var(--line)}
 .foot p{margin:0 auto;max-width:80ch}
 .foot .copy{margin-top:8px;padding-top:10px;border-top:1px dotted var(--muted);color:var(--ink);font-size:12.5px}
 .colophon{font-family:var(--serif);letter-spacing:.2em;color:var(--ink)}
+/* course tabs & flow (Plan B) */
+.course-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 22px}
+.ctab{appearance:none;text-align:center;font-family:inherit;background:var(--page);color:var(--ink);border:1px solid var(--line);padding:12px 14px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.ctab::after{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
+.ctab:hover{border-color:var(--ink)}
+.ctab.active{background:var(--red);color:var(--on);border-color:var(--red);box-shadow:0 2px 0 rgba(80,60,30,.18)}
+.ctab.active::after{border-color:rgba(246,240,225,.35)}
+.ctab b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3}
+.ctab small{display:block;font-size:12.5px;opacity:.88;margin-top:2px}
+.flow{display:flex;flex-direction:column;gap:14px}
+.step-row{display:grid;grid-template-columns:220px 1fr;gap:18px;background:var(--page);border:1px solid var(--line);padding:16px 20px;align-items:start;position:relative}
+.step-row::after{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+.step-meta{border-right:1px solid var(--rule);padding-right:16px;height:100%}
+.step-tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--red)}
+.step-meta h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:2px 0 6px;line-height:1.3}
+.step-meta p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.step-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;position:relative;z-index:1}
+.sitem{display:flex;flex-direction:column;gap:5px;background:#fffaf0;border:1px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit}
+.sitem:hover{border-color:var(--ink)}
+.sitem-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sitem-head b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.sitem .pill{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:1px 7px;border:1px solid var(--red);color:var(--red);background:#f6ebe6}
+.sitem[data-lv="intermediate"] .pill{border-color:var(--blue);color:var(--blue);background:#eaf0f6}
+.sitem[data-lv="all"] .pill{border-color:var(--muted);color:var(--muted);background:var(--page)}
+.sitem p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.sitem .go{margin-top:auto;padding-top:6px;font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--red)}
+.sitem[data-lv="intermediate"] .go{color:var(--blue)}
+@media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
 @media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
 </style>
 </head>
@@ -233,100 +261,234 @@ a.app:hover::after{border-color:var(--line)}
   </div>
   <aside class="ask"><h3>A small request</h3><p>If the plug-ins help you, please give the music of Johan Plus Kei — the producer who makes them — a listen. A Spotify follow or a playlist add helps the next release more than anything.</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Follow / add to a playlist on Spotify ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Favourite on Apple Music ↗</a></li></ul></aside>
 
-  <header class="chap" id="notes"><span class="n">Chapter II</span><h2>Study notes</h2><p class="sub">The remakes — see, read and hear</p></header>
-  <p class="note">The labs remade to work better in class and on a phone: on desktop the graphs, controls and notes fit on one screen; on a phone they read as a scrolling notebook. The DSP and features are the same as each lab.</p>
-  <div class="apps">
-    <a class="app" href="https://kazufumi01.github.io/comp-note/en/">
-      <img src="https://kazufumi01.github.io/comp-note/en/ogp.png" alt="Compressor Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Dynamics · Study note <span class="beta">New</span></p>
-        <h3>Compressor Study Note</h3>
-        <p>Move a control and six graphs move together with a plain-language reading of what the sound is doing — readable even with the sound off.</p>
-        <ul><li>Single-hit zoom, peak vs average and dashed “before” overlays</li><li>Overlay VCA, FET, opto and vari-mu, FF/FB or Peak/RMS</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/sat-note/en/">
-      <img src="https://kazufumi01.github.io/sat-note/en/ogp.png" alt="Saturator Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Saturation · Study note <span class="beta">New</span></p>
-        <h3>Saturator Study Note</h3>
-        <p>Harmonic bars, transfer curve, waveform and full-range spectrum on one screen — compare six circuits by their harmonics.</p>
-        <ul><li>Even / odd harmonics and aliasing in colour</li><li>Delta listening and oversampling comparison</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/eq-note/en/">
-      <img src="https://kazufumi01.github.io/eq-note/en/ogp.png" alt="EQ Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">EQ · Phase · Study note <span class="beta">New</span></p>
-        <h3>EQ Study Note</h3>
-        <p>EQ curve, phase, impulse response and a single hit side by side, to compare three ways of building the same curve.</p>
-        <ul><li>Band controls gathered in one column</li><li>Lessons and ear training in the notes tabs</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/reso-note/en/">
-      <img src="https://kazufumi01.github.io/reso-note/en/ogp.png" alt="Resonance Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Spectral dynamics · Study note <span class="beta">New</span></p>
-        <h3>Resonance Study Note</h3>
-        <p>Gain reduction, spectrum and GR map stacked, with the rack beside them and the lessons alongside.</p>
-        <ul><li>Ten lessons and 13 recipes in tabs</li><li>Delta listen to hear only what is removed</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/meter-note/en/">
-      <img src="https://kazufumi01.github.io/meter-note/en/ogp.png" alt="Meter Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Metering · Study note <span class="beta">New</span></p>
-        <h3>Meter Study Note</h3>
-        <p>VU, bar meters, loudness readings and a 10-second history on one screen, with the guided experiments beside them.</p>
-        <ul><li>Experiments, reference and comparison table in tabs</li><li>Analog-style VU needles kept</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/delay-basics-note/en/">
-      <img src="https://kazufumi01.github.io/delay-basics-note/en/ogp.png" alt="Delay Basics Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Delay · Basics · Study note <span class="beta">New</span></p>
-        <h3>Delay Basics Study Note</h3>
-        <p>Echo timeline and seven classic uses side by side; each preset brings up its notes, plug-in settings and a tempo chart.</p>
-        <ul><li>Slapback, doubling, Haas, ping-pong and more</li><li>Mono check, wet-only and delay-off A/B</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/analog-delay-note/en/">
-      <img src="https://kazufumi01.github.io/analog-delay-note/en/ogp.png" alt="Analog Delay Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Delay · Machines · Study note <span class="beta">New</span></p>
-        <h3>Analog Delay Study Note</h3>
-        <p>Diagrams of tape, drum, oil can, BBD and early digital delays with the frequency response of every repeat on one screen.</p>
-        <ul><li>Tape-speed and BBD-clock calculators</li><li>How to get close with plug-ins</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/er-note/en/">
-      <img src="https://kazufumi01.github.io/er-note/en/ogp.png" alt="Early Reflection Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Reverb · Early reflections · Study note <span class="beta">New</span></p>
-        <h3>Early Reflection Study Note</h3>
-        <p>Only the early reflections of a reverb: room plan, echogram, frequency response and readings, heard and seen.</p>
-        <ul><li>Image-source room model and single-reflection experiments</li><li>Nine lessons and an ear-training quiz</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/mix-balance-note/en/">
-      <img src="https://kazufumi01.github.io/mix-balance-note/en/ogp.png" alt="Mix Balance Study Note" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Mixing · Balance · Study note <span class="beta">New</span></p>
-        <h3>Mix Balance Study Note</h3>
-        <p>Practice the 2-step mix workflow on Kick, Bass, Snare &amp; Vocal: gain-stage to equal loudness, then shape 9 genre balances.</p>
-        <ul><li>4x VU Target Gate, Anchor ΔdB &amp; Crest Matrix on one screen</li><li>5 built-in 4-stem patterns, Console Color, Blind mode &amp; JUDGE</li></ul>
-        <span class="go">Open the note →</span>
-      </div>
-    </a>
+  <header class="chap" id="notes"><span class="n">Chapter II</span><h2>Study notes</h2><p class="sub">Follow the mixing workflow: Basic → Intermediate → Complete</p></header>
+  <p class="note">The labs remade to work better in class and on a phone. Start with the Basic Course from Step 1 to Step 5 to see how each tool fits into a real mix.<br><small>Looking for the previous card layout of Chapter II &amp; III? Open the <a href="./classic.html">Classic Index →</a>.</small></p>
+
+  <div class="course-tabs" role="tablist" aria-label="Course selection">
+    <button type="button" class="ctab active" role="tab" aria-selected="true" data-course="basic">
+      <b>★ Basic Course</b>
+      <small>Start here: core controls &amp; the full mix flow</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="intermediate">
+      <b>Intermediate Course</b>
+      <small>Circuits, phase, recipes &amp; deeper ear training</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="all">
+      <b>Complete Edition</b>
+      <small>All graphs, controls and lessons in one place</small>
+    </button>
   </div>
+
+  <div class="flow" id="notes-flow"></div>
+
+  <script>
+  (function(){
+    var BASE = "https://kazufumi01.github.io/";
+    var STEPS = [
+      {
+        tag: "STEP 1",
+        title: "Foundation",
+        desc: "Before touching EQ or compression, set proper levels and build 80% of the mix with faders.",
+        items: [
+          {
+            slug: "meter-note/en/",
+            title: { basic: "1. Metering Basics", intermediate: "1. Metering Intermediate", all: "1. Meter Study Note" },
+            desc: {
+              basic: "Understand −18 dBFS / 0 VU, Peak vs VU/RMS, and streaming targets (−14 LUFS).",
+              intermediate: "True Peak (inter-sample peaks), LUFS relative gate, LRA, PLR, and frequency loudness.",
+              all: "VU, bar meters, loudness readings and a 10-second history with 7 guided experiments."
+            }
+          },
+          {
+            slug: "mix-balance-note/en/",
+            title: { basic: "2. Mix Balance Basics", intermediate: "2. Mix Balance Intermediate", all: "2. Mix Balance Study Note" },
+            desc: {
+              basic: "Level-match Kick, Bass, Snare & Vocal via Input Gain, then shape genre balances on faders.",
+              intermediate: "4 console looks + Console Color, Anchor ΔdB / Crest Matrix, Snapshot A/B/C & Blind quiz.",
+              all: "4x VU Target Gate, Anchor ΔdB & Crest Matrix, 5 built-in 4-stem patterns and JUDGE."
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 2",
+        title: "Frequency Cleanup",
+        desc: "Clear clashing lows and tame harsh resonances so every instrument has its own space.",
+        items: [
+          {
+            slug: "eq-note/en/",
+            title: { basic: "3. EQ Basics", intermediate: "3. EQ Intermediate", all: "3. EQ Study Note" },
+            desc: {
+              basic: "Shape tone with low-cut, bell and shelf filters, and train your ears to spot frequencies.",
+              intermediate: "Compare zero-latency, analog and linear phase: phase shift, group delay & pre-ringing.",
+              all: "EQ curve, phase, impulse response and a single hit side by side across all three modes."
+            }
+          },
+          {
+            slug: "reso-note/en/",
+            title: { basic: "4. Resonance Basics", intermediate: "4. Resonance Intermediate", all: "4. Resonance Study Note" },
+            desc: {
+              basic: "Find and tame harsh ringing frequencies with Selectivity, Depth and Delta listening.",
+              intermediate: "Detect width, harmonic hold, GR smoothing, FFT resolution and 13 practical recipes.",
+              all: "Gain reduction, spectrum and GR map stacked with 10 lessons and 13 recipes."
+            }
+          },
+          {
+            slug: "phase-note/en/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "Phase (Intermediate)", all: "Phase Study Note" },
+            desc: {
+              intermediate: "See and hear comb filtering, polarity flip (Ø) and all-pass shifts between two signals.",
+              all: "Waveform overlay, comb-filter response and correlation meter (−1 to +1)."
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 3",
+        title: "Dynamics Control",
+        desc: "Even out level swings and shape attack and punch with compression.",
+        items: [
+          {
+            slug: "comp-note/en/",
+            title: { basic: "5. Compressor Basics", intermediate: "5. Compressor Intermediate", all: "5. Compressor Study Note" },
+            desc: {
+              basic: "Master the 5 core VCA knobs (Threshold, Ratio, Attack, Release, Makeup) and GR curves.",
+              intermediate: "Compare VCA, FET, Opto & Vari-Mu, FF/FB, Peak/RMS, parallel mix and single-hit zoom.",
+              all: "Six linked graphs with live readings, before/after dashed overlays and all circuit models."
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 4",
+        title: "Tone &amp; Character",
+        desc: "Add harmonic weight and warmth (Saturation), then shape final colour and sheen with EQ.",
+        items: [
+          {
+            slug: "sat-note/en/",
+            title: { basic: "6. Saturator Basics", intermediate: "6. Saturator Intermediate", all: "6. Saturator Study Note" },
+            desc: {
+              basic: "Hear even vs odd harmonics across Tape, Tube and Hard Clip with Delta listening.",
+              intermediate: "Compare all 6 circuits, bias asymmetry, hardness, aliasing and oversampling.",
+              all: "Harmonic bars, transfer curve, waveform and full-range spectrum across six circuits."
+            }
+          },
+          {
+            slug: "eq-note/en/",
+            title: { basic: "7. Tone &amp; Colour EQ", intermediate: "7. Colour EQ (Analog / Pultec)", all: "7. Tone &amp; Colour EQ" },
+            desc: {
+              basic: "Shape the harmonics from saturation using broad shelves and gentle bells for sheen and weight.",
+              intermediate: "Use Analog mode and the Pultec trick (boost + cut at one frequency) for punch and warmth.",
+              all: "Compare zero-latency, analog and linear phase while shaping tone and watching phase."
+            },
+            q: { basic: "?level=intermediate", intermediate: "?level=intermediate", all: "" }
+          }
+        ]
+      },
+      {
+        tag: "STEP 5",
+        title: "Space &amp; Depth",
+        desc: "Create stereo width and front-to-back depth so the mix feels cohesive and three-dimensional.",
+        items: [
+          {
+            slug: "stereo-note/en/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "Stereo Imaging (Intermediate)", all: "Stereo Study Note" },
+            desc: {
+              intermediate: "Check pan laws, M/S width and Haas delay with a goniometer, correlation meter & mono fold.",
+              all: "Lissajous goniometer, Mid/Side meters and phase correlation in one view."
+            }
+          },
+          {
+            slug: "delay-basics-note/en/",
+            title: { basic: "8. Delay Basics", intermediate: "8. Delay Basics Intermediate", all: "8. Delay Basics Study Note" },
+            desc: {
+              basic: "Four essential uses: slapback, doubling, ping-pong and short ambience on the timeline.",
+              intermediate: "Haas widening + mono check, dotted-8th + quarter polyrhythms, dub throw and plug-in recipes.",
+              all: "Echo timeline and 7 classic uses with notes, plug-in settings and a tempo chart."
+            }
+          },
+          {
+            slug: "analog-delay-note/en/",
+            title: { basic: "9. Analog Delay Basics", intermediate: "9. Analog Delay Intermediate", all: "9. Analog Delay Study Note" },
+            desc: {
+              basic: "Compare Tape, BBD and early digital delays and see why highs roll off naturally.",
+              intermediate: "All 7 machines, Wow/Flutter/Age, per-repeat EQ and tape-speed / BBD calculators.",
+              all: "Diagrams of tape, drum, oil can, BBD and early digital delays with repeat response."
+            }
+          },
+          {
+            slug: "mod-note/en/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "Modulation (Intermediate)", all: "Modulation Study Note" },
+            desc: {
+              intermediate: "Compare Chorus, Flanger, Phaser and Tremolo via moving LFOs and notch spectra.",
+              all: "LFO waveform, comb/all-pass frequency response and modulation depth on one screen."
+            }
+          },
+          {
+            slug: "er-note/en/",
+            title: { basic: "10. Reverb Basics", intermediate: "10. Reverb &amp; Early Reflections", all: "10. Reverb / Early Reflection Note" },
+            desc: {
+              basic: "Explore room size and pre-delay distance to learn how reverb and early reflections place sounds in space.",
+              intermediate: "Split early reflections and tail: absorption α, comb filtering, image-source paths and tail blend.",
+              all: "Room plan, echogram, frequency response, 9 lessons and an ear-training quiz."
+            }
+          }
+        ]
+      }
+    ];
+
+    var labels = {
+      basic: { pill: "Basic", go: "Open Basic note →" },
+      intermediate: { pill: "Interm.", go: "Open Intermediate note →" },
+      all: { pill: "Complete", go: "Open Complete note →" }
+    };
+
+    var flowEl = document.getElementById("notes-flow");
+    var tabs = document.querySelectorAll(".course-tabs .ctab");
+
+    function render(course) {
+      var q = course === "all" ? "" : ("?level=" + course);
+      var lb = labels[course];
+      flowEl.innerHTML = STEPS.map(function(st) {
+        var cards = st.items.filter(function(it) {
+          return !it.only || it.only.indexOf(course) !== -1;
+        }).map(function(it) {
+          var itemQ = it.q ? it.q[course] : q;
+          return '<a class="sitem" data-lv="' + course + '" href="' + BASE + it.slug + itemQ + '">' +
+            '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + lb.pill + '</span></div>' +
+            '<p>' + it.desc[course] + '</p>' +
+            '<span class="go">' + lb.go + '</span>' +
+          '</a>';
+        }).join("");
+        return '<section class="step-row">' +
+          '<div class="step-meta">' +
+            '<div class="step-tag">' + st.tag + '</div>' +
+            '<h3>' + st.title + '</h3>' +
+            '<p>' + st.desc + '</p>' +
+          '</div>' +
+          '<div class="step-items">' + cards + '</div>' +
+        '</section>';
+      }).join("");
+    }
+
+    tabs.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        tabs.forEach(function(b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        render(btn.getAttribute("data-course"));
+      });
+    });
+
+    render("basic");
+  })();
+  </script>
   <aside class="ask"><h3>Between notes</h3><p>Done studying? Rest your ears with a track. Saving one you like to your library or a playlist means a lot.</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Listen on Spotify ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Listen on Apple Music ↗</a></li></ul></aside>
 
   <header class="chap" id="labs"><span class="n">Chapter III</span><h2>The original labs</h2><p class="sub">The first browser versions</p></header>

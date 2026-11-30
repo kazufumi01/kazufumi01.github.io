@@ -9,7 +9,12 @@
   /* ---- header ---- */
   var head = document.createElement('header'); head.className = 'nk-head';
   head.innerHTML = '<div class="nk-brand"><span class="nk-eb">' + (ja ? 'Study Note' : 'Study Note') + '</span><h1>' + C.title + '<small>' + C.sub + '</small></h1></div>' +
-    '<nav class="nk-nav">' + (C.links || []).map(function (l) { return '<a href="' + l[1] + '"' + (l[2] ? ' ' + l[2] : '') + '>' + l[0] + '</a>'; }).join('') + '</nav><div class="nk-tp"></div>';
+    '<nav class="nk-nav">' + (C.links || []).map(function (l) { return '<a href="' + l[1] + '"' + (l[2] ? ' ' + l[2] : '') + '>' + l[0] + '</a>'; }).join('') + '</nav>' +
+    '<div class="nk-levels" role="group" aria-label="' + (ja ? '学習レベル' : 'Study level') + '">' +
+      '<button type="button" data-lv="basic">' + (ja ? '初級' : 'Basic') + '</button>' +
+      '<button type="button" data-lv="intermediate">' + (ja ? '中級' : 'Interm.') + '</button>' +
+      '<button type="button" data-lv="all">' + (ja ? '総合' : 'Complete') + '</button>' +
+    '</div><div class="nk-tp"></div>';
   var tp = $('.nk-tp', head);
   [].concat(C.transport).forEach(function (q) { $$(q).forEach(function (el) { tp.appendChild(el); }); });
   /* ---- main ---- */
@@ -112,5 +117,44 @@
   };
   var t = 0; function kick() { clearTimeout(t); t = setTimeout(function () { window.dispatchEvent(new Event('resize')); if (C.redraw) C.redraw(); }, 60); }
   if (window.ResizeObserver) { var ro = new ResizeObserver(kick); $$('.nk-cv').forEach(function (w) { ro.observe(w); }); }
-  kick();
+
+  /* ---- study level (?level=basic|intermediate|all) ---- */
+  function getInitialLevel() {
+    try {
+      var lv = new URLSearchParams(location.search).get('level');
+      if (lv === 'basic' || lv === 'intermediate' || lv === 'all') return lv;
+    } catch (e) {}
+    return 'all';
+  }
+  function applyLevel(lv, fromUser) {
+    root.setAttribute('data-level', lv);
+    $$('.nk-levels button', head).forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lv') === lv ? 'true' : 'false');
+    });
+    $$('.nk-lv-hide').forEach(function (el) { el.classList.remove('nk-lv-hide'); el.style.display = ''; });
+    var cfg = (C.levels && C.levels[lv]) || null;
+    if (cfg && cfg.hide) {
+      [].concat(cfg.hide).forEach(function (q) {
+        $$(q).forEach(function (el) { el.classList.add('nk-lv-hide'); el.style.display = 'none'; });
+      });
+    }
+    main.style.setProperty('--nk-areas', (cfg && cfg.areas) || C.areas);
+    main.style.setProperty('--nk-cols', (cfg && cfg.cols) || C.cols);
+    main.style.setProperty('--nk-rows', (cfg && cfg.rows) || C.rows);
+    if ((cfg && cfg.cw) || C.cw) main.style.setProperty('--nk-cw', (cfg && cfg.cw) || C.cw);
+    if (cfg && typeof cfg.onEnter === 'function') { try { cfg.onEnter(fromUser); } catch (e) {} }
+    if (C.levels && typeof C.levels.onLevel === 'function') { try { C.levels.onLevel(lv, fromUser); } catch (e) {} }
+    if (fromUser && window.history && history.replaceState) {
+      try {
+        var u = new URL(location.href);
+        if (lv === 'all') u.searchParams.delete('level'); else u.searchParams.set('level', lv);
+        history.replaceState(null, '', u.toString());
+      } catch (e) {}
+    }
+    kick();
+  }
+  $$('.nk-levels button', head).forEach(function (b) {
+    b.addEventListener('click', function () { applyLevel(b.getAttribute('data-lv'), true); });
+  });
+  applyLevel(getInitialLevel(), false);
 })();

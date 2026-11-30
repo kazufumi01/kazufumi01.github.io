@@ -167,3 +167,17 @@ button{cursor:pointer}
   .mbl-strips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mbl-guide{width:100%;border-left:0;border-top:1px solid var(--strip-edge)}
 }
+
+/* Study level switcher (?level=basic|intermediate|all) */
+.mbl-levels{display:inline-flex;border:1px solid var(--strip-edge);border-radius:4px;overflow:hidden;background:var(--well)}
+.mbl-levels button{background:transparent;color:var(--muted);border:0;border-right:1px solid var(--strip-edge);padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mbl-levels button:last-child{border-right:0}
+.mbl-levels button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+html[data-level="basic"] .mbl-view-tabs [data-view="1"],
+html[data-level="basic"] .mbl-view-tabs [data-view="2"],
+html[data-level="basic"] #mbl-console,
+html[data-level="basic"] #mbl-color,
+html[data-level="basic"] #mbl-blind,
+html[data-level="basic"] .mbl-snap-row,
+html[data-level="basic"] .mbl-trainer .mbl-ch-sub:has(+ .mbl-snap-row),
+html[data-level="basic"] #mbl-lmatch{display:none!important}

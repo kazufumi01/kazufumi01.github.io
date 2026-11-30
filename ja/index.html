@@ -108,6 +108,34 @@ a.app:hover::after{border-color:var(--line)}
 .foot p{margin:0 auto;max-width:80ch}
 .foot .copy{margin-top:8px;padding-top:10px;border-top:1px dotted var(--muted);color:var(--ink);font-size:12.5px}
 .colophon{font-family:var(--serif);letter-spacing:.2em;color:var(--ink)}
+/* course tabs & flow (Plan B) */
+.course-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 22px}
+.ctab{appearance:none;text-align:center;font-family:inherit;background:var(--page);color:var(--ink);border:1px solid var(--line);padding:12px 14px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.ctab::after{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
+.ctab:hover{border-color:var(--ink)}
+.ctab.active{background:var(--red);color:var(--on);border-color:var(--red);box-shadow:0 2px 0 rgba(80,60,30,.18)}
+.ctab.active::after{border-color:rgba(246,240,225,.35)}
+.ctab b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3}
+.ctab small{display:block;font-size:12.5px;opacity:.88;margin-top:2px}
+.flow{display:flex;flex-direction:column;gap:14px}
+.step-row{display:grid;grid-template-columns:220px 1fr;gap:18px;background:var(--page);border:1px solid var(--line);padding:16px 20px;align-items:start;position:relative}
+.step-row::after{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+.step-meta{border-right:1px solid var(--rule);padding-right:16px;height:100%}
+.step-tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--red)}
+.step-meta h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:2px 0 6px;line-height:1.3}
+.step-meta p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.step-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;position:relative;z-index:1}
+.sitem{display:flex;flex-direction:column;gap:5px;background:#fffaf0;border:1px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit}
+.sitem:hover{border-color:var(--ink)}
+.sitem-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sitem-head b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.sitem .pill{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:1px 7px;border:1px solid var(--red);color:var(--red);background:#f6ebe6}
+.sitem[data-lv="intermediate"] .pill{border-color:var(--blue);color:var(--blue);background:#eaf0f6}
+.sitem[data-lv="all"] .pill{border-color:var(--muted);color:var(--muted);background:var(--page)}
+.sitem p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.sitem .go{margin-top:auto;padding-top:6px;font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--red)}
+.sitem[data-lv="intermediate"] .go{color:var(--blue)}
+@media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
 @media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
 </style>
 </head>
@@ -233,100 +261,234 @@ a.app:hover::after{border-color:var(--line)}
   </div>
   <aside class="ask"><h3>読者へのお願い</h3><p>プラグインを使ってもらえたら、制作している Johan Plus Kei の曲も聴いてみてください。Spotify のフォローや、プレイリストへの追加が次の開発の大きな力になります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify でフォロー・プレイリストに追加 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music でお気に入りに追加 ↗</a></li></ul></aside>
 
-  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">リメイク版 — 見て・読んで・聴いて学ぶ</p></header>
-  <p class="note">これまでのラボを、授業やスマホでも学びやすい形に作り直したシリーズです。PCでは一画面にグラフ・操作・解説が並び、スマホでは縦に読み進めるノートになります。DSPと機能は各ラボと同じです。</p>
-  <div class="apps">
-    <a class="app" href="https://kazufumi01.github.io/comp-note/">
-      <img src="https://kazufumi01.github.io/comp-note/ogp.png" alt="コンプ・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Dynamics · Study note <span class="beta">新版</span></p>
-        <h3>コンプ・スタディノート</h3>
-        <p>パラメーターを動かすと、6 つのグラフと「いまの音の変化」が一緒に動きます。音を出せない教室や電車の中でも、グラフで効果が読み取れます。</p>
-        <ul><li>1打の拡大、ピークと平均の比較、変更前を破線で重ねる表示</li><li>VCA・FET・光学・Vari-Mu、FF/FB、Peak/RMS を重ねて比較</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/sat-note/">
-      <img src="https://kazufumi01.github.io/sat-note/ogp.png" alt="サチュレーター・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Saturation · Study note <span class="beta">新版</span></p>
-        <h3>サチュレーター・スタディノート</h3>
-        <p>倍音スペクトル・伝達カーブ・波形・全帯域スペクトルを一画面に。6 回路の違いを倍音で読み比べます。</p>
-        <ul><li>偶数・奇数倍音と折り返しを色分け</li><li>Delta 試聴、オーバーサンプリング比較</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/eq-note/">
-      <img src="https://kazufumi01.github.io/eq-note/ogp.png" alt="EQ・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">EQ · Phase · Study note <span class="beta">新版</span></p>
-        <h3>EQ・スタディノート</h3>
-        <p>EQカーブ・位相・インパルスレスポンス・1発の波形を並べ、3 方式の違いをタイミングで見比べます。</p>
-        <ul><li>バンド操作は右の操作欄に集約</li><li>レッスンと耳トレはノート欄のタブ</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/reso-note/">
-      <img src="https://kazufumi01.github.io/reso-note/ogp.png" alt="レゾナンス・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Spectral dynamics · Study note <span class="beta">新版</span></p>
-        <h3>レゾナンス・スタディノート</h3>
-        <p>ゲインリダクション・スペクトラム・GRマップを縦に並べ、ラックを触りながらレッスンを読み進められます。</p>
-        <ul><li>レッスン 10 本・レシピ 13 本をタブで</li><li>Delta 試聴で削った音だけを聴く</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/meter-note/">
-      <img src="https://kazufumi01.github.io/meter-note/ogp.png" alt="メーター・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Metering · Study note <span class="beta">新版</span></p>
-        <h3>メーター・スタディノート</h3>
-        <p>VU・バーメーター・ラウドネス値・10 秒の履歴を一画面に。実験を押しながら読み値の違いを確かめます。</p>
-        <ul><li>実験 7 本・リファレンス・比較表をタブで</li><li>VU の針はアナログの質感のまま</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/delay-basics-note/">
-      <img src="https://kazufumi01.github.io/delay-basics-note/ogp.png" alt="ディレイ基本・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Delay · Basics · Study note <span class="beta">新版</span></p>
-        <h3>ディレイ基本・スタディノート</h3>
-        <p>エコーのタイムラインと 7 つの定番用途を並べ、プリセットを押すと解説・実機での作り方・テンポ早見表が横に出ます。</p>
-        <ul><li>スラップ・ダブリング・Haas・ピンポン ほか</li><li>モノラルチェック、Wet のみ、ディレイ OFF の A/B</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/analog-delay-note/">
-      <img src="https://kazufumi01.github.io/analog-delay-note/ogp.png" alt="アナログディレイ・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Delay · Machines · Study note <span class="beta">新版</span></p>
-        <h3>アナログディレイ・スタディノート</h3>
-        <p>テープ・磁気ドラム・オイル缶・BBD・初期デジタルの仕組みの図解と、リピートごとの周波数特性を一画面に。</p>
-        <ul><li>テープ速度・BBD クロックの計算機</li><li>実機プラグインでの近づけ方</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/er-note/">
-      <img src="https://kazufumi01.github.io/er-note/ogp.png" alt="初期反射・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Reverb · Early reflections · Study note <span class="beta">新版</span></p>
-        <h3>初期反射・スタディノート</h3>
-        <p>リバーブの初期反射だけを、部屋の平面図・エコーグラム・周波数特性・読み取り値で聴いて見て学びます。</p>
-        <ul><li>鏡像法の部屋モデルと単一反射の実験</li><li>レッスン 9 本と耳トレ</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/mix-balance-note/">
-      <img src="https://kazufumi01.github.io/mix-balance-note/ogp.png" alt="ミックスバランス・スタディノート" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Mixing · Balance · Study note <span class="beta">新版</span></p>
-        <h3>ミックスバランス・スタディノート</h3>
-        <p>Kick / Bass / Snare / Vocal の 4 トラックを「① ゲイン揃え → ② ジャンル別フェーダー」の手順で目と耳で練習します。</p>
-        <ul><li>4 連 VU・Target Gate・Anchor ΔdB・Crest Matrix を一画面に</li><li>5 種類の 4Stem 音源、9 ジャンル、Blind 耳トレ、JUDGE 判定</li></ul>
-        <span class="go">ノートを開く →</span>
-      </div>
-    </a>
+  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</p></header>
+  <p class="note">これまでのラボを、授業やスマホでも学びやすい形に作り直したシリーズです。まずは「初級コース」を Step 1 から順に 1 周して、MIXの全体像と基本操作を掴めます。<br><small>※ 従来のカード一覧（旧 第二章・第三章の専用目次）は <a href="./classic.html">従来の目次ページ →</a> から開けます。</small></p>
+
+  <div class="course-tabs" role="tablist" aria-label="コース選択">
+    <button type="button" class="ctab active" role="tab" aria-selected="true" data-course="basic">
+      <b>★ 初級コース</b>
+      <small>まずはここから：基本操作とMIXの流れを1周</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="intermediate">
+      <b>中級コース</b>
+      <small>回路の違い・位相・実践レシピを深掘り</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="all">
+      <b>総合編（全機能）</b>
+      <small>すべてのグラフ・機能が入った完全版</small>
+    </button>
   </div>
+
+  <div class="flow" id="notes-flow"></div>
+
+  <script>
+  (function(){
+    var BASE = "https://kazufumi01.github.io/";
+    var STEPS = [
+      {
+        tag: "STEP 1",
+        title: "土台づくり",
+        desc: "EQやコンプを触る前に、まず音量の基準とフェーダーバランスだけでMIXの8割を作ります。",
+        items: [
+          {
+            slug: "meter-note/",
+            title: { basic: "① メーター入門", intermediate: "① メーター中級", all: "① メーター・スタディノート" },
+            desc: {
+              basic: "基準レベル（−18 dBFS / 0 VU）と、Peak・VU/RMS の違い、配信ターゲット（−14 LUFS）を測る。",
+              intermediate: "True Peak（インターサンプルピーク）、LUFS の相対ゲート、LRA・PLR、周波数によるラウドネス差。",
+              all: "VU・バーメーター・ラウドネス値・10秒の履歴を一画面に。実験7本と比較表つき。"
+            }
+          },
+          {
+            slug: "mix-balance-note/",
+            title: { basic: "② ミックスバランス入門", intermediate: "② ミックスバランス中級", all: "② ミックスバランス・スタディノート" },
+            desc: {
+              basic: "Kick / Bass / Snare / Vocal の4トラックを「ゲイン揃え → ジャンル別フェーダー」で整える。",
+              intermediate: "4種コンソール＋Console Color、Anchor ΔdB / Crest Matrix、Snapshot A/B/C と Blind 耳トレ。",
+              all: "4連VU・Target Gate・Anchor ΔdB・Crest Matrix、5種類の4Stem音源とJUDGE判定。"
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 2",
+        title: "帯域の整理",
+        desc: "ぶつかり合う帯域を整理し、耳障りな共鳴を取り除いて各楽器の居場所を作ります。",
+        items: [
+          {
+            slug: "eq-note/",
+            title: { basic: "③ EQ入門", intermediate: "③ EQ中級", all: "③ EQ・スタディノート" },
+            desc: {
+              basic: "ローカット・ベル・シェルフの基本3操作で帯域を整理し、初級耳トレで帯域感を掴む。",
+              intermediate: "3方式比較（ゼロレイテンシー／アナログ／リニア位相）、位相・群遅延・プリリンギングと Pultec。",
+              all: "EQカーブ・位相・インパルス応答・1発の波形を並べ、3方式の違いをタイミングで見比べる。"
+            }
+          },
+          {
+            slug: "reso-note/",
+            title: { basic: "④ レゾナンス入門", intermediate: "④ レゾナンス中級", all: "④ レゾナンス・スタディノート" },
+            desc: {
+              basic: "EQでは取りにくい「耳に刺さる共鳴」だけを見つけて削り、Delta試聴で確認する。",
+              intermediate: "Detect width・倍音ホールド・GR smoothing・FFTサイズの調整、失敗例と実践レシピ13本。",
+              all: "ゲインリダクション・スペクトラム・GRマップを縦に並べ、レッスン10本・レシピ13本を収録。"
+            }
+          },
+          {
+            slug: "phase-note/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "位相（Phase）中級", all: "位相・スタディノート" },
+            desc: {
+              intermediate: "2本の波形のズレ・位相反転（Ø）・オールパスで「音痩せと打ち消し」を目と耳で確かめる。",
+              all: "波形重ね合わせ・コムフィルター・相関計（−1〜+1）で位相干渉を可視化。"
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 3",
+        title: "粒を揃える",
+        desc: "音量のバラつきを抑えて、アタック感やまとまりを作ります。",
+        items: [
+          {
+            slug: "comp-note/",
+            title: { basic: "⑤ コンプレッサー入門", intermediate: "⑤ コンプレッサー中級", all: "⑤ コンプ・スタディノート" },
+            desc: {
+              basic: "VCA固定・基本5ノブ（Threshold / Ratio / Attack / Release / Makeup）で「揃える」を体感。",
+              intermediate: "VCA / FET / 光学 / Vari-Mu 比較、FF/FB・Peak/RMS検出・パラレルMix・1打拡大。",
+              all: "6つのグラフと「いまの音の変化」が連動。代表的な4方式を重ねて比較できる完全版。"
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 4",
+        title: "質感と音色を作る",
+        desc: "倍音で太さや温かみを足し（サチュレーター）、仕上げのEQで好みの音色・艶を整えます。",
+        items: [
+          {
+            slug: "sat-note/",
+            title: { basic: "⑥ サチュレーター入門", intermediate: "⑥ サチュレーター中級", all: "⑥ サチュレーター・スタディノート" },
+            desc: {
+              basic: "テープ・真空管・クリップの3回路で、偶数／奇数倍音の違いとDelta試聴を体験する。",
+              intermediate: "全6回路比較、バイアス（非対称性）・ハードネス・折り返しノイズとオーバーサンプリング比較。",
+              all: "倍音スペクトル・伝達カーブ・波形・全帯域スペクトルを一画面に。6回路を倍音で読み比べる。"
+            }
+          },
+          {
+            slug: "eq-note/",
+            title: { basic: "⑦ 音色加工・質感EQ", intermediate: "⑦ 質感EQ（アナログ／Pultec）", all: "⑦ 音色加工・質感EQ" },
+            desc: {
+              basic: "サチュレーターで増えた倍音やロー／ハイを、シェルフやゆるいベルで好みの質感に整える。",
+              intermediate: "アナログ一致モードや Pultec トリック（同じ帯域のブースト＋カット）で太さと艶を出す。",
+              all: "ゼロレイテンシー／アナログ／リニア位相を切り替えて、音色作りと位相変化を同時に確認。"
+            },
+            q: { basic: "?level=intermediate", intermediate: "?level=intermediate", all: "" }
+          }
+        ]
+      },
+      {
+        tag: "STEP 5",
+        title: "空間と奥行き",
+        desc: "左右の広がりと前後の奥行きを演出して、立体的な仕上がりにまとめます。",
+        items: [
+          {
+            slug: "stereo-note/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "ステレオイメージング中級", all: "ステレオ・スタディノート" },
+            desc: {
+              intermediate: "パン則・M/Sバランス・Haas幅を、ゴニオメーターと相関計＋モノラル確認で目視チェック。",
+              all: "リサージュ図形・Mid/Sideメーター・位相相関計でステレオの広がりと互換性を学ぶ。"
+            }
+          },
+          {
+            slug: "delay-basics-note/",
+            title: { basic: "⑧ ディレイ基本入門", intermediate: "⑧ ディレイ基本中級", all: "⑧ ディレイ基本・スタディノート" },
+            desc: {
+              basic: "スラップ・ダブリング・ピンポン・ショートアンビエンスの定番4用途とタイムライン。",
+              intermediate: "Haasワイドとモノラル互換チェック、付点8分＋4分、ダブ・スロー、実機プラグイン再現設定。",
+              all: "エコーのタイムラインと7つの定番用途、実機再現とテンポ早見表を一覧。"
+            }
+          },
+          {
+            slug: "analog-delay-note/",
+            title: { basic: "⑨ アナログディレイ入門", intermediate: "⑨ アナログディレイ中級", all: "⑨ アナログディレイ・スタディノート" },
+            desc: {
+              basic: "テープ・BBD・初期デジタルの3方式を聴き比べ、高域が丸く馴染む理由を知る。",
+              intermediate: "全7方式の図解、Wow/Flutter/Age、リピート別周波数特性、テープ速度・BBD計算機。",
+              all: "テープ・磁気ドラム・オイル缶・BBD・初期デジタルの仕組みと周波数特性を一画面に。"
+            }
+          },
+          {
+            slug: "mod-note/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "モジュレーション中級", all: "モジュレーション・スタディノート" },
+            desc: {
+              intermediate: "コーラス・フランジャー・フェイザー・トレモロの揺れとノッチの動きをLFOとスペクトルで比較。",
+              all: "LFO波形・コム/オールパスの周波数特性・揺らぎの仕組みを一画面で視覚化。"
+            }
+          },
+          {
+            slug: "er-note/",
+            title: { basic: "⑩ リバーブ入門", intermediate: "⑩ リバーブ中級（初期反射の構造）", all: "⑩ リバーブ／初期反射・スタディノート" },
+            desc: {
+              basic: "部屋の広さや距離感（プリディレイ）を変えながら、リバーブの基本と「初期反射」の働きを体感。",
+              intermediate: "初期反射とテールを分解。吸音率α・コムフィルター・鏡像法で部屋の響きの正体を深掘り。",
+              all: "部屋の平面図・エコーグラム・周波数特性・読み取り値とレッスン9本・耳トレを収録。"
+            }
+          }
+        ]
+      }
+    ];
+
+    var labels = {
+      basic: { pill: "初級", go: "初級ノートを開く →" },
+      intermediate: { pill: "中級", go: "中級ノートを開く →" },
+      all: { pill: "総合", go: "総合ノートを開く →" }
+    };
+
+    var flowEl = document.getElementById("notes-flow");
+    var tabs = document.querySelectorAll(".course-tabs .ctab");
+
+    function render(course) {
+      var q = course === "all" ? "" : ("?level=" + course);
+      var lb = labels[course];
+      flowEl.innerHTML = STEPS.map(function(st) {
+        var cards = st.items.filter(function(it) {
+          return !it.only || it.only.indexOf(course) !== -1;
+        }).map(function(it) {
+          var itemQ = it.q ? it.q[course] : q;
+          return '<a class="sitem" data-lv="' + course + '" href="' + BASE + it.slug + itemQ + '">' +
+            '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + lb.pill + '</span></div>' +
+            '<p>' + it.desc[course] + '</p>' +
+            '<span class="go">' + lb.go + '</span>' +
+          '</a>';
+        }).join("");
+        return '<section class="step-row">' +
+          '<div class="step-meta">' +
+            '<div class="step-tag">' + st.tag + '</div>' +
+            '<h3>' + st.title + '</h3>' +
+            '<p>' + st.desc + '</p>' +
+          '</div>' +
+          '<div class="step-items">' + cards + '</div>' +
+        '</section>';
+      }).join("");
+    }
+
+    tabs.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        tabs.forEach(function(b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        render(btn.getAttribute("data-course"));
+      });
+    });
+
+    render("basic");
+  })();
+  </script>
   <aside class="ask"><h3>ノートの合間に</h3><p>学んだあとは、耳を休めるついでに 1 曲どうぞ。気に入った曲をライブラリやプレイリストに入れてもらえると、とても励みになります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
 
   <header class="chap" id="labs"><span class="n">第三章</span><h2>これまでのラボ</h2><p class="sub">最初に公開したブラウザ版</p></header>

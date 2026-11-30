@@ -18,6 +18,13 @@ html.nk h1,html.nk h2,html.nk h3{font-family:var(--nk-serif);letter-spacing:.03e
 .nk-nav{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px}
 .nk-nav a{color:var(--nk-blue);text-decoration:none;border-bottom:1px solid var(--nk-line)}
 .nk-nav a:hover{border-color:var(--nk-blue)}
+.nk-levels{display:inline-flex;border:1px solid var(--nk-line);background:var(--nk-page);border-radius:2px;overflow:hidden}
+.nk-levels button{appearance:none;border:0;border-right:1px solid var(--nk-line);background:transparent;color:var(--nk-muted);font:inherit;font-size:11.5px;font-weight:700;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.nk-levels button:last-child{border-right:0}
+.nk-levels button:hover{color:var(--nk-ink);background:var(--nk-hl)}
+.nk-levels button[aria-pressed="true"]{background:var(--nk-red);color:var(--nk-on)}
+.nk-levels button[data-lv="intermediate"][aria-pressed="true"]{background:var(--nk-blue)}
+.nk-levels button[data-lv="all"][aria-pressed="true"]{background:var(--nk-ink)}
 .nk-head .nk-tp{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .nk-head .nk-tp>*{margin:0}
 /* cards */

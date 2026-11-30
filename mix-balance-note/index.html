@@ -44,6 +44,11 @@
       </select>
       <button type="button" id="mbl-color" class="mbl-pill" aria-pressed="false">COLOR</button>
       <div class="mbl-top-right">
+        <div class="mbl-levels" role="group" aria-label="学習レベル">
+          <button type="button" data-lv="basic">初級</button>
+          <button type="button" data-lv="intermediate">中級</button>
+          <button type="button" data-lv="all">総合</button>
+        </div>
         <a class="mbl-link" href="https://kazufumi01.github.io/ja/#notes">← 目次</a>
         <a class="mbl-link" href="https://github.com/kazufumi01/MixBalanceLab/releases/latest" target="_blank" rel="noopener">プラグイン版 (無料)</a>
         <button type="button" id="mbl-guide-toggle" class="mbl-pill" aria-pressed="true">解説を閉じる ▸</button>
@@ -245,5 +250,27 @@
   </aside>
 </div>
 <script src="/mix-balance-note/app.js?v=8"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.mbl-levels button');
+  function getLv(){ try{ var l = new URLSearchParams(location.search).get('level'); return (l==='basic'||l==='intermediate'||l==='all') ? l : 'all'; }catch(e){ return 'all'; } }
+  function apply(lv, user){
+    root.setAttribute('data-level', lv);
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lv')===lv ? 'true' : 'false'); });
+    if(lv === 'basic'){
+      var v0 = document.querySelector('.mbl-view-tabs [data-view="0"]'); if(v0 && v0.getAttribute('aria-pressed')!=='true') v0.click();
+      var con = document.getElementById('mbl-console'); if(con && con.value !== '1'){ con.value = '1'; con.dispatchEvent(new Event('change')); }
+      var col = document.getElementById('mbl-color'); if(col && col.getAttribute('aria-pressed')==='true') col.click();
+      var bl = document.getElementById('mbl-blind'); if(bl && bl.getAttribute('aria-pressed')==='true') bl.click();
+    }
+    if(user && history.replaceState){
+      try{ var u = new URL(location.href); if(lv==='all') u.searchParams.delete('level'); else u.searchParams.set('level', lv); history.replaceState(null,'',u.toString()); }catch(e){}
+    }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-lv'), true); }); });
+  apply(getLv(), false);
+})();
+</script>
 </body>
 </html>

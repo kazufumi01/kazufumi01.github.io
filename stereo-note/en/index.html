@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stereo Study Note | Stereo Imaging Lab</title>
+<meta name="description" content="Explore pan laws, Mid/Side width and Haas delay with a live goniometer, Mid/Side meters, correlation bar and mono check.">
+<link rel="stylesheet" href="/note-kit/kit.css">
+<style>
+.st-wrap{max-width:1200px;margin:0 auto;padding:16px}
+.st-tp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st-btn,.st-sel{font:inherit;font-size:12.5px;padding:5px 11px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);border-radius:2px;cursor:pointer}
+.st-btn.play{background:var(--nk-blue);color:var(--nk-on);border-color:var(--nk-blue);font-weight:700}
+.st-btn[aria-pressed="true"]{background:var(--nk-red);color:var(--nk-on);border-color:var(--nk-red)}
+.st-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.st-head h2{margin:0;font-size:14px}
+.st-ctl{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--nk-rule)}
+.st-ctl:last-child{border-bottom:0;margin-bottom:0}
+.st-ctl .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:4px}
+.st-ctl output{font-family:var(--nk-mono);font-weight:600;color:var(--nk-blue)}
+.st-ctl input[type=range]{width:100%;accent-color:var(--nk-blue)}
+.st-seg{display:flex;gap:4px;flex-wrap:wrap}
+.st-seg button{flex:1;min-width:55px;font:inherit;font-size:12px;padding:5px 6px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);cursor:pointer;border-radius:2px}
+.st-seg button[aria-pressed="true"]{background:var(--nk-blue);color:var(--nk-on);border-color:var(--nk-blue);font-weight:700}
+.st-obs{background:var(--nk-blue);color:var(--nk-on);padding:10px 12px;border-radius:2px;margin-bottom:10px;font-size:12.5px;line-height:1.6}
+.st-obs b{display:block;font-family:var(--nk-serif);font-size:14px;margin-bottom:4px}
+.st-tries{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.st-tries button{text-align:left;font:inherit;font-size:12px;padding:7px 10px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);cursor:pointer;border-radius:2px;font-weight:600}
+.st-tries button:hover{border-color:var(--nk-red);color:var(--nk-red)}
+.st-bars{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.st-bar-row{display:grid;grid-template-columns:56px 1fr 48px;align-items:center;gap:8px;font-size:12px}
+.st-bar-row span:first-child{font-family:var(--nk-mono);font-weight:600}
+.st-bar-track{height:14px;background:#e5dbc8;border:1px solid var(--nk-line);border-radius:2px;overflow:hidden}
+.st-bar-fill{height:100%;background:var(--nk-blue);transition:width .06s}
+.st-bar-row.side .st-bar-fill{background:var(--nk-red)}
+.st-bar-row output{font-family:var(--nk-mono);font-size:11.5px;text-align:right;color:var(--nk-muted)}
+</style>
+</head>
+<body>
+<div class="st-wrap" id="app">
+  <div class="st-tp">
+    <button class="st-btn play" id="play" type="button">▶ Play</button>
+    <select class="st-sel" id="src" aria-label="Source">
+      <option value="pad">Stereo Pad (width)</option>
+      <option value="mono">Mono Guitar (Haas / pan)</option>
+      <option value="wide">Super-Wide Synth (out-of-phase)</option>
+    </select>
+    <button class="st-btn" id="monoBtn" type="button" aria-pressed="false">Mono Check</button>
+    <button class="st-btn" id="sideBtn" type="button" aria-pressed="false">Solo Side</button>
+    <button class="st-btn" id="reset" type="button">Reset</button>
+  </div>
+
+  <section class="card" id="p-gonio">
+    <div class="st-head"><h2>1. Goniometer (Vertical = Mid / Horizontal = Side)</h2></div>
+    <canvas id="cvGonio"></canvas>
+  </section>
+
+  <section class="card" id="p-ms">
+    <div class="st-head"><h2>2. L/R, Mid/Side Levels &amp; Correlation</h2></div>
+    <div class="st-bars">
+      <div class="st-bar-row"><span>L</span><div class="st-bar-track"><div class="st-bar-fill" id="bL" style="width:60%"></div></div><output id="oL">-6 dB</output></div>
+      <div class="st-bar-row"><span>R</span><div class="st-bar-track"><div class="st-bar-fill" id="bR" style="width:60%"></div></div><output id="oR">-6 dB</output></div>
+      <div class="st-bar-row"><span>Mid</span><div class="st-bar-track"><div class="st-bar-fill" id="bM" style="width:60%"></div></div><output id="oM">-6 dB</output></div>
+      <div class="st-bar-row side"><span>Side</span><div class="st-bar-track"><div class="st-bar-fill" id="bS" style="width:20%"></div></div><output id="oS">-18 dB</output></div>
+      <div class="st-bar-row"><span>Corr</span><div class="st-bar-track"><div class="st-bar-fill" id="bC" style="width:85%"></div></div><output id="oC">+0.85</output></div>
+    </div>
+  </section>
+
+  <div id="ctrls">
+    <div class="st-ctl">
+      <div class="top"><label for="width">Stereo Width (M/S)</label><output id="oWidth">100 %</output></div>
+      <input type="range" id="width" min="0" max="200" step="2" value="100">
+    </div>
+    <div class="st-ctl">
+      <div class="top"><label for="pan">Pan</label><output id="oPan">C</output></div>
+      <input type="range" id="pan" min="-100" max="100" step="2" value="0">
+    </div>
+    <div class="st-ctl">
+      <div class="top"><span>Pan Law (center attenuation)</span><output id="oLaw">-3.0 dB</output></div>
+      <div class="st-seg" id="lawSeg">
+        <button type="button" data-v="-3" aria-pressed="true">-3 dB</button>
+        <button type="button" data-v="-4.5" aria-pressed="false">-4.5 dB</button>
+        <button type="button" data-v="-6" aria-pressed="false">-6 dB</button>
+      </div>
+    </div>
+    <div class="st-ctl">
+      <div class="top"><label for="haas">Haas Delay (delay R only)</label><output id="oHaas">0.0 ms</output></div>
+      <input type="range" id="haas" min="0" max="25" step="0.5" value="0">
+    </div>
+  </div>
+
+  <div id="notes">
+    <div class="st-obs"><b id="obsTitle">What is happening</b><span id="obsText"></span></div>
+    <h4>Guided Experiments</h4>
+    <div class="st-tries" id="tries">
+      <button type="button" data-p="mono">1. Width 0% (Mono) → vertical line on goniometer</button>
+      <button type="button" data-p="wide">2. Width 180% (Over-widened) → Side grows, correlation drops</button>
+      <button type="button" data-p="haas">3. Mono + Haas 12 ms → wide in stereo, thin in Mono Check</button>
+      <button type="button" data-p="side">4. Solo Side → hear only L−R width information</button>
+    </div>
+    <h4>Visual Checkpoints</h4>
+    <ul>
+      <li><b>Goniometer</b>: Tall &amp; narrow = centered (kick/bass/vocal). Round = healthy stereo. Wide horizontal = phase risk.</li>
+      <li><b>Correlation</b>: +1 is mono, near 0 is wide stereo, negative (red) warns of mono cancellation.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const S = { play:false, src:'pad', mono:false, soloSide:false, width:100, pan:0, law:-3, haas:0 };
+  let ctx=null, node=null, pts=[];
+
+  function applyPreset(p){
+    S.mono=false; S.soloSide=false;
+    if(p==='mono'){ S.width=0; S.pan=0; S.haas=0; }
+    if(p==='wide'){ S.src='pad'; S.width=180; S.pan=0; S.haas=0; }
+    if(p==='haas'){ S.src='mono'; S.width=100; S.pan=0; S.haas=12; }
+    if(p==='side'){ S.src='pad'; S.width=100; S.soloSide=true; }
+    syncUI(); drawSim();
+  }
+
+  function syncUI(){
+    $('#src').value = S.src;
+    $('#width').value = S.width; $('#oWidth').textContent = S.width + ' %';
+    $('#pan').value = S.pan; $('#oPan').textContent = S.pan===0 ? 'C' : (S.pan<0?'L':'R')+Math.abs(S.pan);
+    $('#oLaw').textContent = S.law + ' dB';
+    $('#lawSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.v===S.law)));
+    $('#haas').value = S.haas; $('#oHaas').textContent = S.haas.toFixed(1) + ' ms';
+    $('#monoBtn').setAttribute('aria-pressed', String(S.mono));
+    $('#sideBtn').setAttribute('aria-pressed', String(S.soloSide));
+  }
+
+  function processPair(lIn, rIn){
+    let m = (lIn + rIn) * 0.5, s = (lIn - rIn) * 0.5 * (S.width / 100);
+    if(S.soloSide) m = 0;
+    let l = m + s, r = m - s;
+    const pNorm = (S.pan + 100) / 200, cGain = Math.pow(10, S.law / 20);
+    const gl = pNorm <= 0.5 ? 1 - (1 - cGain) * (pNorm * 2) : cGain * (1 - (pNorm - 0.5) * 2);
+    const gr = pNorm >= 0.5 ? 1 - (1 - cGain) * ((1 - pNorm) * 2) : cGain * (pNorm * 2);
+    l *= gl * 1.4; r *= gr * 1.4;
+    if(S.mono){ const mm = (l + r) * 0.5; l = mm; r = mm; }
+    return [l, r];
+  }
+
+  function drawSim(){
+    pts = []; let sL=0, sR=0, sM=0, sS=0, num=0; const N = 260;
+    for(let i=0;i<N;i++){
+      const t = i / N * Math.PI * 8;
+      let li = Math.sin(t) * 0.6 + Math.sin(t*2.1)*0.25, ri = li;
+      if(S.src==='pad') ri = Math.sin(t + 0.9) * 0.58 + Math.sin(t*2.1 - 0.7)*0.25;
+      if(S.src==='wide') ri = -Math.sin(t + 0.4) * 0.6 + Math.sin(t*2.1 + 1.8)*0.25;
+      if(S.haas > 0){ const dt = S.haas / 25 * 1.8; ri = Math.sin(t - dt) * 0.6 + Math.sin((t - dt)*2.1)*0.25; }
+      const [l, r] = processPair(li, ri);
+      pts.push([l, r]); sL += l*l; sR += r*r; const m = (l+r)*0.5, s = (l-r)*0.5; sM += m*m; sS += s*s; num += l*r;
+    }
+    const rmsL = Math.sqrt(sL/N), rmsR = Math.sqrt(sR/N), rmsM = Math.sqrt(sM/N), rmsS = Math.sqrt(sS/N);
+    const corr = (sL>0 && sR>0) ? Math.max(-1, Math.min(1, num / Math.sqrt(sL*sR))) : 1;
+    const toPct = v => Math.min(100, Math.round(v * 115));
+    const toDb = v => v < 0.002 ? '-∞' : (20*Math.log10(v)).toFixed(1) + ' dB';
+    $('#bL').style.width = toPct(rmsL)+'%'; $('#oL').textContent = toDb(rmsL);
+    $('#bR').style.width = toPct(rmsR)+'%'; $('#oR').textContent = toDb(rmsR);
+    $('#bM').style.width = toPct(rmsM)+'%'; $('#oM').textContent = toDb(rmsM);
+    $('#bS').style.width = toPct(rmsS)+'%'; $('#oS').textContent = toDb(rmsS);
+    $('#bC').style.width = Math.round((corr + 1) * 50) + '%';
+    $('#bC').style.background = corr < 0 ? '#a5472a' : '#2c4a6e';
+    $('#oC').textContent = (corr>=0?'+':'') + corr.toFixed(2);
+
+    let obs = '';
+    if(S.mono) obs = 'Mono Check active: Side is removed and any Haas delay causes comb filtering.';
+    else if(S.soloSide) obs = 'Solo Side active: listening only to stereo difference (L − R).';
+    else if(corr < 0) obs = 'Warning: negative correlation means phase cancellation in mono.';
+    else if(S.width === 0) obs = 'Width 0%: pure mono (vertical line on goniometer).';
+    else if(S.haas > 0) obs = 'Haas delay ' + S.haas.toFixed(1) + ' ms widens mono sources. Toggle Mono Check to verify compatibility.';
+    else obs = 'Width ' + S.width + '% with healthy stereo balance.';
+    $('#obsText').textContent = obs;
+    drawGonio();
+  }
+
+  function drawGonio(){
+    const cv = $('#cvGonio'), h = window.NK_H ? NK_H(cv, 260) : 260;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth || 400;
+    cv.style.height = h + 'px'; cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const cx = w/2, cy = h/2, rad = Math.min(w, h) * 0.42;
+    c.strokeStyle = '#d2c6af'; c.lineWidth = 1;
+    c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI*2); c.stroke();
+    c.beginPath(); c.moveTo(cx, cy-rad); c.lineTo(cx, cy+rad); c.moveTo(cx-rad, cy); c.lineTo(cx+rad, cy); c.stroke();
+    c.save(); c.setLineDash([3,3]);
+    c.beginPath(); c.moveTo(cx-rad*0.7, cy-rad*0.7); c.lineTo(cx+rad*0.7, cy+rad*0.7); c.moveTo(cx+rad*0.7, cy-rad*0.7); c.lineTo(cx-rad*0.7, cy+rad*0.7); c.stroke();
+    c.restore();
+    c.fillStyle = '#776d60'; c.font = '11px sans-serif';
+    c.fillText('Mid', cx - 10, cy - rad - 6); c.fillText('L', cx - rad*0.78, cy - rad*0.72); c.fillText('R', cx + rad*0.72, cy - rad*0.72);
+    c.strokeStyle = S.soloSide ? '#a5472a' : '#2c4a6e'; c.lineWidth = 1.8; c.beginPath();
+    pts.forEach(([l, r], i) => {
+      const m = (l + r) * 0.707, s = (l - r) * 0.707;
+      const x = cx - s * rad * 0.9, y = cy - m * rad * 0.9;
+      i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+    });
+    c.stroke();
+  }
+
+  function toggleAudio(){
+    if(!S.play){
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if(ctx.state === 'suspended') ctx.resume();
+      node = ctx.createScriptProcessor(2048, 0, 2);
+      let phL=0, phR=0, ri=0; const ring = new Float32Array(4096);
+      node.onaudioprocess = e => {
+        const L = e.outputBuffer.getChannelData(0), R = e.outputBuffer.getChannelData(1), sr = ctx.sampleRate;
+        const dSamp = Math.min(3500, Math.round(S.haas / 1000 * sr));
+        for(let i=0;i<L.length;i++){
+          phL = (phL + 220/sr) % 1; phR = (phR + (S.src==='mono'?220:221.2)/sr) % 1;
+          const baseL = (Math.sin(2*Math.PI*phL) + 0.3*Math.sin(4*Math.PI*phL)) * 0.16;
+          const baseR = S.src==='mono' ? baseL : (S.src==='wide' ? -Math.sin(2*Math.PI*phR)*0.16 : Math.sin(2*Math.PI*phR)*0.16);
+          ring[ri] = baseR;
+          const [ol, or] = processPair(baseL, ring[(ri - dSamp + 4096) & 4095]);
+          L[i] = ol; R[i] = or; ri = (ri + 1) & 4095;
+        }
+      };
+      node.connect(ctx.destination);
+      S.play=true; $('#play').textContent='■ Stop'; $('#play').setAttribute('aria-pressed','true');
+    } else {
+      if(node){ node.disconnect(); node=null; }
+      S.play=false; $('#play').textContent='▶ Play'; $('#play').setAttribute('aria-pressed','false');
+    }
+  }
+
+  $('#play').addEventListener('click', toggleAudio);
+  $('#src').addEventListener('change', e => { S.src = e.target.value; drawSim(); });
+  $('#width').addEventListener('input', e => { S.width = +e.target.value; syncUI(); drawSim(); });
+  $('#pan').addEventListener('input', e => { S.pan = +e.target.value; syncUI(); drawSim(); });
+  $('#lawSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; S.law = +b.dataset.v; syncUI(); drawSim(); });
+  $('#haas').addEventListener('input', e => { S.haas = +e.target.value; syncUI(); drawSim(); });
+  $('#monoBtn').addEventListener('click', () => { S.mono = !S.mono; syncUI(); drawSim(); });
+  $('#sideBtn').addEventListener('click', () => { S.soloSide = !S.soloSide; syncUI(); drawSim(); });
+  $('#reset').addEventListener('click', () => { S.width=100; S.pan=0; S.law=-3; S.haas=0; S.mono=false; S.soloSide=false; syncUI(); drawSim(); });
+  $('#tries').addEventListener('click', e => { const b = e.target.closest('button'); if(b) applyPreset(b.dataset.p); });
+
+  window.addEventListener('resize', drawGonio);
+  syncUI(); drawSim();
+  window.__stDraw = drawGonio;
+})();
+</script>
+<script>window.NK={"key": "stereo", "lang": "en", "mount": "#app", "title": "Stereo Study Note", "sub": "Stereo Imaging Lab", "links": [["← All labs", "https://kazufumi01.github.io/"], ["日本語", "../", "hreflang=\"ja\" lang=\"ja\""]], "transport": [".st-tp"], "graphs": [{"sel": "#p-gonio", "area": "go", "fill": ["#cvGonio"]}, {"sel": "#p-ms", "area": "ms"}], "areas": "\"go\" \"ms\"", "cols": "minmax(0,1fr)", "rows": "minmax(0,1.4fr) auto", "cw": "300px", "ctrls": ["#ctrls"], "notes": [{"sel": "#notes", "label": "Experiments"}], "about": "", "hide": "", "redraw": function(){ if(window.__stDraw) window.__stDraw(); }};</script>
+<script src="/note-kit/kit.js"></script>
+</body>
+</html>

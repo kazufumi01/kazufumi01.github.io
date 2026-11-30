@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>位相・スタディノート｜Phase Anatomy Lab</title>
+<meta name="description" content="2つの音のズレ・極性反転（Ø）・オールパスフィルターによる位相干渉とコムフィルターを、波形・周波数特性・相関計で見て聴いて学ぶWebアプリ。">
+<link rel="stylesheet" href="/note-kit/kit.css">
+<style>
+.ph-wrap{max-width:1200px;margin:0 auto;padding:16px}
+.ph-tp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ph-btn,.ph-sel{font:inherit;font-size:12.5px;padding:5px 11px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);border-radius:2px;cursor:pointer}
+.ph-btn.play{background:var(--nk-blue);color:var(--nk-on);border-color:var(--nk-blue);font-weight:700}
+.ph-btn[aria-pressed="true"]{background:var(--nk-red);color:var(--nk-on);border-color:var(--nk-red)}
+.ph-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ph-card-head h2{margin:0;font-size:14px}
+.ph-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--nk-muted)}
+.ph-leg span{display:inline-flex;align-items:center;gap:4px}
+.ph-leg i{display:inline-block;width:12px;height:3px}
+.ph-ctl{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--nk-rule)}
+.ph-ctl:last-child{border-bottom:0;margin-bottom:0}
+.ph-ctl .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:4px}
+.ph-ctl output{font-family:var(--nk-mono);font-weight:600;color:var(--nk-blue)}
+.ph-ctl input[type=range]{width:100%;accent-color:var(--nk-blue)}
+.ph-seg{display:flex;gap:4px;flex-wrap:wrap}
+.ph-seg button{flex:1;min-width:60px;font:inherit;font-size:12px;padding:5px 6px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);cursor:pointer;border-radius:2px}
+.ph-seg button[aria-pressed="true"]{background:var(--nk-blue);color:var(--nk-on);border-color:var(--nk-blue);font-weight:700}
+.ph-corr{display:flex;flex-direction:column;gap:8px}
+.ph-cbar{position:relative;height:22px;background:#e5dbc8;border:1px solid var(--nk-line);border-radius:2px;overflow:hidden}
+.ph-cbar-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--nk-ink)}
+.ph-cbar-fill{position:absolute;top:2px;bottom:2px;transition:left .08s,width .08s}
+.ph-ro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 0}
+.ph-ro div{background:var(--nk-paper);border:1px solid var(--nk-rule);padding:6px 8px;border-radius:2px}
+.ph-ro dt{font-size:10.5px;color:var(--nk-muted)}
+.ph-ro dd{margin:2px 0 0;font-family:var(--nk-mono);font-size:14px;font-weight:700;color:var(--nk-ink)}
+.ph-obs-box{background:var(--nk-blue);color:var(--nk-on);padding:10px 12px;border-radius:2px;margin-bottom:10px;font-size:12.5px;line-height:1.6}
+.ph-obs-box b{display:block;font-family:var(--nk-serif);font-size:14px;margin-bottom:4px}
+.ph-tries{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.ph-tries button{text-align:left;font:inherit;font-size:12px;padding:7px 10px;border:1px solid var(--nk-line);background:var(--nk-page);color:var(--nk-ink);cursor:pointer;border-radius:2px;font-weight:600}
+.ph-tries button:hover{border-color:var(--nk-red);color:var(--nk-red)}
+</style>
+</head>
+<body>
+<div class="ph-wrap" id="app">
+  <div class="ph-tp">
+    <button class="ph-btn play" id="play" type="button">▶ 再生</button>
+    <select class="ph-sel" id="src" aria-label="音源">
+      <option value="pink">ピンクノイズ（コムフィルター観察）</option>
+      <option value="saw">ノコギリ波 110 Hz（波形と倍音の打ち消し）</option>
+      <option value="sine">サイン波 220 Hz（純粋な位相差）</option>
+      <option value="snare">スネア（複数マイク模擬）</option>
+    </select>
+    <button class="ph-btn" id="soloA" type="button" aria-pressed="false">Ch A のみ</button>
+    <button class="ph-btn" id="reset" type="button">初期化</button>
+  </div>
+
+  <section class="card" id="p-wave">
+    <div class="ph-card-head">
+      <h2>① 波形の重なりと合成（A ＋ B）</h2>
+      <div class="ph-leg">
+        <span><i style="background:#9a9080"></i>Ch A（基準）</span>
+        <span><i style="background:#2c4a6e"></i>Ch B（遅延・反転後）</span>
+        <span><i style="background:#a5472a"></i>合成（A＋B）</span>
+      </div>
+    </div>
+    <canvas id="cvWave"></canvas>
+  </section>
+
+  <section class="card" id="p-freq">
+    <div class="ph-card-head">
+      <h2>② 周波数特性（コムフィルターの谷）</h2>
+      <div class="ph-leg"><span><i style="background:#a5472a"></i>合成後の音量変化（dB）</span></div>
+    </div>
+    <canvas id="cvFreq"></canvas>
+  </section>
+
+  <section class="card" id="p-corr">
+    <div class="ph-card-head"><h2>③ 相関計（打ち消し vs 強め合い）</h2></div>
+    <div class="ph-corr">
+      <div class="ph-cbar">
+        <div class="ph-cbar-fill" id="corrFill"></div>
+        <div class="ph-cbar-mid"></div>
+      </div>
+      <dl class="ph-ro">
+        <div><dt>相関係数</dt><dd id="roCorr">+1.00</dd></div>
+        <div><dt>最初の打ち消し</dt><dd id="roNotch">なし</dd></div>
+        <div><dt>合成レベル変化</dt><dd id="roGain">+6.0 dB</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div id="ctrls">
+    <div class="ph-ctl">
+      <div class="top"><label for="delay">Ch B 遅延時間（マイク距離の差）</label><output id="oDelay">0.00 ms</output></div>
+      <input type="range" id="delay" min="0" max="5" step="0.02" value="0">
+    </div>
+    <div class="ph-ctl">
+      <div class="top"><span>Ch B 極性反転（Ø / 180°反転）</span><output id="oPol">OFF</output></div>
+      <div class="ph-seg" id="polSeg">
+        <button type="button" data-v="0" aria-pressed="true">正相（OFF）</button>
+        <button type="button" data-v="1" aria-pressed="false">逆相（Ø ON）</button>
+      </div>
+    </div>
+    <div class="ph-ctl">
+      <div class="top"><span>オールパス（音量を変えず位相だけ回す）</span><output id="oAp">OFF</output></div>
+      <div class="ph-seg" id="apSeg">
+        <button type="button" data-v="0" aria-pressed="true">OFF</button>
+        <button type="button" data-v="1" aria-pressed="false">ON</button>
+      </div>
+      <input type="range" id="apFreq" min="80" max="4000" step="10" value="500" style="margin-top:6px">
+    </div>
+    <div class="ph-ctl">
+      <div class="top"><label for="lvlB">Ch B 音量バランス</label><output id="oLvl">0.0 dB</output></div>
+      <input type="range" id="lvlB" min="-24" max="0" step="0.5" value="0">
+    </div>
+  </div>
+
+  <div id="notes">
+    <div class="ph-obs-box" id="obsBox"><b>いまの状態</b><span id="obsText"></span></div>
+    <h4>定番の実験（押すと設定が動きます）</h4>
+    <div class="ph-tries" id="tries">
+      <button type="button" data-p="cancel">1. 完全打ち消し（遅延 0 ms ＋ Ø 反転）→ 無音になる</button>
+      <button type="button" data-p="comb1k">2. 0.50 ms ズレ → 1 kHz・3 kHz… がゴッソリ消える</button>
+      <button type="button" data-p="mic">3. スネア上下マイク模擬（1.2 ms ＋ Ø 反転）→ 低域の変化</button>
+      <button type="button" data-p="allpass">4. オールパス ON → 特定の帯域だけ位相が回り形が変わる</button>
+    </div>
+    <h4>位相トラブルの見分け方</h4>
+    <p>2本のマイクで同じ楽器を録ったときや、パラレル処理で片方に遅延があるときに「音が細くなる・金属っぽくなる」原因が位相干渉（コムフィルター）です。</p>
+    <ul>
+      <li><b>遅延 0 ms ＋ Ø ON</b>：全帯域が打ち消し合い無音になります。</li>
+      <li><b>数 ms のズレ</b>：周期的な谷（ノッチ）ができ、独特の細い音になります。</li>
+      <li><b>相関計が −（赤）</b>：モノラル再生で音が消える危険信号です。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const S = { play:false, src:'pink', soloA:false, delay:0, pol:0, ap:0, apFreq:500, lvlB:0 };
+  let ctx = null, timer = null, ph = 0;
+
+  function applyPreset(p){
+    if(p==='cancel'){ S.delay=0; S.pol=1; S.ap=0; S.lvlB=0; }
+    if(p==='comb1k'){ S.src='pink'; S.delay=0.5; S.pol=0; S.ap=0; S.lvlB=0; }
+    if(p==='mic'){ S.src='snare'; S.delay=1.2; S.pol=1; S.ap=0; S.lvlB=0; }
+    if(p==='allpass'){ S.src='saw'; S.delay=0; S.pol=0; S.ap=1; S.apFreq=440; S.lvlB=0; }
+    syncUI(); draw();
+  }
+
+  function syncUI(){
+    $('#src').value = S.src;
+    $('#delay').value = S.delay; $('#oDelay').textContent = S.delay.toFixed(2) + ' ms';
+    $('#oPol').textContent = S.pol ? 'Ø 反転 ON' : 'OFF';
+    $('#polSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.v===S.pol)));
+    $('#oAp').textContent = S.ap ? S.apFreq + ' Hz' : 'OFF';
+    $('#apSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.v===S.ap)));
+    $('#apFreq').value = S.apFreq; $('#apFreq').disabled = !S.ap;
+    $('#lvlB').value = S.lvlB; $('#oLvl').textContent = S.lvlB.toFixed(1) + ' dB';
+    $('#soloA').setAttribute('aria-pressed', String(S.soloA));
+  }
+
+  function apPhase(f, fc){
+    const r = f / fc;
+    return -2 * Math.atan2(r, 1);
+  }
+
+  function calcMetrics(){
+    const gB = S.soloA ? 0 : Math.pow(10, S.lvlB / 20);
+    const sign = S.pol ? -1 : 1;
+    const dSec = S.delay / 1000;
+    // Sample correlation over 100Hz..4kHz
+    let num = 0, dA = 0, dB = 0;
+    for(let i=0;i<60;i++){
+      const f = 80 * Math.pow(50, i/59);
+      const phi = -2 * Math.PI * f * dSec + (S.ap ? apPhase(f, S.apFreq) : 0);
+      const reB = sign * gB * Math.cos(phi);
+      num += reB;
+      dA += 1;
+      dB += gB * gB;
+    }
+    const corr = dB > 0 ? num / Math.sqrt(dA * dB) : 1;
+    // Gain at 220Hz/average
+    let sumSq = 0;
+    for(let i=0;i<80;i++){
+      const f = 50 * Math.pow(200, i/79);
+      const phi = -2 * Math.PI * f * dSec + (S.ap ? apPhase(f, S.apFreq) : 0);
+      const re = 1 + sign * gB * Math.cos(phi);
+      const im = sign * gB * Math.sin(phi);
+      sumSq += (re*re + im*im);
+    }
+    const avgGainDb = 10 * Math.log10(Math.max(1e-6, sumSq / 80));
+    let notch = 'なし';
+    if(!S.soloA && S.delay > 0.02){
+      const fn = S.pol ? (1 / dSec) : (1 / (2 * dSec));
+      notch = fn >= 1000 ? (fn/1000).toFixed(2) + ' kHz' : Math.round(fn) + ' Hz';
+    } else if(!S.soloA && S.pol && S.delay === 0){
+      notch = '全帯域';
+    }
+    return { corr, avgGainDb, notch, gB, sign, dSec };
+  }
+
+  function draw(){
+    const m = calcMetrics();
+    // Correlation bar
+    const fill = $('#corrFill');
+    const pct = Math.abs(m.corr) * 50;
+    fill.style.width = pct + '%';
+    fill.style.left = m.corr >= 0 ? '50%' : (50 - pct) + '%';
+    fill.style.background = m.corr >= 0.2 ? '#2c4a6e' : (m.corr <= -0.2 ? '#a5472a' : '#b0741c');
+    $('#roCorr').textContent = (m.corr >= 0 ? '+' : '') + m.corr.toFixed(2);
+    $('#roNotch').textContent = m.notch;
+    $('#roGain').textContent = (m.avgGainDb >= 0 ? '+' : '') + m.avgGainDb.toFixed(1) + ' dB';
+
+    let obs = '';
+    if(S.soloA) obs = 'Ch A のみ再生中。基準の音です。';
+    else if(S.delay === 0 && S.pol && !S.ap && S.lvlB === 0) obs = '完全な逆相（180°）で打ち消し合い、音量がゼロになっています。';
+    else if(m.corr < -0.2) obs = '相関がマイナスです。低域や芯が細くなり、モノラルで音が消えやすい状態です。';
+    else if(S.delay > 0.05) obs = '遅延 ' + S.delay.toFixed(2) + ' ms により ' + m.notch + ' 付近を起点に周期的な谷（コムフィルター）ができています。';
+    else if(S.ap) obs = 'オールパスで ' + S.apFreq + ' Hz 付近の位相が180°回り、そこだけ打ち消しが生まれています。';
+    else obs = '2つの音が同相で重なり、音圧が約 +6 dB 強め合っています。';
+    $('#obsText').textContent = obs;
+
+    drawWave(m);
+    drawFreq(m);
+  }
+
+  function prep(cv, h){
+    h = window.NK_H ? NK_H(cv, h) : h;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth || 500;
+    cv.style.height = h + 'px'; cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c, w, h };
+  }
+
+  function drawWave(m){
+    const { c, w, h } = prep($('#cvWave'), 190);
+    c.clearRect(0, 0, w, h);
+    const mid = h / 2, amp = h * 0.22;
+    c.strokeStyle = '#d2c6af'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(0, mid); c.lineTo(w, mid); c.stroke();
+
+    const N = 240, f = 220, span = 0.012; // 12ms window
+    const apShift = S.ap ? apPhase(f, S.apFreq) : 0;
+    const wave = (t) => S.src === 'saw' ? (2 * ((t * 110) % 1) - 1) * 0.8 : Math.sin(2 * Math.PI * f * t);
+
+    // Ch A
+    c.strokeStyle = '#9a9080'; c.lineWidth = 1.5; c.setLineDash([4,3]); c.beginPath();
+    for(let i=0;i<N;i++){
+      const t = i / (N-1) * span, y = mid - wave(t) * amp;
+      i===0 ? c.moveTo(0, y) : c.lineTo(i/(N-1)*w, y);
+    }
+    c.stroke(); c.setLineDash([]);
+
+    // Ch B
+    if(!S.soloA){
+      c.strokeStyle = '#2c4a6e'; c.lineWidth = 1.5; c.beginPath();
+      for(let i=0;i<N;i++){
+        const t = i / (N-1) * span - m.dSec + (apShift / (2 * Math.PI * f));
+        const y = mid - m.sign * m.gB * wave(t + 1) * amp;
+        i===0 ? c.moveTo(0, y) : c.lineTo(i/(N-1)*w, y);
+      }
+      c.stroke();
+    }
+
+    // Sum A+B
+    c.strokeStyle = '#a5472a'; c.lineWidth = 2.4; c.beginPath();
+    for(let i=0;i<N;i++){
+      const tA = i / (N-1) * span;
+      const tB = tA - m.dSec + (apShift / (2 * Math.PI * f));
+      const v = wave(tA) + (S.soloA ? 0 : m.sign * m.gB * wave(tB + 1));
+      const y = mid - v * amp;
+      i===0 ? c.moveTo(0, y) : c.lineTo(i/(N-1)*w, y);
+    }
+    c.stroke();
+  }
+
+  function drawFreq(m){
+    const { c, w, h } = prep($('#cvFreq'), 180);
+    c.clearRect(0, 0, w, h);
+    const padL = 36, padR = 12, padT = 12, padB = 22;
+    const gw = w - padL - padR, gh = h - padT - padB;
+    const dbToY = db => padT + (1 - (Math.max(-36, Math.min(12, db)) + 36) / 48) * gh;
+
+    c.strokeStyle = '#e5dbc8'; c.fillStyle = '#776d60'; c.font = '10px monospace';
+    [-30,-18,-6,0,6].forEach(db => {
+      const y = dbToY(db);
+      c.beginPath(); c.moveTo(padL, y); c.lineTo(w - padR, y); c.stroke();
+      c.fillText((db>0?'+':'')+db, 4, y + 3);
+    });
+    [50,100,200,500,1000,2000,5000,10000].forEach(f => {
+      const x = padL + (Math.log10(f/20) / Math.log10(20000/20)) * gw;
+      c.beginPath(); c.moveTo(x, padT); c.lineTo(x, h - padB); c.stroke();
+      c.fillText(f>=1000 ? (f/1000)+'k' : f, x - 8, h - 6);
+    });
+
+    c.strokeStyle = '#a5472a'; c.lineWidth = 2; c.beginPath();
+    const N = 260;
+    for(let i=0;i<N;i++){
+      const f = 20 * Math.pow(1000, i/(N-1));
+      const phi = -2 * Math.PI * f * m.dSec + (S.ap ? apPhase(f, S.apFreq) : 0);
+      const re = 1 + (S.soloA ? 0 : m.sign * m.gB * Math.cos(phi));
+      const im = S.soloA ? 0 : m.sign * m.gB * Math.sin(phi);
+      const db = 20 * Math.log10(Math.max(0.01, Math.hypot(re, im)));
+      const x = padL + (i/(N-1)) * gw, y = dbToY(db);
+      i===0 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+  }
+
+  // Audio synthesis (real-time Web Audio)
+  let node = null;
+  function toggleAudio(){
+    if(!S.play){
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if(ctx.state === 'suspended') ctx.resume();
+      const bufSize = 2048;
+      node = ctx.createScriptProcessor(bufSize, 0, 2);
+      let b0=0,b1=0,b2=0, snT=0;
+      const ring = new Float32Array(4096);
+      let ri = 0, apX1=0, apY1=0;
+      node.onaudioprocess = e => {
+        const L = e.outputBuffer.getChannelData(0), R = e.outputBuffer.getChannelData(1);
+        const sr = ctx.sampleRate;
+        const dSamp = Math.min(4000, Math.round(S.delay / 1000 * sr));
+        const gB = S.soloA ? 0 : Math.pow(10, S.lvlB / 20);
+        const sign = S.pol ? -1 : 1;
+        const w0 = 2 * Math.PI * S.apFreq / sr;
+        const a = (Math.tan(w0/2) - 1) / (Math.tan(w0/2) + 1);
+        for(let i=0;i<L.length;i++){
+          let x = 0;
+          if(S.src==='pink'){
+            const w = Math.random()*2 - 1;
+            b0 = 0.99765*b0 + w*0.0990460; b1 = 0.96300*b1 + w*0.2965164; b2 = 0.57000*b2 + w*1.0526913;
+            x = (b0 + b1 + b2 + w*0.1848) * 0.06;
+          } else if(S.src==='saw'){
+            ph = (ph + 110 / sr) % 1; x = (2*ph - 1) * 0.14;
+          } else if(S.src==='sine'){
+            ph = (ph + 220 / sr) % 1; x = Math.sin(2*Math.PI*ph) * 0.16;
+          } else {
+            snT = (snT + 1) % Math.round(sr * 0.6);
+            const t = snT / sr;
+            x = (Math.sin(2*Math.PI*190*t)*Math.exp(-t*22)*0.4 + (Math.random()*2-1)*Math.exp(-t*18)*0.25) * 0.35;
+          }
+          ring[ri] = x;
+          let xb = ring[(ri - dSamp + 4096) & 4095];
+          if(S.ap){
+            const y = a * xb + apX1 - a * apY1;
+            apX1 = xb; apY1 = y; xb = y;
+          }
+          const out = (x + sign * gB * xb) * 0.5;
+          L[i] = out; R[i] = out;
+          ri = (ri + 1) & 4095;
+        }
+      };
+      node.connect(ctx.destination);
+      S.play = true; $('#play').textContent = '■ 停止'; $('#play').setAttribute('aria-pressed','true');
+    } else {
+      if(node){ node.disconnect(); node = null; }
+      S.play = false; $('#play').textContent = '▶ 再生'; $('#play').setAttribute('aria-pressed','false');
+    }
+  }
+
+  $('#play').addEventListener('click', toggleAudio);
+  $('#src').addEventListener('change', e => { S.src = e.target.value; draw(); });
+  $('#delay').addEventListener('input', e => { S.delay = +e.target.value; syncUI(); draw(); });
+  $('#polSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; S.pol = +b.dataset.v; syncUI(); draw(); });
+  $('#apSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; S.ap = +b.dataset.v; syncUI(); draw(); });
+  $('#apFreq').addEventListener('input', e => { S.apFreq = +e.target.value; syncUI(); draw(); });
+  $('#lvlB').addEventListener('input', e => { S.lvlB = +e.target.value; syncUI(); draw(); });
+  $('#soloA').addEventListener('click', () => { S.soloA = !S.soloA; syncUI(); draw(); });
+  $('#reset').addEventListener('click', () => { S.delay=0; S.pol=0; S.ap=0; S.lvlB=0; S.soloA=false; syncUI(); draw(); });
+  $('#tries').addEventListener('click', e => { const b = e.target.closest('button'); if(b) applyPreset(b.dataset.p); });
+
+  window.addEventListener('resize', draw);
+  syncUI(); draw();
+  window.__phDraw = draw;
+})();
+</script>
+<script>window.NK={"key": "phase", "lang": "ja", "mount": "#app", "title": "位相・スタディノート", "sub": "Phase Anatomy Lab", "links": [["← 目次", "https://kazufumi01.github.io/ja/"], ["EQノート", "https://kazufumi01.github.io/eq-note/?level=intermediate"], ["English", "./en/", "hreflang=\"en\" lang=\"en\""]], "transport": [".ph-tp"], "graphs": [{"sel": "#p-wave", "area": "wa", "fill": ["#cvWave"]}, {"sel": "#p-freq", "area": "fr", "fill": ["#cvFreq"]}, {"sel": "#p-corr", "area": "co"}], "areas": "\"wa\" \"fr\" \"co\"", "cols": "minmax(0,1fr)", "rows": "minmax(0,1fr) minmax(0,1fr) auto", "cw": "300px", "ctrls": ["#ctrls"], "notes": [{"sel": "#notes", "label": "実験・解説"}], "about": "", "hide": "", "redraw": function(){ if(window.__phDraw) window.__phDraw(); }};</script>
+<script src="/note-kit/kit.js"></script>
+</body>
+</html>

@@ -274,6 +274,30 @@ details.dsp summary{cursor:pointer;font-family:var(--serif);font-size:12.5px;mar
   .see button{min-height:32px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Study level switcher (?level=basic|intermediate|all) */
+.cmp-levels{display:inline-flex;border:1px solid var(--line);background:var(--page);border-radius:2px;overflow:hidden}
+.cmp-levels button{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:700;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.cmp-levels button:last-child{border-right:0}
+.cmp-levels button[aria-pressed="true"]{background:var(--red);color:var(--on)}
+.cmp-levels button[data-lv="intermediate"][aria-pressed="true"]{background:var(--blue)}
+.cmp-levels button[data-lv="all"][aria-pressed="true"]{background:var(--ink)}
+html[data-level="basic"] .ctl[data-k="element"],
+html[data-level="basic"] fieldset:has(.ctl[data-k="element"]),
+html[data-level="basic"] .ctl[data-k="input"],
+html[data-level="basic"] fieldset:has(.ctl[data-k="input"]:only-of-type),
+html[data-level="basic"] .ctl[data-k="knee"],
+html[data-level="basic"] .ctl[data-k="lookahead"],
+html[data-level="basic"] .ctl[data-k="detector"],
+html[data-level="basic"] .ctl[data-k="rms"],
+html[data-level="basic"] .ctl[data-k="topology"],
+html[data-level="basic"] fieldset:has(.ctl[data-k="detector"]),
+html[data-level="basic"] .ctl[data-k="mix"],
+html[data-level="basic"] .card[data-g="hit"],
+html[data-level="basic"] .card[data-g="dyn"],
+html[data-level="basic"] .card[data-g="flow"]{display:none!important}
+@media (min-width:1100px) and (min-height:660px){
+  html[data-level="basic"] .graphs{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"tl tl" "tc gm"}
+}
 </style>
 </head>
 <body>
@@ -291,6 +315,11 @@ details.dsp summary{cursor:pointer;font-family:var(--serif);font-size:12.5px;mar
       <a href="./en/" hreflang="en" lang="en">English</a>
       <a href="https://jpk.seesaa.net/article/521891797.html" target="_blank" rel="noopener">記事メニュー ↗</a>
     </nav>
+    <div class="cmp-levels" role="group" aria-label="学習レベル">
+      <button type="button" data-lv="basic">初級</button>
+      <button type="button" data-lv="intermediate">中級</button>
+      <button type="button" data-lv="all">総合</button>
+    </div>
     <div class="transport">
       <button class="btn play" id="play" type="button" title="再生／停止（スペースキー）" aria-keyshortcuts="Space">▶ 再生</button>
       <select class="sel" id="src" aria-label="音源">
@@ -1444,6 +1473,26 @@ $$('.flow .blk').forEach((b) => {
 syncControls(); renderMethods(); renderEx(); layout();
 requestAnimationFrame(frame);
 window.__csn = { P, get sim() { return sim; }, runSim, coreParams };
+})();
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.cmp-levels button');
+  function getLv(){ try{ var l = new URLSearchParams(location.search).get('level'); return (l==='basic'||l==='intermediate'||l==='all') ? l : 'all'; }catch(e){ return 'all'; } }
+  function apply(lv, user){
+    root.setAttribute('data-level', lv);
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lv')===lv ? 'true' : 'false'); });
+    if(lv === 'basic'){
+      ['#s-element-vca','#s-detector-peak','#s-topology-ff'].forEach(function(s){
+        var el = document.querySelector(s); if(el && el.getAttribute('aria-pressed')!=='true') el.click();
+      });
+    }
+    if(user && history.replaceState){
+      try{ var u = new URL(location.href); if(lv==='all') u.searchParams.delete('level'); else u.searchParams.set('level', lv); history.replaceState(null,'',u.toString()); }catch(e){}
+    }
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 50);
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-lv'), true); }); });
+  apply(getLv(), false);
 })();
 </script>
 </body>
