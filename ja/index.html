@@ -153,7 +153,7 @@ a.app:hover::after{border-color:var(--line)}
     <span class="orn" aria-hidden="true">❦</span>
   </section>
 
-  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>DAW で使える VST3 / AU（無料配布中）</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>リメイク版 — 見て・読んで・聴いて学ぶ</small></a></li><li><a href="#labs"><span class="n">第三章</span><b>これまでのラボ</b><span class="dots"></span><small>最初に公開したブラウザ版</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>DAW で使える VST3 / AU（無料配布中）</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</small></a></li><li><a href="./classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>旧 第二章・第三章（これまでのラボ）</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
 
   <header class="chap" id="plugins"><span class="n">第一章</span><h2>プラグイン＆ユーティリティ</h2><p class="sub">DAW 用 VST3 / AU プラグインとブラウザーユーティリティ</p></header>
   <p class="note">DAW用プラグインと、音を探究するブラウザーユーティリティを公開しています。macOS 11 以降（Apple Silicon / Intel）は Ableton Live で動作確認済み。Windows 版は自動ビルドのみで、実機では未検証です。</p>
@@ -490,92 +490,6 @@ a.app:hover::after{border-color:var(--line)}
   })();
   </script>
   <aside class="ask"><h3>ノートの合間に</h3><p>学んだあとは、耳を休めるついでに 1 曲どうぞ。気に入った曲をライブラリやプレイリストに入れてもらえると、とても励みになります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
-
-  <header class="chap" id="labs"><span class="n">第三章</span><h2>これまでのラボ</h2><p class="sub">最初に公開したブラウザ版</p></header>
-  <p class="note">最初に公開したブラウザ版のラボです。リメイク後も、これまでどおりのURLで使えます。</p>
-  <div class="apps">
-    <a class="app" href="https://kazufumi01.github.io/comp-lab/">
-      <img src="https://kazufumi01.github.io/comp-lab/en/ogp.png" alt="Compressor Anatomy Lab：動作点つきの伝達カーブ" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Dynamics</p>
-        <h3>Compressor Anatomy Lab</h3>
-        <p>スレッショルド、レシオ、ニー、アタック、リリース、ピーク／RMS 検出、フィードフォワード／フィードバック。一つずつ分解して解説します。</p>
-        <ul><li>ゲインリダクションの時間表示と入出力カーブ</li><li>クリックできる信号の流れ図</li><li>ボーカルから NY パラレルまでのプリセット</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/sat-lab/">
-      <img src="https://kazufumi01.github.io/sat-lab/en/ogp.png" alt="Saturator Anatomy Lab：真空管回路の倍音スペクトル" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Saturation</p>
-        <h3>Saturator Anatomy Lab</h3>
-        <p>「温かい」「太い」とは実際に何なのか。テープ・真空管・トランス・トランジスタ・ダイオード・ハードクリップの 6 回路を、倍音として見せます。</p>
-        <ul><li>テスト音から偶数・奇数倍音をバー表示</li><li>折り返しノイズと、それを減らすオーバーサンプリングを可視化</li><li>Delta 試聴：回路が足した音だけを聴く</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/eq-lab/">
-      <img src="https://kazufumi01.github.io/eq-lab/en/ogp.png" alt="EQ Anatomy Lab：リニアフェイズのベルとインパルス応答の対称なプリリンギング" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">EQ · Phase</p>
-        <h3>EQ Anatomy Lab</h3>
-        <p>同じ EQ カーブを 3 通り（ゼロレイテンシー・アナログ近似・リニアフェイズ）で作り、位相・タイミング・アタックへの影響を比べます。</p>
-        <ul><li>EQ カーブに位相と群遅延を重ねて表示</li><li>インパルス応答のプリリンギングを赤で表示</li><li>キックのプリリンギングだけを試聴、オールパスや Pultec 風の設定も</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/reso-lab/">
-      <img src="https://kazufumi01.github.io/reso-lab/en/ogp.png" alt="Resonance Anatomy Lab：ゲインリダクションの帯と、仕込んだ共鳴を示したスペクトル" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Spectral dynamics</p>
-        <h3>Resonance Anatomy Lab</h3>
-        <p>soothe のようなレゾナンスサプレッサーが何を検出し、どこを、どれだけ、どの速さで削るのか。共鳴を仕込んだテスト信号で答え合わせできます。</p>
-        <ul><li>Selectivity・Depth・幅・スムージングをグラフ上でドラッグ</li><li>Delta 試聴：削られた音だけを聴く</li><li>レッスン 10 本と実践レシピ 13 本</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/meter-lab/">
-      <img src="https://kazufumi01.github.io/meter-lab/en/ogp.png" alt="Meter Bridge：アナログ風の VU メーター" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Metering</p>
-        <h3>Meter Bridge</h3>
-        <p>同じ信号を VU・Peak・True Peak・RMS・PPM・LUFS の 6 つのメーターで並べて表示。同じ「−18」が違う意味になる理由が分かります。</p>
-        <ul><li>VU の針、バーメーター、10 秒の履歴</li><li>期待値つきのガイド実験 7 本</li><li>Integrated・LRA・PLR・インターサンプルピーク</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/delay-basics-lab/">
-      <img src="https://kazufumi01.github.io/delay-basics-lab/en/ogp.png" alt="Delay Basics Lab：プリセットとエコーのタイムライン" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Delay · Basics</p>
-        <h3>Delay Basics Lab</h3>
-        <p>スラップ、ダブリング、Haas、ピンポン、付点 8 分、ダブ・スロー、ショート・アンビエンス。ディレイの定番 7 用途を聴いて見て学べます。</p>
-        <ul><li>拍のグリッドつきエコーのタイムライン、繰り返しごとのフィルター</li><li>モノラルチェック、Wet のみ、ディレイ オフの A/B</li><li>Ableton Echo・Valhalla Delay・EchoBoy での再現設定</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/er-lab/">
-      <img src="https://kazufumi01.github.io/er-note/ogp.png" alt="初期反射ラボ：部屋の平面図とエコーグラム" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Reverb · Early reflections</p>
-        <h3>初期反射ラボ</h3>
-        <p>リバーブの初期反射（ER）だけを、鏡像法の部屋モデル・単一反射・エコーグラム・周波数特性で聴いて見て学べます。</p>
-        <ul><li>音源とリスナーをドラッグして反射経路を確認</li><li>レッスン 9 本と耳トレ</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-    <a class="app" href="https://kazufumi01.github.io/analog-delay-lab/">
-      <img src="https://kazufumi01.github.io/analog-delay-lab/en/ogp.png" alt="Analog Delay Lab：オープンリールのテープスラップの図解" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">Delay · Machines</p>
-        <h3>Analog Delay Lab</h3>
-        <p>テープスラップ、Echoplex、Space Echo、磁気ドラム、オイル缶、BBD、初期デジタルディレイの仕組みと、その音になる理由。</p>
-        <ul><li>各方式のアニメーション図解</li><li>繰り返しごとの周波数特性</li><li>計算機：テープ速度、BBD クロック、メモリーとビット深度</li></ul>
-        <span class="go">ラボを開く →</span>
-      </div>
-    </a>
-  </div>
-  <aside class="ask"><h3>学習で使ってくださる方へ</h3><p>ラボはすべて無料・広告なしで続けています。曲の再生とお気に入り登録、ページのシェアがいちばんの応援です。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で再生 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music でお気に入り ↗</a></li></ul></aside>
 
   <header class="chap" id="tools"><span class="n">付録</span><h2>ユーティリティ</h2><p class="sub">作曲シリーズ Songcraft Lab</p></header>
   <p class="note">メロディ・コード・ベース・ドラムを順に作り、MIDIでDAWに持ち込む作曲練習のシリーズです。曲データは同じサイト内のアプリ同士で受け渡せます。</p>
