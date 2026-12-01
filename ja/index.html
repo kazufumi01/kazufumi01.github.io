@@ -125,8 +125,11 @@ a.app:hover::after{border-color:var(--line)}
 .step-meta h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:2px 0 6px;line-height:1.3}
 .step-meta p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
 .step-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;position:relative;z-index:1}
-.sitem{display:flex;flex-direction:column;gap:5px;background:#fffaf0;border:1px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit}
+.sitem{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#fffaf0;border:1px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit}
 .sitem:hover{border-color:var(--ink)}
+.sitem-ill{width:76px;height:56px;background:var(--page);border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sitem-ill svg{width:76px;height:56px;display:block}
+.sitem-main{display:flex;flex-direction:column;gap:4px;min-width:0}
 .sitem-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .sitem-head b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.3}
 .sitem .pill{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:1px 7px;border:1px solid var(--red);color:var(--red);background:#f6ebe6}
@@ -291,21 +294,23 @@ a.app:hover::after{border-color:var(--line)}
         desc: "EQやコンプを触る前に、まず音量の基準とフェーダーバランスだけでMIXの8割を作ります。",
         items: [
           {
-            slug: "meter-note/",
-            title: { basic: "① メーター入門", intermediate: "① メーター中級", all: "① メーター・スタディノート" },
-            desc: {
-              basic: "基準レベル（−18 dBFS / 0 VU）と、Peak・VU/RMS の違い、配信ターゲット（−14 LUFS）を測る。",
-              intermediate: "True Peak（インターサンプルピーク）、LUFS の相対ゲート、LRA・PLR、周波数によるラウドネス差。",
-              all: "VU・バーメーター・ラウドネス値・10秒の履歴を一画面に。実験7本と比較表つき。"
-            }
-          },
-          {
             slug: "mix-balance-note/",
-            title: { basic: "② ミックスバランス入門", intermediate: "② ミックスバランス中級", all: "② ミックスバランス・スタディノート" },
+            icon: "bal",
+            title: { basic: "① ミックスバランス入門", intermediate: "① ミックスバランス中級", all: "① ミックスバランス・スタディノート" },
             desc: {
               basic: "Kick / Bass / Snare / Vocal の4トラックを「ゲイン揃え → ジャンル別フェーダー」で整える。",
               intermediate: "4種コンソール＋Console Color、Anchor ΔdB / Crest Matrix、Snapshot A/B/C と Blind 耳トレ。",
               all: "4連VU・Target Gate・Anchor ΔdB・Crest Matrix、5種類の4Stem音源とJUDGE判定。"
+            }
+          },
+          {
+            slug: "meter-note/",
+            icon: "meter",
+            title: { basic: "② メーター入門", intermediate: "② メーター中級", all: "② メーター・スタディノート" },
+            desc: {
+              basic: "基準レベル（−18 dBFS / 0 VU）と、Peak・VU/RMS の違い、配信ターゲット（−14 LUFS）を測る。",
+              intermediate: "True Peak（インターサンプルピーク）、LUFS の相対ゲート、LRA・PLR、周波数によるラウドネス差。",
+              all: "VU・バーメーター・ラウドネス値・10秒の履歴を一画面に。実験7本と比較表つき。"
             }
           }
         ]
@@ -440,6 +445,28 @@ a.app:hover::after{border-color:var(--line)}
       }
     ];
 
+    var ICONS = {
+      bal: '<svg viewBox="0 0 76 56"><line x1="14" y1="8" x2="14" y2="48" stroke="#c9b994" stroke-width="2"/><rect x="9" y="18" width="10" height="7" fill="#2c4a6e"/><line x1="30" y1="8" x2="30" y2="48" stroke="#c9b994" stroke-width="2"/><rect x="25" y="26" width="10" height="7" fill="#2c4a6e"/><line x1="46" y1="8" x2="46" y2="48" stroke="#c9b994" stroke-width="2"/><rect x="41" y="21" width="10" height="7" fill="#2c4a6e"/><line x1="62" y1="8" x2="62" y2="48" stroke="#c9b994" stroke-width="2"/><rect x="57" y="12" width="10" height="7" fill="#9b3f24"/></svg>',
+      meter: '<svg viewBox="0 0 76 56"><path d="M12 40 A24 24 0 0 1 52 40" fill="none" stroke="#c9b994" stroke-width="2"/><path d="M40 20 A24 24 0 0 1 52 40" fill="none" stroke="#9b3f24" stroke-width="2.5"/><line x1="32" y1="44" x2="43" y2="21" stroke="#2a241d" stroke-width="2"/><rect x="60" y="14" width="6" height="32" fill="#ddd0b2"/><rect x="60" y="24" width="6" height="22" fill="#2c4a6e"/><rect x="60" y="14" width="6" height="5" fill="#9b3f24"/></svg>',
+      eq: '<svg viewBox="0 0 76 56"><line x1="6" y1="28" x2="70" y2="28" stroke="#c9b994" stroke-width="1" stroke-dasharray="2,2"/><path d="M6 48 Q12 28 24 28 Q34 28 40 38 Q46 28 56 28 L70 28" fill="none" stroke="#2c4a6e" stroke-width="2.4"/><circle cx="40" cy="38" r="3" fill="#9b3f24"/></svg>',
+      reso: '<svg viewBox="0 0 76 56"><path d="M6 38 L20 34 L26 10 L32 34 L46 36 L52 14 L58 36 L70 38" fill="none" stroke="#c9b994" stroke-width="1.5"/><path d="M6 38 L20 34 L26 26 L32 34 L46 36 L52 28 L58 36 L70 38" fill="none" stroke="#2c4a6e" stroke-width="2.2"/><path d="M26 11 L26 24 M52 15 L52 26" stroke="#9b3f24" stroke-width="2"/></svg>',
+      phase: '<svg viewBox="0 0 76 56"><path d="M6 28 Q16 10 26 28 T46 28 T66 28" fill="none" stroke="#9b3f24" stroke-width="1.8" stroke-dasharray="3,2"/><path d="M6 28 Q16 46 26 28 T46 28 T66 28" fill="none" stroke="#2c4a6e" stroke-width="1.8"/><line x1="6" y1="28" x2="70" y2="28" stroke="#2a241d" stroke-width="2.2"/></svg>',
+      comp: '<svg viewBox="0 0 76 56"><line x1="12" y1="46" x2="64" y2="10" stroke="#c9b994" stroke-width="1.2" stroke-dasharray="3,2"/><polyline points="12,46 38,28 64,20" fill="none" stroke="#2c4a6e" stroke-width="2.5"/><circle cx="38" cy="28" r="3" fill="#9b3f24"/></svg>',
+      sat: '<svg viewBox="0 0 76 56"><rect x="14" y="12" width="10" height="34" fill="#6f6455"/><rect x="30" y="22" width="10" height="24" fill="#2c4a6e"/><rect x="46" y="30" width="10" height="16" fill="#b0741c"/><rect x="62" y="36" width="8" height="10" fill="#9b3f24"/></svg>',
+      tone: '<svg viewBox="0 0 76 56"><line x1="6" y1="30" x2="70" y2="30" stroke="#c9b994" stroke-width="1" stroke-dasharray="2,2"/><path d="M6 22 Q18 20 26 34 Q34 30 46 30 Q58 30 70 16" fill="none" stroke="#9b3f24" stroke-width="2.4"/></svg>',
+      stereo: '<svg viewBox="0 0 76 56"><circle cx="38" cy="28" r="21" fill="none" stroke="#c9b994" stroke-width="1.2"/><line x1="38" y1="7" x2="38" y2="49" stroke="#ddd0b2"/><line x1="17" y1="28" x2="59" y2="28" stroke="#ddd0b2"/><ellipse cx="38" cy="28" rx="14" ry="18" fill="none" stroke="#2c4a6e" stroke-width="2" transform="rotate(-15 38 28)"/></svg>',
+      dbasic: '<svg viewBox="0 0 76 56"><line x1="8" y1="44" x2="68" y2="44" stroke="#c9b994" stroke-width="1.5"/><rect x="12" y="10" width="6" height="34" fill="#2a241d"/><rect x="26" y="18" width="5" height="26" fill="#2c4a6e"/><rect x="40" y="25" width="5" height="19" fill="#9b3f24"/><rect x="54" y="32" width="5" height="12" fill="#2c4a6e"/></svg>',
+      danalog: '<svg viewBox="0 0 76 56"><circle cx="24" cy="26" r="13" fill="none" stroke="#2a241d" stroke-width="2"/><circle cx="24" cy="26" r="3" fill="#9b3f24"/><circle cx="52" cy="26" r="13" fill="none" stroke="#2a241d" stroke-width="2"/><circle cx="52" cy="26" r="3" fill="#9b3f24"/><line x1="20" y1="39" x2="56" y2="39" stroke="#2c4a6e" stroke-width="2"/></svg>',
+      mod: '<svg viewBox="0 0 76 56"><path d="M6 28 Q16 12 26 28 T46 28 T66 28" fill="none" stroke="#2c4a6e" stroke-width="2"/><circle cx="26" cy="28" r="3.5" fill="#9b3f24"/><path d="M18 44 H58" stroke="#c9b994" stroke-width="1.5"/><polygon points="58,41 64,44 58,47" fill="#9b3f24"/></svg>',
+      er: '<svg viewBox="0 0 76 56"><rect x="14" y="8" width="48" height="40" fill="none" stroke="#2a241d" stroke-width="1.8"/><circle cx="28" cy="20" r="3.5" fill="#b0741c"/><polygon points="48,38 44,44 52,44" fill="#2c4a6e"/><polyline points="28,20 14,28 48,38" fill="none" stroke="#9b3f24" stroke-width="1.4"/><polyline points="28,20 62,24 48,38" fill="none" stroke="#2c4a6e" stroke-width="1.4"/></svg>'
+    };
+    var SLUG_ICON = {
+      "mix-balance-note/": "bal", "meter-note/": "meter", "eq-note/": "eq",
+      "reso-note/": "reso", "phase-note/": "phase", "comp-note/": "comp",
+      "sat-note/": "sat", "stereo-note/": "stereo", "delay-basics-note/": "dbasic",
+      "analog-delay-note/": "danalog", "mod-note/": "mod", "er-note/": "er"
+    };
+
     var labels = {
       basic: { pill: "初級", go: "初級ノートを開く →" },
       intermediate: { pill: "中級", go: "中級ノートを開く →" },
@@ -457,10 +484,15 @@ a.app:hover::after{border-color:var(--line)}
           return !it.only || it.only.indexOf(course) !== -1;
         }).map(function(it) {
           var itemQ = it.q ? it.q[course] : q;
+          var ic = ICONS[it.icon || SLUG_ICON[it.slug]] || "";
+          if(it.slug === "eq-note/" && st.tag === "STEP 4") ic = ICONS.tone;
           return '<a class="sitem" data-lv="' + course + '" href="' + BASE + it.slug + itemQ + '">' +
-            '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + lb.pill + '</span></div>' +
-            '<p>' + it.desc[course] + '</p>' +
-            '<span class="go">' + lb.go + '</span>' +
+            '<div class="sitem-ill" aria-hidden="true">' + ic + '</div>' +
+            '<div class="sitem-main">' +
+              '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + lb.pill + '</span></div>' +
+              '<p>' + it.desc[course] + '</p>' +
+              '<span class="go">' + lb.go + '</span>' +
+            '</div>' +
           '</a>';
         }).join("");
         return '<section class="step-row">' +
