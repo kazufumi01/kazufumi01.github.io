@@ -139,17 +139,15 @@ a.app:hover::after{border-color:var(--line)}
 .sitem .go{margin-top:auto;padding-top:6px;font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--red)}
 .sitem[data-lv="intermediate"] .go{color:var(--blue)}
 @media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
-.apps.plugs{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
-.apps.plugs .app{display:grid;grid-template-columns:84px 1fr;align-items:center;padding:8px 10px;gap:10px}
-.apps.plugs .app::after{inset:3px}
-.apps.plugs .app img{width:84px;height:54px;margin:0;aspect-ratio:auto}
-.apps.plugs .app .body{padding:0;gap:3px;min-width:0}
-.apps.plugs .app .eyebrow{font-size:9.5px;line-height:1.2}
-.apps.plugs .app .beta{margin-left:4px;padding:0 4px;font-size:9px}
-.apps.plugs .app h3{font-size:14.5px;line-height:1.25}
-.apps.plugs .app p:not(.eyebrow){font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.apps.plugs .app ul{display:none}
-.apps.plugs .app .go{padding-top:2px;font-size:12px}
+.apps.plugs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.apps.plugs .app{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:10px 12px;gap:12px}
+.apps.plugs .app::after{inset:4px}
+.apps.plugs .app img{width:96px;height:60px;margin:0;aspect-ratio:auto}
+.apps.plugs .app .body{padding:0;gap:4px;min-width:0}
+.apps.plugs .app .beta{margin-left:6px;padding:0 5px;font-size:11px;font-family:var(--ui);vertical-align:middle}
+.apps.plugs .app h3{font-size:17.5px;line-height:1.25}
+.apps.plugs .app p{font-size:13.5px;line-height:1.45}
+.apps.plugs .app .go{padding-top:2px;font-size:14px}
 @media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
 </style>
 </head>
@@ -173,103 +171,83 @@ a.app:hover::after{border-color:var(--line)}
   <p class="note">DAW用プラグインと、音を探究するブラウザーユーティリティを公開しています。macOS 11 以降（Apple Silicon / Intel）は Ableton Live で動作確認済み。Windows 版は自動ビルドのみで、実機では未検証です。</p>
   <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
-      <img src="https://kazufumi01.github.io/assets/mbl-main.png" alt="Mix Balance Lab VST/AU プラグイン：4chコンソールミキサーとVU/Peak/RMS/LUFS-Mメーターブリッジ、右開閉式解説パネル" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/mbl-main.png" alt="Mix Balance Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>Mix Balance Lab — プラグイン</h3>
-        <p>Kick・Bass・Snare・Vocal（Lead Synth）の4トラックを、まず Input Gain で同じ音量に揃え（VU / Peak / RMS / LUFS-M）、次に Main Fader でジャンルごとの音量差を作って5秒計測の Judge で答え合わせできる学習用ミキサープラグインです。</p>
-        <ul><li>3方式のメーターブリッジ（① Target Gate / ② Anchor ΔdB / ③ Crest Matrix）と右側開閉式の解説・プリセットパネル</li><li>9ジャンル目標（Flat・J-Pop・K-Pop・R&amp;B・EDM・Hip-Hop・Rock・Indie Pop・Indie Rock）と連動する4種のコンソール外装＋Console Color（ADAA 倍音・微細EQ）</li><li>DAW 4トラック自動連携に加え、単体で練習できる5パターンの内蔵4ステム音源・Input 自動揃え・Fader ジャンル一括・Snapshot A/B/C（音量補正比較）・Blind 耳トレを搭載</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は自動ビルドのみで実機未検証</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>Mix Balance Lab</h3>
+        <p>4トラックのゲイン揃え→ジャンル別フェーダーを練習。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/DelayAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab VST/AU プラグイン：テープエコーのタイムライン・原理図・リピート特性を同時に表示し、下にノブを並べた画面" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>Delay Anatomy Lab — プラグイン</h3>
-        <p>ディレイの方式の違いと使い分けが分かります。Clean・テープ・Echoplex・Space Echo・BBD・Oil Can・初期デジタルの7方式を、エコーが返る位置（タイムライン）・原理図・リピート特性の3つの図で同時に見比べられます。図の●をドラッグすれば、パラメーターを直接動かせます。</p>
-        <ul><li>方式の聴き比べ（A/B）・場面別・コーラス／フランジャーなど52のプリセット。「何が起きているか・使いどころ・聴くポイント」の解説付き</li><li>テンポ同期、ピッチ、逆再生、ダッキング、5種類の波形を選べるLFO</li><li>プリセットと現在値を並べる比較表。どこにマウスを置いても解説が出ます。日本語 / English</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は自動ビルドのみで、実機では未検証</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>Delay Anatomy Lab</h3>
+        <p>7方式のディレイをタイムライン・原理図・特性で比較。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/ReverbAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/rva-main.png" alt="Reverb Anatomy Lab VST/AU プラグイン：入力・初期反射・テールのフィルターと、リバーブタイム、マスターEQを並べた画面（上にエコーグラム）" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/rva-main.png" alt="Reverb Anatomy Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>Reverb Anatomy Lab — プラグイン</h3>
-        <p>リバーブを「初期反射」と「テール」の2つに分けて組み立て、それぞれが何をしているかを見て確かめられます。初期反射もテールも、部屋・インパルスレスポンス（IR）・アルゴリズムのどれからでも作れ、エコーグラム・帯域ごとの残響時間・測定値で違いを確認できます。</p>
-        <ul><li>形の違う部屋（扇形・傾いた壁・ドーム・連結・廊下）を材質や散らかり具合つきで再現。Hall・Plate・Spring・Ambient の各エンジン</li><li>IR の読み込み（L/R の組は自動判別）、アルゴリズムへの変換、比較、書き出し</li><li>ダッキング、ゲート、LFO、コーラス、レッスン、耳トレ、プリセットを内蔵。日本語 / English</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>Reverb Anatomy Lab</h3>
+        <p>部屋モデル・IR・アルゴリズムから初期反射とテールを組み立て。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://kazufumi01.github.io/room-space/">
-      <img src="https://kazufumi01.github.io/assets/room-space-preview.svg" alt="Room / Space ブラウザーユーティリティ：家具を置いた平面図、スピーカー、ステレオマイク、反射経路" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/room-space-preview.svg" alt="Room / Space" loading="lazy">
       <div class="body">
-        <p class="eyebrow">ブラウザーユーティリティ <span class="beta">無料で利用</span></p>
-        <h3>Room / Space — Utility</h3>
-        <p>部屋の形、表面の材質、家具が音に与える影響を試せます。家具を配置・回転し、音源とステレオマイクの向きを調整して、計算した直接音や反射音を会話サンプルで確認できます。</p>
-        <ul><li>部屋プリセット、材質と角度を編集できる家具・音響オブジェクト</li><li>モード解析、反射経路、ステレオ試聴、4つのシーン保存</li><li>日本語 / English 対応。水中通話の簡易デモも搭載</li></ul>
-        <span class="go">ブラウザーで開く →</span>
+        <h3>Room / Space <span class="beta">Web</span></h3>
+        <p>部屋の形・材質・家具の配置が反射音に与える影響を体験。</p>
+        <span class="go">開く →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
-      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb VST/AU プラグイン：エコーグラムに重ねたモデルの減衰と、その下に並ぶ定番のリバーブのつまみ" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>IR Fit Reverb — プラグイン</h3>
-        <p>実在のインパルスレスポンス（IR）に合わせて作ったアルゴリズミックリバーブです。ホール・ルーム・チャンバー・プレート・アンビエンスの 92 モデルを、プリディレイ・ディケイ・サイズ・トーン・初期反射・ビルドアップといった定番のつまみで操作できます。手持ちの IR も、同じつまみで操れるアルゴリズムのプリセットに変換できます。</p>
-        <ul><li>IR → アルゴリズム変換：初期反射・16 ラインの FDN・EQ・ステレオ幅を IR に合わせて作成。フォルダーごとの一括変換にも対応</li><li>ハイブリッド：初期反射とテールをそれぞれアルゴリズム／IR そのもの／ブレンドで再生し、IR の編集も可能</li><li>エンジンは Reverb Anatomy Lab と共通。変換した音を Lab に書き出して、中身を確かめられます</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は自動ビルドのみで実機では未検証</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>IR Fit Reverb</h3>
+        <p>実在のIRを92種のアルゴリズムに変換して定番つまみで操作。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2">
-      <img src="https://kazufumi01.github.io/assets/eqa2-analog.png" alt="EQ Anatomy Lab 2 VST/AU プラグイン：アナログEQモデルのパネルをグラフ上の普通のEQバンドに展開した画面" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/eqa2-analog.png" alt="EQ Anatomy Lab 2" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>EQ Anatomy Lab 2 1.0 — プラグイン</h3>
-        <p>このEQを触ると、自分に必要なEQが分かる。専用パネルと回路を持つアナログEQ 9 機種を、ボタン一つで普通のEQバンドに展開して、名機EQの正体を確かめられます。ゼロレイテンシー／アナログ／リニアフェイズ、ダイナミックEQ、M/S、トランジェント／ボディ、レゾナンスサプレッサーも搭載。画面のどこにマウスを置いても解説が出ます。</p>
-        <ul><li>Pultec EQP-1A・Neve 1073・SSL 4000・API 550A・Manley Massive Passive・Maag EQ4 などを参考にしたアナログモデル</li><li>アナログモデルを最大 24 バンドに展開、展開後もパネルで操作可能</li><li>参照カーブ C：音声ファイルをドロップして平均的な周波数バランスを表示</li><li>用途別・アナログタイプ別プリセット、配色 15 種</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は実機未検証</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>EQ Anatomy Lab 2</h3>
+        <p>アナログEQ 9機種を普通のバンドに展開。ダイナミックEQ搭載。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2/releases/tag/v0.2.1-beta">
-      <img src="https://kazufumi01.github.io/assets/eqa2-main.png" alt="EQ Anatomy Lab 2 β：デジタルEQ特化型の画面" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/eqa2-main.png" alt="EQ Anatomy Lab 2 β" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料ベータ</span></p>
-        <h3>EQ Anatomy Lab 2 β — プラグイン（デジタルEQ特化型）</h3>
-        <p>アナログEQモデルを持たない、デジタルEQの機能に絞った版です。ゼロレイテンシー／アナログ／リニアフェイズ、ダイナミックEQ、M/S、トランジェント／ボディ、レゾナンスサプレッサーを、軽い画面で扱えます。1.0 と同時にインストールできます。</p>
-        <ul><li>最新は 0.2.1（Tube サチュレーターのノイズを修正）</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は実機未検証</li><li>未公証のため初回のみ警告が出ます（手順はダウンロードページに）</li></ul>
-        <span class="go">無料ベータを入手 →</span>
+        <h3>EQ Anatomy Lab 2 <span class="beta">β版</span></h3>
+        <p>デジタルEQ機能に絞った軽量版（1.0と共存可）。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/CompAnatomyLab2">
-      <img src="https://kazufumi01.github.io/assets/ca2-panel.png" alt="Compressor Anatomy Lab 2 VST/AU プラグイン：FETコンプのパネルと7ブロックの信号の流れ" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/ca2-panel.png" alt="Compressor Anatomy Lab 2" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>Compressor Anatomy Lab 2 — プラグイン</h3>
-        <p>7 つのブロックでコンプを組み立てて、FET・オプト・バリミュー・VCA の音の違いの理由を聴く。実機風パネルの 21 機種、機種のクセだけを聴き分ける IDEAL 比較、レッスン 26 本と耳トレ付き。</p>
-        <ul><li>1176・LA-2A・Fairchild 670・SSL バスコンプ・dbx 160・API 2500・Distressor・Neve 2254 などを参考にした 21 機種</li><li>GR・スペクトル・倍音・サイドチェインフィルター・ラウドネス（LUFS、トゥルーピーク、PSR / PLR）を表示</li><li>リミッター、クリッパー、スペクトラル、アップワード、OTT、ゲインライディングも比較できる</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は実機未検証</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>Compressor Anatomy Lab 2</h3>
+        <p>21機種のコンプを7ブロックで比較。レッスン26本・耳トレ付。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/DelayBasicsLab">
-      <img src="https://kazufumi01.github.io/assets/ogp-delay-basics-lab-plugin.png" alt="Delay Basics Lab VST/AU プラグイン：エコーのタイムライン" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/ogp-delay-basics-lab-plugin.png" alt="Delay Basics Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>Delay Basics Lab — プラグイン</h3>
-        <p>ディレイ基本用途ラボを DAW で使える VST3 / AU に。同じ 7 プリセット、エコーのタイムライン、解説を日本語・英語で。</p>
-        <ul><li>macOS 11 以降（Apple Silicon / Intel）：手動 zip または .pkg インストーラー</li><li>Windows 10 / 11：ビルドのみ、実機未検証</li><li>未公証のため初回のみ警告が出ます（手順はダウンロードページに）</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>Delay Basics Lab</h3>
+        <p>ディレイ定番7用途のタイムラインと解説をDAWで。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab VST/AU プラグイン：EQの動きを見て聴く" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">無料配布中</span></p>
-        <h3>EQ Anatomy Lab — プラグイン（旧版）</h3>
-        <p>最初の EQ プラグイン（後継は EQ Anatomy Lab 2、旧版も引き続き入手可）。位相の動きを見て、プリリンギングを試聴し、Mid / Side のソロやトランジェント／ボディ分離も。レッスン 22 本と耳トレ付き。</p>
-        <ul><li>6 バンドすべてダイナミック対応、バンドごとのサチュレーターと Delta 試聴</li><li>macOS 11 以降（Apple Silicon / Intel）。Windows 10 / 11 版は実機未検証</li><li>未公証のため初回のみ警告が出ます（手順はダウンロードページに）</li></ul>
-        <span class="go">無料配布中 · 入手する →</span>
+        <h3>EQ Anatomy Lab <span class="beta">旧版</span></h3>
+        <p>6バンドのダイナミックEQ・位相・プリリンギング可視化。</p>
+        <span class="go">入手する →</span>
       </div>
     </a>
   </div>

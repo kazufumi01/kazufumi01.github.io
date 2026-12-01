@@ -139,17 +139,15 @@ a.app:hover::after{border-color:var(--line)}
 .sitem .go{margin-top:auto;padding-top:6px;font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--red)}
 .sitem[data-lv="intermediate"] .go{color:var(--blue)}
 @media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
-.apps.plugs{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
-.apps.plugs .app{display:grid;grid-template-columns:84px 1fr;align-items:center;padding:8px 10px;gap:10px}
-.apps.plugs .app::after{inset:3px}
-.apps.plugs .app img{width:84px;height:54px;margin:0;aspect-ratio:auto}
-.apps.plugs .app .body{padding:0;gap:3px;min-width:0}
-.apps.plugs .app .eyebrow{font-size:9.5px;line-height:1.2}
-.apps.plugs .app .beta{margin-left:4px;padding:0 4px;font-size:9px}
-.apps.plugs .app h3{font-size:14.5px;line-height:1.25}
-.apps.plugs .app p:not(.eyebrow){font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.apps.plugs .app ul{display:none}
-.apps.plugs .app .go{padding-top:2px;font-size:12px}
+.apps.plugs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.apps.plugs .app{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:10px 12px;gap:12px}
+.apps.plugs .app::after{inset:4px}
+.apps.plugs .app img{width:96px;height:60px;margin:0;aspect-ratio:auto}
+.apps.plugs .app .body{padding:0;gap:4px;min-width:0}
+.apps.plugs .app .beta{margin-left:6px;padding:0 5px;font-size:11px;font-family:var(--ui);vertical-align:middle}
+.apps.plugs .app h3{font-size:17.5px;line-height:1.25}
+.apps.plugs .app p{font-size:13.5px;line-height:1.45}
+.apps.plugs .app .go{padding-top:2px;font-size:14px}
 @media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
 </style>
 </head>
@@ -173,103 +171,83 @@ a.app:hover::after{border-color:var(--line)}
   <p class="note">DAW plug-ins and browser-based utilities for sound exploration. macOS 11+ (Apple Silicon / Intel) is tested in Ableton Live. Windows 10 / 11 plug-in builds are made automatically but are untested on real hardware.</p>
   <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
-      <img src="https://kazufumi01.github.io/assets/mbl-main.png" alt="Mix Balance Lab VST/AU plug-in: 4-channel console mixer with VU, Peak, RMS and LUFS-M meter bridge and collapsible lesson drawer" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/mbl-main.png" alt="Mix Balance Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>Mix Balance Lab — plug-in</h3>
-        <p>Practice the core mixing workflow on Kick, Bass, Snare and Vocal / Lead: first level-match all four tracks via Input Gain using VU, Peak, RMS or LUFS-M, then shape genre balances on long-throw Main Faders and compare with a 5-second judge.</p>
-        <ul><li>Three switchable meter bridges (Target Gate, Anchor ΔdB, Crest Matrix) plus a collapsible right-side lesson &amp; preset guide</li><li>Four console looks (Lab, 4K Solid-State, 73 Class-A, US Discrete) with optional ADAA Console Color and 9 genre targets (Flat, J-Pop, K-Pop, R&amp;B, EDM, Hip-Hop, Rock, Indie Pop, Indie Rock)</li><li>Auto-syncs across 4 DAW tracks or runs standalone with 5 built-in 4-stem musical loops, Snapshot A/B/C loudness-matched comparison and blind ear training</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds via CI but is untested on real hardware</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>Mix Balance Lab</h3>
+        <p>Gain-match 4 tracks, then shape genre balances on faders.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/DelayAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab VST/AU plug-in: the echo timeline, the signal flow and the repeat response of a tape echo shown together, with the knobs below" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>Delay Anatomy Lab — plug-in</h3>
-        <p>Learn how delays differ and when to use each one. Seven machines (clean, tape, Echoplex, Space Echo, BBD, Oil Can and early digital) are shown through three linked figures: the echo timeline, the signal flow and the repeat response. Drag the dots in the figures to change the parameters directly.</p>
-        <ul><li>52 presets by use, each with notes on what happens, where to use it and what to listen for: A/B by machine, scenes, chorus and flanger</li><li>Tempo sync, pitch, reverse, ducking and an LFO with five shapes</li><li>A table comparing preset and current values; point at anything for an explanation; Japanese and English</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds but is untested on real hardware</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>Delay Anatomy Lab</h3>
+        <p>Compare 7 delay machines across timeline, flow &amp; response.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/ReverbAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/rva-main.png" alt="Reverb Anatomy Lab VST/AU plug-in: the filters, reverb time and master EQ of the input, early reflections and tail side by side, with the echogram above" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/rva-main.png" alt="Reverb Anatomy Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>Reverb Anatomy Lab — plug-in</h3>
-        <p>Build a reverb from its two halves and see what each one does. The early reflections and the tail can each come from a room, an impulse response or an algorithm, and the echogram, reverb time per band and measurements show the difference as you change them.</p>
-        <ul><li>Rooms of several shapes (fan, skewed walls, dome, coupled rooms, corridor) with materials and clutter; Hall, Plate, Spring and Ambient engines</li><li>Load an IR (left / right pairs are found automatically), fit it to the algorithm, compare, and export</li><li>Ducking, gate, LFOs, chorus, lessons, ear training and presets built in; Japanese and English</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>Reverb Anatomy Lab</h3>
+        <p>Build early reflections and tail from rooms, IRs or algorithms.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://kazufumi01.github.io/room-space/">
-      <img src="https://kazufumi01.github.io/assets/room-space-preview.svg" alt="Room / Space browser utility: a furnished room plan with a speaker, stereo microphone and reflected sound paths" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/room-space-preview.svg" alt="Room / Space" loading="lazy">
       <div class="body">
-        <p class="eyebrow">Browser utility <span class="beta">Free to use</span></p>
-        <h3>Room / Space — Utility</h3>
-        <p>Explore how room shape, surfaces and furnishings change sound. Arrange and rotate furniture, aim the source and stereo microphone, then audition conversation samples through the modeled direct sound and reflections.</p>
-        <ul><li>Room presets, furniture and acoustic objects with editable materials and angles</li><li>Room modes, reflection paths, stereo listening and four saved scenes</li><li>English and Japanese; includes a simple underwater communication demo</li></ul>
-        <span class="go">Open in browser →</span>
+        <h3>Room / Space <span class="beta">Web</span></h3>
+        <p>Explore how room shape, surfaces and furniture shape reflections.</p>
+        <span class="go">Open →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
-      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb VST/AU plug-in: the decay of the fitted model over the echogram, with the classic reverb knobs below" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>IR Fit Reverb — plug-in</h3>
-        <p>An algorithmic reverb fitted to real impulse responses. 92 built-in models of halls, rooms, chambers, plates and ambiences play with the classic controls (pre-delay, decay, size, tone, early level, build-up), and your own IRs become algorithmic presets you can shape the same way.</p>
-        <ul><li>IR to algorithm: early reflections, a 16-line FDN, EQ and width fitted to the IR; whole folders in one go</li><li>Hybrid: play the early part and the tail as the algorithm, the IR itself or a blend, and edit the IR</li><li>The Reverb Anatomy Lab engine: export a fitted sound to the Lab to see how it is built</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds but is untested on real hardware</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>IR Fit Reverb</h3>
+        <p>92 real IRs fitted to classic algorithmic reverb controls.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2">
-      <img src="https://kazufumi01.github.io/assets/eqa2-analog.png" alt="EQ Anatomy Lab 2 VST/AU plug-in: an analog EQ model panel expanded into ordinary EQ bands on the graph" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/eqa2-analog.png" alt="EQ Anatomy Lab 2" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>EQ Anatomy Lab 2 1.0 — plug-in</h3>
-        <p>Play with this EQ and you will know which EQ you actually need. Nine analog EQ models with their own panels and circuits, and one button that lays any of them out as ordinary bands, so you can see what a classic EQ is really made of. Plus zero latency, analog and linear phase, dynamic EQ, M/S, transient/body and a resonance suppressor, with every display and meter explained where you point.</p>
-        <ul><li>Models based on the Pultec EQP-1A, Neve 1073, SSL 4000, API 550A, Manley Massive Passive, Maag EQ4 and more</li><li>Analog EQ models expand into up to 24 bands you can still drive from the panel</li><li>Reference curve C: drop any audio file to see its average balance</li><li>Presets by use and by analog type, 15 skins</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds but is untested on real hardware</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>EQ Anatomy Lab 2</h3>
+        <p>Expand 9 analog EQ models into bands, plus dynamic &amp; M/S EQ.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2/releases/tag/v0.2.1-beta">
-      <img src="https://kazufumi01.github.io/assets/eqa2-main.png" alt="EQ Anatomy Lab 2 beta: the digital-EQ edition" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/eqa2-main.png" alt="EQ Anatomy Lab 2 β" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free beta</span></p>
-        <h3>EQ Anatomy Lab 2 β — plug-in (digital EQ edition)</h3>
-        <p>The edition without the analog EQ models, focused on digital EQ: zero latency, analog and linear phase, dynamic EQ, M/S, transient/body and a resonance suppressor in a lighter interface. Installs side by side with 1.0.</p>
-        <ul><li>Latest is 0.2.1 (fixes noise in the Tube saturator)</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds but is untested on real hardware</li><li>Not notarized, so there is a one-time warning (see the download page)</li></ul>
-        <span class="go">Get the free beta →</span>
+        <h3>EQ Anatomy Lab 2 <span class="beta">Beta</span></h3>
+        <p>Lighter digital-EQ edition without the analog models.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/CompAnatomyLab2">
-      <img src="https://kazufumi01.github.io/assets/ca2-panel.png" alt="Compressor Anatomy Lab 2 VST/AU plug-in: a FET compressor panel shown over the seven-block signal flow" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/ca2-panel.png" alt="Compressor Anatomy Lab 2" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>Compressor Anatomy Lab 2 — plug-in</h3>
-        <p>Build a compressor from seven blocks and hear why a FET, an opto, a vari-mu and a VCA sound different. Twenty-one models with hardware-style panels, an IDEAL switch that isolates each unit's character, 26 lessons and ear training.</p>
-        <ul><li>Models based on the 1176, LA-2A, Fairchild 670, SSL bus compressor, dbx 160, API 2500, Distressor, Neve 2254 and more</li><li>Gain reduction, spectrum, harmonics, sidechain filter and loudness (LUFS, true peak, PSR / PLR) on screen</li><li>Limiter, clipper, spectral, upward, OTT and gain riding for comparison</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds but is untested on real hardware</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>Compressor Anatomy Lab 2</h3>
+        <p>Compare 21 compressor models across 7 signal-flow blocks.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/DelayBasicsLab">
-      <img src="https://kazufumi01.github.io/assets/ogp-delay-basics-lab-plugin.png" alt="Delay Basics Lab VST/AU plug-in, echo timeline" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/ogp-delay-basics-lab-plugin.png" alt="Delay Basics Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>Delay Basics Lab — plug-in</h3>
-        <p>The Delay Basics Lab as a VST3 / AU plug-in for your DAW: the same seven presets, echo timeline and lessons, in Japanese and English.</p>
-        <ul><li>macOS 11+ (Apple Silicon / Intel): manual zip or .pkg installer</li><li>Windows 10 / 11: builds, but not yet tested on a real machine</li><li>Not notarized, so there is a one-time warning (see the download page)</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>Delay Basics Lab</h3>
+        <p>7 classic delay uses with timeline and lessons in your DAW.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab VST/AU plug-in: see and hear what your EQ is doing" loading="lazy">
+      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab" loading="lazy">
       <div class="body">
-        <p class="eyebrow">VST3 / AU plug-in <span class="beta">Free to download</span></p>
-        <h3>EQ Anatomy Lab — plug-in (previous)</h3>
-        <p>The first EQ plug-in, superseded by EQ Anatomy Lab 2 but still available. An EQ you can see and hear. Watch the phase move, audition the pre-ringing, solo Mid or Side, and split transients from body, with 22 hands-on lessons and an ear-training game built in.</p>
-        <ul><li>6 bands, all dynamic-capable, with a per-band saturator and delta listening</li><li>macOS 11+ (Apple Silicon / Intel); Windows 10 / 11 builds but is untested on real hardware</li><li>Not notarized, so there is a one-time warning (see the download page)</li></ul>
-        <span class="go">Free to download · Get it →</span>
+        <h3>EQ Anatomy Lab <span class="beta">Prev</span></h3>
+        <p>6-band dynamic EQ with phase, pre-ringing &amp; M/S tools.</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
   </div>
