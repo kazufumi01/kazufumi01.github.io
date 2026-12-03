@@ -148,6 +148,12 @@ a.app:hover::after{border-color:var(--line)}
 .apps.plugs .app h3{font-size:17.5px;line-height:1.25}
 .apps.plugs .app p{font-size:13.5px;line-height:1.45}
 .apps.plugs .app .go{padding-top:2px;font-size:14px}
+.grp{margin:26px 0 10px;text-align:left;border-bottom:1px solid var(--line,#d9d2c3);padding-bottom:4px}
+.grp h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;letter-spacing:.05em;display:inline}
+.grp small{color:var(--muted);font-size:13px;margin-left:10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 6px;padding:0;list-style:none}
+.jump a{display:block;padding:3px 12px;border:1px solid var(--ink);border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.jump a:hover{background:var(--ink);color:var(--paper,#fff)}
 @media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
 </style>
 </head>
@@ -165,32 +171,18 @@ a.app:hover::after{border-color:var(--line)}
     <span class="orn" aria-hidden="true">❦</span>
   </section>
 
-  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>DAW で使える VST3 / AU（無料配布中）</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</small></a></li><li><a href="./classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>旧 第二章・第三章（これまでのラボ）</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>VST3 / AU（無料配布中）— リバーブ・EQ・ダイナミクス・ディレイ・ミックス</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</small></a></li><li><a href="./classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>旧 第二章・第三章（これまでのラボ）</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
 
   <header class="chap" id="plugins"><span class="n">第一章</span><h2>プラグイン＆ユーティリティ</h2><p class="sub">DAW 用 VST3 / AU プラグインとブラウザーユーティリティ</p></header>
   <p class="note">DAW用プラグインと、音を探究するブラウザーユーティリティを公開しています。macOS 11 以降（Apple Silicon / Intel）は Ableton Live で動作確認済み。Windows 版は自動ビルドのみで、実機では未検証です。</p>
+  <ul class="jump" aria-label="プラグインの種類"><li><a href="#p-reverb">リバーブ＆空間</a></li><li><a href="#p-eq">EQ</a></li><li><a href="#p-dyn">ダイナミクス</a></li><li><a href="#p-delay">ディレイ</a></li><li><a href="#p-mix">ミックス＆メーター</a></li></ul>
+  <div class="grp" id="p-reverb"><h3>リバーブ＆空間</h3><small>IR Fit Reverb で鳴らし、リバーブを分解して学ぶ</small></div>
   <div class="apps plugs">
-    <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
-      <img src="https://kazufumi01.github.io/assets/mbl-main.png" alt="Mix Balance Lab" loading="lazy">
+    <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
+      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb" loading="lazy">
       <div class="body">
-        <h3>Mix Balance Lab</h3>
-        <p>4トラックのゲイン揃え→ジャンル別フェーダーを練習。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-    <a class="app" href="https://github.com/kazufumi01/MeterBridgeLab">
-      <img src="https://kazufumi01.github.io/assets/mtb-main.png" alt="Meter Bridge Lab" loading="lazy">
-      <div class="body">
-        <h3>Meter Bridge Lab</h3>
-        <p>VU・真のピーク・PPM・LUFSを並べ、7つの実験で比較。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-    <a class="app" href="https://github.com/kazufumi01/DelayAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab" loading="lazy">
-      <div class="body">
-        <h3>Delay Anatomy Lab</h3>
-        <p>7方式のディレイをタイムライン・原理図・特性で比較。</p>
+        <h3>IR Fit Reverb</h3>
+        <p>実在のIRを92種のアルゴリズムに変換して定番つまみで操作。</p>
         <span class="go">入手する →</span>
       </div>
     </a>
@@ -226,14 +218,9 @@ a.app:hover::after{border-color:var(--line)}
         <span class="go">開く →</span>
       </div>
     </a>
-    <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
-      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb" loading="lazy">
-      <div class="body">
-        <h3>IR Fit Reverb</h3>
-        <p>実在のIRを92種のアルゴリズムに変換して定番つまみで操作。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
+  </div>
+  <div class="grp" id="p-eq"><h3>EQ</h3><small>アナログEQモデル、ダイナミックEQ、M/S</small></div>
+  <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2">
       <img src="https://kazufumi01.github.io/assets/eqa2-analog.png" alt="EQ Anatomy Lab 2" loading="lazy">
       <div class="body">
@@ -250,11 +237,33 @@ a.app:hover::after{border-color:var(--line)}
         <span class="go">入手する →</span>
       </div>
     </a>
+    <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab">
+      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab" loading="lazy">
+      <div class="body">
+        <h3>EQ Anatomy Lab <span class="beta">旧版</span></h3>
+        <p>6バンドのダイナミックEQ・位相・プリリンギング可視化。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
+  <div class="grp" id="p-dyn"><h3>ダイナミクス</h3><small>コンプレッサーのモデルと信号の流れ</small></div>
+  <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/CompAnatomyLab2">
       <img src="https://kazufumi01.github.io/assets/ca2-panel.png" alt="Compressor Anatomy Lab 2" loading="lazy">
       <div class="body">
         <h3>Compressor Anatomy Lab 2</h3>
         <p>21機種のコンプを7ブロックで比較。レッスン26本・耳トレ付。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
+  <div class="grp" id="p-delay"><h3>ディレイ</h3><small>7つのディレイ機器と基本の使い方</small></div>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/DelayAnatomyLab">
+      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab" loading="lazy">
+      <div class="body">
+        <h3>Delay Anatomy Lab</h3>
+        <p>7方式のディレイをタイムライン・原理図・特性で比較。</p>
         <span class="go">入手する →</span>
       </div>
     </a>
@@ -266,11 +275,22 @@ a.app:hover::after{border-color:var(--line)}
         <span class="go">入手する →</span>
       </div>
     </a>
-    <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab">
-      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab" loading="lazy">
+  </div>
+  <div class="grp" id="p-mix"><h3>ミックス＆メーター</h3><small>バランスの取り方と各種メーター</small></div>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
+      <img src="https://kazufumi01.github.io/assets/mbl-main.png" alt="Mix Balance Lab" loading="lazy">
       <div class="body">
-        <h3>EQ Anatomy Lab <span class="beta">旧版</span></h3>
-        <p>6バンドのダイナミックEQ・位相・プリリンギング可視化。</p>
+        <h3>Mix Balance Lab</h3>
+        <p>4トラックのゲイン揃え→ジャンル別フェーダーを練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MeterBridgeLab">
+      <img src="https://kazufumi01.github.io/assets/mtb-main.png" alt="Meter Bridge Lab" loading="lazy">
+      <div class="body">
+        <h3>Meter Bridge Lab</h3>
+        <p>VU・真のピーク・PPM・LUFSを並べ、7つの実験で比較。</p>
         <span class="go">入手する →</span>
       </div>
     </a>
