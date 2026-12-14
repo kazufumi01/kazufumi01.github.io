@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 1 Inside EQ｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 1: an EQ changes phase as well as level. Q and ringing, high-pass slopes, and linear-phase pre-ringing, seen as level, phase and impulse response.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-filt.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'1-eq',panel:'filt',tool:'Click / stem + EQ',types:['peaking','lowshelf','highshelf','highpass','lowpass'],lin:true,srcs:['click','drums','bass','lead','keys'],
+ title:'An EQ moves time too',
+ goal:'An ordinary (minimum-phase) EQ that boosts or cuts a band also <b>shifts the phase (timing) around it</b>. A narrow Q makes it <b>ring on</b>; linear phase keeps phase straight but puts <b>a warning before the sound (pre-ringing)</b>.',
+ note:'Tip: Live\'s EQ Eight is minimum phase; Pro-Q and others offer Natural or Linear Phase. Top: level. Middle: phase. Bottom: the reaction to one click (impulse response).',
+ after:'A filter that turns only the phase (all-pass) is in Advanced 2.',
+ steps:[
+  {t:'A boost turns the phase',hot:['g'],
+   touch:'Play the click and raise Gain from 0 to +9 dB',val:'Peak 1 kHz, Q 1, +9 dB',
+   see:'As the red (level) line peaks, the blue (phase) line leads below 1 kHz and lags above it: an S shape, 0° at 1 kHz',hear:'The click gains a short ring',
+   state:{src:'click',bands:[{type:'peaking',f:1000,g:0,q:1}]}},
+  {t:'Q and ringing',hot:['q'],
+   touch:'Raise Q from 1 to 8 and watch the lower plot',val:'Peak 1 kHz, +9 dB, Q 8',
+   see:'The narrower the peak, the longer the impulse keeps swinging at 1 kHz (ringing)',hear:'A pitched ring follows the click; that is why sharp boosts sound peaky',
+   state:{src:'click',bands:[{type:'peaking',f:1000,g:9,q:1}]}},
+  {t:'High-pass slope and phase',hot:['slope'],
+   touch:'Switch the 100 Hz high-pass from 12 to 24 dB/oct',val:'High-pass 100 Hz',
+   see:'The phase shift at 100 Hz grows from 90° to 180°, and more below',hear:'The kick\'s low end arrives a little late; steep cuts upset low-end timing',
+   state:{src:'click',bands:[{type:'highpass',f:100,g:0,q:0.71,slope:12}]}},
+  {t:'Linear phase and pre-ringing',hot:['lin'],
+   touch:'Keep the sharp boost and switch to Linear phase',val:'Peak 1 kHz, +9 dB, Q 8',
+   see:'The phase line is flat at 0°, but the impulse now swings just as much left of 0 ms (before the click)',hear:'The ring starts before the click (pre-ringing), and everything is 40–50 ms late (latency)',
+   state:{src:'click',bands:[{type:'peaking',f:1000,g:9,q:8}]}},
+  {t:'Choosing on real sound',hot:['src','lin'],
+   touch:'With Drums, switch between minimum and linear phase',val:'Peak 80 Hz, +9 dB, Q 3',
+   see:'The level plot is identical; only phase and impulse differ',hear:'Linear phase adds a low swell before the kick and smears the attack. Rule of thumb: minimum phase on tracks, linear phase on the master or when summing bands',
+   state:{src:'drums',bands:[{type:'peaking',f:80,g:9,q:3}]}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

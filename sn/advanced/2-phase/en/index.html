@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 2 Phase and all-pass｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 2: an all-pass turns phase without changing level. Mixed with the dry sound it cancels, swept it becomes a phaser, and it changes peak height.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-filt.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'2-phase',panel:'filt',mode:'ap',tool:'Stem + all-pass',types:['allpass','peaking'],mix:true,lfo:true,srcs:['lead','keys','bass','drums','click'],
+ title:'Turning only the phase',
+ goal:'An all-pass <b>leaves every frequency at the same level</b> and turns <b>only the phase (timing)</b>. Alone it is nearly inaudible, but <b>mixed with the dry sound it cancels</b>, and swept it becomes a phaser.',
+ note:'Tip: phase problems (two mics cancelling, smeared parallel processing) all come from the same sound added to itself slightly shifted. Try Live\'s Utility Phase switches and any phaser.',
+ after:'Phase between left and right, as M/S, is in Advanced 3.',
+ steps:[
+  {t:'Flat level, turning phase',hot:['type'],
+   touch:'Play the lead and compare with Bypass',val:'All-pass 1 kHz, Q 0.7, Mix 100%',
+   see:'The red (level) line stays flat at 0 dB; only the blue (phase) line turns to −180° at 1 kHz',hear:'Hardly any difference: the ear barely notices phase rotation alone',
+   state:{src:'lead',mix:1,bands:[{type:'allpass',f:1000,q:0.7}]}},
+  {t:'Mixed with the dry, it cancels',hot:['mix'],
+   touch:'Lower Mix from 100% to 50%',val:'Mix 50%',
+   see:'A deep notch opens at 1 kHz: where the phase is 180° off, it cancels the dry sound',hear:'The mids drop out; thinner and further away',
+   state:{src:'lead',mix:1,bands:[{type:'allpass',f:1000,q:0.7}]}},
+  {t:'Q changes the turn',hot:['q'],
+   touch:'Keep Mix at 50% and raise Q from 0.7 to 4',val:'Q 4',
+   see:'The blue line turns faster and the notch narrows',hear:'A narrower, pinpoint dip',
+   state:{src:'lead',mix:0.5,bands:[{type:'allpass',f:1000,q:0.7}]}},
+  {t:'Phase changes peak height',hot:['src'],
+   touch:'Pick Bass, set Mix back to 100%, and compare with Bypass',val:'All-pass 60 Hz, Q 0.7: loop peak about −6.0 → −4.4 dBFS',
+   see:'The sound is nearly the same, yet the loop peak changes because the wave crests line up differently',hear:'Hard to hear, yet peaks can go up or down; broadcast and mastering use the same idea to lower peaks',
+   state:{src:'bass',mix:1,bands:[{type:'allpass',f:60,q:0.7}]}},
+  {t:'Sweep it: a phaser',hot:['lfo'],
+   touch:'Back to the lead, Mix 50%, press Sweep Freq',val:'200 Hz – 3 kHz and back in 4 s',
+   see:'The notch travels left and right',hear:'The swooshing phaser sound; real phasers chain 4–12 all-pass stages for several notches',
+   state:{src:'lead',mix:0.5,bands:[{type:'allpass',f:1000,q:0.7}]}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

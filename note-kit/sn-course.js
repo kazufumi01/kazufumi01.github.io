@@ -42,8 +42,8 @@ self.SN_COURSE={
     title:{ja:'中の仕組みを見る',en:'Look inside'},
     label:{ja:'上級コース',en:'Advanced course'},
     items:[
-      {slug:'1-eq',ja:'EQの仕組み',en:'Inside EQ',ready:false},
-      {slug:'2-phase',ja:'位相とオールパス',en:'Phase & all-pass',ready:false},
+      {slug:'1-eq',ja:'EQの仕組み',en:'Inside EQ',ready:true},
+      {slug:'2-phase',ja:'位相とオールパス',en:'Phase & all-pass',ready:true},
       {slug:'3-ms',ja:'M/S処理',en:'M/S',ready:false},
       {slug:'4-comp',ja:'コンプの仕組み',en:'Inside comp',ready:false},
       {slug:'5-sidechain',ja:'サイドチェーン',en:'Sidechain',ready:false},
