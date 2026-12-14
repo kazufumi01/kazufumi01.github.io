@@ -35,6 +35,28 @@ self.SN_COURSE={
       {slug:'9-modulation',ja:'モジュレーション',en:'Modulation',ready:true},
       {slug:'10-mastering',ja:'マスタリング',en:'Mastering',ready:true}
     ]
+  },
+  // Advanced: what happens inside. Any order.
+  advanced:{
+    root:'/sn/advanced/',start:1,seq:false,
+    title:{ja:'中の仕組みを見る',en:'Look inside'},
+    label:{ja:'上級コース',en:'Advanced course'},
+    items:[
+      {slug:'1-eq',ja:'EQの仕組み',en:'Inside EQ',ready:false},
+      {slug:'2-phase',ja:'位相とオールパス',en:'Phase & all-pass',ready:false},
+      {slug:'3-ms',ja:'M/S処理',en:'M/S',ready:false},
+      {slug:'4-comp',ja:'コンプの仕組み',en:'Inside comp',ready:false},
+      {slug:'5-sidechain',ja:'サイドチェーン',en:'Sidechain',ready:false},
+      {slug:'6-multiband',ja:'マルチバンド',en:'Multiband',ready:false},
+      {slug:'7-transient',ja:'トランジェント',en:'Transient',ready:false},
+      {slug:'8-sat',ja:'サチュの仕組み',en:'Inside sat',ready:false},
+      {slug:'9-aliasing',ja:'エイリアシング',en:'Aliasing',ready:false},
+      {slug:'10-limiter',ja:'リミッター・クリッパー',en:'Limiter & clipper',ready:true},
+      {slug:'11-delay',ja:'ディレイの仕組み',en:'Inside delay',ready:false},
+      {slug:'12-reverb',ja:'リバーブの仕組み',en:'Inside reverb',ready:false},
+      {slug:'13-room',ja:'ルームモード',en:'Room modes',ready:false},
+      {slug:'14-dither',ja:'ディザ',en:'Dither',ready:false}
+    ]
   }
 };
 // The EQ each track carries from earlier steps, so later notes start where the learner left off.

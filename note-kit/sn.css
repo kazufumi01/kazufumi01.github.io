@@ -18,6 +18,7 @@ a{color:var(--blue)}
 .sn-flow li.cur{color:var(--ink);font-weight:700}
 .sn-flow li.cur::before{background:var(--red);border-color:var(--red);color:#fff}
 .sn-flow li.soon{opacity:.55}
+.sn-flow.many li{font-size:0}.sn-flow.many li.cur{font-size:10.5px}.sn-flow.many li a{position:absolute;inset:0}.sn-flow.many li.cur a{position:static}
 .sn-flow a{color:inherit;text-decoration:none}.sn-flow a:hover{color:var(--blue)}
 .sn-links{font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
 .sn-links a,.sn-links span{text-decoration:none;border-bottom:1px solid var(--line)}

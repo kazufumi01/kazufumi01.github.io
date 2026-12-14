@@ -11,11 +11,15 @@ class SNStripProc extends AudioWorkletProcessor{
     super();this.fs=sampleRate;
     this.mod={on:false,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5};
     this.sat={on:false,drive:0,type:'tape',mix:1};this.comp={on:false,thr:0,ratio:1,att:10,rel:120,knee:6,makeup:0};
-    this.img={on:false,width:1,haas:0,pol:false,mono:false};this.lim={on:false,gain:0,ceil:-1,rel:80};
+    this.img={on:false,width:1,haas:0,pol:false,mono:false};this.lim={on:false,gain:0,ceil:-1,rel:80,la:0,clip:'off',clthr:-3};
     this.byp={mod:false,sat:false,comp:false,img:false,lim:false};this.meas=false;
     this.gr=0;this.lg=0;this.pkIn=0;this.pkOut=0;this.grMax=0;this.lgMax=0;this.n=0;
     const N=4096;this.mbL=new Float32Array(N);this.mbR=new Float32Array(N);this.hb=new Float32Array(N);this.mw=0;this.hw=0;this.ph=0;this.N=N;
     this.sxy=0;this.sxx=0;this.syy=0;this.xy=[];
+    this.laL=new Float32Array(N);this.laR=new Float32Array(N);this.lw=0;this.tpH=[new Float32Array(8),new Float32Array(8)];this.ndB=new Float32Array(N).fill(1);this.tdH=[new Float32Array(8),new Float32Array(8)];this.tp=0;
+    this.scI=new Float32Array(N);this.scO=new Float32Array(N);this.sw=0;this.laN=0;
+    // 4x true-peak interpolation: windowed-sinc, 8 taps per phase (t = 1/4, 2/4, 3/4)
+    this.tpW=[1,2,3].map(p=>{const t=p/4,w=[];for(let k=-3;k<=4;k++){const x=k-t,sn=x===0?1:Math.sin(Math.PI*x)/(Math.PI*x),hw=0.5+0.5*Math.cos(Math.PI*x/4.5);w.push(sn*hw);}return w;});
     this.kz=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];this.blk=[];this.kAcc=0;this.kN=0;
     this.port.onmessage=e=>{const d=e.data;for(const k of ['mod','sat','comp','img','lim'])if(d[k])Object.assign(this[k],d[k]);if(d.byp)Object.assign(this.byp,d.byp);if(d.meas!=null)this.meas=d.meas;};
   }
@@ -26,7 +30,7 @@ class SNStripProc extends AudioWorkletProcessor{
   process(inputs,outputs){
     const inp=inputs[0],out=outputs[0],n=out[0].length,iL=inp[0],iR=inp[1]||inp[0],oL=out[0],oR=out[1]||out[0];
     const M=this.mod,S=this.sat,C=this.comp,I=this.img,LM=this.lim;
-    const useM=M.on&&!this.byp.mod,useS=S.on&&!this.byp.sat,useC=C.on&&!this.byp.comp,useI=I.on&&!this.byp.img,useL=LM.on&&!this.byp.lim;
+    const useM=M.on&&!this.byp.mod,useS=S.on&&!this.byp.sat,useC=C.on&&!this.byp.comp,useI=I.on&&!this.byp.img,useL=LM.on&&!this.byp.lim,useClip=LM.clip&&LM.clip!=='off'&&!this.byp.lim;
     const G=Math.pow(10,(S.drive||0)/20),tubeK=1/(1-Math.pow(Math.tanh(0.35),2));
     const aA=Math.exp(-1/(this.fs*Math.max(0.0001,C.att/1000))),aR=Math.exp(-1/(this.fs*Math.max(0.005,C.rel/1000)));
     const T=C.thr,R=Math.max(1,C.ratio),K=Math.max(0,C.knee),mk=Math.pow(10,(C.makeup||0)/20);
@@ -53,10 +57,25 @@ class SNStripProc extends AudioWorkletProcessor{
       if(useI){if(hd>0){this.hb[this.hw&msk]=r;r=this.hb[(this.hw-hd)&msk];this.hw++;}
         if(I.pol)r=-r;
         const m=(l+r)*0.5,s=(l-r)*0.5*(I.mono?0:I.width);l=m+s;r=m-s;}
-      if(useL){l*=lgIn;r*=lgIn;const pk=Math.max(Math.abs(l),Math.abs(r)),need=pk>ceil?ceil/pk:1;
-        this.lg=need<this.lg?need:need+(this.lg-need)*lR;if(this.lg>1)this.lg=1;l*=this.lg;r*=this.lg;
+      if(useL||useClip){l*=lgIn;r*=lgIn;}
+      if(this.meas||useL||useClip){this.scI[this.sw&msk]=l;}
+      if(useClip){const ct=Math.pow(10,(LM.clthr==null?-3:LM.clthr)/20);
+        if(LM.clip==='hard'){if(l>ct)l=ct;else if(l<-ct)l=-ct;if(r>ct)r=ct;else if(r<-ct)r=-ct;}
+        else{l=ct*Math.tanh(l/ct);r=ct*Math.tanh(r/ct);}}
+      if(useL){const la=Math.min(N-2,Math.round((LM.la||0)/1000*this.fs));this.laN=la;
+        let pk=Math.max(Math.abs(l),Math.abs(r));
+        if(LM.tpm){const W=this.tpW;for(let c=0;c<2;c++){const h=this.tdH[c];h.copyWithin(0,1);h[7]=c?r:l;for(const w of W){let a=0;for(let k=0;k<8;k++)a+=w[k]*h[k];a=Math.abs(a);if(a>pk)pk=a;}}}
+        const need=pk>ceil?ceil/pk:1;
+        if(la>0){this.laL[this.lw&msk]=l;this.laR[this.lw&msk]=r;l=this.laL[(this.lw-la)&msk];r=this.laR[(this.lw-la)&msk];
+          this.ndB[this.lw&msk]=need;let tg=1;for(let k=0;k<=la;k++){const v=this.ndB[(this.lw-k)&msk];if(v<tg)tg=v;}
+          const aAt=Math.exp(-5/la);this.lg=tg<this.lg?tg+(this.lg-tg)*aAt:tg+(this.lg-tg)*lR;this.lw++;}
+        else this.lg=need<this.lg?need:need+(this.lg-need)*lR;
+        if(this.lg>1)this.lg=1;l*=this.lg;r*=this.lg;
         if(l>ceil)l=ceil;else if(l<-ceil)l=-ceil;if(r>ceil)r=ceil;else if(r<-ceil)r=-ceil;
         this.lgMax=Math.min(this.lgMax,20*Math.log10(this.lg+1e-9));}else this.lg=1;
+      if(this.meas||useL||useClip){this.scO[this.sw&msk]=l;this.sw++;}
+      if(this.meas){const W=this.tpW;for(let c=0;c<2;c++){const h=this.tpH[c],v=c?r:l;h.copyWithin(0,1);h[7]=v;
+        let m=Math.abs(h[3]);for(const w of W){let a=0;for(let k=0;k<8;k++)a+=w[k]*h[k];a=Math.abs(a);if(a>m)m=a;}if(m>this.tp)this.tp=m;}}
       this.pkOut=Math.max(this.pkOut,Math.abs(l),Math.abs(r));
       this.sxy+=l*r;this.sxx+=l*l;this.syy+=r*r;if((i&7)===0&&this.xy.length<128)this.xy.push(l,r);
       if(this.meas){const kl=this.kw(l,0),kr=this.kw(r,1);kE+=kl*kl+kr*kr;}
@@ -64,11 +83,13 @@ class SNStripProc extends AudioWorkletProcessor{
     }
     if(this.meas){this.blk.push(kE/n);if(this.blk.length>Math.round(3*this.fs/n))this.blk.shift();}
     if((++this.n&3)===0){ // ~ every 10.7 ms at 48 kHz
-      const msg={lv:[20*Math.log10(this.pkIn+1e-9),20*Math.log10(this.pkOut+1e-9),useC?this.grMax:0],lim:useL?this.lgMax:0,
+      const msg={tp:this.meas?20*Math.log10(this.tp+1e-9):null,lv:[20*Math.log10(this.pkIn+1e-9),20*Math.log10(this.pkOut+1e-9),useC?this.grMax:0],lim:useL?this.lgMax:0,
         corr:this.sxx+this.syy>1e-9?this.sxy/Math.sqrt(this.sxx*this.syy+1e-12):1,xy:this.xy};
       if(this.meas&&this.blk.length){const B=this.blk,mN=Math.min(B.length,Math.round(0.4*this.fs/n));let a=0,b=0;for(let i=B.length-mN;i<B.length;i++)a+=B[i];for(const v of B)b+=v;
         msg.lufs=[-0.691+10*Math.log10(a/mN+1e-12),-0.691+10*Math.log10(b/B.length+1e-12)];}
-      this.port.postMessage(msg);
+      if((this.n&7)===0&&(this.meas||useL||useClip)){let bi=0,bv=-1;for(let k=100;k<N-400;k++){const v=Math.abs(this.scI[(this.sw-1-k-this.laN)&msk]);if(v>bv){bv=v;bi=k;}}
+        const c0=this.sw-1-bi-96,a=[],b=[];for(let k=0;k<192;k++){a.push(this.scI[(c0+k-this.laN)&msk]);b.push(this.scO[(c0+k)&msk]);}msg.scope={a,b};}
+      this.port.postMessage(msg);this.tp=0;
       this.pkIn=0;this.pkOut=0;this.grMax=0;this.lgMax=0;this.sxy=this.sxx=this.syy=0;this.xy=[];
     }
     return true;

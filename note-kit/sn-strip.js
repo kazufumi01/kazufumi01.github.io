@@ -13,7 +13,7 @@ const cut=t=>t==='lc'||t==='hc';
 const DEVN={eq:['EQ','EQ'],sat:['サチュレーション','Saturation'],comp:['コンプ','Compressor'],mod:['モジュレーション','Modulation'],img:['ステレオ','Stereo'],lim:['リミッター','Limiter']};
 const MODT={chorus:['コーラス','Chorus'],flanger:['フランジャー','Flanger']};
 const SATT={tape:['テープ','Tape'],tube:['真空管','Tube']};
-const DEFSTRIP=()=>({sat:{on:false,drive:0,type:'tape',mix:1},comp:{on:false,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0},mod:{on:false,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5},img:{on:false,width:1,haas:0,pol:false},lim:{on:false,gain:0,ceil:-1,rel:80}});
+const DEFSTRIP=()=>({sat:{on:false,drive:0,type:'tape',mix:1},comp:{on:false,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0},mod:{on:false,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5},img:{on:false,width:1,haas:0,pol:false},lim:{on:false,gain:0,ceil:-1,rel:80,la:0,clip:'off',clthr:-3,tpm:false}});
 function mount(root,C,L){
   const T=(ja,en)=>L==='en'?en:ja,tn=t=>TYPE[t][L==='en'?1:0],zone=f=>{const z=ZONES.find(z=>f<z[1])||ZONES[ZONES.length-1];return z[L==='en'?3:2];};
   const E=SNEQ.create({target:C.target||'lead'});
@@ -71,8 +71,11 @@ function mount(root,C,L){
     haas:{dev:'img',lab:'Haas',min:0,max:30,get:o=>o.haas,set:(o,v)=>o.haas=Math.round(v*2)/2,fmt:v=>v+' ms'},
     lgain:{dev:'lim',lab:'Gain',min:0,max:12,get:o=>o.gain,set:(o,v)=>o.gain=Math.round(v*2)/2,fmt:v=>'+'+v+' dB'},
     ceil:{dev:'lim',lab:'Ceiling',min:-3,max:0,get:o=>o.ceil,set:(o,v)=>o.ceil=Math.round(v*10)/10,fmt:v=>(v<0?'−':'')+Math.abs(v).toFixed(1)+' dB'},
+    la:{dev:'lim',lab:'Lookahead',min:0,max:5,get:o=>o.la,set:(o,v)=>o.la=Math.round(v*10)/10,fmt:v=>v+' ms'},
+    clthr:{dev:'lim',lab:'Clip',min:-12,max:0,get:o=>o.clthr,set:(o,v)=>o.clthr=Math.round(v*2)/2,fmt:v=>(v<0?'−':'')+Math.abs(v)+' dB'},
     lrel:{dev:'lim',lab:'Release',min:10,max:500,log:1,get:o=>o.rel,set:(o,v)=>o.rel=Math.round(v),fmt:v=>v+' ms'}};
-  const IDSBY={sat:['drive','mix'],mod:C.modKnobs||['mrate','mdepth','mdelay','mfb','mmix'],img:['width','haas'],lim:['lgain','ceil','lrel']};
+  const IDSBY={sat:['drive','mix'],mod:C.modKnobs||['mrate','mdepth','mdelay','mfb','mmix'],img:['width','haas'],lim:C.limKnobs||['lgain','ceil','lrel']};
+  const CLIPT={off:['クリップなし','No clip'],hard:['ハード','Hard'],soft:['ソフト','Soft']};
   const tgt=id=>{const d=KD[id];return d.dev?strip()[d.dev]:S.bands[S.sel];};
   const norm=(d,v)=>d.steps?d.steps.indexOf(v)/(d.steps.length-1):d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.steps?d.steps[Math.round(r*(d.steps.length-1))]:d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
@@ -85,7 +88,7 @@ function mount(root,C,L){
     if(S.dev!=='eq'){const o=strip()[S.dev];$('#q-on').checked=!!o.on;
       const ids=S.dev==='comp'?['cthr','ratio','att','rel'].concat(C.compKnee?['knee']:[],['makeup']):IDSBY[S.dev];
       const TY=S.dev==='sat'?SATT:S.dev==='mod'?MODT:null;
-      $('#q-types').innerHTML=TY?Object.keys(TY).map(k=>`<button type="button" class="sn-btn" data-st="${k}" aria-pressed="${o.type===k}">${TY[k][L==='en'?1:0]}</button>`).join(''):S.dev==='img'?`<button type="button" class="sn-btn ${S.hot.includes('pol')?'hot':''}" data-pol="1" aria-pressed="${!!o.pol}">${T('R の極性 反転','Flip R polarity')} Ø</button>`:'';
+      $('#q-types').innerHTML=TY?Object.keys(TY).map(k=>`<button type="button" class="sn-btn" data-st="${k}" aria-pressed="${o.type===k}">${TY[k][L==='en'?1:0]}</button>`).join(''):S.dev==='lim'&&C.clip?Object.keys(CLIPT).map(k=>`<button type="button" class="sn-btn ${S.hot.includes('clip')?'hot':''}" data-clip="${k}" aria-pressed="${(o.clip||'off')===k}">${CLIPT[k][L==='en'?1:0]}</button>`).join('')+`<button type="button" class="sn-btn ${S.hot.includes('tpm')?'hot':''}" data-tpm="1" aria-pressed="${!!o.tpm}">True Peak</button>`:S.dev==='img'?`<button type="button" class="sn-btn ${S.hot.includes('pol')?'hot':''}" data-pol="1" aria-pressed="${!!o.pol}">${T('R の極性 反転','Flip R polarity')} Ø</button>`:'';
       $('#q-dknobs2').innerHTML=ids.map(id=>{const d=KD[id],v=d.get(o);return `<div class="sn-knob ${S.hot.includes(id)?'hot':''} ${o.on?'':'dim'}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
       root.querySelectorAll('.sn-knob svg').forEach(el=>{const k=el.parentNode.dataset.k;el.setAttribute('aria-label',KD[k].lab);el.setAttribute('aria-valuetext',el.parentNode.querySelector('.val').textContent);});
       return;}
@@ -111,13 +114,13 @@ function mount(root,C,L){
   $('#q-bands').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.sel=+b.dataset.b;bandsUI();knobs();draw();now();});
   $('#q-dyn').addEventListener('change',e=>{S.bands[S.sel].dyn=e.target.checked;changed();});
   $('#q-on').addEventListener('change',e=>{strip()[S.dev].on=e.target.checked;changed();});
-  $('#q-types').addEventListener('click',e=>{const p=e.target.closest('[data-pol]');if(p){strip().img.pol=!strip().img.pol;changed();return;}const b=e.target.closest('[data-st]');if(!b)return;strip()[S.dev].type=b.dataset.st;changed();});
+  $('#q-types').addEventListener('click',e=>{const tq=e.target.closest('[data-tpm]');if(tq){strip().lim.tpm=!strip().lim.tpm;changed();return;}const cl=e.target.closest('[data-clip]');if(cl){strip().lim.clip=cl.dataset.clip;changed();return;}const p=e.target.closest('[data-pol]');if(p){strip().img.pol=!strip().img.pol;changed();return;}const b=e.target.closest('[data-st]');if(!b)return;strip()[S.dev].type=b.dataset.st;changed();});
   if($('#q-mono'))$('#q-mono').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setMono(v);now();});
   root.addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(!b)return;setDev(b.dataset.dev);});
   function setDev(d){if(E.byp[S.dev]){E.setBypass(false,S.dev);$('#q-byp').setAttribute('aria-pressed','false');}S.dev=d;knobs();draw();now();meters(!E.playing);}
-  let lastD={},xyBuf=[];const lh=[];
+  let lastD={},xyBuf=[],scope=null,tpH=-90,tpT=0;const lh=[];
   E.onLv=(v,d)=>{lvNow=v;hist.push(v);if(hist.length>1200)hist.splice(0,hist.length-1200);lastD=d||{};if(d&&d.xy){xyBuf.push(...d.xy);if(xyBuf.length>1600)xyBuf.splice(0,xyBuf.length-1600);}
-    const m=E.mStat;if(m&&m.lufs){lh.push([m.lufs[0],m.lufs[1],m.lv[1],m.lim||0]);if(lh.length>1200)lh.splice(0,lh.length-1200);}};
+    const m=E.mStat;if(m&&m.scope){const t=performance.now(),pk=Math.max(...m.scope.a.map(Math.abs));if(!scope||pk>=scope.pk||t-scope.t>1500)scope={...m.scope,pk,t};}if(m&&m.tp!=null){const t=performance.now();if(m.tp>tpH||t-tpT>2000){tpH=m.tp;tpT=t;}}if(m&&m.lufs){lh.push([m.lufs[0],m.lufs[1],m.lv[1],m.lim||0]);if(lh.length>1200)lh.splice(0,lh.length-1200);}};
   // ---------- transport ----------
   E.onState=p=>{$('#q-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#q-hint').style.display=p?'none':'';cancelAnimationFrame(raf);if(p)loop();else{amt=null;draw();meters(true);}};
   $('#q-play').addEventListener('click',()=>E.toggle());
@@ -202,7 +205,11 @@ function mount(root,C,L){
     const m=E.mStat||{},st=m.lufs?m.lufs[1]:null,pk=m.lv?m.lv[1]:null;
     h+=`<text x="${W-130}" y="${top+20}" font-size="11" fill="#776d60">Short-term</text><text x="${W-130}" y="${top+46}" font-size="24" font-family="IBM Plex Mono,monospace" fill="#2b2722">${E.playing&&st!=null&&st>-70?st.toFixed(1):'—'}</text><text x="${W-130}" y="${top+62}" font-size="10" fill="#776d60">LUFS（3 s）</text>`;
     h+=`<text x="${W-130}" y="${top+92}" font-size="11" fill="#776d60">Peak</text><text x="${W-130}" y="${top+114}" font-size="18" font-family="IBM Plex Mono,monospace" fill="${pk!=null&&pk>-0.05?'#a5472a':'#2b2722'}">${E.playing&&pk!=null?pk.toFixed(1):'—'}</text><text x="${W-130}" y="${top+130}" font-size="10" fill="#776d60">dBFS</text>`;
-    h+=`<text x="${W-130}" y="${top+160}" font-size="11" fill="#776d60">${T('リミッター GR','Limiter GR')}</text><text x="${W-130}" y="${top+180}" font-size="16" font-family="IBM Plex Mono,monospace" fill="#a5472a">${E.playing&&m.lim<-0.05?m.lim.toFixed(1):'0.0'}</text>`;
+    h+=`<text x="${W-130}" y="${top+150}" font-size="11" fill="#776d60">True peak</text><text x="${W-130}" y="${top+170}" font-size="16" font-family="IBM Plex Mono,monospace" fill="${tpH>-1?'#a5472a':'#2b2722'}">${E.playing&&tpH>-80?(tpH>0?'+':'')+tpH.toFixed(1):'—'}</text><text x="${W-130}" y="${top+184}" font-size="10" fill="#776d60">dBTP</text>`;
+    if(C.scope&&scope){const sx=X0+10,sw=Math.min(420,(X1-X0)*0.5),sh=150,sy=bot-sh-22,sk=1/Math.max(1.05,...scope.a.map(Math.abs),...scope.b.map(Math.abs)),yy=v=>sy+sh/2-v*sk*(sh/2-14),P=a=>a.map((v,i)=>(i?' L':'M')+(sx+i/(a.length-1)*sw).toFixed(1)+' '+yy(v).toFixed(1)).join('');
+      h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
+      h+=`<path d="${P(scope.a)}" fill="none" stroke="#b9ad98" stroke-width="3"/><path d="${P(scope.b)}" fill="none" stroke="#2b2722" stroke-width="1.3"/><text x="${sx+4}" y="${sy+12}" font-size="10" fill="#776d60">${T('一番大きいピークの拡大（約 4 ms）：灰＝処理前　黒＝処理後','Loudest peak, zoomed (about 4 ms): grey = before, black = after')}</text>`;}
+    h+=`<text x="${W-130}" y="${top+214}" font-size="11" fill="#776d60">${T('リミッター GR','Limiter GR')}</text><text x="${W-130}" y="${top+234}" font-size="16" font-family="IBM Plex Mono,monospace" fill="#a5472a">${E.playing&&m.lim<-0.05?m.lim.toFixed(1):'0.0'}</text>`;
     h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('黒＝ラウドネス（3秒）　青＝瞬間（0.4秒）　灰＝ピーク　赤＝リミッターGR','black = loudness (3 s), blue = momentary (0.4 s), grey = peak, red = limiter GR')}</text>`;
     return h;}
   function draw(){
@@ -236,7 +243,7 @@ function mount(root,C,L){
       else if(S.dev==='comp'){const gr=E.playing?lvNow[2]:0;t=`${T('コンプ','Comp')} <b>${KD.cthr.fmt(o.thr)} / ${o.ratio}:1 / ${o.att} ms / ${o.rel} ms</b>：${T(`Threshold を超えた分を 1/${o.ratio} に縮めています。`,`anything above the threshold is shrunk to 1/${o.ratio}.`)}<br>${T('今のゲインリダクション','Gain reduction now')} <b>${gr<-0.05?fdB(gr):'0 dB'}</b>${o.makeup?` ／ Makeup <b>+${o.makeup} dB</b>`:''}`;}
       else if(S.dev==='mod')t=`${MODT[o.type][L==='en'?1:0]} <b>Rate ${o.rate.toFixed(2)} Hz / Depth ${o.depth} ms / Delay ${o.delay} ms${o.type==='flanger'?' / Feedback '+Math.round(o.fb*100)+'%':''} / Mix ${Math.round(o.mix*100)}%</b>：${o.type==='flanger'?T('ごく短い遅れを揺らし、くし形の谷が上下に動いて「シュワー」と鳴ります。','a very short swept delay moves comb notches up and down — the “whoosh”.'):T('少し遅れた音を揺らして重ね、何人かで鳴らしたような広がりを作ります。','a slightly delayed, wobbling copy is layered in, like several players at once.')}`;
       else if(S.dev==='img')t=`${T('ステレオ','Stereo')} <b>Width ${Math.round(o.width*100)}% / Haas ${o.haas} ms${o.pol?' / Ø R':''}</b>：${o.pol?T('R の極性が逆です。モノラルにすると、左右に共通の音が消えます。','R is polarity-flipped: in mono, anything common to L and R cancels.'):o.haas>0?T(`R を ${o.haas} ms 遅らせて広げています。モノラルではくし形に音色が変わります。`,`R is delayed ${o.haas} ms to widen; in mono the tone turns comb-filtered.`):o.width>1?T('サイド（左右の差）を強めて広げています。','the side (L–R difference) is boosted to widen.'):o.width<1?T('サイドを弱めて中央に寄せています。','the side is reduced, pulling the sound to the centre.'):T('元の広さのままです。','original width.')}${E.mono?T('<br><b>Mono 中</b>：全体をモノラルで聴いています。','<br><b>Mono</b>: the whole mix in mono.'):''}`;
-      else if(S.dev==='lim'){const m=E.mStat||{};t=`${T('リミッター','Limiter')} <b>Gain +${o.gain} dB / Ceiling ${KD.ceil.fmt(o.ceil)}</b>：${T('Gain で全体を持ち上げ、Ceiling を超える所だけ瞬時に抑えます。','Gain lifts everything; only what would pass the ceiling is held down instantly.')}<br>${T('いまのラウドネス','Loudness now')} <b>${E.playing&&m.lufs&&m.lufs[1]>-70?m.lufs[1].toFixed(1)+' LUFS':'—'}</b>　GR <b>${E.playing&&m.lim<-0.05?m.lim.toFixed(1)+' dB':'0 dB'}</b>${E.mono?T('<br><b>Mono 中</b>','<br><b>Mono</b>'):''}`;}
+      else if(S.dev==='lim'){const m=E.mStat||{};t=`${o.on?T('リミッター','Limiter'):T('リミッター OFF','Limiter OFF')} <b>Gain +${o.gain} dB / Ceiling ${KD.ceil.fmt(o.ceil)}${o.la?' / Lookahead '+o.la+' ms':''}${o.tpm?' / True Peak':''}${o.clip&&o.clip!=='off'?' / '+T('クリップ','Clip')+' '+CLIPT[o.clip][L==='en'?1:0]+' '+KD.clthr.fmt(o.clthr):''}</b>：${T('Gain で全体を持ち上げ、Ceiling を超える所だけ瞬時に抑えます。','Gain lifts everything; only what would pass the ceiling is held down instantly.')}<br>${T('いまのラウドネス','Loudness now')} <b>${E.playing&&m.lufs&&m.lufs[1]>-70?m.lufs[1].toFixed(1)+' LUFS':'—'}</b>　GR <b>${E.playing&&m.lim<-0.05?m.lim.toFixed(1)+' dB':'0 dB'}</b>${E.mono?T('<br><b>Mono 中</b>','<br><b>Mono</b>'):''}`;}
       else t=`${T('サチュ','Sat')} ${SATT[o.type][L==='en'?1:0]} <b>Drive +${o.drive} dB / Mix ${Math.round(o.mix*100)}%</b>：${o.drive<3?T('ほとんど歪んでいません。','almost clean.'):T(`強い所の角が丸まり、${o.type==='tube'?'偶数次と奇数次':'奇数次'}の倍音が増えています。`,`peaks are rounded off and ${o.type==='tube'?'even and odd':'odd'} harmonics are added.`)}`;
       if(E.byp[S.dev])t+=`<br>${T(`<b>Bypass 中</b>：${DEVN[S.dev][0]}なしの音です。`,`<b>Bypassed</b>: you hear the track without the ${DEVN[S.dev][1].toLowerCase()}.`)}`;
       if(E.solo)t+=`<br>${T('<b>Solo 中</b>：このトラックだけを聴いています。','<b>Solo</b>: this track alone.')}`;

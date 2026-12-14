@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上級 10 リミッター・クリッパーとトゥルーピーク｜Study Note 上級</title>
+<meta name="description" content="上級コース 10：サンプルピークとトゥルーピーク、ルックアヘッド、ハード／ソフトクリッパー、−1 dBTP の理由を、波形の拡大図で見る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),TRM={...JSON.parse(JSON.stringify(TR)),master:[{type:'ls',f:100,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']}]};
+const LM=o=>({master:{lim:{on:true,gain:6,ceil:0,rel:80,la:0,clip:'off',clthr:-1,...o}}});
+window.SN={lang:'ja',course:'advanced',slug:'10-limiter',panel:'strip',devices:['lim'],targets:['master'],tool:'マスター（2MIX）',target:'master',mix:SN_CHAIN.mix(10),dynamic:false,
+ limKnobs:['lgain','ceil','la','clthr','lrel'],clip:true,scope:true,
+ title:'ピークを止める3つの道具',
+ goal:'リミッターは<b>音量（ゲイン）を素早く下げる</b>道具、クリッパーは<b>波形の頭を切る</b>道具です。どちらも「サンプル」だけを見ていると、<b>サンプルの間（トゥルーピーク）</b>で天井を越えます。',
+ note:'Tips：Live の Limiter は Lookahead 1.5／3／6 ms と True Peak モードを選べます。クリッパーは Live なら Saturator の Clip や Roar で代用できます。',
+ after:'クリッパーの「切れ方」は、上級 8 サチュの仕組み、切ったあとに出る高い倍音の折り返しは上級 9 エイリアシングで続きを見ます。',
+ steps:[
+  {t:'サンプルピークとトゥルーピーク',hot:['ceil'],
+   touch:'Gain +6・Ceiling 0.0 のまま再生し、右の True peak を読みます',val:'Peak は 0.0 で止まるのに、True peak は 0 を越える',
+   see:'拡大図の黒い線は 0 で平らに見える。でも点と点の間の本当の波は、もっと上を通る',hear:'このまま MP3／AAC にすると、変換後に割れることがある',
+   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({})}},
+  {t:'ルックアヘッドで「先読み」',hot:['la'],
+   touch:'Lookahead を 0 → 1.5 ms に上げ、拡大図の黒い線を比べます',val:'1.5 ms（Live の Limiter の最小値）',
+   see:'0 ms は波形がピークの所で急に曲げられる。1.5 ms は手前からなめらかに下がる',hear:'0 ms は「バリッ」としたひずみ。先読みすると、ひずまずに下げられる',
+   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({})}},
+  {t:'ハードクリッパー：頭を切る',hot:['clip','clthr'],
+   touch:'「ハード」を選び、Clip を −1 dB にします',val:'Clip −1 dB・Ceiling −1 dB（リミッターはほぼ働かない）',
+   see:'拡大図の黒い線の頭が、真っ平らに切られる。GR はほぼ 0。でも True peak は −1 を越える（切った角がサンプルの間で飛び出す）',hear:'キックやスネアの頭が前に出る。切りすぎると「ジリジリ」した音',
+   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({ceil:-1,la:1.5,clip:'off',clthr:-1})}},
+  {t:'クリッパー → リミッターの2段',hot:['clip','clthr'],
+   touch:'「ハード」を選び Clip を 0 dB にして、リミッターの GR を前のステップと比べます。次に「ソフト」とも比べます',val:'Clip 0 dB → リミッター Ceiling −1 dB・Lookahead 1.5 ms',
+   see:'リミッターの GR が 3〜4 dB から 1 dB 前後に減る。ソフトは頭を手前から丸めるので、ピークが少し低くなる',hear:'鋭いピークはクリッパー、残りはリミッター。2段に分けると、どちらも無理をしない。ソフトは柔らかく、ハードは前に出る',
+   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({ceil:-1,la:1.5,clip:'off',clthr:0})}},
+  {t:'なぜ −1 dBTP なのか',hot:['tpm'],
+   touch:'Ceiling −1.0 のまま True Peak ボタンを押し、右の True peak を比べます',val:'OFF：True peak −0.8 前後（ときどき −0.4）　ON：−1.0 に収まる',
+   see:'Ceiling は「サンプルの天井」。True Peak モードはサンプルの間も見て、少し早めに下げる',hear:'配信サービスの変換（AAC／Ogg）でピークが少し増えるので、−1 dBTP の余白を残す',
+   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({ceil:-1,la:1.5})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

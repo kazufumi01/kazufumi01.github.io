@@ -5,12 +5,13 @@ const C=window.SN,L=C.lang||document.documentElement.lang||'ja',T=(ja,en)=>L==='
 const course=SN_COURSE[C.course||'basic'],items=course.items,idx=items.findIndex(x=>x.slug===C.slug);
 const esc=s=>String(s);
 const link=(it,i,cls)=>{const name=it[L]||it.ja;const href=course.root+it.slug+'/'+(L==='en'?'en/':'');return it.ready?`<a href="${href}">${name}</a>`:`<span title="${T('準備中','Coming soon')}">${name}</span>`;};
+const S0=course.start||0,seq=course.seq!==false;
 const prev=items[idx-1],next=items[idx+1];
-const lb=(it,i)=>`${i} ${it[L]}`;
+const lb=(it,i)=>`${i+S0} ${it[L]}`;
 document.body.innerHTML=`
 <header class="sn-head">
   <a class="sn-course" href="${C.home||(L==='en'?'/':'/ja/')}">Study Note · ${course.label[L]}<b>${course.title[L]}</b></a>
-  <ol class="sn-flow">${items.map((it,i)=>`<li data-n="${i}" class="${i<idx?'done':i===idx?'cur':''} ${it.ready?'':'soon'}">${link(it,i)}</li>`).join('')}</ol>
+  <ol class="sn-flow ${items.length>11?'many':''}">${items.map((it,i)=>`<li data-n="${i+S0}" title="${it[L]||it.ja}" class="${i<idx&&seq?'done':i===idx?'cur':''} ${it.ready?'':'soon'}">${link(it,i)}</li>`).join('')}</ol>
   <nav class="sn-links">
     ${prev?(prev.ready?`<a href="${course.root+prev.slug}/${L==='en'?'en/':''}">← ${lb(prev,idx-1)}</a>`:`<span>← ${lb(prev,idx-1)}</span>`):''}
     ${next?(next.ready?`<a href="${course.root+next.slug}/${L==='en'?'en/':''}">${lb(next,idx+1)} →</a>`:`<span>${lb(next,idx+1)} →</span>`):''}
@@ -20,7 +21,7 @@ document.body.innerHTML=`
 </header>
 <main class="sn-main">
   <section class="sn-card" id="sn-left">
-    <div class="sn-eyebrow">STEP ${idx} / ${items.length-1}　${esc(C.tool||'')}</div>
+    <div class="sn-eyebrow">${seq?'STEP ':'No. '}${idx+S0} / ${items.length-1+S0}　${esc(C.tool||'')}</div>
     <h1>${C.title}</h1>
     <div class="sn-goal"><strong>${T('この工程のゴール','Goal of this step')}</strong>${C.goal}</div>
     ${C.note?`<p class="sn-note">${C.note}</p>`:''}
