@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 5 Delay｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 5: slapback, nudging off the beat, a tape-echo feel with Feedback and High cut, longer times for longer notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const RV={pre:30,decay:1.4,damp:6000,lc:300,hc:6000,ret:0},DL={time:489,fb:0.25,lc:300,hc:3000,ret:0,toRev:-60};
+const ST=(fx,sends,o)=>({tracks:TR,strips:STR,fx:{rev:{...RV,...(fx.rev||{})},dly:{...DL,...(fx.dly||{})}},sends,...(o||{})});
+window.SN={lang:'en',course:'intermediate',slug:'5-delay',panel:'send',fx:'dly',dlyKnobs:['ms','fb','lc','hc'],tool:'Delay (fine-tune in ms)',target:'lead',
+ title:'Fine-tune delay in milliseconds',
+ goal:'In the basic course you used note values. Here you <b>fine-tune in ms</b> to get thickness (slapback), feel (slightly ahead or behind) and texture (darker echoes).',
+ note:'Tip: 60000 ÷ BPM = a quarter note in ms. At 92 BPM: 652 ms, eighth 326 ms, dotted eighth 489 ms, sixteenth 163 ms. Related basic note: 8 Delay.',
+ deeper:{href:'/delay-basics-note/en/',label:'Delay lab'},
+ after:'Next: “Intermediate 6 Reverb”.',
+ steps:[
+  {t:'Slapback: 80–120 ms',hot:['ms'],
+   touch:'With Feedback at 0%, bring Time down from 300 ms to between 60 and 140 ms',val:'About 100 ms',
+   see:'One echo right behind the dry hit',hear:'Not an echo any more: the voice sounds thicker and closer. A rock and rockabilly classic',
+   state:ST({dly:{time:300,fb:0,hc:6000}},{lead:{dly:-12}})},
+  {t:'Nudge it off the beat',hot:['ms'],
+   touch:'From the dotted eighth (489 ms), compare 470 ms and 510 ms',val:'−10 to −20 ms pushes ahead; + lays back',
+   see:'The echoes land just before / after the beat lines',hear:'Shorter rolls forward; longer drags and relaxes',
+   state:ST({},{lead:{dly:-15}})},
+  {t:'Tape-echo feel: Feedback and High cut',hot:['fb','hc'],
+   touch:'Raise Feedback to 50% and lower High cut from 12 kHz to 2 kHz',val:'Feedback 35–50%, High cut 2–3 kHz',
+   see:'Each echo line gets fainter',hear:'Every repeat gets darker and fades into the distance. Bright repeats clash with the vocal',
+   state:ST({dly:{fb:0.5,hc:12000}},{lead:{dly:-15}})},
+  {t:'Longer notes, longer times',hot:['ms','send'],
+   touch:'Switch to “Keys”, set Time to 1/4 (652 ms) and send a little',val:'Send −20 dB, 652 ms',
+   see:'The keys’ echoes land on the bar lines',hear:'Sustained parts suit long times; short times muddy the chords',
+   state:ST({},{lead:{dly:-15}},{target:'keys'})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

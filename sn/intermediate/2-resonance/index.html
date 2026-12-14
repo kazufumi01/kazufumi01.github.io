@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 2 レゾナンス｜Study Note 中級</title>
+<meta name="description" content="中級コース 2：耳に刺さる共振（レゾナンス）を、ブーストで探し、Q 8〜15 で細く削る。動く共振はダイナミックEQで。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(2),B=(o)=>({type:'bell',f:2000,g:10,q:12,label:['ベル（共振）','Bell (resonance)'],...o});
+const L=o=>{const t=JSON.parse(JSON.stringify(TR));t.lead.push(B(o));return t;};
+window.SN={lang:'ja',course:'intermediate',slug:'2-resonance',panel:'strip',devices:['eq'],tool:'EQ（ピンポイント）',target:'lead',mix:SN_CHAIN.mix(10),
+ zones:[[2500,5000,'共振を探す範囲','search range']],
+ title:'刺さる1点だけを細く削る',
+ goal:'レゾナンス（共振）は、特定の周波数だけが「キーン」と飛び出す癖です。<b>Q 8〜15 の細いベルで −3〜−6 dB</b>。広く削ると音全体がこもるので、細く・浅く・少ない本数で。',
+ note:'Tips：削るのは 1〜2 か所まで。3 か所以上必要なら、マイク位置や音源（録り方）を見直す合図です。初級の該当ノート：4 クリーニング（ここでは初級より細く狙います）。',
+ deeper:{href:'/reso-note/',label:'レゾナンスのラボ'},
+ after:'次は「中級 4 サチュ」へ。',
+ steps:[
+  {t:'ブーストして共振を探す',hot:['freq'],
+   touch:'リード（Solo）で、+10 dB・Q 12 の細い山を 2 kHz から右へ動かします',val:'3〜4 kHz のどこか（この素材では 3.5 kHz 付近）',
+   see:'スペクトルの尖りと山が重なる所',hear:'ある1点で「キーン」と耳が痛くなる。そこが共振',
+   state:{target:'lead',solo:true,sel:1,tracks:L({})}},
+  {t:'細く削る',hot:['gain','q'],
+   touch:'見つけた所で Gain をマイナスに、Q は 8〜15 のまま',val:'−4 dB・Q 10',
+   see:'細い谷。両隣の帯域はほとんど変わらない',hear:'痛さだけが消えて、明るさは残る',
+   state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:10,q:12})}},
+  {t:'広く削った場合と比べる',hot:['q'],
+   touch:'同じ −4 dB のまま、Q を 1 まで広げてから 10 に戻します',val:'Q 10 に戻す',
+   see:'Q 1 では中高域全体がへこむ',hear:'Q 1 だと痛さは消えるが、歌がこもって遠くなる',
+   state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:-4,q:10})}},
+  {t:'強い音だけ削る（ダイナミック）',hot:['thr'],
+   touch:'Dynamic を ON にし、Threshold を上げて強い音のときだけ効かせます',val:'−6 dB・Q 10・Threshold −25 dB 前後',
+   see:'赤い点線（最大）まで下がるのは強い音のときだけ',hear:'静かな所は元のまま、強く歌った所だけ痛さが消える。Solo を外して全体で確認',
+   state:{target:'lead',solo:false,sel:1,tracks:L({f:3500,g:-6,q:10,dyn:true,thr:-45})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

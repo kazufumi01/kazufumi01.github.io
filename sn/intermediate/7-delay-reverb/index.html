@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 7 ディレイ×リバーブ｜Study Note 中級</title>
+<meta name="description" content="中級コース 7：ディレイとリバーブを並べて使う、ディレイの返りだけをリバーブに送る、量の配分で歌を前に残す。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const RV={pre:30,decay:1.4,damp:6000,lc:300,hc:6000,ret:0},DL={time:489,fb:0.25,lc:300,hc:3000,ret:0,toRev:-60};
+const ST=(fx,sends,o)=>({tracks:TR,strips:STR,fx:{rev:{...RV,...(fx.rev||{})},dly:{...DL,...(fx.dly||{})}},sends,...(o||{})});
+window.SN={lang:'ja',course:'intermediate',slug:'7-delay-reverb',panel:'send',fx:'both',dlyKnobs:['time','fb','hc','toRev'],revKnobs:['pre','decay'],tool:'ディレイ＋リバーブ',target:'lead',
+ title:'返りだけを響かせる',
+ goal:'ディレイとリバーブを一緒に使うときは、<b>元の歌は乾いたまま前に</b>、<b>空間はディレイの返りに付ける</b>のが基本です。',
+ note:'Live では Delay の Return トラックの Send で、Reverb の Return へ送ります（「→ Reverb」のつまみ）。初級の該当ノート：7・8。',
+ after:'次は「中級 8 ステレオと位相」へ。',
+ steps:[
+  {t:'並べて使う',hot:['dly:send','rev:send'],
+   touch:'リードから、ディレイとリバーブの両方に送ります',val:'ディレイ −15 dB、リバーブ −14 dB',
+   see:'青（返り）と赤（響き）が両方出る',hear:'奥行きは出るが、歌の周りが少しにぎやか',
+   state:ST({},{lead:{dly:-60,rev:-60}})},
+  {t:'返りをリバーブに送る',hot:['dly:toRev'],
+   touch:'ディレイの「→ Reverb」を −∞ から上げます',val:'−6 dB',
+   see:'返りのあとにも赤い響きが付く',hear:'やまびこが遠くの壁から返ってくるように、奥へ下がる',
+   state:ST({},{lead:{dly:-15,rev:-14}})},
+  {t:'歌そのものはリバーブを減らす',hot:['rev:send'],
+   touch:'リードからリバーブへの Send を下げます',val:'−24 dB 以下（なくてもよい）',
+   see:'元の音の直後の赤が小さくなり、返りのあとの赤は残る',hear:'歌は乾いて前に、空間は後ろに。言葉がはっきりしたまま広がる',
+   state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-14}})},
+  {t:'Bypass で前後を比べる',hot:[],
+   touch:'Bypass で、両方を外した音と比べます',val:'ディレイ −15・リバーブ −24・→ Reverb −6',
+   see:'Bypass 中は下の段の赤が消える',hear:'外すと歌が裸で寂しい。戻すと歌の位置は同じまま後ろに空間が広がる',
+   state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-24}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 6 リバーブ｜Study Note 中級</title>
+<meta name="description" content="中級コース 6：Pre-delay を音符で、Damping で響きの明るさ、Decay を小節で決める、送る量で前後を作る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const RV={pre:30,decay:1.4,damp:6000,lc:300,hc:6000,ret:0},DL={time:489,fb:0.25,lc:300,hc:3000,ret:0,toRev:-60};
+const ST=(fx,sends,o)=>({tracks:TR,strips:STR,fx:{rev:{...RV,...(fx.rev||{})},dly:{...DL,...(fx.dly||{})}},sends,...(o||{})});
+window.SN={lang:'ja',course:'intermediate',slug:'6-reverb',panel:'send',fx:'rev',revKnobs:['pre','decay','damp','lc','hc'],tool:'リバーブ（テンポと奥行き）',target:'lead',
+ title:'リバーブをテンポと奥行きで決める',
+ goal:'初級の4つ（Send・Decay・Pre-delay・帯域）を、<b>テンポに合わせた数字</b>と<b>前後の距離</b>で決め直します。',
+ note:'Tips：92 BPM では 1/64 ≈ 41 ms、1/32 ≈ 82 ms、半小節 ≈ 1.3 s、1小節 ≈ 2.6 s。初級の該当ノート：7 リバーブ。',
+ deeper:{href:'/reverb-lab-dev/',label:'リバーブのラボ'},
+ after:'次は「中級 7 ディレイ×リバーブ」へ。',
+ steps:[
+  {t:'Pre-delay を音符で',hot:['pre'],
+   touch:'Pre-delay を 0 → 41 → 82 ms と変えます',val:'41 ms（1/64）、ゆっくりした曲なら 82 ms（1/32）',
+   see:'青い隙間が拍の細かい分割に合う',hear:'テンポに合った隙間だと、響きが拍に乗って邪魔にならない',
+   state:ST({rev:{pre:0}},{lead:{rev:-12}})},
+  {t:'Damping：響きの明るさ',hot:['damp'],
+   touch:'Damping を 16 kHz から 4 kHz まで下げます',val:'5〜7 kHz',
+   see:'（響きの高域が時間とともに早く減る）下の段の赤が少し低くなる',hear:'高いままだと金属っぽく派手。下げると自然な部屋の響きに近づく',
+   state:ST({rev:{pre:41,damp:16000,hc:16000}},{lead:{rev:-12}})},
+  {t:'Decay を小節で決める',hot:['decay'],
+   touch:'Decay を 0.8 → 1.3 → 2.6 s で比べます',val:'1.3 s（半小節）。バラードなら 2.6 s（1小節）',
+   see:'赤い斜線の終わりが、拍の線（半小節・小節）にそろう',hear:'切れ目がテンポに合うと、響きが長くても濁りにくい',
+   state:ST({rev:{pre:41,damp:6000,decay:0.8}},{lead:{rev:-12}})},
+  {t:'送る量で前後を作る',hot:['send'],
+   touch:'トラックを「キーボード」に替え、リードより多めに送ります',val:'キー −8 dB、リード −16 dB',
+   see:'下の段で、キーの赤い尾が長く大きい',hear:'響きの多いキーは奥へ、少ないリードは前へ。同じリバーブで前後の距離ができる',
+   state:ST({rev:{pre:41,damp:6000,decay:1.3}},{lead:{rev:-16},keys:{rev:-20}},{target:'keys'})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

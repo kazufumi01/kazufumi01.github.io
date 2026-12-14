@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 7 Delay × reverb｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 7: delay and reverb side by side, sending only the echoes into the reverb, and balancing them so the vocal stays in front.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const RV={pre:30,decay:1.4,damp:6000,lc:300,hc:6000,ret:0},DL={time:489,fb:0.25,lc:300,hc:3000,ret:0,toRev:-60};
+const ST=(fx,sends,o)=>({tracks:TR,strips:STR,fx:{rev:{...RV,...(fx.rev||{})},dly:{...DL,...(fx.dly||{})}},sends,...(o||{})});
+window.SN={lang:'en',course:'intermediate',slug:'7-delay-reverb',panel:'send',fx:'both',dlyKnobs:['time','fb','hc','toRev'],revKnobs:['pre','decay'],tool:'Delay + reverb',target:'lead',
+ title:'Let only the echoes ring',
+ goal:'When you use delay and reverb together, keep <b>the vocal itself dry and in front</b> and <b>put the space on the echoes</b>.',
+ note:'In Live, use the Send on the Delay return track to feed the Reverb return (the “→ Reverb” knob here). Related basic notes: 7, 8.',
+ after:'Next: “Intermediate 8 Stereo & phase”.',
+ steps:[
+  {t:'Side by side',hot:['dly:send','rev:send'],
+   touch:'Send the lead to both the delay and the reverb',val:'Delay −15 dB, Reverb −14 dB',
+   see:'Blue echoes and red reverb both appear',hear:'Depth, but the space around the vocal gets busy',
+   state:ST({},{lead:{dly:-60,rev:-60}})},
+  {t:'Send the echoes into the reverb',hot:['dly:toRev'],
+   touch:'Raise the delay’s “→ Reverb” from −∞',val:'−6 dB',
+   see:'Red reverb now follows each echo too',hear:'The echoes sink back, as if bouncing off a far wall',
+   state:ST({},{lead:{dly:-15,rev:-14}})},
+  {t:'Less reverb on the vocal itself',hot:['rev:send'],
+   touch:'Lower the lead’s send to the reverb',val:'−24 dB or less (or none)',
+   see:'Red right after the dry hit shrinks; red after the echoes stays',hear:'Dry vocal in front, space behind. The words stay clear while the mix opens up',
+   state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-14}})},
+  {t:'Compare with Bypass',hot:[],
+   touch:'Press Bypass to hear both effects off',val:'Delay −15, Reverb −24, → Reverb −6',
+   see:'The red in the lower lane disappears while bypassed',hear:'Off, the vocal feels naked. On, it stays where it was and the space opens behind it',
+   state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-24}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

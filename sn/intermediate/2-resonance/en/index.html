@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 2 Resonance｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 2: find a ringing resonance by boosting, then cut it with a narrow Q 8–15 bell. Use dynamic EQ when it moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(2),B=(o)=>({type:'bell',f:2000,g:10,q:12,label:['ベル（共振）','Bell (resonance)'],...o});
+const L=o=>{const t=JSON.parse(JSON.stringify(TR));t.lead.push(B(o));return t;};
+window.SN={lang:'en',course:'intermediate',slug:'2-resonance',panel:'strip',devices:['eq'],tool:'EQ (pinpoint)',target:'lead',mix:SN_CHAIN.mix(10),
+ zones:[[2500,5000,'共振を探す範囲','search range']],
+ title:'Cut only the one spot that rings',
+ goal:'A resonance is one frequency that sticks out and rings. Cut it with a <b>narrow bell, Q 8–15, −3 to −6 dB</b>. A wide cut dulls the whole sound, so keep it narrow, shallow and few.',
+ note:'Tip: one or two cuts at most. If you need three or more, rethink the mic position or the source. Related basic note: 4 Cleaning (here you aim narrower).',
+ deeper:{href:'/reso-note/en/',label:'Resonance lab'},
+ after:'Next: “Intermediate 4 Saturation”.',
+ steps:[
+  {t:'Boost to find the resonance',hot:['freq'],
+   touch:'On the lead (Solo), move the +10 dB, Q 12 spike to the right from 2 kHz',val:'Somewhere at 3–4 kHz (about 3.5 kHz on this track)',
+   see:'Where the spike lines up with the sharp peak in the spectrum',hear:'At one spot it suddenly rings and hurts. That is the resonance',
+   state:{target:'lead',solo:true,sel:1,tracks:L({})}},
+  {t:'Cut it narrow',hot:['gain','q'],
+   touch:'At that spot, turn Gain negative and keep Q at 8–15',val:'−4 dB, Q 10',
+   see:'A narrow notch; the neighbours barely change',hear:'The pain goes, the brightness stays',
+   state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:10,q:12})}},
+  {t:'Compare with a wide cut',hot:['q'],
+   touch:'Keep −4 dB, widen Q to 1, then go back to 10',val:'Back to Q 10',
+   see:'At Q 1 the whole upper-mid range sinks',hear:'At Q 1 the pain goes too, but the vocal gets dull and distant',
+   state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:-4,q:10})}},
+  {t:'Cut only the loud notes (dynamic)',hot:['thr'],
+   touch:'Turn Dynamic ON and raise the Threshold so it acts only on loud notes',val:'−6 dB, Q 10, Threshold about −25 dB',
+   see:'It reaches the dashed red line only on loud notes',hear:'Quiet passages stay untouched; only the pushed notes lose their sting. Un-solo and check in the mix',
+   state:{target:'lead',solo:false,sel:1,tracks:L({f:3500,g:-6,q:10,dyn:true,thr:-45})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 4 Saturation｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 4: Drive in steps, tape vs tube harmonics, parallel with Mix, a light touch on a bus. Sharpen the basic colour moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),SAT=o=>({sat:{on:true,drive:0,type:'tape',mix:1,...o}});
+window.SN={lang:'en',course:'intermediate',slug:'4-sat',panel:'strip',devices:['sat'],targets:['bass','keys','lead','drbus'],tool:'Saturation',target:'bass',mix:SN_CHAIN.mix(10),
+ title:'Choose how you add harmonics',
+ goal:'Saturation comes down to three choices: how much (Drive), what kind of harmonics (tape or tube), and how much to blend in (Mix). Aim for <b>just below where you clearly hear it</b>.',
+ note:'Tip: more Drive rounds off the peaks and changes the perceived loudness, so watch the level when comparing with Bypass. Related basic note: 9 Color.',
+ deeper:{href:'/sat-note/en/?level=intermediate',label:'Saturation lab'},
+ after:'Next: “Intermediate 5 Delay”.',
+ steps:[
+  {t:'Hear Drive in steps',hot:['drive'],
+   touch:'On the bass, raise Drive 0 → 6 → 12 → 18 dB',val:'6–9 dB (the pitch is clear on small speakers)',
+   see:'Harmonics appear above the notes in the spectrum; the curve’s ends round off',hear:'At 6 dB the bass reads on a phone; at 18 dB it distorts and the pitch blurs',
+   state:{target:'bass',tracks:TR,strips:{bass:SAT({drive:0})}}},
+  {t:'Tape or tube',hot:[],
+   touch:'On the keys, keep Drive at 12 dB and switch between tape and tube',val:'Tube for warmth, tape to tighten',
+   see:'Tube makes the curve lopsided (even harmonics)',hear:'Tube sounds thick and sweet; tape smooths the edges and glues',
+   state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:12,type:'tape'})}}},
+  {t:'Go parallel with Mix',hot:['mix'],
+   touch:'Keep the keys on tube at 18 dB Drive and lower Mix from 100%',val:'25–40%',
+   see:'The curve sits between straight and bent',hear:'Blending in a heavily driven copy adds body while the original outline stays',
+   state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:18,type:'tube',mix:1})}}},
+  {t:'A light touch on a bus',hot:['drive'],
+   touch:'Switch to “Drum bus” and add a little tape',val:'Drive 3–6 dB',
+   see:'Very few harmonics; the curve is almost straight',hear:'The kit glues and steps forward a little. Right amount: you miss it when bypassed',
+   state:{target:'drbus',tracks:TR,strips:{drbus:SAT({drive:0})}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

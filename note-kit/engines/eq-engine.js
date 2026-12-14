@@ -9,7 +9,7 @@ const db=v=>v<=-60?0:Math.pow(10,v/20);
 function create(opt){
   const E={target:opt.target||'lead',bands:{},strip:{},byp:{eq:false,sat:false,comp:false},qMode:'const',bypass:false,onLv:null,solo:false,playing:false,dyn:null,onDyn:null,onState:null,
     names:NAMES,buses:BUSES,vol:{},pan:{},trim:{},raw:opt.raw||{},mute:{},solos:new Set(),route:{},
-    sends:{},fx:{rev:{pre:20,decay:1.4,damp:6000,lc:200,hc:12000,ret:0},dly:{time:652,fb:0.3,lc:200,hc:4000,ret:0}}};
+    sends:{},fx:{rev:{pre:20,decay:1.4,damp:6000,lc:200,hc:12000,ret:0},dly:{time:652,fb:0.3,lc:200,hc:4000,ret:0,toRev:-60}}};
   E.byp.rev=false;E.byp.dly=false;let R={};
   let ctx=null,stems=null,srcs=[],T={},mix,master,anM,ready=null;
   const offline={sampleRate:48000,createBuffer:(c,n,sr)=>new AudioBuffer({numberOfChannels:c,length:n,sampleRate:sr})};
@@ -39,8 +39,9 @@ function create(opt){
       conv.normalize=false;rLc.type='highpass';rHc.type='lowpass';rIn.connect(pre);pre.connect(conv);conv.connect(rLc);rLc.connect(rHc);rHc.connect(rRet);rRet.connect(mix);rRet.connect(anRev);
       const dIn=ctx.createGain(),dl=ctx.createDelay(3),fb=ctx.createGain(),dHc=ctx.createBiquadFilter(),dLc=ctx.createBiquadFilter(),dRet=ctx.createGain(),anDly=ctx.createAnalyser();
       dHc.type='lowpass';dLc.type='highpass';dIn.connect(dl);dl.connect(dHc);dHc.connect(dLc);dLc.connect(fb);fb.connect(dl);dLc.connect(dRet);dRet.connect(mix);dRet.connect(anDly);
+      const d2r=ctx.createGain();d2r.gain.value=0;dRet.connect(d2r);d2r.connect(rIn);
       for(const a of [anRev,anDly]){a.fftSize=2048;}
-      R={rIn,pre,conv,rLc,rHc,rRet,anRev,dIn,dl,fb,dHc,dLc,dRet,anDly,irKey:''};
+      R={rIn,pre,conv,rLc,rHc,rRet,anRev,dIn,dl,fb,dHc,dLc,dRet,anDly,d2r,irKey:''};
       for(const n of NAMES){const sr=ctx.createGain(),sd=ctx.createGain();sr.gain.value=0;sd.gain.value=0;T[n].mg.connect(sr);T[n].mg.connect(sd);sr.connect(rIn);sd.connect(dIn);T[n].sRev=sr;T[n].sDly=sd;}
       routeAll();levels();fxApply();
     })();
@@ -74,7 +75,7 @@ function create(opt){
     R.rRet.gain.setTargetAtTime(E.byp.rev?0:db(r.ret),t,0.02);
     const key=r.decay+'/'+r.damp;if(key!==R.irKey){R.irKey=key;clearTimeout(irT);irT=setTimeout(()=>{R.conv.buffer=makeIR(r.decay,r.damp);},R.conv.buffer?120:0);}
     R.dl.delayTime.setTargetAtTime(d.time/1000,t,0.03);R.fb.gain.setTargetAtTime(Math.min(0.9,d.fb),t,0.02);R.dHc.frequency.setTargetAtTime(d.hc,t,0.01);R.dLc.frequency.setTargetAtTime(d.lc,t,0.01);
-    R.dRet.gain.setTargetAtTime(E.byp.dly?0:db(d.ret),t,0.02);
+    R.dRet.gain.setTargetAtTime(E.byp.dly?0:db(d.ret),t,0.02);R.d2r.gain.setTargetAtTime(db(d.toRev==null?-60:d.toRev),t,0.02);
     for(const n of NAMES){const s=E.sends[n]||{};T[n].sRev.gain.setTargetAtTime(db(s.rev==null?-60:s.rev),t,0.02);T[n].sDly.gain.setTargetAtTime(db(s.dly==null?-60:s.dly),t,0.02);}}
   // fx: {rev:{...}, dly:{...}} merged; sends: {track:{rev:dB, dly:dB}}
   E.setFx=(fx,sends)=>{if(fx){if(fx.rev)Object.assign(E.fx.rev,fx.rev);if(fx.dly)Object.assign(E.fx.dly,fx.dly);}if(sends)E.sends=JSON.parse(JSON.stringify(sends));fxApply();};

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 4 サチュ｜Study Note 中級</title>
+<meta name="description" content="中級コース 4：Drive の段階、テープとチューブの倍音、Mix でパラレル、バスに薄く。初級の色付けの精度を上げる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),SAT=o=>({sat:{on:true,drive:0,type:'tape',mix:1,...o}});
+window.SN={lang:'ja',course:'intermediate',slug:'4-sat',panel:'strip',devices:['sat'],targets:['bass','keys','lead','drbus'],tool:'サチュレーション',target:'bass',mix:SN_CHAIN.mix(10),
+ title:'倍音の足し方を選ぶ',
+ goal:'サチュは「どれだけ（Drive）・どんな倍音（テープ／チューブ）・どれだけ混ぜるか（Mix）」の3つで決まります。<b>聴いて分かる少し手前</b>が目安です。',
+ note:'Tips：Drive を上げると強い所が丸まり、音量感が変わります。Bypass で比べるときは大きさに注意。初級の該当ノート：9 色付け。',
+ deeper:{href:'/sat-note/?level=intermediate',label:'サチュのラボ'},
+ after:'次は「中級 5 ディレイ」へ。',
+ steps:[
+  {t:'Drive を段階で聴く',hot:['drive'],
+   touch:'ベースで Drive を 0 → 6 → 12 → 18 dB と上げます',val:'6〜9 dB（小さいスピーカーで音程が分かる所）',
+   see:'スペクトルで、元の音の上（倍音）が増える。右上の線の端が丸くなる',hear:'6 dB でスマホでも聴こえるベースに、18 dB では歪んで音程がぼやける',
+   state:{target:'bass',tracks:TR,strips:{bass:SAT({drive:0})}}},
+  {t:'テープとチューブ',hot:[],
+   touch:'キーで、同じ Drive 12 dB のままテープとチューブを切り替えます',val:'甘さを足すならチューブ、締めるならテープ',
+   see:'チューブは右上の線が上下で非対称になる（偶数次の倍音）',hear:'チューブは太く甘く、テープは角が取れてまとまる',
+   state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:12,type:'tape'})}}},
+  {t:'Mix でパラレルにする',hot:['mix'],
+   touch:'キーのチューブ Drive 18 dB のまま、Mix を 100% から下げます',val:'25〜40%',
+   see:'右上の線が、まっすぐと曲がりの中間になる',hear:'強く歪ませた音を少し混ぜると、元の輪郭を残したまま厚みだけ足せる',
+   state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:18,type:'tube',mix:1})}}},
+  {t:'バスに薄くかける',hot:['drive'],
+   touch:'トラックを「ドラムバス」に替え、テープを薄くかけます',val:'Drive 3〜6 dB',
+   see:'倍音はわずか。右上の線はほとんど直線',hear:'キットが少しまとまって前に出る。Bypass で「無いと物足りない」程度が適量',
+   state:{target:'drbus',tracks:TR,strips:{drbus:SAT({drive:0})}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

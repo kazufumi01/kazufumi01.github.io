@@ -17,6 +17,24 @@ self.SN_COURSE={
       {slug:'9-color',ja:'色付け',en:'Color',ready:true},
       {slug:'10-bus',ja:'バス処理',en:'Bus',ready:true}
     ]
+  },
+  // Intermediate: each note raises the precision of what the basic course did, plus parameter details and tips. Any order.
+  intermediate:{
+    root:'/sn/intermediate/',start:1,seq:false,
+    title:{ja:'初級の精度を上げる',en:'Sharpen what you learned'},
+    label:{ja:'中級コース',en:'Intermediate course'},
+    items:[
+      {slug:'1-eq',ja:'EQ',en:'EQ',ready:true},
+      {slug:'2-resonance',ja:'レゾナンス',en:'Resonance',ready:true},
+      {slug:'3-comp',ja:'コンプ',en:'Comp',ready:true},
+      {slug:'4-sat',ja:'サチュ',en:'Saturation',ready:true},
+      {slug:'5-delay',ja:'ディレイ',en:'Delay',ready:true},
+      {slug:'6-reverb',ja:'リバーブ',en:'Reverb',ready:true},
+      {slug:'7-delay-reverb',ja:'ディレイ×リバーブ',en:'Delay × reverb',ready:true},
+      {slug:'8-stereo-phase',ja:'ステレオと位相',en:'Stereo & phase',ready:false},
+      {slug:'9-modulation',ja:'モジュレーション',en:'Modulation',ready:false},
+      {slug:'10-mastering',ja:'マスタリング',en:'Mastering',ready:false}
+    ]
   }
 };
 // The EQ each track carries from earlier steps, so later notes start where the learner left off.

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 5 ディレイ｜Study Note 中級</title>
+<meta name="description" content="中級コース 5：スラップバック、拍から少しずらす、Feedback と High cut でテープエコー風に、長い音には長い Time。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const RV={pre:30,decay:1.4,damp:6000,lc:300,hc:6000,ret:0},DL={time:489,fb:0.25,lc:300,hc:3000,ret:0,toRev:-60};
+const ST=(fx,sends,o)=>({tracks:TR,strips:STR,fx:{rev:{...RV,...(fx.rev||{})},dly:{...DL,...(fx.dly||{})}},sends,...(o||{})});
+window.SN={lang:'ja',course:'intermediate',slug:'5-delay',panel:'send',fx:'dly',dlyKnobs:['ms','fb','lc','hc'],tool:'ディレイ（ms で詰める）',target:'lead',
+ title:'ディレイを ms で詰める',
+ goal:'初級では拍（音符）で合わせました。中級では <b>ms で微調整</b>して、厚み（スラップ）・ノリ（前後のずれ）・質感（返りの暗さ）を作り分けます。',
+ note:'Tips：60000 ÷ BPM ＝ 4分音符の ms。92 BPM なら 652 ms、8分 326 ms、付点8分 489 ms、16分 163 ms。初級の該当ノート：8 ディレイ。',
+ deeper:{href:'/delay-basics-note/',label:'ディレイのラボ'},
+ after:'次は「中級 6 リバーブ」へ。',
+ steps:[
+  {t:'スラップバック：80〜120 ms',hot:['ms'],
+   touch:'Feedback 0% のまま、Time を 300 ms から 60〜140 ms の間に下げます',val:'100 ms 前後',
+   see:'返りが元の音のすぐ後ろに1本だけ',hear:'やまびこではなく、声が太く・近く聴こえる。ロックやロカビリーの定番',
+   state:ST({dly:{time:300,fb:0,hc:6000}},{lead:{dly:-12}})},
+  {t:'拍から少しずらす',hot:['ms'],
+   touch:'付点8分（489 ms）から、470 ms と 510 ms を比べます',val:'−10〜−20 ms で前ノリ、＋で後ノリ',
+   see:'返りが拍の線の少し手前／後ろに来る',hear:'短いと前に転がる感じ、長いとゆったり引きずる感じ',
+   state:ST({},{lead:{dly:-15}})},
+  {t:'テープエコー風：Feedback と High cut',hot:['fb','hc'],
+   touch:'Feedback を 50% に上げ、High cut を 12 kHz から 2 kHz まで下げます',val:'Feedback 35〜50%・High cut 2〜3 kHz',
+   see:'返りの線がだんだん薄くなる',hear:'回るたびに暗くなり、遠くへ消えていく。明るいままだと元の歌とぶつかる',
+   state:ST({dly:{fb:0.5,hc:12000}},{lead:{dly:-15}})},
+  {t:'長い音には長い Time',hot:['ms','send'],
+   touch:'トラックを「キーボード」に替え、Time を 1/4（652 ms）にして少し送ります',val:'Send −20 dB・652 ms',
+   see:'キーの返りは小節の頭にそろう',hear:'伸ばす音には長い Time が合う。短い Time だと和音が濁る',
+   state:ST({},{lead:{dly:-15}},{target:'keys'})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
