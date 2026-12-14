@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/mix-balance-note/app.css?v=9">
+<link rel="stylesheet" href="/mix-balance-note/app.css?v=10">
 </head>
 <body>
 <div class="mbl-shell">
@@ -224,6 +224,7 @@
 
   <!-- Right Collapsible Lesson & Genre Guide Panel -->
   <aside id="mbl-guide" class="mbl-guide">
+    <p class="mbl-purpose" id="mbl-purpose"></p>
     <div class="mbl-guide-hdr">
       <span>LESSON &amp; GENRE GUIDE</span>
       <select id="mbl-lesson-sel" class="mbl-sel" style="max-width:155px;padding:3px 5px;font-size:10.5px;"></select>
@@ -257,6 +258,7 @@
   function getLv(){ try{ var l = new URLSearchParams(location.search).get('level'); return (l==='basic'||l==='intermediate'||l==='all') ? l : 'all'; }catch(e){ return 'all'; } }
   function apply(lv, user){
     root.setAttribute('data-level', lv);
+    var PUR = {"basic": "Set the level of four tracks (Kick, Bass, Snare, Vocal) as the first step of a mix. 1. Match the reference meter with Input Gain. 2. Set genre-specific level differences with the Main Fader. This step decides most of the balance.", "intermediate": "Switch between meter types (Gate, Anchor, Matrix) and console colouring, and use the Anchor track and Crest Matrix to see why equal levels can feel different in loudness. Compare settings with Snapshots and judge by ear with Blind.", "all": "Use the four VU meters, Target Gate, Anchor ΔdB and Crest Matrix with five 4-stem sources, from gain matching to genre faders. JUDGE scores your result."}; var pe = document.getElementById('mbl-purpose'); if(pe) pe.textContent = PUR[lv] || '';
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lv')===lv ? 'true' : 'false'); });
     if(lv === 'basic'){
       var v0 = document.querySelector('.mbl-view-tabs [data-view="0"]'); if(v0 && v0.getAttribute('aria-pressed')!=='true') v0.click();

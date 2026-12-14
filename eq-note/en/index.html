@@ -626,7 +626,7 @@ class EQLabProc extends AudioWorkletProcessor{
     }
     if(chs.length>1){chs[last].fade+=n;if(chs[last].fade>=this.xf)chs.splice(0,last);}
     this.w=(this.w+n)%this.N;
-    if(((this.pc=(this.pc|0)+1)&7)===0&&last>=0)this.port.postMessage({amt:chs[last].bands.map(b=>b.dyn&&b.on?b.amt:1)});
+    const lc=chs[chs.length-1];if(((this.pc=(this.pc|0)+1)&7)===0&&lc)this.port.postMessage({amt:lc.bands.map(b=>b.dyn&&b.on?b.amt:1)});
     return true;
   }
 }
