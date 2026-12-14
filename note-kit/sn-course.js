@@ -12,8 +12,8 @@ self.SN_COURSE={
       {slug:'4-cleaning',ja:'クリーニング',en:'Cleaning',ready:true},
       {slug:'5-comp',ja:'コンプ',en:'Comp',ready:true},
       {slug:'6-space-eq',ja:'棲み分け',en:'Make room',ready:true},
-      {slug:'7-reverb',ja:'リバーブ',en:'Reverb',ready:false},
-      {slug:'8-delay',ja:'ディレイ',en:'Delay',ready:false},
+      {slug:'7-reverb',ja:'リバーブ',en:'Reverb',ready:true},
+      {slug:'8-delay',ja:'ディレイ',en:'Delay',ready:true},
       {slug:'9-color',ja:'色付け',en:'Color',ready:true},
       {slug:'10-bus',ja:'バス処理',en:'Bus',ready:true}
     ]

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 ディレイ｜Study Note 初級</title>
+<meta name="description" content="初級コース 8：ディレイもセンドで。テンポに合わせた Time、Feedback で回数、Low cut／High cut でやまびこを後ろに下げる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(o)=>({tracks:TR,strips:STR,...o});
+const RV={rev:{pre:30,decay:1.4,lc:300,hc:6000,ret:0}},SD={lead:{rev:-12},keys:{rev:-20}};
+const DL=o=>({...RV,dly:{time:652,fb:0.3,lc:200,hc:20000,ret:0,...o}});
+const SS=d=>({lead:{rev:-12,dly:d},keys:{rev:-20}});
+window.SN={lang:'ja',course:'basic',slug:'8-delay',panel:'send',fx:'dly',tool:'ディレイ（センド）',target:'lead',
+ title:'やまびこをテンポに乗せる',
+ goal:'ディレイも<b>センド</b>で送ります。<b>Time は曲のテンポに合わせ</b>（92 BPM なら 4分 = 652 ms）、Feedback で返る回数、Low cut／High cut で返りを暗くして後ろに置きます。',
+ note:'Live では Return トラックに Delay を入れ、Sync を ON にして拍で選びます。ms で考えるときは 60000 ÷ BPM が4分音符の長さです。',
+ deeper:{href:'/delay-basics-note/',label:'ディレイを深く'},
+ after:'できたら「9 色付け」へ。',
+ steps:[
+  {t:'Send と Time：4分で返す',hot:['send'],
+   touch:'トラックは「リード」。Time は 1/4 のまま、Send を上げます',val:'−15 dB 前後',
+   see:'上の図で、赤い返りが拍の線にぴったり並ぶ',hear:'メロディが1拍あとに小さく返ってくる。リバーブより「粒」がはっきり聴こえる',
+   state:{tracks:TR,strips:STR,sends:SD,fx:DL({})}},
+  {t:'音符の長さを選ぶ',hot:['time'],
+   touch:'Time を 1/8、1/8.（付点8分）、1/4 で聴き比べます',val:'1/8.（付点8分・489 ms）',
+   see:'付点8分では、返りが拍の間に入る',hear:'返りがメロディの隙間に入り、元の音とぶつからない長さを選ぶ',
+   state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652/4})}},
+  {t:'Feedback：返る回数',hot:['fb'],
+   touch:'Feedback を 70% から下げていきます',val:'20〜30%（はっきり 2〜3 回）',
+   see:'赤い線の本数が減る',hear:'多いと次のフレーズまで残って散らかる。歌ものは 2〜3 回で十分',
+   state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.7})}},
+  {t:'Low cut と High cut：返りを後ろへ',hot:['lc','hc'],
+   touch:'返りの Low cut を上げ、High cut を下げてから、Bypass で比べます',val:'Low cut 300 Hz・High cut 3 kHz',
+   see:'返りがだんだん薄くなる（高域が削れていく）',hear:'返りが暗く遠くなり、元の歌がはっきり前に出る。Bypass で消すと空間が狭く感じる',
+   state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.25,lc:20})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

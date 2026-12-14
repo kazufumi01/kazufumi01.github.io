@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 Delay｜Study Note Basic</title>
+<meta name="description" content="Basic course 8: delay on a send. Time locked to the tempo, Feedback for the number of repeats, Low cut / High cut to push the echoes back.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-send.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(o)=>({tracks:TR,strips:STR,...o});
+const RV={rev:{pre:30,decay:1.4,lc:300,hc:6000,ret:0}},SD={lead:{rev:-12},keys:{rev:-20}};
+const DL=o=>({...RV,dly:{time:652,fb:0.3,lc:200,hc:20000,ret:0,...o}});
+const SS=d=>({lead:{rev:-12,dly:d},keys:{rev:-20}});
+window.SN={lang:'en',course:'basic',slug:'8-delay',panel:'send',fx:'dly',tool:'Delay (send)',target:'lead',
+ title:'Put the echoes on the beat',
+ goal:'Delay also goes on a <b>send</b>. <b>Lock Time to the tempo</b> (at 92 BPM a quarter note = 652 ms), set the number of repeats with Feedback, and darken the echoes with Low cut / High cut so they sit behind.',
+ note:'In Live, put Delay on a Return track and turn Sync on to pick note values. In milliseconds, a quarter note is 60000 ÷ BPM.',
+ deeper:{href:'/delay-basics-note/en/',label:'More on delay'},
+ after:'Then go to “9 Color”.',
+ steps:[
+  {t:'Send and Time: echo on the quarter',hot:['send'],
+   touch:'Track: “Lead”. Leave Time at 1/4 and raise Send',val:'About −15 dB',
+   see:'The red echoes line up on the beat lines',hear:'The melody comes back quietly one beat later, as clear separate repeats',
+   state:{tracks:TR,strips:STR,sends:SD,fx:DL({})}},
+  {t:'Pick the note value',hot:['time'],
+   touch:'Compare Time at 1/8, 1/8. (dotted eighth) and 1/4',val:'1/8. (dotted eighth, 489 ms)',
+   see:'With the dotted eighth, the echoes fall between the beats',hear:'Pick the value whose echoes fill the gaps instead of clashing with the melody',
+   state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652/4})}},
+  {t:'Feedback: how many repeats',hot:['fb'],
+   touch:'Lower Feedback from 70%',val:'20–30% (2–3 clear repeats)',
+   see:'Fewer red lines',hear:'Too many and they spill into the next phrase. For a vocal, 2–3 is plenty',
+   state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.7})}},
+  {t:'Low cut and High cut: push the echoes back',hot:['lc','hc'],
+   touch:'Raise the echoes’ Low cut, lower their High cut, then compare with Bypass',val:'Low cut 300 Hz, High cut 3 kHz',
+   see:'Each repeat gets fainter (the highs wear away)',hear:'The echoes go dark and distant and the vocal stands out. Bypassed, the space feels smaller',
+   state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.25,lc:20})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

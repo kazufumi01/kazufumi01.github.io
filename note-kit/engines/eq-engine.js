@@ -8,7 +8,9 @@ const NAMES=['drums','hats','bass','keys','lead'],BUSES=['drbus','inbus'];
 const db=v=>v<=-60?0:Math.pow(10,v/20);
 function create(opt){
   const E={target:opt.target||'lead',bands:{},strip:{},byp:{eq:false,sat:false,comp:false},qMode:'const',bypass:false,onLv:null,solo:false,playing:false,dyn:null,onDyn:null,onState:null,
-    names:NAMES,buses:BUSES,vol:{},pan:{},trim:{},raw:opt.raw||{},mute:{},solos:new Set(),route:{}};
+    names:NAMES,buses:BUSES,vol:{},pan:{},trim:{},raw:opt.raw||{},mute:{},solos:new Set(),route:{},
+    sends:{},fx:{rev:{pre:20,decay:1.4,damp:6000,lc:200,hc:12000,ret:0},dly:{time:652,fb:0.3,lc:200,hc:4000,ret:0}}};
+  E.byp.rev=false;E.byp.dly=false;let R={};
   let ctx=null,stems=null,srcs=[],T={},mix,master,anM,ready=null;
   const offline={sampleRate:48000,createBuffer:(c,n,sr)=>new AudioBuffer({numberOfChannels:c,length:n,sampleRate:sr})};
   setTimeout(()=>{if(!stems){const t=performance.now();stems=SNStems.make(offline);E.buildMs=performance.now()-t;}},30);
@@ -32,11 +34,19 @@ function create(opt){
         inG.connect(w);w.connect(st);st.connect(vol);vol.connect(pan);pan.connect(mg);inG.connect(anIn);st.connect(anOut);mg.connect(anPost);
         T[n]={inG,w,st,vol,pan,mg,anIn,anOut,anPost};post(n);postStrip(n);
       }
-      routeAll();levels();
+      // send / return effects: reverb (convolver with a generated IR) and a tempo delay with filtered feedback
+      const rIn=ctx.createGain(),pre=ctx.createDelay(1),conv=ctx.createConvolver(),rLc=ctx.createBiquadFilter(),rHc=ctx.createBiquadFilter(),rRet=ctx.createGain(),anRev=ctx.createAnalyser();
+      conv.normalize=false;rLc.type='highpass';rHc.type='lowpass';rIn.connect(pre);pre.connect(conv);conv.connect(rLc);rLc.connect(rHc);rHc.connect(rRet);rRet.connect(mix);rRet.connect(anRev);
+      const dIn=ctx.createGain(),dl=ctx.createDelay(3),fb=ctx.createGain(),dHc=ctx.createBiquadFilter(),dLc=ctx.createBiquadFilter(),dRet=ctx.createGain(),anDly=ctx.createAnalyser();
+      dHc.type='lowpass';dLc.type='highpass';dIn.connect(dl);dl.connect(dHc);dHc.connect(dLc);dLc.connect(fb);fb.connect(dl);dLc.connect(dRet);dRet.connect(mix);dRet.connect(anDly);
+      for(const a of [anRev,anDly]){a.fftSize=2048;}
+      R={rIn,pre,conv,rLc,rHc,rRet,anRev,dIn,dl,fb,dHc,dLc,dRet,anDly,irKey:''};
+      for(const n of NAMES){const sr=ctx.createGain(),sd=ctx.createGain();sr.gain.value=0;sd.gain.value=0;T[n].mg.connect(sr);T[n].mg.connect(sd);sr.connect(rIn);sd.connect(dIn);T[n].sRev=sr;T[n].sDly=sd;}
+      routeAll();levels();fxApply();
     })();
     return ready;
   }
-  function routeAll(){if(!ctx)return;for(const n of NAMES){const t=T[n];t.mg.disconnect();const b=E.route[n];t.mg.connect(b&&T[b]?T[b].inG:mix);t.mg.connect(t.anPost);}for(const b of BUSES)T[b].mg.connect(mix);}
+  function routeAll(){if(!ctx)return;for(const n of NAMES){const t=T[n];t.mg.disconnect();const b=E.route[n];t.mg.connect(b&&T[b]?T[b].inG:mix);t.mg.connect(t.anPost);if(t.sRev){t.mg.connect(t.sRev);t.mg.connect(t.sDly);}}for(const b of BUSES)T[b].mg.connect(mix);}
   function audible(n){
     if(E.mute[n])return false;
     if(E.route[n]&&E.mute[E.route[n]])return false;
@@ -52,6 +62,23 @@ function create(opt){
       c.pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,E.pan[n]||0)),t,0.02);
       if(!isBus(n))c.inG.gain.setTargetAtTime(db((E.raw[n]||0)+(E.trim[n]||0)),t,0.02);}}
   E.levels=levels;
+  // reverb IR: stereo noise, exponential decay (−60 dB at `decay` s), darker over time (damping)
+  function makeIR(decay,damp){const sr=ctx.sampleRate,n=Math.floor(sr*Math.min(6,decay*1.2+0.1)),b=ctx.createBuffer(2,n,sr);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const t=i/sr,fc=damp*Math.pow(0.25,t/Math.max(0.2,decay)),a=Math.exp(-2*Math.PI*fc/sr);
+      lp=lp*a+(Math.random()*2-1)*(1-a);d[i]=lp*Math.exp(-6.91*t/decay);}
+      let m=0;for(let i=0;i<n;i++)m+=d[i]*d[i];const k=0.7/Math.sqrt(m+1e-12);for(let i=0;i<n;i++)d[i]*=k;}
+    return b;}
+  let irT=0;
+  function fxApply(){if(!ctx||!R.rIn)return;const t=ctx.currentTime,r=E.fx.rev,d=E.fx.dly;
+    R.pre.delayTime.setTargetAtTime(r.pre/1000,t,0.01);R.rLc.frequency.setTargetAtTime(r.lc,t,0.01);R.rHc.frequency.setTargetAtTime(r.hc,t,0.01);
+    R.rRet.gain.setTargetAtTime(E.byp.rev?0:db(r.ret),t,0.02);
+    const key=r.decay+'/'+r.damp;if(key!==R.irKey){R.irKey=key;clearTimeout(irT);irT=setTimeout(()=>{R.conv.buffer=makeIR(r.decay,r.damp);},R.conv.buffer?120:0);}
+    R.dl.delayTime.setTargetAtTime(d.time/1000,t,0.03);R.fb.gain.setTargetAtTime(Math.min(0.9,d.fb),t,0.02);R.dHc.frequency.setTargetAtTime(d.hc,t,0.01);R.dLc.frequency.setTargetAtTime(d.lc,t,0.01);
+    R.dRet.gain.setTargetAtTime(E.byp.dly?0:db(d.ret),t,0.02);
+    for(const n of NAMES){const s=E.sends[n]||{};T[n].sRev.gain.setTargetAtTime(db(s.rev==null?-60:s.rev),t,0.02);T[n].sDly.gain.setTargetAtTime(db(s.dly==null?-60:s.dly),t,0.02);}}
+  // fx: {rev:{...}, dly:{...}} merged; sends: {track:{rev:dB, dly:dB}}
+  E.setFx=(fx,sends)=>{if(fx){if(fx.rev)Object.assign(E.fx.rev,fx.rev);if(fx.dly)Object.assign(E.fx.dly,fx.dly);}if(sends)E.sends=JSON.parse(JSON.stringify(sends));fxApply();};
+  E.fxMeter=w=>{const a=R[w==='rev'?'anRev':'anDly'];if(!a)return -90;a.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return 10*Math.log10(s/buf.length+1e-12);};
   function post(n){const t=T[n];if(!t)return;const B=E.bands[n]||[];
     t.w.port.postMessage({bands:B.map(b=>({on:b.on!==false,type:b.type,f:b.f,g:b.g||0,q:b.q||0.707,slope:b.slope||12,dyn:!!b.dyn,thr:b.thr==null?-25:b.thr,spd:b.spd==null?1:b.spd})),qMode:E.qMode,lat:0,out:(E.byp.eq&&n===E.target)?'dry':'wet'});}
   function postStrip(n){const t=T[n];if(!t)return;const s=E.strip[n]||{};t.st.port.postMessage({sat:s.sat||{on:false},comp:s.comp||{on:false},byp:{sat:E.byp.sat&&n===E.target,comp:E.byp.comp&&n===E.target}});}
@@ -60,7 +87,7 @@ function create(opt){
   E.setBands=(b,n)=>{n=n||E.target;E.bands[n]=b;post(n);};
   E.setAll=all=>{for(const n of ALL()){E.bands[n]=all[n]||[];post(n);}};
   E.setAllStrip=all=>{for(const n of ALL()){E.strip[n]=all[n]||{};postStrip(n);}};
-  E.setBypass=(v,dev)=>{dev=dev||'eq';E.byp[dev]=!!v;E.bypass=E.byp.eq;ALL().forEach(n=>{post(n);postStrip(n);});};
+  E.setBypass=(v,dev)=>{dev=dev||'eq';E.byp[dev]=!!v;E.bypass=E.byp.eq;ALL().forEach(n=>{post(n);postStrip(n);});fxApply();};
   E.setStrip=(s,n)=>{n=n||E.target;E.strip[n]=s;postStrip(n);};
   E.setSolo=v=>{E.solo=!!v;E.solos=new Set(v?[E.target]:[]);levels();};
   E.setTarget=n=>{E.target=n;E.dyn=null;if(E.solo)E.solos=new Set([n]);levels();ALL().forEach(n=>{post(n);postStrip(n);});};
