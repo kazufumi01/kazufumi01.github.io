@@ -86,8 +86,7 @@ self.SN_COURSE={
       {slug:'6-reverb',ja:'リバーブ',en:'Reverb',ready:true},
       {slug:'7-delay-reverb',ja:'ディレイ×リバーブ',en:'Delay × reverb',ready:true},
       {slug:'8-stereo-phase',ja:'ステレオと位相',en:'Stereo & phase',ready:true},
-      {slug:'9-modulation',ja:'モジュレーション',en:'Modulation',ready:true},
-      {slug:'10-mastering',ja:'マスタリング',en:'Mastering',ready:true}
+      {slug:'9-modulation',ja:'モジュレーション',en:'Modulation',ready:true}
     ]
   },
   // Advanced: what happens inside. Any order.
@@ -105,7 +104,6 @@ self.SN_COURSE={
       {slug:'7-transient',ja:'トランジェント',en:'Transient',ready:true},
       {slug:'8-sat',ja:'サチュの仕組み',en:'Inside sat',ready:true},
       {slug:'9-aliasing',ja:'エイリアシング',en:'Aliasing',ready:true},
-      {slug:'10-limiter',ja:'リミッター・クリッパー',en:'Limiter & clipper',ready:true},
       {slug:'11-delay',ja:'ディレイの仕組み',en:'Inside delay',ready:true},
       {slug:'12-reverb',ja:'リバーブの仕組み',en:'Inside reverb',ready:true},
       {slug:'13-room',ja:'ルームモード',en:'Room modes',ready:true}

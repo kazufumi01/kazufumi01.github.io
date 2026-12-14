@@ -3,7 +3,7 @@
 (function(){
   var MOVED={
     'mix-balance-note':{basic:'basic/3-balance'},
-    'meter-note':{basic:'basic/1-gain'},
+    'meter-note':{basic:'basic/1-gain',intermediate:'mastering/intermediate/1-measure'},
     'eq-note':{basic:'basic/4-cleaning',intermediate:'intermediate/1-eq',advanced:'advanced/1-eq'},
     'reso-note':{basic:'basic/4-cleaning',intermediate:'intermediate/2-resonance'},
     'phase-note':{intermediate:'intermediate/8-stereo-phase'},

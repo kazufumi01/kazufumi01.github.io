@@ -1,53 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Advanced 10 Limiter, clipper and true peak｜Study Note Advanced</title>
-<meta name="description" content="Advanced course 10: sample peak vs true peak, look-ahead, hard and soft clipping, and why −1 dBTP, seen on a zoomed waveform.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
-</head>
-<body>
-<noscript>This page needs JavaScript.</noscript>
-<script src="/note-kit/sn-course.js"></script>
-<script src="/note-kit/engines/eq-core.js"></script>
-<script src="/note-kit/engines/stems.js"></script>
-<script src="/note-kit/engines/eq-engine.js"></script>
-<script src="/note-kit/sn-strip.js"></script>
-<script>
-const TR=SN_CHAIN.eq(6),TRM={...JSON.parse(JSON.stringify(TR)),master:[{type:'ls',f:100,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']}]};
-const LM=o=>({master:{lim:{on:true,gain:6,ceil:0,rel:80,la:0,clip:'off',clthr:-1,...o}}});
-window.SN={lang:'en',course:'advanced',slug:'10-limiter',panel:'strip',devices:['lim'],targets:['master'],tool:'Master (2-mix)',target:'master',mix:SN_CHAIN.mix(10),dynamic:false,
- limKnobs:['lgain','ceil','la','clthr','lrel'],clip:true,scope:true,
- title:'Three tools that stop peaks',
- goal:'A limiter <b>turns the level down fast</b>; a clipper <b>cuts the top off the wave</b>. If either looks only at samples, the wave goes over the ceiling <b>between the samples (true peak)</b>.',
- note:'Tip: Live\'s Limiter offers Lookahead 1.5 / 3 / 6 ms and a True Peak mode. For clipping, Saturator\'s Clip or Roar can stand in.',
- after:'How a clipper bends the wave continues in Advanced 8 (inside saturation); the high harmonics it folds back are in Advanced 9 (aliasing).',
- steps:[
-  {t:'Sample peak vs true peak',hot:['ceil'],
-   touch:'Play with Gain +6 and Ceiling 0.0, and read True peak on the right',val:'Peak stops at 0.0, yet True peak goes above 0',
-   see:'The black line in the zoom looks flat at 0, but the real wave between the dots runs higher',hear:'Turned into MP3/AAC like this, it can clip after conversion',
-   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({})}},
-  {t:'Look-ahead',hot:['la'],
-   touch:'Raise Lookahead from 0 to 1.5 ms and compare the black line in the zoom',val:'1.5 ms (the shortest setting in Live\'s Limiter)',
-   see:'At 0 ms the wave is bent sharply right at the peak; at 1.5 ms it eases down before it',hear:'0 ms gives a crackly distortion; with look-ahead the level drops cleanly',
-   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({})}},
-  {t:'Hard clipper: cut the top',hot:['clip','clthr'],
-   touch:'Choose Hard and set Clip to −1 dB',val:'Clip −1 dB, Ceiling −1 dB (the limiter barely works)',
-   see:'The tops of the black line are cut perfectly flat and GR stays near 0, yet True peak goes above −1 (the cut corners overshoot between samples)',hear:'Kick and snare hits come forward; too much sounds fizzy',
-   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({ceil:-1,la:1.5,clip:'off',clthr:-1})}},
-  {t:'Clipper then limiter',hot:['clip','clthr'],
-   touch:'Choose Hard, set Clip to 0 dB and compare the limiter GR with the last step; then try Soft',val:'Clip 0 dB → limiter Ceiling −1 dB, Lookahead 1.5 ms',
-   see:'Limiter GR falls from 3–4 dB to about 1 dB. Soft rounds the tops earlier, so peaks sit a little lower',hear:'The clipper takes the sharp peaks and the limiter the rest; split in two, neither works too hard. Soft sounds smoother, hard more forward',
-   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({ceil:-1,la:1.5,clip:'off',clthr:0})}},
-  {t:'Why −1 dBTP',hot:['tpm'],
-   touch:'Keep Ceiling at −1.0, press True Peak and compare the True peak reading',val:'Off: True peak about −0.8 (sometimes −0.4). On: it stays at −1.0',
-   see:'Ceiling limits the samples. True Peak mode also watches between them and turns down a little earlier',hear:'Streaming encoders (AAC/Ogg) add a little peak, so keep −1 dBTP of room. For masters louder than −14 LUFS, like this one, Spotify recommends −2 dBTP or lower',
-   state:{target:'master',dev:'lim',tracks:TRM,strips:LM({ceil:-1,la:1.5})}}
- ]};
-</script>
-<script src="/note-kit/sn-basic.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><title>This note has moved to the Mastering series.</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="/sn/mastering/advanced/3-limiter/en/">
+<meta http-equiv="refresh" content="0; url=/sn/mastering/advanced/3-limiter/en/">
+<script>location.replace("/sn/mastering/advanced/3-limiter/en/");</script></head>
+<body><p>This note has moved to the Mastering series. <a href="/sn/mastering/advanced/3-limiter/en/">/sn/mastering/advanced/3-limiter/en/</a></p></body></html>
