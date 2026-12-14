@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 3 コンプ｜Study Note 中級</title>
+<meta name="description" content="中級コース 3：Knee、Attack の細かい違い、Release とテンポ、同じ GR を2通りで、音量をそろえて比べる。初級のコンプの精度を上げる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const EQ=SN_CHAIN.eq(6),CP=o=>({comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:0,...o}});
+window.SN={lang:'ja',course:'intermediate',slug:'3-comp',panel:'strip',devices:['comp'],compKnee:true,tool:'コンプ（パラメーターと精度）',target:'lead',mix:SN_CHAIN.mix(10),
+ title:'コンプの精度を上げる',
+ goal:'初級では「GR 3〜6 dB」を目安にしました。ここでは<b>同じ GR でも、どう縮めるか</b>（Knee・Attack・Release・Threshold と Ratio の組み合わせ）を聴き分けます。',
+ note:'Tips：比べるときは必ず Makeup で音量をそろえる（0.5 dB 以内）。大きい方が良く聴こえてしまうため。初級の該当ノート：5・10。',
+ deeper:{href:'/comp-note/',label:'コンプの仕組み（ラボ）'},
+ after:'次は「中級 1 EQ」、または初級 5 に戻って同じ設定を詰め直します。',
+ steps:[
+  {t:'Knee：折れ目の硬さ',hot:['knee'],
+   touch:'リードで Knee を 0 dB と 12 dB で比べます',val:'歌 6〜12 dB、ドラムのピーク止め 0〜3 dB',
+   see:'右上のカーブの折れ目が、0 では角、12 では丸くなる',hear:'0 は超えた瞬間につかむ。12 はいつの間にか縮まっていて目立たない',
+   state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({knee:0})}}},
+  {t:'Attack：通す長さを細かく',hot:['att'],
+   touch:'ドラムで Attack を 0.1 → 3 → 10 → 30 ms と変えます',val:'頭を残すなら 10〜30 ms、ピークを止めるなら 1 ms 以下',
+   see:'Attack が長いほど、GR（赤）が音の頭より遅れて下がる',hear:'0.1 ms は「ペチッ」と平ら。3 ms でスネアの皮の音が戻り、30 ms でキックの「ドン」が前に出る',
+   state:{target:'drums',dev:'comp',tracks:EQ,strips:{drums:CP({ratio:4,att:0.1})}}},
+  {t:'Release：テンポに合わせて戻す',hot:['rel'],
+   touch:'ドラムで Release を 20 ms → 600 ms → 160 ms と変えます',val:'GR が次のヒットの直前に 0 へ戻る長さ（92 BPM の 16分＝163 ms 前後）',
+   see:'600 ms では赤い線が戻りきらずに次のヒットが来る',hear:'20 ms は音が揺れて歪っぽい。600 ms はずっと押さえられて小さく息苦しい。160 ms でノリに乗る',
+   state:{target:'drums',dev:'comp',tracks:EQ,strips:{drums:CP({ratio:4,att:30,rel:20})}}},
+  {t:'同じ GR を2通りで作る',hot:['cthr','ratio'],
+   touch:'リードで「−24 dB・2:1」と「−14 dB・8:1」を比べます。どちらも強い音で GR 5〜6 dB',val:'歌は低い Threshold・低い Ratio（−24 dB・2:1）が自然',
+   see:'2:1 は弱い音から少しずつ、8:1 は強い音だけを急に縮める',hear:'8:1 は大きい所でつぶれる感じ。2:1 は全体の粒がなだらかにそろう',
+   state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-24,ratio:2,knee:6})}}},
+  {t:'音量をそろえて Bypass で比べる',hot:['makeup'],
+   touch:'Makeup を上げて、Bypass したときと同じ大きさにします',val:'Makeup ≈ 平均の GR（この設定で +3 dB 前後）',
+   see:'IN と OUT のメーターが同じ高さ',hear:'大きさがそろうと、コンプの「良さ」と「やりすぎ」だけが聴こえる',
+   state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-24,ratio:2,knee:6})}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
