@@ -6,7 +6,7 @@ const ZONES=[[20,60,'超低域（ゴロつき）','sub (rumble)'],[60,150,'低�
   [350,800,'中低域（こもり・箱鳴り）','lower mids (boxy)'],[800,2000,'中域（芯・鼻声）','mids (core, nasal)'],[2000,6000,'中高域（刺さり・明瞭さ）','upper mids (harsh, clear)'],
   [6000,12000,'高域（歯擦音・きらめき）','highs (sibilance, sparkle)'],[12000,20000,'超高域（空気感）','air']];
 const TYPE={bell:['ベル','Bell'],lc:['ローカット','Low cut'],hc:['ハイカット','High cut'],ls:['ローシェルフ','Low shelf'],hs:['ハイシェルフ','High shelf']};
-const TRACK={lead:['リード（歌の代わり）','Lead (vocal stand-in)'],keys:['キーボード','Keys'],bass:['ベース','Bass'],drums:['ドラム（キック・スネア）','Drums (kick, snare)'],hats:['ハイハット・シンバル','Hats & cymbals']};
+const TRACK={lead:['リード（歌の代わり）','Lead (vocal stand-in)'],keys:['キーボード','Keys'],bass:['ベース','Bass'],drums:['ドラム（キック・スネア）','Drums (kick, snare)'],hats:['ハイハット・シンバル','Hats & cymbals'],drbus:['ドラムバス（ドラム＋ハット）','Drum bus (drums + hats)'],inbus:['楽器バス（ベース＋キー）','Inst bus (bass + keys)']};
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
 const fdB=g=>{const r=Math.round(g*10)/10;return (r>0?'+':r<0?'−':'±')+Math.abs(r).toFixed(1).replace(/\.0$/,'')+' dB';};
 const cut=t=>t==='lc'||t==='hc';
@@ -17,6 +17,7 @@ function mount(root,C,L){
   const T=(ja,en)=>L==='en'?en:ja,tn=t=>TYPE[t][L==='en'?1:0],zone=f=>{const z=ZONES.find(z=>f<z[1])||ZONES[ZONES.length-1];return z[L==='en'?3:2];};
   const E=SNEQ.create({target:C.target||'lead'});
   const DEVS=C.devices||['eq'];
+  {const its=(SN_COURSE[C.course||'basic']||{items:[]}).items,ix=its.findIndex(x=>x.slug===C.slug);E.setMix(C.mix||SN_CHAIN.mix(ix<0?0:ix));}
   const S={tracks:{},strips:{},dev:DEVS[0],sel:0,hot:[],zones:C.zones||[],target:E.target};
   const strip=()=>S.strips[S.target]||(S.strips[S.target]=DEFSTRIP());
   const hist=[];let lvNow=[-90,-90,0];
@@ -28,7 +29,7 @@ function mount(root,C,L){
     <button class="sn-btn pri" id="q-play" type="button">▶ ${T('再生','Play')}</button>
     <button class="sn-btn sn-tog byp" id="q-byp" type="button" aria-pressed="false" title="${T('EQを一時的に外して聴き比べる','Hear the track without EQ')}">Bypass</button>
     <button class="sn-btn sn-tog solo" id="q-solo" type="button" aria-pressed="false" title="${T('このトラックだけを聴く','Hear this track alone')}">Solo</button>
-    <select id="q-trk" aria-label="${T('EQをかけるトラック','Track to EQ')}">${Object.keys(TRACK).map(k=>`<option value="${k}">${TRACK[k][L==='en'?1:0]}</option>`).join('')}</select>
+    <select id="q-trk" aria-label="${T('EQをかけるトラック','Track to EQ')}">${(C.targets||SNEQ.NAMES).map(k=>`<option value="${k}">${TRACK[k][L==='en'?1:0]}</option>`).join('')}</select>
     ${DEVS.length>1?`<span class="sn-slots" id="q-slots">${DEVS.map((d,i)=>`${i?'<i>→</i>':''}<button type="button" class="sn-btn" data-dev="${d}">${DEVN[d][L==='en'?1:0]}</button>`).join('')}</span>`:''}
     <span class="sn-sp"></span>
     <button class="sn-btn" id="q-reset" type="button">${T('このステップの設定に戻す','Reset to this step')}</button>
@@ -197,6 +198,7 @@ function mount(root,C,L){
     S.strips=JSON.parse(JSON.stringify(s.strips||{}));for(const k in S.strips)S.strips[k]={...DEFSTRIP(),...S.strips[k],sat:{...DEFSTRIP().sat,...(S.strips[k].sat||{})},comp:{...DEFSTRIP().comp,...(S.strips[k].comp||{})}};
     if(tg!==S.target){S.target=tg;$('#q-trk').value=tg;E.setTarget(tg);hist.length=0;}amt=null;E.setAll(S.tracks);E.setAllStrip(S.strips);
     for(const d of ['eq','sat','comp'])if(E.byp[d])E.setBypass(false,d);$('#q-byp').setAttribute('aria-pressed','false');S.dev=s.dev||DEVS[0];
+    if(s.mix)E.setMix(s.mix);
     if(s.solo!=null){$('#q-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
     E.setBands(S.bands);bandsUI();knobs();draw();now();}
   $('#q-trk').value=S.target;

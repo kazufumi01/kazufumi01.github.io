@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 ゲイン｜Study Note 初級</title>
+<meta name="description" content="初級コース 1：録れたままの大きさを Gain でそろえる。ピーク −6 dBFS 前後、平均 −18 dBFS 前後。フェーダーは 0 dB のまま。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-mixer.js"></script>
+<script>
+const RAW={drums:9,hats:-7,bass:-9,keys:6,lead:-12};
+window.SN={lang:'ja',course:'basic',slug:'1-gain',panel:'mixer',tool:'Gain（クリップゲイン）',view:'bridge',raw:RAW,
+ controls:['gain','ms'],before:['Bypass','Bypass'],beforeKind:'gain',zone:[-21,-15,['平均の目安 −18 dBFS','average target −18 dBFS']],
+ title:'大きさをそろえてから始める',
+ goal:'録れたままの大きさを <b>Gain</b> でそろえます。目安は<b>ピーク −6 dBFS 前後（−12〜−4）</b>、平均（RMS）は緑の帯（−18 dBFS 前後）。フェーダーはまだ触りません。',
+ note:'なぜ：プラグインは −18 dBFS 前後を想定して作られているものが多く、入る大きさがバラバラだとコンプやサチュの効き方もバラバラになります。',
+ after:'できたら「2 下ごしらえ」へ。Live ではクリップの Gain か、トラックの先頭に Utility を置いて Gain を動かします。',
+ steps:[
+  {t:'メーターを読む',hot:[],
+   touch:'再生して、どのトラックが大きすぎ・小さすぎかを見ます（まだ触らない）',val:'ピーク −12〜−4 dBFS が目安',
+   see:'ドラムとキーは横線（ピーク）が 0 dB 付近。リード・ベース・ハットは低い',hear:'キーとドラムだけが前に出て、リードが遠い',
+   state:{}},
+  {t:'大きすぎる 2 本を下げる',hot:['gain'],hotOn:['drums','keys'],
+   touch:'ドラムとキーの Gain を下げます',val:'ドラム −9 dB、キー −6 dB',
+   see:'2本のピークが −6 dBFS 前後に下がり、CLIP が消える',hear:'耳に痛い大きさがなくなる',
+   state:{}},
+  {t:'小さすぎる 3 本を上げる',hot:['gain'],hotOn:['hats','bass','lead'],
+   touch:'ハット・ベース・リードの Gain を上げます',val:'ハット +7 dB、ベース +9 dB、リード +12 dB',
+   see:'5本のピークがほぼ同じ高さにそろう。ハットは平均が低めでもピークで合わせればよい',hear:'どのトラックも同じくらいの大きさで聴こえる',
+   state:{trim:{drums:-9,keys:-6}}},
+  {t:'Bypass で前後を比べる',hot:[],
+   touch:'Bypass を押して、Gain を付ける前と比べます',val:'フェーダーは 0 dB のまま',
+   see:'Bypass 中はバラバラ、戻すとそろう',hear:'ここでそろえておくと、次の「バランス」でフェーダーを大きく動かさずに済む',
+   state:{trim:{drums:-9,keys:-6,hats:7,bass:9,lead:12}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

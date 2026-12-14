@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 バランス｜Study Note 初級</title>
+<meta name="description" content="初級コース 3：フェーダーとパンで、ドラム → ベース → 主役 → 残りの順に音量と左右の位置を決める。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-mixer.js"></script>
+<script>
+const OFF=-60,R=SN_CHAIN.mix(0).route;
+window.SN={lang:'ja',course:'basic',slug:'3-balance',panel:'mixer',tool:'フェーダー・パン',view:'stage',controls:['fader','pan','ms'],
+ title:'土台から順に音量を決める',
+ goal:'全部のフェーダーを下げ、<b>ドラム → ベース → 主役（リード）→ 残り</b>の順に上げていきます。最後にパンで左右に置きます。マスターのピークは −6 dBFS より下に。',
+ note:'バス処理（10）は最後に学びますが、実際の作業では、バランスと同時かすぐ後にバスでまとめて大きさをそろえることもあります。バスを先に作っておくと（0 トラック整理）、ドラム全体の音量を1本のフェーダーで動かせます。',
+ deeper:{href:'/mix-balance-note/',label:'バランスを深く'},
+ after:'できたら「4 クリーニング」へ。Live ではミキサーの Vol と Pan。パンは Live の表示だと半分の数字（L35 → 17L 前後）です。',
+ steps:[
+  {t:'ドラムだけで基準を作る',hot:['vol'],hotOn:['drums'],
+   touch:'ほかを全部下げた状態で、ドラムのフェーダーを動かします',val:'ドラム −3 dB（マスターのピーク −10 dBFS 前後）',
+   see:'右のマスターの横線が −10 付近に来る',hear:'ここが曲全体の基準。ほかはこれに合わせて足していく',
+   state:{route:R,vol:{drums:0,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
+  {t:'ベースを足す',hot:['vol'],hotOn:['bass'],
+   touch:'ベースのフェーダーを −∞ から上げていきます',val:'−7 dB 前後',
+   see:'ステージ図でベースの丸がドラムより少し下に来る',hear:'キックとベースが1つの低音に聴こえる所で止める。上げすぎるとキックが埋もれる',
+   state:{route:R,vol:{drums:-3,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
+  {t:'主役（リード）を足す',hot:['vol'],hotOn:['lead'],
+   touch:'リードのフェーダーを上げます',val:'−3 dB 前後',
+   see:'リードの丸が一番上の方に来る',hear:'言葉（メロディ）がいつでもはっきり聴こえる所',
+   state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:OFF}}},
+  {t:'キーとハットで埋める',hot:['vol'],hotOn:['keys','hats'],
+   touch:'キーとハットを上げます。リードより前に出ないように',val:'キー −9 dB、ハット −5 dB',
+   see:'キーの丸はリードより下、ハットは一番下の方',hear:'ないと寂しいが、あっても主役を邪魔しない所',
+   state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:-3}}},
+  {t:'パンで左右に置く',hot:['pan'],hotOn:['keys','hats'],
+   touch:'キーを左、ハットを右へ。ドラム・ベース・リードは真ん中のまま',val:'キー L35、ハット R25',
+   see:'ステージ図で丸が左右に分かれ、真ん中が空く',hear:'リードの周りが空いて、さらに聴きやすくなる。M（Mute）で1本ずつ抜いて確認',
+   state:{route:R,vol:{drums:-3,hats:-5,bass:-7,keys:-9,lead:-3}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

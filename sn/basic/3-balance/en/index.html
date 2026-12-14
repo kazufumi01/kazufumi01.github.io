@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 Balance｜Study Note Basic</title>
+<meta name="description" content="Basic course 3: set levels and pan with the faders, in the order drums, bass, lead, then the rest.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-mixer.js"></script>
+<script>
+const OFF=-60,R=SN_CHAIN.mix(0).route;
+window.SN={lang:'en',course:'basic',slug:'3-balance',panel:'mixer',tool:'Faders & pan',view:'stage',controls:['fader','pan','ms'],
+ title:'Build the levels from the bottom up',
+ goal:'Pull every fader down, then bring them up in the order <b>drums → bass → lead → the rest</b>. Finish with pan. Keep the master peak below −6 dBFS.',
+ note:'Bus processing (10) comes last in this course, but in real sessions you often balance with buses at the same time or right after. With buses already made (0 Tidy tracks), one fader moves the whole kit.',
+ deeper:{href:'/mix-balance-note/en/',label:'More on balance'},
+ after:'Then go to “4 Cleaning”. In Live these are the mixer Vol and Pan. Live’s pan shows half these numbers (L35 → about 17L).',
+ steps:[
+  {t:'Set the reference with drums alone',hot:['vol'],hotOn:['drums'],
+   touch:'With everything else down, move the drums fader',val:'Drums −3 dB (master peak about −10 dBFS)',
+   see:'The master peak line sits near −10',hear:'This is the reference for the whole song; everything else is added to it',
+   state:{route:R,vol:{drums:0,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
+  {t:'Add the bass',hot:['vol'],hotOn:['bass'],
+   touch:'Bring the bass up from −∞',val:'About −7 dB',
+   see:'The bass circle sits a little below the drums',hear:'Stop where kick and bass sound like one low end. Too much and the kick disappears',
+   state:{route:R,vol:{drums:-3,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
+  {t:'Add the lead',hot:['vol'],hotOn:['lead'],
+   touch:'Bring the lead up',val:'About −3 dB',
+   see:'The lead circle is near the top',hear:'The melody is always clear',
+   state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:OFF}}},
+  {t:'Fill in with keys and hats',hot:['vol'],hotOn:['keys','hats'],
+   touch:'Bring up keys and hats, never above the lead',val:'Keys −9 dB, Hats −5 dB',
+   see:'Keys sit below the lead, hats near the bottom',hear:'You’d miss them if they were gone, but they never get in the lead’s way',
+   state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:-3}}},
+  {t:'Place them left and right',hot:['pan'],hotOn:['keys','hats'],
+   touch:'Keys left, hats right. Drums, bass and lead stay centre',val:'Keys L35, Hats R25',
+   see:'The circles spread out and the centre opens up',hear:'Space opens around the lead. Mute (M) one track at a time to check',
+   state:{route:R,vol:{drums:-3,hats:-5,bass:-7,keys:-9,lead:-3}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

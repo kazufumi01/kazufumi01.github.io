@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 Bus｜Study Note Basic</title>
+<meta name="description" content="Basic course 10: a drum-bus compressor (1–3 dB GR) and bus EQ on the instrument and drum buses. Small moves on whole groups.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const HS=(g,f)=>({type:'hs',f:f||10000,g,q:0.707}),TR=SN_CHAIN.eq(9,{lead:[{...HS(2),label:['ハイシェルフ（9）','High shelf (9)']}]});
+const BE=(o)=>({drbus:[{type:'ls',f:80,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{...HS(0,8000),label:['ハイシェルフ','High shelf']}],inbus:[{type:'bell',f:300,g:0,q:0.8,label:['ベル','Bell']},{...HS(0,8000),label:['ハイシェルフ','High shelf']}],...o});
+const BC=o=>({comp:{on:true,thr:0,ratio:4,att:30,rel:100,knee:6,makeup:0,...o}});
+const CH={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}},bass:{sat:{on:true,drive:8,type:'tape',mix:1}}};
+const ST=b=>({...CH,drbus:b});
+window.SN={lang:'en',course:'basic',slug:'10-bus',panel:'strip',devices:['eq','comp'],targets:['drbus','inbus'],tool:'Bus comp & bus EQ',target:'drbus',dynamic:false,
+ title:'Small moves on whole groups: buses',
+ goal:'A bus turns a family of tracks into one instrument. <b>Drum-bus compression: 1–3 dB GR.</b> Bus EQ: <b>±1–2 dB</b> at most. Small amounts still change the whole mix.',
+ note:'The buses are DRUMS (drums + hats) and INST (bass + keys) from “0 Tidy tracks”. Bus processing is often done together with, or right after, balance.',
+ deeper:{href:'/comp-note/en/?level=intermediate',label:'More on compression (Intermediate)'},
+ after:'That is one full lap of the basic course. Run through it again from the top, then try the same order on your own song.',
+ steps:[
+  {t:'Drum-bus comp: Threshold',hot:['cthr'],
+   touch:'Track: “Drum bus”. Lower the Threshold from 0 dB',val:'About −20 dB (1–3 dB GR)',
+   see:'The red GR line dips only 1–3 dB on kick and snare',hear:'Kick, snare and hats glue together into one kit',
+   state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({}))}},
+  {t:'Attack and Release: keep the groove',hot:['att','rel'],
+   touch:'Compare Attack 3 ms with 30 ms, and Release 100 ms with 600 ms',val:'Attack 30 ms, Release 100 ms',
+   see:'With a long Release the GR does not recover before the next beat',hear:'30 ms keeps the hits. 600 ms holds the kit down and it can’t breathe. At 92 BPM, 100–300 ms',
+   state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({thr:-20,att:3,rel:600}))}},
+  {t:'Makeup, then compare with Bypass',hot:['makeup'],
+   touch:'Use Makeup to win back the level, then compare with Bypass',val:'About +1.5 dB',
+   see:'OUT and IN meters about the same height',hear:'Same loudness; only the glue and drive change',
+   state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({thr:-20}))}},
+  {t:'Inst-bus EQ: clear the mud in one move',hot:['gain'],
+   touch:'Switch to “Inst bus” and lower the bell at 300 Hz a little',val:'300 Hz −1.5 dB, Q 0.8',
+   see:'A wide, gentle dip. On a bus, never narrow and deep',hear:'Bass and keys stop smearing into each other and room opens under the lead',
+   state:{target:'inbus',dev:'eq',sel:0,tracks:{...TR,...BE()},strips:ST(BC({thr:-20,makeup:1.5}))},zones:[[150,500,'ベースとキーが重なる所','where bass and keys overlap']]},
+  {t:'Drum-bus EQ: brightness for the kit',hot:['gain'],
+   touch:'Back to “Drum bus”; raise the high shelf a little',val:'8 kHz +1.5 dB',
+   see:'Everything above 8 kHz lifts gently',hear:'The whole kit brightens, more naturally than lifting each track. Check with Bypass',
+   state:{target:'drbus',dev:'eq',sel:1,tracks:{...TR,...BE({inbus:[{type:'bell',f:300,g:-1.5,q:0.8,label:['ベル','Bell']},{...HS(0,8000),label:['ハイシェルフ','High shelf']}]})},strips:ST(BC({thr:-20,makeup:1.5}))}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

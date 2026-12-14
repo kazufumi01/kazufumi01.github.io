@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0 Tidy tracks｜Study Note Basic</title>
+<meta name="description" content="Basic course 0: listen and name each track, put them in order, colour them and route them to drum and instrument buses before mixing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-mixer.js"></script>
+<script>
+const RAW=['keys','drums','lead','hats','bass'],GOOD=['drums','hats','bass','keys','lead'],COLS={drums:1,hats:1,bass:2,keys:3,lead:4};
+window.SN={lang:'en',course:'basic',slug:'0-tracks',panel:'mixer',tool:'Mixer',view:'bridge',
+ controls:['name','color','ms','order','route'],before:['整理前','Before'],beforeKind:'tidy',
+ title:'First, tidy the messy session',
+ goal:'<b>Listen and name → order → colour → route to buses.</b> After this you never hunt for a track. The sound does not change.',
+ note:'The “Before” button shows the session as it arrived, any time.',
+ after:'When all four are done, go to “1 Gain”. In Live: rename ⌘R, group ⌘G, colour with right-click.',
+ steps:[
+  {t:'Listen and name',hot:['name','solo'],
+   touch:'Solo (S) one track at a time and pick its name below',val:'Five: Drums, Hats, Bass, Keys, Lead',
+   see:'A right name turns green, a wrong one red. The meters show which track is playing',hear:'low sustained = bass, chords = keys, melody = lead, fast ticks = hats',
+   state:{named:false,order:RAW}},
+  {t:'Order: rhythm → bass → chords → melody',hot:['order'],
+   touch:'Move tracks with ◀ ▶',val:'Drums → Hats → Bass → Keys → Lead',
+   see:'“Order” below gets a ✓',hear:'(No change in sound.) The same order every time means no hunting in any song',
+   state:{order:RAW}},
+  {t:'Colour: same family, same colour',hot:['color'],
+   touch:'Click the colour strip on each track',val:'Drums and Hats the same; Bass, Keys and Lead each different',
+   see:'The meters take the same colours',hear:'(No change in sound.)',
+   state:{}},
+  {t:'Route to buses',hot:['route'],
+   touch:'Choose each output',val:'Drums, Hats → DRUMS / Bass, Keys → INST / Lead → Master',
+   see:'DRUMS and INST buses appear on the right. S on a bus plays its group',hear:'M (mute) on a bus silences the group. Processing comes in “10 Bus”',
+   state:{color:COLS}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

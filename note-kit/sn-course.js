@@ -5,17 +5,17 @@ self.SN_COURSE={
     title:{ja:'簡易MIXを1曲通す',en:'Mix one song, start to finish'},
     label:{ja:'初級コース',en:'Basic course'},
     items:[
-      {slug:'0-tracks',ja:'トラック整理',en:'Tidy tracks',ready:false},
-      {slug:'1-gain',ja:'ゲイン',en:'Gain',ready:false},
+      {slug:'0-tracks',ja:'トラック整理',en:'Tidy tracks',ready:true},
+      {slug:'1-gain',ja:'ゲイン',en:'Gain',ready:true},
       {slug:'2-prep',ja:'下ごしらえ',en:'Prep clean',ready:true},
-      {slug:'3-balance',ja:'バランス',en:'Balance',ready:false},
+      {slug:'3-balance',ja:'バランス',en:'Balance',ready:true},
       {slug:'4-cleaning',ja:'クリーニング',en:'Cleaning',ready:true},
       {slug:'5-comp',ja:'コンプ',en:'Comp',ready:true},
       {slug:'6-space-eq',ja:'棲み分け',en:'Make room',ready:true},
       {slug:'7-reverb',ja:'リバーブ',en:'Reverb',ready:false},
       {slug:'8-delay',ja:'ディレイ',en:'Delay',ready:false},
       {slug:'9-color',ja:'色付け',en:'Color',ready:true},
-      {slug:'10-bus',ja:'バス処理',en:'Bus',ready:false}
+      {slug:'10-bus',ja:'バス処理',en:'Bus',ready:true}
     ]
   }
 };
@@ -29,5 +29,11 @@ self.SN_CHAIN={
     if(upto>=6){t.keys.push(B(2500,-3,1.4,6));t.lead.push(B(2500,2,1,6));t.bass.push(B(60,-3,2,6));}
     for(const k in (extra||{}))t[k]=t[k].concat(extra[k]);
     return t;
+  },
+  // the mixer each note starts from: buses from 0, faders and pans from 3
+  mix(upto){
+    const m={route:{drums:'drbus',hats:'drbus',bass:'inbus',keys:'inbus'},vol:{},pan:{},trim:{}};
+    if(upto>=3){m.vol={drums:-3,hats:-5,bass:-7,keys:-9,lead:-3};m.pan={keys:-0.35,hats:0.25};}
+    return m;
   }
 };

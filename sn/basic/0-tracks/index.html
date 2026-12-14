@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0 トラック整理｜Study Note 初級</title>
+<meta name="description" content="初級コース 0：聴いて名前を付け、並べ、色分けし、ドラムと楽器のバスにまとめる。MIX の前の準備。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-mixer.js"></script>
+<script>
+const RAW=['keys','drums','lead','hats','bass'],GOOD=['drums','hats','bass','keys','lead'],COLS={drums:1,hats:1,bass:2,keys:3,lead:4};
+window.SN={lang:'ja',course:'basic',slug:'0-tracks',panel:'mixer',tool:'ミキサー',view:'bridge',
+ controls:['name','color','ms','order','route'],before:['整理前','Before'],beforeKind:'tidy',
+ title:'まず散らかったセッションを片付ける',
+ goal:'届いたトラックを<b>聴いて名前を付け → 並べ → 色分けし → バスにまとめる</b>。ここまでで、どこに何があるかを迷わなくなります。音は変わりません。',
+ note:'「整理前」ボタンで、届いたときの状態といつでも見比べられます。',
+ deeper:null,
+ after:'4つできたら「1 ゲイン」へ。Live では 名前変更 ⌘R、グループ化 ⌘G、色は右クリック。',
+ steps:[
+  {t:'聴いて名前を付ける',hot:['name','solo'],
+   touch:'S（Solo）で 1 本ずつ聴き、下の欄から名前を選びます',val:'5本：ドラム・ハット・ベース・キー・リード',
+   see:'正しい名前は緑、違うと赤になる。上のメーターで、どのトラックが鳴っているかも分かる',hear:'低い連続音＝ベース、和音＝キー、メロディ＝リード、細かい刻み＝ハット',
+   state:{named:false,order:RAW}},
+  {t:'並べる：リズム → 低音 → 和音 → メロディ',hot:['order'],
+   touch:'◀ ▶ でトラックを左右に動かします',val:'ドラム → ハット → ベース → キー → リード',
+   see:'下の「並び」に ✓ が付く',hear:'（音は変わりません）毎回同じ並びにすると、どの曲でも手が迷わない',
+   state:{order:RAW}},
+  {t:'色分け：同じ仲間は同じ色',hot:['color'],
+   touch:'トラック上の色の帯をクリックして色を変えます',val:'ドラムとハットは同じ色、ベース・キー・リードはそれぞれ別の色',
+   see:'上のメーターも同じ色になる',hear:'（音は変わりません）',
+   state:{}},
+  {t:'バスにまとめる',hot:['route'],
+   touch:'出力先を選びます',val:'ドラム・ハット → DRUMS ／ ベース・キー → INST ／ リード → Master',
+   see:'右に DRUMS と INST のバスが出る。バスの S で、まとめて聴ける',hear:'バスの M（Mute）で、まとめて消える。処理は「10 バス処理」で行う',
+   state:{color:COLS}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
