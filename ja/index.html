@@ -109,7 +109,7 @@ a.app:hover::after{border-color:var(--line)}
 .foot .copy{margin-top:8px;padding-top:10px;border-top:1px dotted var(--muted);color:var(--ink);font-size:12.5px}
 .colophon{font-family:var(--serif);letter-spacing:.2em;color:var(--ink)}
 /* course tabs & flow (Plan B) */
-.course-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 22px}
+.course-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 auto 22px}
 .ctab{appearance:none;text-align:center;font-family:inherit;background:var(--page);color:var(--ink);border:1px solid var(--line);padding:12px 14px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
 .ctab::after{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
 .ctab:hover{border-color:var(--ink)}
@@ -138,7 +138,9 @@ a.app:hover::after{border-color:var(--line)}
 .sitem p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
 .sitem .go{margin-top:auto;padding-top:6px;font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--red)}
 .sitem[data-lv="intermediate"] .go{color:var(--blue)}
-@media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
+.sitem[data-lv="advanced"] .pill{border-color:var(--ink);color:var(--ink);background:#ece3d0}
+.sitem[data-lv="advanced"] .go{color:var(--ink)}
+@media (max-width:1000px){.course-tabs{grid-template-columns:repeat(2,1fr)}}@media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
 .apps.plugs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .apps.plugs .app{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:10px 12px;gap:12px}
 .apps.plugs .app::after{inset:4px}
@@ -297,7 +299,7 @@ a.app:hover::after{border-color:var(--line)}
   </div>
   <aside class="ask"><h3>読者へのお願い</h3><p>プラグインを使ってもらえたら、制作している Johan Plus Kei の曲も聴いてみてください。Spotify のフォローや、プレイリストへの追加が次の開発の大きな力になります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify でフォロー・プレイリストに追加 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music でお気に入りに追加 ↗</a></li></ul></aside>
 
-  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</p></header>
+  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">MIXの流れに沿って、初級 → 中級 → 上級で学ぶ</p></header>
   <p class="note">これまでのラボを、授業やスマホでも学びやすい形に作り直したシリーズです。まずは「初級コース」を Step 1 から順に 1 周して、MIXの全体像と基本操作を掴めます。<br><small>※ 従来のカード一覧（旧 第二章・第三章の専用目次）は <a href="./classic.html">従来の目次ページ →</a> から開けます。</small></p>
 
   <div class="course-tabs" role="tablist" aria-label="コース選択">
@@ -307,11 +309,15 @@ a.app:hover::after{border-color:var(--line)}
     </button>
     <button type="button" class="ctab" role="tab" aria-selected="false" data-course="intermediate">
       <b>中級コース</b>
-      <small>回路の違い・位相・実践レシピを深掘り</small>
+      <small>初級の精度を上げる：パラメーターの意味とTips、10本</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="advanced">
+      <b>上級コース</b>
+      <small>中の仕組みを見る：エフェクターの内部構造、13本</small>
     </button>
     <button type="button" class="ctab" role="tab" aria-selected="false" data-course="all">
-      <b>総合編（全機能）</b>
-      <small>すべてのグラフ・機能が入った完全版</small>
+      <b>総合編（旧ノート）</b>
+      <small>以前のノート：すべてのグラフ・機能が入った完全版</small>
     </button>
   </div>
 
@@ -515,24 +521,28 @@ a.app:hover::after{border-color:var(--line)}
 
 
     // Basic course (split notes, /sn/basic/): one card per step, grouped by stage of the mix. Progress comes from each note's "Done" boxes.
-    var SNB = {"rows": [["準備", "音を触る前に", "届いたトラックを整え、大きさをそろえ、要らない低域を切ります。打ち込み中心やきれいに録れた素材なら「2 下ごしらえ」は飛ばしてもかまいません。", [0, 1, 2]], ["土台", "フェーダーとパン", "ドラム → ベース → 主役 → 残りの順に音量と左右を決めます。バス処理（10）は、使い方によってはバランスと同時かすぐ後に行うこともあります。", [3]], ["整える", "EQとコンプ", "濁りを抜き、粒をそろえ、ぶつかる所を譲り合わせます。", [4, 5, 6]], ["空間", "センドで響きを足す", "リバーブとディレイをセンドで送り、主役を前に残したまま奥行きを作ります。", [7, 8]], ["まとめ", "質感とバス", "少しだけ足して色を付け、バスでまとめて仕上げの手前まで持っていきます。", [9, 10]]], "items": [["0-tracks", "トラック整理", "聴いて名前を付け、並べ、色分けし、バスにまとめる", "bal"], ["1-gain", "ゲイン", "Gain でピーク −6 dBFS 前後にそろえる", "meter"], ["2-prep", "下ごしらえ", "ローカット（HPF）で要らない低域を切る", "eq"], ["3-balance", "バランス", "フェーダーとパンで土台を作る", "bal"], ["4-cleaning", "クリーニング", "ローミッドの濁りと刺さりを抜く", "reso"], ["5-comp", "コンプ", "強い音だけ縮めて粒をそろえる", "comp"], ["6-space-eq", "棲み分け", "ぶつかる帯域を譲り合う", "eq"], ["7-reverb", "リバーブ", "Send・Decay・Pre-delay・帯域", "er"], ["8-delay", "ディレイ", "テンポに合わせた Time と Feedback", "dbasic"], ["9-color", "色付け", "EQ・サチュ・コンプで少しだけ足す", "sat"], ["10-bus", "バス処理", "バスコンプ GR 1〜3 dB とバスEQ", "comp"]], "steps": [4, 4, 4, 5, 3, 4, 3, 5, 4, 4, 5], "pill": "初級", "done": "✓ できた", "go": "ノートを開く →"};
-    function renderBasic(){
+    var SNB = {"course": "basic", "rows": [["準備", "音を触る前に", "届いたトラックを整え、大きさをそろえ、要らない低域を切ります。打ち込み中心やきれいに録れた素材なら「2 下ごしらえ」は飛ばしてもかまいません。", [0, 1, 2]], ["土台", "フェーダーとパン", "ドラム → ベース → 主役 → 残りの順に音量と左右を決めます。バス処理（10）は、使い方によってはバランスと同時かすぐ後に行うこともあります。", [3]], ["整える", "EQとコンプ", "濁りを抜き、粒をそろえ、ぶつかる所を譲り合わせます。", [4, 5, 6]], ["空間", "センドで響きを足す", "リバーブとディレイをセンドで送り、主役を前に残したまま奥行きを作ります。", [7, 8]], ["まとめ", "質感とバス", "少しだけ足して色を付け、バスでまとめて仕上げの手前まで持っていきます。", [9, 10]]], "items": [["0-tracks", "トラック整理", "聴いて名前を付け、並べ、色分けし、バスにまとめる", "bal"], ["1-gain", "ゲイン", "Gain でピーク −6 dBFS 前後にそろえる", "meter"], ["2-prep", "下ごしらえ", "ローカット（HPF）で要らない低域を切る", "eq"], ["3-balance", "バランス", "フェーダーとパンで土台を作る", "bal"], ["4-cleaning", "クリーニング", "ローミッドの濁りと刺さりを抜く", "reso"], ["5-comp", "コンプ", "強い音だけ縮めて粒をそろえる", "comp"], ["6-space-eq", "棲み分け", "ぶつかる帯域を譲り合う", "eq"], ["7-reverb", "リバーブ", "Send・Decay・Pre-delay・帯域", "er"], ["8-delay", "ディレイ", "テンポに合わせた Time と Feedback", "dbasic"], ["9-color", "色付け", "EQ・サチュ・コンプで少しだけ足す", "sat"], ["10-bus", "バス処理", "バスコンプ GR 1〜3 dB とバスEQ", "comp"]], "steps": [4, 4, 4, 5, 3, 4, 3, 5, 4, 4, 5], "pill": "初級", "done": "✓ できた", "go": "ノートを開く →"};
+    var SNI = {"course": "intermediate", "pill": "中級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["EQ・コンプ", "精度を上げる", "初級で触ったEQ・コンプ・サチュを、パラメーターの意味から詰め直します。", [0, 1, 2, 3]], ["空間", "響きを決める", "ディレイとリバーブを、テンポ・ms・奥行きで設計します。", [4, 5, 6]], ["広がり", "ステレオと揺れ", "広げてもモノラルで崩れない、揺らして色を付ける。", [7, 8]], ["仕上げ", "マスタリング入口", "測ってから少しずつ。2MIX の整え方の入口です。", [9]]], "items": [["1-eq", "EQ", "EQ の精度を上げる", "eq"], ["2-resonance", "レゾナンス", "刺さる1点だけを細く削る", "reso"], ["3-comp", "コンプ", "コンプの精度を上げる", "comp"], ["4-sat", "サチュ", "倍音の足し方を選ぶ", "sat"], ["5-delay", "ディレイ", "ディレイを ms で詰める", "dbasic"], ["6-reverb", "リバーブ", "リバーブをテンポと奥行きで決める", "er"], ["7-delay-reverb", "ディレイ×リバーブ", "返りだけを響かせる", "danalog"], ["8-stereo-phase", "ステレオと位相", "広げても、モノラルで崩れない", "stereo"], ["9-modulation", "モジュレーション", "揺らして広げる・色を付ける", "mod"], ["10-mastering", "マスタリング", "仕上げ：測ってから少しずつ", "meter"]], "steps": [6, 4, 5, 4, 4, 4, 4, 4, 4, 5]};
+    var SNA = {"course": "advanced", "pill": "上級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["フィルター", "EQ と位相", "EQ が時間と位相をどう動かすか、M/S で真ん中と横を分ける仕組み。", [0, 1, 2]], ["ダイナミクス", "測って下げる", "検出・サイドチェーン・帯域分割・トランジェントまで、コンプの中身。", [3, 4, 5, 6]], ["歪みとピーク", "倍音と上限", "曲げ方と倍音、折り返し、リミッター・クリッパー・トゥルーピーク。", [7, 8, 9]], ["空間", "こだまと部屋", "ディレイの回路、リバーブの構造、部屋のモード。", [10, 11, 12]]], "items": [["1-eq", "EQの仕組み", "EQ は時間も動かす", "eq"], ["2-phase", "位相とオールパス", "位相だけを回す", "phase"], ["3-ms", "M/S処理", "真ん中と横を分けて触る", "stereo"], ["4-comp", "コンプの仕組み", "コンプは「測る」と「下げる」", "comp"], ["5-sidechain", "サイドチェーン", "測る音と下げる音を分ける", "comp"], ["6-multiband", "マルチバンド", "帯域ごとに別のコンプ", "eq"], ["7-transient", "トランジェント", "立ち上がりと余韻を分ける", "dbasic"], ["8-sat", "サチュの仕組み", "曲げ方が倍音を決める", "sat"], ["9-aliasing", "エイリアシング", "越えた倍音は折り返す", "reso"], ["10-limiter", "リミッター・クリッパー", "ピークを止める3つの道具", "meter"], ["11-delay", "ディレイの仕組み", "録って、遅らせて、足す", "danalog"], ["12-reverb", "リバーブの仕組み", "こだまを重ねて、部屋にする", "er"], ["13-room", "ルームモード", "低音は部屋が決める", "er"]], "steps": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]};
+    var SN_DATA = { basic: SNB, intermediate: SNI, advanced: SNA };
+    // Split notes (/sn/<course>/): one card per note, grouped in rows. Progress comes from each note's "Done" boxes.
+    function renderSN(D){
       var en = false;
-      return SNB.rows.map(function(r){
+      return D.rows.map(function(r){
         var cards = r[3].map(function(i){
-          var it = SNB.items[i], n = 0;
-          try { n = JSON.parse(localStorage.getItem("sn:basic:" + it[0]) || "[]").length; } catch(e){}
-          var full = n >= SNB.steps[i], pill = full ? SNB.done : (n ? n + " / " + SNB.steps[i] : SNB.pill);
-          return '<a class="sitem" data-lv="basic" href="' + BASE + 'sn/basic/' + it[0] + '/' + (en ? 'en/' : '') + '">' +
+          var it = D.items[i], n = 0, no = parseInt(it[0], 10);
+          try { n = JSON.parse(localStorage.getItem("sn:" + D.course + ":" + it[0]) || "[]").length; } catch(e){}
+          var full = n >= D.steps[i], pill = full ? D.done : (n ? n + " / " + D.steps[i] : D.pill);
+          return '<a class="sitem" data-lv="' + D.course + '" href="' + BASE + 'sn/' + D.course + '/' + it[0] + '/' + (en ? 'en/' : '') + '">' +
             '<div class="sitem-ill" aria-hidden="true">' + (ICONS[it[3]] || "") + '</div>' +
-            '<div class="sitem-main"><div class="sitem-head"><b>' + i + ' ' + it[1] + '</b><span class="pill">' + pill + '</span></div>' +
-            '<p>' + it[2] + '</p><span class="go">' + SNB.go + '</span></div></a>';
+            '<div class="sitem-main"><div class="sitem-head"><b>' + (D.course === "basic" ? "" : "No.") + no + ' ' + it[1] + '</b><span class="pill">' + pill + '</span></div>' +
+            '<p>' + it[2] + '</p><span class="go">' + D.go + '</span></div></a>';
         }).join("");
         return '<section class="step-row"><div class="step-meta"><div class="step-tag">' + r[0] + '</div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div><div class="step-items">' + cards + '</div></section>';
       }).join("");
     }
     function render(course) {
-      if (course === "basic") { flowEl.innerHTML = renderBasic(); return; }
+      if (SN_DATA[course]) { flowEl.innerHTML = renderSN(SN_DATA[course]); return; }
       var q = course === "all" ? "" : ("?level=" + course);
       var lb = labels[course];
       flowEl.innerHTML = STEPS.map(function(st) {
