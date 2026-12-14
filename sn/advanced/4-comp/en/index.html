@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 4 Inside a compressor｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 4: the static curve (threshold, ratio, knee), attack and release in dB, peak vs RMS detection, feed-forward vs feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'4-comp',panel:'dyn',mode:'comp',tool:'Stem + compressor',
+ title:'Measure, then turn down',
+ goal:'A compressor holds three parts: <b>a detector that measures level</b>, <b>a static curve that turns that level into how much to turn down</b>, and <b>attack and release that smooth the change</b>. Watch the curve on the right and the history on the left.',
+ note:'Tip: Live\'s Compressor has Peak / RMS / Expand, Knee and Lookahead; Glue Compressor behaves like a VCA bus compressor.',
+ after:'Feeding another sound into the detector is sidechain (Advanced 5); splitting into bands is multiband (Advanced 6).',
+ steps:[
+  {t:'The static curve',hot:['ratio'],
+   touch:'Play the drums and raise Ratio from 1:1 to 4:1',val:'Threshold −20 dB, Ratio 4:1, Knee 0',
+   see:'The curve bends at −20 dB; when the red dot (level now) passes the bend, the red line (GR) on the left dips',hear:'Only the loud hits are held down',
+   state:{src:'drums',thr:-20,ratio:1,knee:0,att:10,rel:120}},
+  {t:'Knee',hot:['knee'],
+   touch:'Widen Knee from 0 to 12 dB',val:'Knee 12 dB',
+   see:'The bend rounds off and GR starts a little before the threshold',hear:'The onset is less obvious and more natural',
+   state:{src:'drums',thr:-20,ratio:4,knee:0,att:10,rel:120}},
+  {t:'Attack and release',hot:['att'],
+   touch:'Compare Attack 0.1 ms and 30 ms',val:'Attack 0.1 → 30 ms, Release 120 ms',
+   see:'At 0.1 ms the red line drops at once and the tops of the black output are shaved; at 30 ms it drops late and the tops survive',hear:'Fast rounds the attack, slow keeps the punch. GR moves smoothly in dB',
+   state:{src:'drums',thr:-20,ratio:4,knee:6,att:0.1,rel:120}},
+  {t:'Peak and RMS',hot:['det'],
+   touch:'Compare Peak and RMS detection and watch the red line',val:'Peak → RMS (20 ms window)',
+   see:'RMS measures average level rather than instant peaks, so the red dot and GR move more smoothly and peak fronts slip through',hear:'Peak stops peaks; RMS evens out the average level',
+   state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,det:'peak'}},
+  {t:'Feed-forward and feedback',hot:['topo'],
+   touch:'Switch between Feed-forward and Feedback',val:'Ratio 4:1, Attack 10 ms',
+   see:'Feedback judges the already reduced sound, so GR is shallower and smoother',hear:'Feedback sounds soft, like old optical or tube compressors',
+   state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,topo:'ff'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

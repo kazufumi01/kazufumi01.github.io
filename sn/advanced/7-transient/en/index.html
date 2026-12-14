@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 7 Transient shaper｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 7: the gap between a fast and a slow envelope tells attack from sustain, and each is raised or lowered separately. No threshold, so it works at any level.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'7-transient',panel:'dyn',mode:'ts',tool:'Stem + transient shaper',
+ title:'Splitting attack from tail',
+ goal:'A transient shaper uses <b>the gap between a fast and a slow envelope</b> to tell "attack" from "sustain" and <b>sets a separate gain for each</b>. There is <b>no threshold</b>, so it works the same at any level.',
+ note:'Tip: in Live, Drum Buss Transients does something similar. Here the fast envelope follows in about 1 ms, the slow one in about 30 ms.',
+ after:'Compare with shaping attack through a compressor\'s attack time in Advanced 4.',
+ steps:[
+  {t:'Add attack',hot:['attk'],
+   touch:'Play the drums and raise Attack from 0 to +6 dB',val:'Attack +6 dB',
+   see:'The red line jumps above the dotted line only at the start of each hit',hear:'Kick and snare fronts come forward; the outline sharpens',
+   state:{src:'drums',attk:0,sust:0}},
+  {t:'Cut the tail',hot:['sust'],
+   touch:'Reset Attack and lower Sustain to −8 dB',val:'Sustain −8 dB',
+   see:'The red line sinks below the dotted line after each hit',hear:'Less room and body ring: tight, dry drums',
+   state:{src:'drums',attk:0,sust:0}},
+  {t:'Add tail',hot:['sust'],
+   touch:'Set Sustain to +6 dB',val:'Sustain +6 dB',
+   see:'Between hits the red line rises',hear:'More room: bigger, longer drums. Too much lifts the noise too',
+   state:{src:'drums',attk:0,sust:0}},
+  {t:'Works at any level',hot:['src'],
+   touch:'Switch to bass or keys with Attack still at +6 dB',val:'Attack +6 dB',
+   see:'Quiet or loud, every onset jumps by the same amount',hear:'A compressor reacts to what passes a threshold; a transient shaper reacts to change',
+   state:{src:'drums',attk:6,sust:0}},
+  {t:'Change the character',hot:['attk','sust'],
+   touch:'On drums set Attack −6 dB and Sustain +6 dB, and compare with Bypass',val:'Attack −6 dB, Sustain +6 dB',
+   see:'It dips at the front and lifts behind: the opposite movement',hear:'Rounded attack: distant, soft drums. The reverse (Attack +, Sustain −) is tight and close',
+   state:{src:'drums',attk:0,sust:0}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 5 Sidechain and detector｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 5: feed another sound into the detector (ducking), release and pumping, a high-pass in the detector, and keying from a silent source.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'5-sidechain',panel:'dyn',mode:'sc',tool:'Bass + compressor (key = kick)',
+ title:'Measure one sound, turn down another',
+ goal:'Sidechain means <b>replacing what the detector (the measuring side) hears</b>. The bass is still what gets turned down, but now <b>only when the kick hits</b>. A filter in the detector chooses <b>which band it reacts to</b>.',
+ note:'Tip: in Live\'s Compressor open Sidechain with the triangle and set Audio From to the kick track. Its EQ shapes the detector, and the headphone button lets you hear it.',
+ after:'A separate compressor per band is multiband (Advanced 6).',
+ steps:[
+  {t:'Detecting itself',hot:['thr'],
+   touch:'Play, keep Internal, and lower Threshold',val:'Threshold −26 dB, 4:1',
+   see:'The red GR dips where the bass is loud, in the bass rhythm',hear:'The bass level evens out: an ordinary compressor',
+   state:{key:false,thr:-10,ratio:4,att:5,rel:120,keyvol:0}},
+  {t:'Keyed by the kick (ducking)',hot:['key'],
+   touch:'Switch to Kick (external)',val:'Threshold −20 dB, 4:1, Attack 1 ms, Release 120 ms',
+   see:'The red GR dips only when the blue kick arrives',hear:'The bass steps back on each kick, so the kick reads clearly',
+   state:{key:false,thr:-20,ratio:4,att:1,rel:120,keyvol:0}},
+  {t:'Release and pumping',hot:['rel'],
+   touch:'Compare Release 60 ms and 400 ms',val:'Release 60 → 400 ms',
+   see:'At 400 ms the next kick comes before it recovers, so the red line stays low and waves',hear:'Short ducks quickly; long gives the dance-style pumping',
+   state:{key:true,thr:-20,ratio:4,att:1,rel:60,keyvol:0}},
+  {t:'A high-pass in the detector',hot:['schpf','listen'],
+   touch:'Back to Internal, raise SC HPF from 0 to 200 Hz, and press Listen to detector',val:'SC HPF 200 Hz, Threshold −26 dB',
+   see:'It stops reacting to the lows and GR gets shallower',hear:'The detector sounds thin. It no longer rides the lows; on a bus this keeps the kick from pumping everything',
+   state:{key:false,thr:-26,ratio:4,att:5,rel:120,schpf:0,keyvol:0}},
+  {t:'Keying from a silent source',hot:['keyvol'],
+   touch:'Switch to Kick and pull Key vol down to −∞',val:'Key vol −∞',
+   see:'The kick is silent, yet GR moves exactly the same',hear:'Only the bass breathes with the beat: the detector input can be separate from what you hear',
+   state:{key:true,thr:-20,ratio:4,att:1,rel:200,keyvol:0}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

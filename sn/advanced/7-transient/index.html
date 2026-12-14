@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上級 7 トランジェントシェイパー｜Study Note 上級</title>
+<meta name="description" content="上級コース 7：速い包絡線と遅い包絡線の差でアタックとサステインを見分け、別々に上げ下げする。スレッショルドがないので音量に関係なく効く。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'ja',course:'advanced',slug:'7-transient',panel:'dyn',mode:'ts',tool:'ステム＋トランジェントシェイパー',
+ title:'立ち上がりと余韻を分ける',
+ goal:'トランジェントシェイパーは、<b>すばやく追う包絡線と、ゆっくり追う包絡線の差</b>で「いまは立ち上がり（アタック）か、余韻（サステイン）か」を判断し、<b>それぞれのゲインを別々に</b>上げ下げします。<b>スレッショルドがない</b>ので、音量に関係なく同じように効きます。',
+ note:'Tips：Live では Drum Buss の Transients、または Multiband Dynamics の工夫で近い効果が作れます。速い方は約 1 ms、遅い方は約 30 ms で追っています。',
+ after:'同じアタック感をコンプのアタックで作る方法は、上級 4 と比べてみてください。',
+ steps:[
+  {t:'アタックを足す',hot:['attk'],
+   touch:'ドラムで再生し、Attack を 0 から +6 dB まで上げます',val:'Attack +6 dB',
+   see:'赤い線が、ヒットの頭でだけ点線より上に跳ねる',hear:'スネアとキックの頭が前に出て、輪郭がはっきりする',
+   state:{src:'drums',attk:0,sust:0}},
+  {t:'余韻を減らす',hot:['sust'],
+   touch:'Attack を 0 に戻し、Sustain を −8 dB まで下げます',val:'Sustain −8 dB',
+   see:'赤い線が、ヒットの後ろで点線より下に沈む',hear:'残響や胴鳴りが減り、タイトでドライなドラムになる',
+   state:{src:'drums',attk:0,sust:0}},
+  {t:'余韻を足す',hot:['sust'],
+   touch:'Sustain を +6 dB にします',val:'Sustain +6 dB',
+   see:'ヒットとヒットの間で赤い線が持ち上がる',hear:'部屋鳴りが増えて、太く長いドラムに。上げすぎるとノイズも上がる',
+   state:{src:'drums',attk:0,sust:0}},
+  {t:'音量に関係なく効く',hot:['src'],
+   touch:'音源をベースやキーに替えて、Attack +6 dB のまま聴きます',val:'Attack +6 dB',
+   see:'小さい音でも大きい音でも、立ち上がりごとに同じだけ跳ねる',hear:'コンプは Threshold を越えた音だけ、トランジェントシェイパーは「変化」に反応する',
+   state:{src:'drums',attk:6,sust:0}},
+  {t:'組み合わせで性格を変える',hot:['attk','sust'],
+   touch:'ドラムで Attack −6 dB・Sustain +6 dB にして、Bypass と比べます',val:'Attack −6 dB・Sustain +6 dB',
+   see:'頭で沈み、後ろで持ち上がる。左右が逆の動き',hear:'アタックが丸く、遠く柔らかいドラムに。逆（Attack +・Sustain −）はタイトで近い',
+   state:{src:'drums',attk:0,sust:0}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

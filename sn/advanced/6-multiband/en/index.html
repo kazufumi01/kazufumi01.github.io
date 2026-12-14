@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 6 Multiband compressor｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 6: split into three bands with crossovers and compress each separately: the split points, taming one band, and how compressing all bands changes tone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'6-multiband',panel:'dyn',mode:'mb',tool:'4-track mix + multiband',
+ title:'A compressor per band',
+ goal:'A multiband compressor <b>splits the signal with crossovers and compresses each band on its own</b>, then sums them. It can tame <b>only the unruly band</b>, but pushing every band hard <b>changes the tone (band balance) too</b>.',
+ note:'Tip: Live\'s Multiband Dynamics has three bands with Above (downward) and Below (upward). Crossovers are usually Linkwitz-Riley, which sum back flat.',
+ after:'Combined with M/S you can tame things like "only the low side" (Advanced 3).',
+ steps:[
+  {t:'Hear the bands',hot:['solo'],
+   touch:'Play, listen to Low, Mid and High in turn, then back to All',val:'Splits 200 Hz / 2.5 kHz, no compression',
+   see:'Solo keeps only that band; All sounds the same as before splitting',hear:'Low holds kick and bass, Mid lead and keys, High the hats',
+   state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150,solo:-1}},
+  {t:'Tame only the lows',hot:['b0'],
+   touch:'Lower Low Thr from 0 to −26 dB',val:'Low Thr −26 dB, 3:1',
+   see:'Only the brown (Low) GR moves; Mid and High stay at 0',hear:'Kick and bass even out; the low end stops jumping, the rest is untouched',
+   state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150}},
+  {t:'Move the split',hot:['x1'],
+   touch:'Lower the Low/Mid split from 200 Hz to 100 Hz',val:'Low/Mid 100 Hz',
+   see:'The Low band narrows and its GR gets shallower',hear:'The upper bass (100–200 Hz) is no longer held; the split decides which sounds are in the band',
+   state:{src:'mix',bands:[{thr:-26,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150}},
+  {t:'Only the harsh highs',hot:['b2','x2'],
+   touch:'Reset Low and lower High Thr, with the split at 5 kHz',val:'Mid/High 5 kHz, High Thr −36 dB',
+   see:'The green (High) GR moves only on hats and loud lead moments',hear:'Like a de-esser: the highs drop only when they bite',
+   state:{src:'mix',x2:5000,bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:5,rel:100}},
+  {t:'Compress every band',hot:['b0','b1','b2'],
+   touch:'Set all three to −30 dB and compare with Bypass',val:'Low / Mid / High Thr −30 dB, 3:1',
+   see:'Three GR lines move independently; louder bands drop more',hear:'The band balance flattens and the tone itself changes. Multiband is for the band you want to fix',
+   state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

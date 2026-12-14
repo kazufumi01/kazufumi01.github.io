@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上級 6 マルチバンドコンプ｜Study Note 上級</title>
+<meta name="description" content="上級コース 6：クロスオーバーで3帯域に分け、帯域ごとに別のコンプをかける。分け目、帯域だけ抑える、全帯域にかけたときの音色の変化。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'ja',course:'advanced',slug:'6-multiband',panel:'dyn',mode:'mb',tool:'4トラックのミックス＋マルチバンド',
+ title:'帯域ごとに別のコンプ',
+ goal:'マルチバンドコンプは、<b>クロスオーバーで帯域を分け、それぞれに独立したコンプ</b>をかけて足し戻します。<b>暴れる帯域だけ</b>を抑えられる反面、全帯域を強くかけると<b>音色（帯域のバランス）まで変わります</b>。',
+ note:'Tips：Live の Multiband Dynamics は 3 帯域で、Above（上から抑える）と Below（下から持ち上げる）を持ちます。分け目のフィルターは、足し戻すと平らになるリンクウィッツ・ライリー型が定番です。',
+ after:'M/S と組み合わせると「サイドの低域だけ」なども抑えられます（上級 3）。',
+ steps:[
+  {t:'帯域を分けて聴く',hot:['solo'],
+   touch:'再生し、Low・Mid・High を順に聴いてから「全帯域」に戻します',val:'分け目 200 Hz / 2.5 kHz・どの帯域もかけない',
+   see:'Solo で選んだ帯域だけが残る。全帯域に戻すと、分ける前と同じ音',hear:'Low にキックとベース、Mid にリードとキー、High にハット',
+   state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150,solo:-1}},
+  {t:'低域だけ抑える',hot:['b0'],
+   touch:'Low Thr を 0 から −26 dB まで下げます',val:'Low Thr −26 dB・3:1',
+   see:'茶色（Low）の GR だけが動き、Mid と High は 0',hear:'キックとベースがそろって、低域が暴れなくなる。中高域はそのまま',
+   state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150}},
+  {t:'分け目を動かす',hot:['x1'],
+   touch:'Low/Mid の分け目を 200 Hz から 100 Hz まで下げます',val:'Low/Mid 100 Hz',
+   see:'Low の帯域が狭くなり、GR が浅くなる',hear:'ベースの上の方（100〜200 Hz）は抑えられなくなる。分け目で「どの音が入るか」が決まる',
+   state:{src:'mix',bands:[{thr:-26,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150}},
+  {t:'高域の刺さりだけ',hot:['b2','x2'],
+   touch:'Low を戻し、High Thr を下げます。分け目は 5 kHz に',val:'Mid/High 5 kHz・High Thr −36 dB',
+   see:'緑（High）の GR が、ハットや強いリードの瞬間だけ動く',hear:'ディエッサーのように、刺さる瞬間だけ高域が下がる',
+   state:{src:'mix',x2:5000,bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:5,rel:100}},
+  {t:'全帯域にかけると',hot:['b0','b1','b2'],
+   touch:'3 帯域とも −30 dB にして、Bypass と比べます',val:'Low / Mid / High Thr −30 dB・3:1',
+   see:'3 本の GR がばらばらに動く。大きい帯域ほど下がる',hear:'帯域のバランスが平らになり、音色そのものが変わる。マルチバンドは「直したい帯域だけ」が基本',
+   state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],ratio:3,att:10,rel:150}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

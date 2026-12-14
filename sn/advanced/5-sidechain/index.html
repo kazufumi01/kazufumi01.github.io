@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上級 5 サイドチェーンと検出回路｜Study Note 上級</title>
+<meta name="description" content="上級コース 5：コンプの検出回路に別の音を入れる（ダッキング）、リリースとポンピング、検出回路のハイパス、聴こえないキーで動かす。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dyn.js"></script>
+<script>
+window.SN={lang:'ja',course:'advanced',slug:'5-sidechain',panel:'dyn',mode:'sc',tool:'ベース＋コンプ（キー＝キック）',
+ title:'測る音と下げる音を分ける',
+ goal:'サイドチェーンは、<b>検出回路（測る側）に入れる音を差し替える</b>ことです。下げるのはベースのまま、<b>キックが鳴った瞬間だけベースを下げる</b>といった処理ができます。検出回路にフィルターを入れると、<b>どの帯域に反応するか</b>も選べます。',
+ note:'Tips：Live の Compressor は右上の三角で Sidechain を開き、Audio From にキックのトラックを選びます。EQ で検出信号を絞り、ヘッドホンのボタンで検出信号を聴けます。',
+ after:'帯域ごとに別のコンプをかけるのはマルチバンド（上級 6）です。',
+ steps:[
+  {t:'自分の音で検出',hot:['thr'],
+   touch:'再生し、「自分で検出」のまま Threshold を下げます',val:'Threshold −26 dB・4:1',
+   see:'赤い GR は、ベースの音が大きい所で下がる（灰と同じリズム）',hear:'ベースの音量がそろう。普通のコンプ',
+   state:{key:false,thr:-10,ratio:4,att:5,rel:120,keyvol:0}},
+  {t:'キックで検出（ダッキング）',hot:['key'],
+   touch:'「キックで検出」に切り替えます',val:'Threshold −20 dB・4:1・Attack 1 ms・Release 120 ms',
+   see:'赤い GR が、青（キック）が来た瞬間だけ下がる',hear:'キックの瞬間にベースが引っ込み、キックの頭が聴こえやすくなる',
+   state:{key:false,thr:-20,ratio:4,att:1,rel:120,keyvol:0}},
+  {t:'リリースとポンピング',hot:['rel'],
+   touch:'Release を 60 ms と 400 ms で比べます',val:'Release 60 → 400 ms',
+   see:'400 ms は戻り切る前に次のキックが来て、赤い線がずっと下がったまま波打つ',hear:'短いと「さっとよける」、長いとダンス系の「うねる」ポンピング',
+   state:{key:true,thr:-20,ratio:4,att:1,rel:60,keyvol:0}},
+  {t:'検出回路にハイパス',hot:['schpf','listen'],
+   touch:'「自分で検出」に戻し、SC HPF を 0 → 200 Hz。「検出信号を聴く」も押します',val:'SC HPF 200 Hz・Threshold −26 dB',
+   see:'低い音に反応しなくなり、GR が浅くなる',hear:'検出信号は低音が抜けた音。低音で揺れずに、音程の上の方でだけかかる。バスコンプでキックにつられないための定番',
+   state:{key:false,thr:-26,ratio:4,att:5,rel:120,schpf:0,keyvol:0}},
+  {t:'聴こえないキーで動かす',hot:['keyvol'],
+   touch:'「キックで検出」にして、キック音量を −∞ まで下げます',val:'キック音量 −∞',
+   see:'キックは聴こえないのに、GR は同じように動く',hear:'ベースだけが拍に合わせて揺れる。検出回路は「聴く音」と別に用意できる',
+   state:{key:true,thr:-20,ratio:4,att:1,rel:200,keyvol:0}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
