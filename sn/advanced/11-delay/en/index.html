@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 11 Inside a delay｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 11: a delay records, waits and adds. How feedback circulates, filters and saturation in the loop, the comb filter at short times, and tape-style wobble and pitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-dly.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'11-delay',panel:'dly',tool:'Click / stem + delay',
+ title:'Record, wait, add',
+ goal:'Inside a delay there is only <b>a memory that holds the sound for a while (the delay line)</b> and <b>feedback that sends the output back to the input</b>. Put <b>a filter or saturation</b> in that path and each repeat changes colour; <b>make the time short</b> and it becomes a (comb) filter; <b>wobble the time</b> and you get chorus or tape.',
+ note:'Tip: Live\'s Delay offers Repitch (tape-like: moving Time bends pitch), Fade and Jump; Echo adds noise, wobble and even reverb.',
+ after:'Stack many repeats densely and you get reverb (Advanced 12).',
+ steps:[
+  {t:'One echo',hot:['time'],
+   touch:'Play the click and move Time from 300 to 500 ms',val:'Feedback 0%, Mix 50%',
+   see:'After the click at 0 ms there is one echo, at Time',hear:'One repeat, a little later',
+   state:{src:'click',time:300,fb:0}},
+  {t:'Feedback goes round',hot:['fb'],
+   touch:'Raise Feedback from 0 to 50%',val:'Feedback 50%',
+   see:'Echoes line up every Time, each about 6 dB quieter',hear:'At 50% each repeat is half the last; above 90% they barely die',
+   state:{src:'click',time:300,fb:0}},
+  {t:'Colour inside the loop',hot:['hc','drive'],
+   touch:'Lower High cut to 3 kHz and set Drive to +9 dB',val:'High cut 3 kHz, Drive +9 dB, Feedback 60%',
+   see:'Each pass rounds the wave and lowers it',hear:'Darker and grittier every time round: how analog and tape delays fade',
+   state:{src:'click',time:300,fb:0.6}},
+  {t:'Short time = comb filter',hot:['time'],
+   touch:'Pick the lead and shorten Time to 5 ms',val:'Time 5 ms, Feedback 50%',
+   see:'The lower plot shows peaks and notches every 200 Hz (a comb)',hear:'Not an echo any more but a metallic swoosh: what a flanger really is',
+   state:{src:'lead',time:120,fb:0.5}},
+  {t:'Tape: wobble and pitch',hot:['mode','time','wow'],
+   touch:'Choose Tape-like, set Wow to 1.5 ms, and move Time a lot while playing',val:'Time 200 → 450 ms, Wow 1.5 ms',
+   see:'"Delay now" travels gradually to the target',hear:'Moving Time bends the echo pitch; Wow adds a slow sway. Digital switches without changing pitch',
+   state:{src:'lead',time:200,fb:0.45,mode:'digital',wow:0,hc:6000}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

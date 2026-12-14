@@ -52,7 +52,7 @@ self.SN_COURSE={
       {slug:'8-sat',ja:'サチュの仕組み',en:'Inside sat',ready:true},
       {slug:'9-aliasing',ja:'エイリアシング',en:'Aliasing',ready:true},
       {slug:'10-limiter',ja:'リミッター・クリッパー',en:'Limiter & clipper',ready:true},
-      {slug:'11-delay',ja:'ディレイの仕組み',en:'Inside delay',ready:false},
+      {slug:'11-delay',ja:'ディレイの仕組み',en:'Inside delay',ready:true},
       {slug:'12-reverb',ja:'リバーブの仕組み',en:'Inside reverb',ready:false},
       {slug:'13-room',ja:'ルームモード',en:'Room modes',ready:false},
       {slug:'14-dither',ja:'ディザ',en:'Dither',ready:false}
