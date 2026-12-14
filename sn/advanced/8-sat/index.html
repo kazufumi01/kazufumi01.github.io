@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上級 8 サチュレーションの仕組み｜Study Note 上級</title>
+<meta name="description" content="上級コース 8：入力と出力の関係（伝達カーブ）、対称なら奇数倍音・非対称なら偶数倍音、角の鋭さと高い倍音、パラレルで混ぜる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-alias.js"></script>
+<script>
+window.SN={lang:'ja',course:'advanced',slug:'8-sat',panel:'alias',mode:'sat',tool:'テスト音／ステム＋サチュレーター',
+ title:'曲げ方が倍音を決める',
+ goal:'サチュレーターは<b>入力の大きさに応じて出力を曲げる</b>だけの道具です。曲げ方（<b>伝達カーブ</b>）が上下対称なら奇数倍音、非対称なら偶数倍音が増え、<b>角が鋭いほど高い倍音</b>まで出ます。',
+ note:'Tips：Live の Saturator の Analog Clip・Soft Sine・Digital Clip や、Waveshaper の Curve／Depth が、この伝達カーブを変えるつまみです。Roar の Shaper も同じ考え方です。',
+ after:'角が鋭い曲げ方で出る高い倍音は、ナイキストを越えると折り返します（上級 9）。ピークを止めるためのクリッパーは上級 10 で。',
+ steps:[
+  {t:'伝達カーブを読む',hot:['shape'],
+   touch:'「なし」で再生し、次に「テープ風」を選びます',val:'テスト音 110 Hz・Drive +6 dB',
+   see:'左の線が点線（素通し）から外れ、上下の端が寝る。右に 3・5 倍音（赤）が立つ',hear:'丸い低音に、少しざらっとした成分が加わる',
+   state:{src:'t110',shape:'none',drive:6}},
+  {t:'対称な曲げ方＝奇数倍音',hot:['drive'],
+   touch:'Drive を +6 から +18 dB まで上げます',val:'テープ風・Drive +18 dB',
+   see:'赤い帯が広がり、曲がった所まで使う。赤い棒（奇数）だけが伸び、青（偶数）は出ない',hear:'「ブー」とした、こもらない太さ。上げすぎると角が立つ',
+   state:{src:'t110',shape:'soft',drive:6}},
+  {t:'非対称な曲げ方＝偶数倍音',hot:['shape','bias'],
+   touch:'「真空管風」に切り替え、Bias も動かします',val:'真空管風・Drive +12 dB・Bias ±0.2',
+   see:'カーブの上と下で曲がり方が違う。青い 2 倍音が立つ',hear:'オクターブ上が加わり、甘く厚くなる。奇数より耳に優しい',
+   state:{src:'t110',shape:'soft',drive:12}},
+  {t:'角の鋭さ＝高い倍音',hot:['shape'],
+   touch:'「テープ風」と「ハードクリップ」を同じ Drive で比べます',val:'Drive +12 dB',
+   see:'ハードは角が折れ、7・9・11 倍音が下がりにくい',hear:'ハードは明るく、硬い。高い倍音が多いほど折り返し（上級 9）も増える',
+   state:{src:'t110',shape:'soft',drive:12}},
+  {t:'実際の音とパラレル',hot:['src','mix'],
+   touch:'音源をベースにし、Mix を 100% から 40% まで下げて Bypass と比べます',val:'真空管風・Drive +12 dB・Mix 40%',
+   see:'Bypass と比べると、右のスペクトラムで 500 Hz〜2 kHz の山が増える',hear:'小さいスピーカーでもベースの音程が聴こえる。Mix で元の芯を残す',
+   state:{src:'bass',shape:'tube',drive:12,mix:1}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
