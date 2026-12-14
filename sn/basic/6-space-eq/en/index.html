@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 Make room｜Study Note Basic</title>
+<meta name="description" content="Basic course 6: cut one of two clashing tracks a little with EQ to make room for the other.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-eq.js"></script>
+<script>
+const LC=(f,s)=>({type:'lc',f,slope:s||12,label:['ローカット（2で設定済み）','Low cut (set in 2)']}),BELL=(f,g,q)=>({type:'bell',f,g,q});
+const PREP=()=>({lead:[LC(100)],keys:[LC(120,18)],hats:[LC(250,18)],bass:[LC(30)],drums:[]});
+const W=(o)=>{const t=PREP();for(const k in o)t[k]=t[k].concat(o[k]);return t;};
+window.SN={lang:'en',course:'basic',slug:'6-space-eq',panel:'eq',tool:'EQ 3',target:'keys',dynamic:false,home:'/',
+ title:'Make room: share the spectrum with EQ',
+ goal:'When two tracks clash, cut one a little to make room for the other. Cut the one that is not the lead role, by about −2 to −4 dB. Always decide with Solo off, in the whole mix.',
+ deeper:{href:'/eq-note/en/?level=intermediate',label:'Go deeper (Intermediate EQ)'},
+ defaultBands:[LC(20),BELL(1000,0,1)],
+ after:'When all three are done, move on to “7 Reverb”.',
+ zones:[[40,90,'キックとベース','kick & bass'],[1800,3500,'歌の明瞭さ','vocal clarity']],
+ steps:[
+  {t:'Cut the keys to make room for the vocal',hot:['gain'],
+   touch:'Track: Keys. With Solo off, lower the Gain of bell 2 (2.5 kHz)',val:'−3 dB, Q 1.4',
+   see:'a dip at 2.5 kHz on the keys',hear:'the lead’s outline comes forward. Compare with Bypass',
+   state:{target:'keys',solo:false,sel:1,tracks:W({keys:[BELL(2500,0,1.4)]})}},
+  {t:'Add a little lead into that space',hot:['gain'],
+   touch:'Switch to Lead and raise the Gain of bell 2 (2.5 kHz)',val:'+2 dB, Q 1.0',
+   see:'a gentle hill at 2.5 kHz on the lead',hear:'the lead sits in the space you opened. At +4 dB or more it turns harsh, so come back',
+   state:{target:'lead',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,0,1)]})}},
+  {t:'Cut the bass to make room for the kick',hot:['freq','gain'],
+   touch:'Switch to Bass, put bell 2 at 60 Hz and lower its Gain',val:'60 Hz, −3 dB, Q 2',
+   see:'a narrow dip at 60 Hz on the bass',hear:'the kick’s thump is easier to hear; the bass notes stay clear',
+   state:{target:'bass',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,2,1)],bass:[BELL(90,0,2)]})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

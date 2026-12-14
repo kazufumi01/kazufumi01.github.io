@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 Prep clean｜Study Note Basic</title>
+<meta name="description" content="Basic course 2: before balancing, cut low end no track needs (rumble, bleed) with a low cut.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-eq.js"></script>
+<script>
+const LC=f=>({type:'lc',f,slope:12,label:['ローカット','Low cut']});
+window.SN={lang:'en',course:'basic',slug:'2-prep',panel:'eq',tool:'EQ 1',target:'lead',dynamic:false,home:'/',
+ title:'Prep clean: cut the lows no track needs',
+ goal:'Before balancing, use a low cut to remove low end no track needs (rumble, bleed). This is technical work, so deciding in Solo is fine here.',
+ note:'For programmed songs or cleanly recorded material, you can skip this step and start at “3 Balance”.',
+ deeper:{href:'/eq-note/en/?level=intermediate',label:'Go deeper (Intermediate EQ)'},
+ defaultBands:[LC(20)],
+ after:'When all four are done, move on to “3 Balance”. These low cuts stay in place for the next steps.',
+ zones:[[20,60,'ゴロつき','rumble'],[60,150,'低域','lows']],
+ steps:[
+  {t:'Lead: cut below 80–120 Hz',hot:['freq'],
+   touch:'Track: Lead. Turn Solo ON, press Play and raise the Low Cut Freq from 20 Hz',val:'100 Hz (range 80–120 Hz)',
+   see:'everything below 100 Hz drops and the bump near 40 Hz (rumble) disappears',hear:'the low “whoosh” is gone. Stop just before the sound gets thin',
+   state:{target:'lead',solo:true,sel:0,tracks:{lead:[LC(20)]}}},
+  {t:'Keys: cut only below the chords',hot:['freq','slope'],
+   touch:'Switch to Keys, raise Freq, then set Slope to 18 dB/oct',val:'120 Hz, 18 dB/oct',
+   see:'only what is below the lowest chord note (about 175 Hz) is cut',hear:'the chords keep their body; only the mud underneath goes',
+   state:{target:'keys',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[LC(20)]}}},
+  {t:'Hats: cut below 200–300 Hz',hot:['freq','slope'],
+   touch:'Switch to Hats & cymbals, raise Freq to 250 Hz and set Slope to 18 dB/oct',val:'250 Hz, 18 dB/oct (range 200–300 Hz)',
+   see:'the kick bleed bump (50–130 Hz) disappears',hear:'in Solo only the “tss” remains; with Solo off the kick sounds tighter',
+   state:{target:'hats',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[{...LC(120),slope:18}],hats:[LC(20)]}}},
+  {t:'Bass: cut only the sub-sonic (don’t go higher)',hot:['freq'],
+   touch:'Switch to Bass and raise Freq to 30 Hz. Try 60 Hz, then come back',val:'up to 30 Hz',
+   see:'the lowest bass note (about 44 Hz) is still there',hear:'at 30 Hz the weight is unchanged; at 60 Hz it gets thin, so go back to 30 Hz',
+   state:{target:'bass',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[{...LC(120),slope:18}],hats:[{...LC(250),slope:18}],bass:[LC(20)]}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

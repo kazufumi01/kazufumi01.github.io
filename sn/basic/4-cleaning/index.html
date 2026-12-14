@@ -17,7 +17,7 @@
 <script src="/note-kit/engines/eq-engine.js"></script>
 <script src="/note-kit/sn-eq.js"></script>
 <script>
-const LC={type:'lc',f:100,slope:12,label:['ローカット（2で設定済み）','Low cut (set in 2)']};
+const LC={type:'lc',f:100,slope:12,label:['ローカット（2で設定済み）','Low cut (set in 2)']},LK={...LC,f:120,slope:18};
 window.SN={lang:'ja',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ ②',target:'lead',
  title:'音楽的クリーニング：全体の中で濁りを取る',
  goal:'バランスを取った状態で、全体を鳴らしながら濁りと刺さりを少しずつ削ります。削る量の目安は −1.5〜−3 dB です。ローカットは「2 下ごしらえ」で済ませてあります。',
@@ -28,7 +28,7 @@ window.SN={lang:'ja',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ ②',t
   {t:'ローミッドの膨らみを削る',hot:['freq'],
    touch:'トラックは「キーボード」。Solo は OFF のまま再生し、2番のベルの Freq を 150〜350 Hz の間で動かしてください（今は +6 dB で探す状態です）',
    val:'見つけたら Gain −2 dB・Q 1.2',see:'山が広くなだらかな谷に変わる',hear:'全体のもやが晴れる所で止める。Solo で聴いて決めない',
-   state:{target:'keys',sel:1,solo:false,bands:[LC,{type:'bell',f:150,g:6,q:1.2}]}},
+   state:{target:'keys',sel:1,solo:false,bands:[LK,{type:'bell',f:150,g:6,q:1.2}]}},
   {t:'刺さりを抑える',hot:['freq','gain','q'],
    touch:'トラックを「リード」に替え、3番のベルで Freq を 3.5 kHz、Q を 3 にします',val:'Gain −3 dB',see:'3.5 kHz に細い谷ができる',hear:'強く鳴った音の「耳に痛い」感じが和らぐ',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},

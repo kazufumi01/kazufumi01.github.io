@@ -17,7 +17,7 @@
 <script src="/note-kit/engines/eq-engine.js"></script>
 <script src="/note-kit/sn-eq.js"></script>
 <script>
-const LC={type:'lc',f:100,slope:12,label:['ローカット（2で設定済み）','Low cut (set in 2)']};
+const LC={type:'lc',f:100,slope:12,label:['ローカット（2で設定済み）','Low cut (set in 2)']},LK={...LC,f:120,slope:18};
 window.SN={lang:'en',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ 2',target:'lead',home:'/',
  title:'Musical cleaning: clear the mud in context',
  goal:'With the balance set, play the whole mix and cut mud and harshness a little at a time. Aim for −1.5 to −3 dB. The low cut was already done in “2 Prep clean”.',
@@ -28,7 +28,7 @@ window.SN={lang:'en',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ 2',tar
   {t:'Cut the low-mid build-up',hot:['freq'],
    touch:'Track: Keys. Keep Solo off, press Play and move the Freq of bell 2 between 150 and 350 Hz (it is boosted +6 dB for searching)',
    val:'When found: Gain −2 dB, Q 1.2',see:'the hill becomes a wide, gentle dip',hear:'stop where the whole mix clears up. Don’t decide in Solo',
-   state:{target:'keys',sel:1,solo:false,bands:[LC,{type:'bell',f:150,g:6,q:1.2}]}},
+   state:{target:'keys',sel:1,solo:false,bands:[LK,{type:'bell',f:150,g:6,q:1.2}]}},
   {t:'Tame the harshness',hot:['freq','gain','q'],
    touch:'Switch the track to Lead; on bell 3 set Freq to 3.5 kHz and Q to 3',val:'Gain −3 dB',see:'a narrow dip at 3.5 kHz',hear:'the “ouch” on loud notes softens',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},

@@ -15,13 +15,16 @@ function make(ctx){
   const formant=(f,hot)=>1+1.6*Math.exp(-Math.pow(Math.log2(f/250),2)/0.25)+hot*Math.exp(-Math.pow(Math.log2(f/3500),2)/0.12);
   const rumble=(T,amt)=>{let ph=0,lp=0;for(let i=0;i<len;i++){ph+=2*Math.PI*(42+6*Math.sin(i/sr*0.7))/sr;lp+=0.002*(rnd()-lp);const v=(Math.sin(ph)*0.6+lp*8)*amt;T.L[i]+=v;T.R[i]+=v;}};
   // ---- drums ----
-  const D=mk();
+  const D=mk(),H=mk();
   for(let bar=0;bar<bars;bar++){const o=bar*16;
     for(const st of[0,6,8,11])add(D,(o+st)*s16,(()=>{let ph=0;return t=>{const f=48+80*Math.exp(-t*28);ph+=2*Math.PI*f/sr;return Math.sin(ph)*Math.exp(-t*7)*0.8;};})(),0.5);
     for(const st of[4,12])add(D,(o+st)*s16,t=>rnd()*0.5*Math.exp(-t*20)+Math.sin(2*Math.PI*190*t)*0.38*Math.exp(-t*28),0.32);
-    for(let st=0;st<16;st+=2){let lp=0;add(D,(o+st)*s16,t=>{const n=rnd();lp+=0.6*(n-lp);return (n-lp)*0.22*Math.exp(-t*(st%4===2?38:58))+Math.sin(2*Math.PI*70*t)*0.05*Math.exp(-t*30);},0.14,0.75,1);}
+    // hats / cymbal spot mic: own track, with kick bleed and low thump (what a high-pass removes)
+    for(let st=0;st<16;st+=2){let lp=0;add(H,(o+st)*s16,t=>{const n=rnd();lp+=0.6*(n-lp);return (n-lp)*0.3*Math.exp(-t*(st%4===2?38:58));},0.14,0.75,1);}
+    for(const st of[0,6,8,11])add(H,(o+st)*s16,(()=>{let ph=0;return t=>{const f=48+80*Math.exp(-t*28);ph+=2*Math.PI*f/sr;return Math.sin(ph)*Math.exp(-t*7)*0.16;};})(),0.5);
+    for(const st of[4,12])add(H,(o+st)*s16,t=>Math.sin(2*Math.PI*190*t)*0.08*Math.exp(-t*28)+rnd()*0.05*Math.exp(-t*20),0.3);
   }
-  norm(D,0.55);
+  norm(D,0.55);norm(H,0.4);
   // ---- bass ----
   const B=mk();const prog=[[55,[220,261.63,329.63,392]],[43.65,[174.61,220,261.63,329.63]],[65.41,[196,261.63,329.63,392]],[49,[196,246.94,293.66,392]]];
   prog.forEach(([f0],bar)=>{for(const [st,m] of [[0,1],[3,1],[6,1],[8,1],[11,1],[14,2]])add(B,(bar*16+st)*s16,t=>{const f=f0*m;return (Math.sin(2*Math.PI*f*t)+0.3*Math.sin(4*Math.PI*f*t)+0.12*Math.sin(6*Math.PI*f*t))*Math.min(1,t*200)*Math.exp(-t*1.8);},s16*2.7);});
@@ -43,7 +46,7 @@ function make(ctx){
     add(Ld,st*s16,t=>{const vib=1+0.006*Math.sin(2*Math.PI*5.5*t)*Math.min(1,t*2);ph+=f*vib/sr;ph-=ph|0;
       return rd(w,ph)*Math.min(1,t*25)*(0.85+0.15*Math.exp(-t*3))*Math.min(1,(d-t)*30)*vel;},d,0.95,1.05);}
   rumble(Ld,0.02);norm(Ld,0.5);
-  return {drums:D.b,bass:B.b,keys:K.b,lead:Ld.b,len,sr,bpm:BPM};
+  return {drums:D.b,hats:H.b,bass:B.b,keys:K.b,lead:Ld.b,len,sr,bpm:BPM};
 }
 self.SNStems={make,BPM};
 })();

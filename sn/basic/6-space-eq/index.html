@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 棲み分け｜Study Note 初級</title>
+<meta name="description" content="初級コース 6：ぶつかるトラックの片方を EQ で少し削り、もう片方の居場所を作る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-eq.js"></script>
+<script>
+const LC=(f,s)=>({type:'lc',f,slope:s||12,label:['ローカット（2で設定済み）','Low cut (set in 2)']}),BELL=(f,g,q)=>({type:'bell',f,g,q});
+const PREP=()=>({lead:[LC(100)],keys:[LC(120,18)],hats:[LC(250,18)],bass:[LC(30)],drums:[]});
+const W=(o)=>{const t=PREP();for(const k in o)t[k]=t[k].concat(o[k]);return t;};
+window.SN={lang:'ja',course:'basic',slug:'6-space-eq',panel:'eq',tool:'EQ ③',target:'keys',dynamic:false,
+ title:'棲み分け：EQで帯域を譲り合う',
+ goal:'ぶつかる2つのトラックの片方を少し削り、もう片方の居場所を作ります。削るのは主役でない側、量は −2〜−4 dB が目安です。必ず Solo を外して、全体で判断します。',
+ deeper:{href:'/eq-note/?level=intermediate',label:'EQを深く（中級）'},
+ defaultBands:[LC(20),BELL(1000,0,1)],
+ after:'3つできたら「7 リバーブ」へ進みます。',
+ zones:[[40,90,'キックとベース','kick & bass'],[1800,3500,'歌の明瞭さ','vocal clarity']],
+ steps:[
+  {t:'キーボードを削って、歌の場所を空ける',hot:['gain'],
+   touch:'トラックは「キーボード」。Solo は OFF のまま、2番のベル（2.5 kHz）の Gain を下げます',val:'−3 dB・Q 1.4',
+   see:'キーボードの 2.5 kHz に谷ができる',hear:'リードの輪郭が前に出てくる。Bypass で前後を比べる',
+   state:{target:'keys',solo:false,sel:1,tracks:W({keys:[BELL(2500,0,1.4)]})}},
+  {t:'リードを、空けた場所に少し足す',hot:['gain'],
+   touch:'トラックを「リード」に替え、2番のベル（2.5 kHz）の Gain を上げます',val:'+2 dB・Q 1.0',
+   see:'リードの 2.5 kHz に、なだらかな山ができる',hear:'キーボードを削った場所にリードが収まる。+4 dB 以上にすると刺さるので戻す',
+   state:{target:'lead',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,0,1)]})}},
+  {t:'ベースを削って、キックの場所を空ける',hot:['freq','gain'],
+   touch:'トラックを「ベース」に替え、2番のベルを 60 Hz に置き、Gain を下げます',val:'60 Hz・−3 dB・Q 2',
+   see:'ベースの 60 Hz に、細めの谷ができる',hear:'キックの「ドン」が聞こえやすくなる。ベースの音程感は残る',
+   state:{target:'bass',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,2,1)],bass:[BELL(90,0,2)]})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

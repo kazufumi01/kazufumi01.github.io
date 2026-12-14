@@ -5,14 +5,16 @@ const ZONES=[[20,60,'超低域（ゴロつき）','sub (rumble)'],[60,150,'低�
   [350,800,'中低域（こもり・箱鳴り）','lower mids (boxy)'],[800,2000,'中域（芯・鼻声）','mids (core, nasal)'],[2000,6000,'中高域（刺さり・明瞭さ）','upper mids (harsh, clear)'],
   [6000,12000,'高域（歯擦音・きらめき）','highs (sibilance, sparkle)'],[12000,20000,'超高域（空気感）','air']];
 const TYPE={bell:['ベル','Bell'],lc:['ローカット','Low cut'],hc:['ハイカット','High cut'],ls:['ローシェルフ','Low shelf'],hs:['ハイシェルフ','High shelf']};
-const TRACK={lead:['リード（歌の代わり）','Lead (vocal stand-in)'],keys:['キーボード','Keys'],bass:['ベース','Bass'],drums:['ドラム','Drums']};
+const TRACK={lead:['リード（歌の代わり）','Lead (vocal stand-in)'],keys:['キーボード','Keys'],bass:['ベース','Bass'],drums:['ドラム（キック・スネア）','Drums (kick, snare)'],hats:['ハイハット・シンバル','Hats & cymbals']};
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
 const fdB=g=>{const r=Math.round(g*10)/10;return (r>0?'+':r<0?'−':'±')+Math.abs(r).toFixed(1).replace(/\.0$/,'')+' dB';};
 const cut=t=>t==='lc'||t==='hc';
 function mount(root,C,L){
   const T=(ja,en)=>L==='en'?en:ja,tn=t=>TYPE[t][L==='en'?1:0],zone=f=>{const z=ZONES.find(z=>f<z[1])||ZONES[ZONES.length-1];return z[L==='en'?3:2];};
   const E=SNEQ.create({target:C.target||'lead'});
-  const S={bands:[],sel:0,hot:[],zones:C.zones||[],target:E.target};
+  const S={tracks:{},sel:0,hot:[],zones:C.zones||[],target:E.target};
+  const defBands=()=>JSON.parse(JSON.stringify(C.defaultBands||[{type:'lc',f:20,slope:12},{type:'bell',f:1000,g:0,q:1}]));
+  Object.defineProperty(S,'bands',{get(){return S.tracks[S.target]||(S.tracks[S.target]=defBands());},set(v){S.tracks[S.target]=v;}});
   let step=null,dragging=null,raf=0,amt=null;
   root.innerHTML=`
   <div class="sn-bar"><h2>EQ</h2>
@@ -68,7 +70,7 @@ function mount(root,C,L){
   $('#q-play').addEventListener('click',()=>E.toggle());
   $('#q-byp').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setBypass(v);now();});
   $('#q-solo').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setSolo(v);now();});
-  $('#q-trk').addEventListener('change',e=>{S.target=e.target.value;E.setTarget(S.target);now();});
+  $('#q-trk').addEventListener('change',e=>{S.target=e.target.value;E.setTarget(S.target);S.sel=Math.min(S.sel,S.bands.length-1);E.setBands(S.bands);amt=null;bandsUI();knobs();draw();now();});
   $('#q-reset').addEventListener('click',()=>step&&apply(step));
   E.onDyn=a=>{amt=a;};
   // ---------- display ----------
@@ -118,8 +120,10 @@ function mount(root,C,L){
   function changed(fast){E.setBands(S.bands);knobs();if(!E.playing)draw();now();}
   let fr=0;function loop(){fr++;draw();meters();if(fr%6===0)now();raf=requestAnimationFrame(loop);}
   // ---------- step ----------
-  function apply(st){step=st;const s=st.state||{};S.bands=JSON.parse(JSON.stringify(s.bands||[]));S.sel=s.sel||0;S.hot=st.hot||[];S.zones=st.zones||C.zones||[];
-    if(s.target&&s.target!==S.target){S.target=s.target;$('#q-trk').value=s.target;E.setTarget(s.target);}
+  function apply(st){step=st;const s=st.state||{};const tg=s.target||S.target;
+    S.tracks=JSON.parse(JSON.stringify(s.tracks||{[tg]:s.bands||[]}));S.sel=s.sel||0;S.hot=st.hot||[];S.zones=st.zones||C.zones||[];
+    if(tg!==S.target){S.target=tg;$('#q-trk').value=tg;E.setTarget(tg);}amt=null;E.setAll(S.tracks);
+    if(E.bypass){E.setBypass(false);$('#q-byp').setAttribute('aria-pressed','false');}
     if(s.solo!=null){$('#q-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
     E.setBands(S.bands);bandsUI();knobs();draw();now();}
   $('#q-trk').value=S.target;
