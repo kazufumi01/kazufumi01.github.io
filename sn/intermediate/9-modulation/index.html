@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 9 モジュレーション｜Study Note 中級</title>
+<meta name="description" content="中級コース 9：コーラスの Mix、Rate と Depth、フランジャーの Feedback、リードに薄くダブリング風。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(x)=>JSON.parse(JSON.stringify({...STR,...x}));
+const MD=o=>({mod:{on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0,...o}});
+window.SN={lang:'ja',course:'intermediate',slug:'9-modulation',panel:'strip',devices:['mod'],targets:['keys','hats','lead'],tool:'コーラス・フランジャー',target:'keys',mix:SN_CHAIN.mix(10),
+ title:'揺らして広げる・色を付ける',
+ goal:'コーラスとフランジャーは、<b>少し遅れた音の遅れ時間を揺らして重ねる</b>エフェクトです。遅れが 10 ms 以上ならコーラス（広がり）、数 ms 以下ならフランジャー（シュワー）。',
+ note:'Tips：揺れは「気付くか気付かないか」が目安。速く深く揺らすと音程が揺れて酔ったように聴こえます。Live では Chorus-Ensemble。',
+ deeper:{href:'/mod-note/',label:'モジュレーションのラボ'},
+ after:'次は「中級 10 マスタリング」へ。',
+ steps:[
+  {t:'コーラス：Mix で混ぜる',hot:['mmix'],
+   touch:'キーの Mix を 0% から上げます',val:'30〜50%',
+   see:'赤（L）と青（R）の揺れがずれている＝左右で違う揺れ',hear:'1台のキーが、何台かで弾いているように広がる',
+   state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({})})}},
+  {t:'Rate と Depth',hot:['mrate','mdepth'],
+   touch:'Rate 3 Hz・Depth 8 ms にしてから、0.6 Hz・2.5 ms に戻します',val:'Rate 0.3〜1 Hz・Depth 2〜4 ms',
+   see:'速く深いと、線の波が細かく大きくなる',hear:'速く深いと音程が揺れて酔う。ゆっくり浅いと自然な広がり',
+   state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({mix:0.4,rate:3,depth:8})})}},
+  {t:'フランジャー：ジェット音',hot:['mfb'],
+   touch:'トラックを「ハット」にし、Feedback を 0 → 60% に上げます',val:'Rate 0.15 Hz・Feedback 50〜70%',
+   see:'遅れ時間が 1 ms 前後で揺れる。くし形の谷の周波数が表示される',hear:'「シュワーン」と上下に動く音。Feedback で癖が強くなる',
+   state:{target:'hats',dev:'mod',tracks:TR,strips:ST({hats:MD({type:'flanger',rate:0.15,depth:4,delay:6,fb:0,mix:0.5})})}},
+  {t:'リードに薄く：ダブリング風',hot:['mmix'],
+   touch:'リードに、遅れ 20 ms・ゆっくりのコーラスを薄く混ぜます',val:'Mix 15〜20%',
+   see:'揺れはゆっくり小さい',hear:'2回歌って重ねたような厚み。Bypass で外すと少し細く感じる程度',
+   state:{target:'lead',dev:'mod',tracks:TR,strips:ST({lead:{...STR.lead,...MD({rate:0.4,depth:2,delay:20,mix:0})}})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

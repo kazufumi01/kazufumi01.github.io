@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 10 Mastering｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 10: measure, broad EQ, glue compression, limiter to −14 LUFS, level-matched comparison. Finish the mix you built in the basic course.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(x)=>JSON.parse(JSON.stringify({...STR,...x}));
+const MB=(lo,hi)=>[{type:'ls',f:100,g:lo,q:0.707,label:['ローシェルフ','Low shelf']},{type:'hs',f:10000,g:hi,q:0.707,label:['ハイシェルフ','High shelf']}];
+const MC=o=>({comp:{on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o}}),LM=o=>({lim:{on:true,gain:0,ceil:-1,rel:80,...o}});
+const TRM=b=>({...JSON.parse(JSON.stringify(TR)),master:b});
+window.SN={lang:'en',course:'intermediate',slug:'10-mastering',panel:'strip',devices:['eq','comp','lim'],targets:['master'],tool:'Master (2-mix)',target:'master',mix:SN_CHAIN.mix(10),dynamic:false,compKnee:false,
+ title:'Finishing: measure first, then small moves',
+ goal:'Mastering works on everything at once, in <b>±1 dB steps</b>. The order: measure → EQ → compression → limiter → level-matched comparison. Streaming target: <b>−14 LUFS, peaks −1 dBFS</b>.',
+ note:'Tip: louder always sounds better, so level-match before judging. In Live: Glue Compressor and Limiter; measure with a loudness meter.',
+ after:'That completes the intermediate course. The advanced course looks inside EQ, compressors, reverb and more.',
+ steps:[
+  {t:'Measure first',hot:[],
+   touch:'Play without changing anything; read the Short-term (3 s) LUFS and the peak',val:'This mix sits around −16 LUFS (−17 to −18 after the comp)',
+   see:'The black loudness line is below the green −14 line',hear:'This tells you how many dB you need',
+   state:{target:'master',dev:'lim',tracks:TRM(MB(0,0)),strips:ST({master:LM({})})}},
+  {t:'Broad EQ for the overall tilt',hot:['gain'],
+   touch:'Raise the 100 Hz low shelf and the 10 kHz high shelf just a little',val:'About +1 dB each (±2 dB at most)',
+   see:'A gentle “smile” curve',hear:'A touch more weight and air. Overdo it and the mix gets tiring',
+   state:{target:'master',dev:'eq',sel:0,tracks:TRM(MB(0,0)),strips:ST({master:LM({})})}},
+  {t:'Glue it with a light comp',hot:['cthr'],
+   touch:'Lower the comp Threshold until GR reads 1–2 dB',val:'Threshold −16 to −18 dB, 2:1, Attack 30 ms, Release 100 ms, GR 1–2 dB',
+   see:'The red GR line dips only 1–2 dB on the loud parts',hear:'The mix pulls together. 3 dB or more dulls the hits',
+   state:{target:'master',dev:'comp',tracks:TRM(MB(1,1)),strips:ST({master:{...MC({}),...LM({})}})}},
+  {t:'Limiter up to −14 LUFS',hot:['lgain'],
+   touch:'Raise the limiter Gain until Short-term reads about −14 LUFS',val:'Gain +3–4 dB, Ceiling −1 dB, GR within 3 dB',
+   see:'The black line reaches the green line; peaks stop at −1.0',hear:'Louder, but kick and snare hits not squashed',
+   state:{target:'master',dev:'lim',tracks:TRM(MB(1,1)),strips:ST({master:{...MC({thr:-17}),...LM({})}})}},
+  {t:'Level-match and compare',hot:['lgain'],
+   touch:'Set Gain back to 0, compare with Bypass, then restore. Check Mono too',val:'At equal loudness, is it still better?',
+   see:'At Gain 0 the loudness is back near where it started',hear:'Judge only the EQ and compression, not the level difference',
+   state:{target:'master',dev:'lim',tracks:TRM(MB(1,1)),strips:ST({master:{...MC({thr:-17}),...LM({gain:3.5})}})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

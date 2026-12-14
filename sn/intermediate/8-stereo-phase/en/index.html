@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 8 Stereo & phase｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 8: Width (M/S), Haas, polarity, mono check. See width and phase on a vectorscope and correlation meter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(x)=>JSON.parse(JSON.stringify({...STR,...x}));
+const IM=o=>({img:{on:true,width:1,haas:0,pol:false,...o}});
+window.SN={lang:'en',course:'intermediate',slug:'8-stereo-phase',panel:'strip',devices:['img'],targets:['keys','hats','lead','master'],tool:'Stereo image',target:'keys',mix:SN_CHAIN.mix(10),
+ title:'Go wide without falling apart in mono',
+ goal:'You can widen with <b>Width (M/S), Haas and pan</b>. Overdo it and parts <b>vanish or change tone in mono</b>. Keep the correlation meter <b>above 0</b>.',
+ note:'Tip: phone speakers and shop sound systems are often mono. In Live: Utility’s Width and Mono; polarity is Utility’s Ø buttons.',
+ deeper:{href:'/stereo-note/en/',label:'Stereo lab'},
+ after:'Next: “Intermediate 9 Modulation”.',
+ steps:[
+  {t:'Width: more or less side',hot:['width'],
+   touch:'Set the keys’ Width to 100% → 150% → 50%',val:'Widen up to about 120%',
+   see:'The vectorscope spreads sideways / gets thin; correlation falls / rises',hear:'150% is wide but hollow; 50% pulls to the centre and collides with the rest',
+   state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
+  {t:'Haas: delay one side a little',hot:['haas'],
+   touch:'Raise the keys’ Haas from 0 to 15 ms, then listen with Mono',val:'If you use it, 10 ms or less, and always check mono',
+   see:'The vectorscope blurs into a round cloud; correlation drops towards 0',hear:'Very wide in stereo. In mono the tone turns hollow and phasey (comb filtering)',
+   state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
+  {t:'Polarity (Ø): flip one side',hot:['pol'],
+   touch:'Press “Flip R polarity” on the keys and listen with Mono. Then switch it back',val:'Correlation always above 0',
+   see:'The vectorscope lies on its side; correlation swings negative',hear:'Odd, outside-your-head width in stereo; in mono the keys almost disappear',
+   state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
+  {t:'Check the whole mix in mono',hot:[],
+   touch:'Switch to “Master” and toggle Mono on and off',val:'In mono, lead, bass and kick keep their level',
+   see:'Master correlation +0.5 or higher',hear:'Panned keys and hats drop a little; the lead and the foundation stay. That is mono compatibility',
+   state:{target:'master',dev:'img',tracks:TR,strips:ST({master:IM({})})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

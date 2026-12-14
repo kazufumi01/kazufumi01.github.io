@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 8 ステレオと位相｜Study Note 中級</title>
+<meta name="description" content="中級コース 8：Width（M/S）、Haas、極性、モノラル確認。ベクトルスコープと相関メーターで左右の広さと位相を見る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(x)=>JSON.parse(JSON.stringify({...STR,...x}));
+const IM=o=>({img:{on:true,width:1,haas:0,pol:false,...o}});
+window.SN={lang:'ja',course:'intermediate',slug:'8-stereo-phase',panel:'strip',devices:['img'],targets:['keys','hats','lead','master'],tool:'ステレオイメージ',target:'keys',mix:SN_CHAIN.mix(10),
+ title:'広げても、モノラルで崩れない',
+ goal:'左右の広さは <b>Width（M/S）・Haas・パン</b>で作れます。ただし広げすぎると<b>モノラルで音が消えたり、音色が変わったり</b>します。相関メーターが<b>0 より上</b>にあるかを常に確認します。',
+ note:'Tips：スマホのスピーカーやお店の BGM はモノラルのことが多いです。Live では Utility の Width と Mono、位相は Utility の Ø ボタン。',
+ deeper:{href:'/stereo-note/',label:'ステレオのラボ'},
+ after:'次は「中級 9 モジュレーション」へ。',
+ steps:[
+  {t:'Width：サイドを強める・弱める',hot:['width'],
+   touch:'キーの Width を 100% → 150% → 50% と変えます',val:'広げるのは 120% くらいまで',
+   see:'ベクトルスコープが横に広がる／縦に細くなる。相関メーターが下がる／上がる',hear:'150% は広いが芯が薄い。50% は真ん中に寄って他とぶつかる',
+   state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
+  {t:'Haas：片側を少し遅らせる',hot:['haas'],
+   touch:'キーの Haas を 0 → 15 ms に上げてから、Mono ボタンで聴きます',val:'使うなら 10 ms 以下、必ずモノラルで確認',
+   see:'ベクトルスコープがぼやけて丸く広がる。相関が 0 付近まで下がる',hear:'ステレオではとても広い。Mono にすると、こもった「シュワッ」とした音色に変わる（くし形フィルター）',
+   state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
+  {t:'極性（Ø）：片側を逆さにすると',hot:['pol'],
+   touch:'キーの「R の極性 反転」を押し、Mono ボタンで聴きます。確認したら戻します',val:'相関はいつも 0 より上に',
+   see:'ベクトルスコープが横倒しになり、相関がマイナスに振れる',hear:'ステレオでは頭の外に広がる変な感じ。Mono ではキーがほとんど消える',
+   state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
+  {t:'全体をモノラルで確認',hot:[],
+   touch:'トラックを「マスター」にして、Mono のオン／オフを繰り返します',val:'モノラルでも、リード・ベース・キックの大きさが変わらない',
+   see:'マスターの相関が +0.5 以上',hear:'左右に振ったキーやハットは少し小さくなるが、主役と土台はそのまま。これが「モノラル互換」',
+   state:{target:'master',dev:'img',tracks:TR,strips:ST({master:IM({})})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

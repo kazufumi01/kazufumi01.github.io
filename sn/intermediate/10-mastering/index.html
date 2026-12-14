@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中級 10 マスタリング｜Study Note 中級</title>
+<meta name="description" content="中級コース 10：測る、広いEQ、グルーコンプ、リミッターで −14 LUFS、音量をそろえて比べる。初級で作ったミックスを仕上げる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(x)=>JSON.parse(JSON.stringify({...STR,...x}));
+const MB=(lo,hi)=>[{type:'ls',f:100,g:lo,q:0.707,label:['ローシェルフ','Low shelf']},{type:'hs',f:10000,g:hi,q:0.707,label:['ハイシェルフ','High shelf']}];
+const MC=o=>({comp:{on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o}}),LM=o=>({lim:{on:true,gain:0,ceil:-1,rel:80,...o}});
+const TRM=b=>({...JSON.parse(JSON.stringify(TR)),master:b});
+window.SN={lang:'ja',course:'intermediate',slug:'10-mastering',panel:'strip',devices:['eq','comp','lim'],targets:['master'],tool:'マスター（2MIX）',target:'master',mix:SN_CHAIN.mix(10),dynamic:false,compKnee:false,
+ title:'仕上げ：測ってから少しずつ',
+ goal:'マスタリングは<b>全体に ±1 dB 単位</b>で効きます。順番は「測る → EQ → コンプ → リミッター → 音量をそろえて比べる」。配信の目安は <b>−14 LUFS・ピーク −1 dBFS</b>。',
+ note:'Tips：大きい方が良く聴こえるので、比べるときは必ず音量をそろえます。Live では Glue Compressor と Limiter、測るのは Spectrum や別のラウドネスメーター。',
+ after:'これで中級は1周です。上級では EQ・コンプ・リバーブなどの中の仕組みを見ていきます。',
+ steps:[
+  {t:'まず測る',hot:[],
+   touch:'何も変えずに再生し、Short-term（3 秒）の LUFS とピークを読みます',val:'このミックスは −16 LUFS 前後（コンプ後は −17〜−18）',
+   see:'黒い線（ラウドネス）が −14 の緑の線より下',hear:'ここから「何 dB 上げるか」が決まる',
+   state:{target:'master',dev:'lim',tracks:TRM(MB(0,0)),strips:ST({master:LM({})})}},
+  {t:'広い EQ で全体の傾き',hot:['gain'],
+   touch:'ローシェルフ 100 Hz とハイシェルフ 10 kHz を、それぞれ少しだけ上げます',val:'各 +1 dB 前後（±2 dB まで）',
+   see:'ゆるやかな「笑った口」のカーブ',hear:'低音の厚みと高域の抜けが少しだけ増える。やりすぎると疲れる音に',
+   state:{target:'master',dev:'eq',sel:0,tracks:TRM(MB(0,0)),strips:ST({master:LM({})})}},
+  {t:'グルーコンプで軽くまとめる',hot:['cthr'],
+   touch:'コンプの Threshold を下げ、GR が 1〜2 dB になる所で止めます',val:'Threshold −16〜−18 dB・2:1・Attack 30 ms・Release 100 ms・GR 1〜2 dB',
+   see:'赤い線（GR）が強い所で 1〜2 dB だけ下がる',hear:'全体が1つにまとまる。3 dB 以上はアタックが鈍る',
+   state:{target:'master',dev:'comp',tracks:TRM(MB(1,1)),strips:ST({master:{...MC({}),...LM({})}})}},
+  {t:'リミッターで −14 LUFS へ',hot:['lgain'],
+   touch:'リミッターの Gain を上げ、Short-term が −14 LUFS 付近になる所で止めます',val:'Gain +3〜4 dB・Ceiling −1 dB・GR 3 dB 以内',
+   see:'黒い線が緑の線に届く。ピークは −1.0 で止まる',hear:'大きくなっても、キックやスネアの頭がつぶれていない所まで',
+   state:{target:'master',dev:'lim',tracks:TRM(MB(1,1)),strips:ST({master:{...MC({thr:-17}),...LM({})}})}},
+  {t:'音量をそろえて比べる',hot:['lgain'],
+   touch:'Gain を 0 に戻して Bypass と比べ、また戻します。Mono も確認',val:'同じ大きさでも「良くなった」と言えるか',
+   see:'Gain 0 では、ラウドネスがほぼ元の高さ',hear:'大きさの差に頼らず、EQ とコンプの変化だけを判断する',
+   state:{target:'master',dev:'lim',tracks:TRM(MB(1,1)),strips:ST({master:{...MC({thr:-17}),...LM({gain:3.5})}})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

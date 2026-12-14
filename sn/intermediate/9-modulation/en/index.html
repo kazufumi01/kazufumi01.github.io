@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intermediate 9 Modulation｜Study Note Intermediate</title>
+<meta name="description" content="Intermediate course 9: chorus Mix, Rate and Depth, flanger Feedback, a light doubling on the lead.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const TR=SN_CHAIN.eq(6),STR={lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}};
+const ST=(x)=>JSON.parse(JSON.stringify({...STR,...x}));
+const MD=o=>({mod:{on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0,...o}});
+window.SN={lang:'en',course:'intermediate',slug:'9-modulation',panel:'strip',devices:['mod'],targets:['keys','hats','lead'],tool:'Chorus & flanger',target:'keys',mix:SN_CHAIN.mix(10),
+ title:'Wobble to widen and colour',
+ goal:'Chorus and flanger <b>layer a slightly delayed copy whose delay time wobbles</b>. Delays over 10 ms give chorus (width); a few ms or less give flanger (whoosh).',
+ note:'Tip: aim for “do I hear it or not?”. Fast, deep wobble bends the pitch and sounds seasick. In Live: Chorus-Ensemble.',
+ deeper:{href:'/mod-note/en/',label:'Modulation lab'},
+ after:'Next: “Intermediate 10 Mastering”.',
+ steps:[
+  {t:'Chorus: blend with Mix',hot:['mmix'],
+   touch:'Raise the keys’ Mix from 0%',val:'30–50%',
+   see:'Red (L) and blue (R) wobble out of step = different movement each side',hear:'One keyboard spreads into what sounds like several',
+   state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({})})}},
+  {t:'Rate and Depth',hot:['mrate','mdepth'],
+   touch:'Set Rate 3 Hz, Depth 8 ms, then go back to 0.6 Hz, 2.5 ms',val:'Rate 0.3–1 Hz, Depth 2–4 ms',
+   see:'Fast and deep makes the waves tight and tall',hear:'Fast and deep wobbles the pitch; slow and shallow just widens',
+   state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({mix:0.4,rate:3,depth:8})})}},
+  {t:'Flanger: the jet sound',hot:['mfb'],
+   touch:'Switch to “Hats” and raise Feedback from 0 to 60%',val:'Rate 0.15 Hz, Feedback 50–70%',
+   see:'The delay swings around 1 ms; the comb-notch frequencies are listed',hear:'A sweeping “whoosh”. Feedback makes it more pronounced',
+   state:{target:'hats',dev:'mod',tracks:TR,strips:ST({hats:MD({type:'flanger',rate:0.15,depth:4,delay:6,fb:0,mix:0.5})})}},
+  {t:'A light touch on the lead: doubling',hot:['mmix'],
+   touch:'Blend a slow chorus with a 20 ms delay into the lead',val:'Mix 15–20%',
+   see:'Slow, small movement',hear:'Thicker, as if sung twice. Bypassed, it feels only slightly thinner',
+   state:{target:'lead',dev:'mod',tracks:TR,strips:ST({lead:{...STR.lead,...MD({rate:0.4,depth:2,delay:20,mix:0})}})}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
