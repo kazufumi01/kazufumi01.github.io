@@ -59,17 +59,17 @@ self.SN_COURSE={
     title:{ja:'仕上げの中身を見る',en:'Look inside mastering'},
     label:{ja:'マスタリング 上級',en:'Mastering · Advanced'},
     items:[
-      {slug:'1-lufs',ja:'LUFSの計算',en:'How LUFS works',ready:false},
-      {slug:'2-truepeak',ja:'トゥルーピーク検出',en:'True-peak detection',ready:false},
-      {slug:'3-limiter',ja:'リミッターの仕組み',en:'Inside a limiter',ready:false},
-      {slug:'4-clipper',ja:'クリッパー',en:'Clippers',ready:false},
-      {slug:'5-linear-eq',ja:'リニアフェーズEQ',en:'Linear-phase EQ',ready:false},
-      {slug:'6-ms-inside',ja:'M/Sの内部',en:'Inside M/S',ready:false},
-      {slug:'7-widener',ja:'ワイドナーの内部',en:'Inside wideners',ready:false},
-      {slug:'8-dither',ja:'ディザ',en:'Dither',ready:false},
-      {slug:'9-codec',ja:'ロッシーコーデック',en:'Lossy codecs',ready:false},
-      {slug:'10-src',ja:'サンプルレート変換',en:'Sample-rate conversion',ready:false},
-      {slug:'11-normalization',ja:'正規化の仕組み',en:'How normalisation works',ready:false}
+      {slug:'1-lufs',ja:'LUFSの計り方',en:'How LUFS is measured',ready:true},
+      {slug:'2-truepeak',ja:'トゥルーピークの検出',en:'True-peak detection',ready:true},
+      {slug:'3-limiter',ja:'リミッターの仕組み',en:'Inside a limiter',ready:true},
+      {slug:'4-clipper',ja:'クリッパー',en:'Clippers',ready:true},
+      {slug:'5-linear-eq',ja:'リニアフェイズEQ',en:'Linear-phase EQ',ready:true},
+      {slug:'6-ms-inside',ja:'M/Sの計算と中身',en:'The maths inside M/S',ready:true},
+      {slug:'7-widener',ja:'ワイドナーの仕組み',en:'Inside wideners',ready:true},
+      {slug:'8-dither',ja:'ディザとノイズシェーピング',en:'Dither and noise shaping',ready:true},
+      {slug:'9-codec',ja:'コーデックとピーク',en:'Codecs and peaks',ready:true},
+      {slug:'10-src',ja:'サンプルレート変換',en:'Sample-rate conversion',ready:true},
+      {slug:'11-normalization',ja:'ノーマライズの計算',en:'How normalization is calculated',ready:true}
     ]
   },
   // Intermediate: each note raises the precision of what the basic course did, plus parameter details and tips. Any order.

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 2 トゥルーピークの検出｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 2：サンプルピークとトゥルーピーク、4 倍オーバーサンプリングの計り方、True Peak モードの効き方を波形の拡大図で見る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"madv",slug:"2-truepeak",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,tp:true,scope:true,limKnobs:['lgain','ceil','la','lrel'],
+ title:"サンプルの間に隠れたピーク",
+ goal:"デジタルの波形は点（サンプル）の並びですが、DA 変換や MP3／AAC の変換のあとは<b>点と点をなめらかにつないだ波</b>になります。その波の頂点が<b>トゥルーピーク</b>で、サンプルの最大値より高くなることがあります。メーターは<b>4 倍にオーバーサンプリング</b>して、点の間を計算で埋めて計ります（BS.1770）。",
+ note:"Tips：Live の Limiter は True Peak モードを ON にすると、点の間も見て早めに下げます。dBTP は True Peak の dB、dBFS はサンプルの dB です。",
+ after:"リミッターの中身（ルックアヘッドとリリース）は上級 3、変換後にピークがどう動くかは上級 9 で。",
+ steps:[
+  {t:"Peak は 0 なのに True peak は越える",hot:["ceil"],
+   touch:"Gain +6・Ceiling 0.0 のまま再生し、右の Peak と True peak を比べます",val:"Peak 0.0 dBFS、True peak は 0 を越える",
+   see:"拡大図の点はすべて 0 以下。でも点を結ぶ波は 0 の上を通る",hear:"WAV のままなら問題なく聴こえても、配信の変換やプレーヤーの DA でひずむことがある",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"点の間を 4 倍で埋める",hot:[],
+   touch:"拡大図を見ながら、点と線の関係を確かめます",val:"メーターは 1 サンプルの間に 3 点を補って、4 倍の細かさで最大値を探す",
+   see:"点が頂点のちょうど手前と後ろに来たとき、点の最大値と本当の頂点の差が一番大きくなる",hear:"差は高い音ほど大きく、リミッターで頭をそろえた音ほど出やすい（多くの点が天井に張り付くため）",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"Ceiling −1 だけでは足りないことも",hot:["ceil"],
+   touch:"Ceiling を −1.0 にして、True peak を読みます",val:"True peak −0.9 前後（−1 をわずかに越える）",
+   see:"Ceiling は点の天井。点の間は −1 を少し越える",hear:"「Ceiling −1 dB」と「−1 dBTP 以下」は同じではない",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5}})},
+  {t:"True Peak モード",hot:["tpm"],
+   touch:"True Peak ボタンを押し、True peak と GR を比べます",val:"True peak −1.0 に収まる。GR は少し増える",
+   see:"点の間の頂点も天井として見て、その分だけ早めに下げる",hear:"音の違いはわずか。配信用の書き出しでは ON が基本",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

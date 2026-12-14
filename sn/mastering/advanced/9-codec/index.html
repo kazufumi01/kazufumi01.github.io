@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 9 コーデックとピーク｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 9：コーデックの帯域制限で、サンプルピークとトゥルーピークがどう変わるか。Ceiling −0.1・−1・−2 dB で、0 dBFS を越えるサンプルの数を比べる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/sn-bits.js"></script>
+<script>
+window.SN={lang:"ja",course:"madv",slug:"9-codec",panel:"bits",mode:"codec",tool:"2MIX＋天井＋帯域制限",
+ title:"変換で帯域が削られると、波形の頭が伸びる",
+ goal:"AAC・Ogg・MP3 などの<b>非可逆圧縮（コーデック）</b>は、聴こえにくい成分を省いてデータを小さくします。その一つが<b>高域のカット（帯域制限）</b>です。高域を削ると波形の形が変わり、<b>サンプルの頭が元の天井より上に出る</b>ことがあります。デコード後に 0 dBFS を越えると、再生機でクリップします。",
+ note:"Tips：ここでは帯域制限だけを再現した簡易モデルです（実際のコーデックは量子化のノイズでも波形が変わり、ピークの動きはもっと大きいことがあります）。天井は簡単のためクリッパーで作っています。実際の確認は、書き出した WAV を AAC などに変換してトゥルーピークを計るか、変換をシミュレートできるメーター（Ozone の Codec Preview、Pro-L 2 など）で行います。",
+ after:"トゥルーピークの計り方は上級 2、配信サービスの基準は中級 2 で。",
+ steps:[
+  {t:"天井ぎりぎりのマスター",hot:["lp"],
+   touch:"「なし（WAV）」で再生し、右のピークを読みます",val:"Gain +9・Ceiling −0.1 dB：Sample −0.1、True peak は 0 を越える",
+   see:"変換前と後が同じ（変換していない）。True peak だけが赤",hear:"WAV のままなら 0 dBFS を越えるサンプルはない",
+   state:{lp:0,gain:9,ceil:-0.1}},
+  {t:"〜16 kHz に削ると",hot:["lp"],
+   touch:"「〜16 kHz」を選び、変換後の Sample と 0 dBFS を越えた数を読みます",val:"変換後 Sample ＋0.1〜0.2 dBFS、0 dBFS 越え 10〜60 回／秒",
+   see:"スペクトラムの 16 kHz より上が消え、変換後の Sample が 0 を越える",hear:"天井に張り付いた頭が、高域を失って丸くなる代わりに上へ伸びる。再生機で「パチッ」と割れる",
+   state:{lp:16000,gain:9,ceil:-0.1}},
+  {t:"Ceiling −1 dB",hot:["ceil"],
+   touch:"〜16 kHz のまま、Ceiling を −1.0 dB にします",val:"変換後 Sample −0.8 前後、0 dBFS 越えなし",
+   see:"変換後も 0 dBFS の手前で止まる",hear:"1 dB の余白が、変換で伸びる分を受け止める。−1 dBTP が配信の目安になっている理由",
+   state:{lp:16000,gain:9,ceil:-1}},
+  {t:"強く切ると、余白も足りなくなる",hot:["ceil"],
+   touch:"Ceiling を −2.0 dB にして、変換前の True peak を読みます",val:"変換前 Sample −2.0、True peak は 0 付近まで",
+   see:"天井を下げたのに、True peak は −1 dBTP を越える",hear:"Gain を上げたまま天井を下げると、切る量が増えて角が鋭くなり、サンプルの間が飛び出す。天井だけでなく「どれだけ削ったか」が効く。最後は True Peak のリミッターで",
+   state:{lp:16000,gain:9,ceil:-2}},
+  {t:"大きく仕上げない",hot:["gain"],
+   touch:"Ceiling −1.0 のまま、Gain を +3 dB に下げます",val:"Gain +3：変換前後とも −4 dB 前後",
+   see:"ほとんど切らないので、変換の前後でピークが変わらない",hear:"削る量が少ないマスターほど、変換に強い。Spotify が −14 LUFS より大きい曲に −2 dBTP を勧めるのもこのため",
+   state:{lp:16000,gain:3,ceil:-1}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

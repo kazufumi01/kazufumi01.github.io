@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 9 Codecs and peaks｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 9: how codec band-limiting changes sample and true peaks. Count the samples over 0 dBFS with ceilings of −0.1, −1 and −2 dB.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/sn-bits.js"></script>
+<script>
+window.SN={lang:"en",course:"madv",slug:"9-codec",panel:"bits",mode:"codec",tool:"2-mix + ceiling + band limit",
+ title:"Band-limiting during encoding lifts the peaks",
+ goal:"Lossy <b>codecs</b> such as AAC, Ogg and MP3 shrink the data by dropping what is hard to hear, including <b>the top of the frequency range (band-limiting)</b>. Removing highs changes the waveform, and <b>samples can rise above the original ceiling</b>. Anything over 0 dBFS after decoding clips in the player.",
+ note:"Tip: This is a simplified model of band-limiting only (real codecs also add quantization noise, and peaks can move more). The ceiling is made with a simple clipper. To check for real, convert your WAV to AAC and measure the true peak, or use a meter that previews encoding (Ozone’s Codec Preview, Pro-L 2 and others).",
+ after:"Measuring true peak: Advanced 2. Service targets: Intermediate 2.",
+ steps:[
+  {t:"A master right at the ceiling",hot:["lp"],
+   touch:"Play with None (WAV) and read the peaks on the right",val:"Gain +9, Ceiling −0.1 dB: sample −0.1, true peak above 0",
+   see:"Before and after match (no encoding). Only True peak is red",hear:"As a WAV, no sample goes over 0 dBFS",
+   state:{lp:0,gain:9,ceil:-0.1}},
+  {t:"Cut down to about 16 kHz",hot:["lp"],
+   touch:"Choose ~16 kHz and read the after-Sample and the overs count",val:"After: sample +0.1 to +0.2 dBFS, 10 to 60 overs per second",
+   see:"Everything above 16 kHz disappears and the after-Sample crosses 0",hear:"The flat tops lose their highs and bulge upward. The player clips with a crackle",
+   state:{lp:16000,gain:9,ceil:-0.1}},
+  {t:"Ceiling −1 dB",hot:["ceil"],
+   touch:"Keep ~16 kHz and set Ceiling to −1.0 dB",val:"After: sample around −0.8, no overs",
+   see:"Even after encoding it stays under 0 dBFS",hear:"The 1 dB margin absorbs the encoding bulge — the reason −1 dBTP is the common streaming target",
+   state:{lp:16000,gain:9,ceil:-1}},
+  {t:"Heavy clipping eats the margin",hot:["ceil"],
+   touch:"Set Ceiling to −2.0 dB and read the before-True peak",val:"Before: sample −2.0, true peak up to around 0",
+   see:"The ceiling is lower, yet true peak goes past −1 dBTP",hear:"Lowering the ceiling at the same gain clips harder, sharpening the corners that overshoot between samples. How much you shave matters, not just the ceiling. Finish with a true-peak limiter",
+   state:{lp:16000,gain:9,ceil:-2}},
+  {t:"Do not push it so hard",hot:["gain"],
+   touch:"Keep Ceiling at −1.0 and lower Gain to +3 dB",val:"Gain +3: about −4 dB before and after",
+   see:"Almost nothing is clipped, so the peaks barely change with encoding",hear:"The less you shave, the better a master survives encoding — which is why Spotify suggests −2 dBTP for masters louder than −14 LUFS",
+   state:{lp:16000,gain:3,ceil:-1}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

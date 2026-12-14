@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 1 LUFS の計り方｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 1：BS.1770 の K 特性、Momentary・Short-term・Integrated、ゲート、LRA と PLR の計算を、EQ とリミッターを動かして確かめる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"madv",slug:"1-lufs",panel:"strip",devices:["eq","lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,
+ title:"耳に合わせて重みを付けて、平均する",
+ goal:"LUFS は ITU-R BS.1770 の計算です。<b>①K 特性</b>（低域を軽く、2 kHz より上を約 +4 dB 重く数える）をかけてから<b>②2乗して平均</b>します。平均の長さで <b>Momentary（0.4 秒）・Short-term（3 秒）・Integrated（曲全体）</b>に分かれ、Integrated は<b>③ゲート</b>（−70 LUFS 以下の無音と、平均より 10 LU 以上小さい部分を数えない）を通します。",
+ note:"Tips：Live 12 の Utility には LUFS 表示はありません。Youlean Loudness Meter（無料版あり）や iZotope Insight、Logic の Loudness Meter で Integrated・Short-term・LRA・PLR が読めます。LU は LUFS どうしの差（1 LU＝1 dB）です。",
+ after:"サンプルの間のピーク（True Peak）の計り方は上級 2 で。",
+ steps:[
+  {t:"3つの時間の長さ",hot:[],
+   touch:"再生して、右の Momentary・Short-term・Integrated を見比べます",val:"この 2MIX は Integrated 約 −16 LUFS",
+   see:"Momentary は拍ごとに揺れ、Short-term はなめらか、Integrated はだんだん止まる",hear:"同じ音でも、何秒で平均するかで数字が変わる。配信サービスが使うのは Integrated",
+   state:ST('eq')},
+  {t:"K 特性：低域は軽く数える",hot:["gain"],
+   touch:"ローシェルフ 100 Hz を +6 dB にして、Integrated の上がり方を読みます",val:"ローシェルフ 100 Hz・+6 dB → ピーク +3.5 dB、Integrated +1.5 dB 前後",
+   see:"ピークメーターは大きく動くのに、LUFS はあまり上がらない",hear:"低域はうるさく感じにくいので、K 特性は低域を軽く数える。低域で音圧を稼ごうとしても LUFS はあまり増えず、ピークだけが減る余裕を食う",
+   state:ST('eq',{eq:{ls:6}})},
+  {t:"K 特性：中高域は重く数える",hot:["gain"],
+   touch:"ローシェルフを 0 に戻し、ベル 3 kHz を +6 dB にします",val:"ベル 3 kHz・+6 dB → Integrated +2 dB 前後",
+   see:"この 2MIX は 3 kHz より低域の方がずっと音が多いのに、LUFS の上がり方は 3 kHz の方が大きい",hear:"耳が敏感な帯域ほど重く数える。「同じ LUFS でも中高域が多い曲は大きく聴こえる」とは限らないが、LUFS は耳に近い",
+   state:ST('eq',{eq:{bell:6}})},
+  {t:"PLR：ピークと平均の差",hot:["lgain"],
+   touch:"EQ を戻し、リミッターの Gain を +8 dB にします",val:"PLR 13.5 → 9 前後",
+   see:"True peak はほとんど変わらないのに Integrated が上がり、PLR（True peak − Integrated）が小さくなる",hear:"PLR はどれだけピークを削ったかの目安。8 を切ると、アタックが目立って弱くなり始める",
+   state:ST('lim',{lim:{gain:8,ceil:-1}})},
+  {t:"LRA：大きさの幅",hot:[],
+   touch:"そのまま右の LRA を読みます",val:"LRA は Short-term の分布の 10〜95% の幅（−20 LU の相対ゲート付き）",
+   see:"このループは同じ4小節のくり返しなので、LRA は 1 LU 前後と小さい",hear:"LRA は曲の中の「静かな所と大きい所の差」。サビとAメロの差が大きいほど大きくなる。リミッターでは変わりにくく、コンプやオートメーションで変わる",
+   state:ST('lim',{lim:{gain:8,ceil:-1}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

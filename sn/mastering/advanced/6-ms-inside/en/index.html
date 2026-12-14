@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 6 The maths inside M/S｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 6: the M/S encode and decode formulas, S level and width, how M/S EQ works, and what disappears in mono.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-ms.js"></script>
+<script>
+window.SN={lang:"en",course:"madv",slug:"6-ms-inside",panel:"ms",tool:"2-mix + M/S EQ",
+ title:"Sum and difference split centre from sides",
+ goal:"M/S is just <b>M = (L + R) ÷ 2 and S = (L − R) ÷ 2</b> to split, and <b>L = M + S, R = M − S</b> to rebuild. Whatever is identical on both sides goes into M only; whatever differs goes into S. <b>Changing the S level changes the width</b>, and <b>S vanishes in mono (L + R)</b>.",
+ note:"Tip: Live’s Utility sets the S level with Width, and its Mid/Side mode lets you audition M and S. EQ Eight can also run in M/S mode.",
+ after:"M/S EQ basics: MIX Advanced 3. Inside wideners: Advanced 7.",
+ steps:[
+  {t:"Splitting into M and S",hot:["lis"],
+   touch:"Play and switch between M only, S only and Stereo",val:"No EQ (Bypass)",
+   see:"Grey (M) covers everything; blue (S) is mostly mids and highs with almost no lows",hear:"M holds kick, bass and lead; S holds only the width of the keys and hats",
+   state:{byp:true,lis:'st'}},
+  {t:"More S, more width",hot:["sgain"],
+   touch:"Set Side to +3 dB and compare in stereo",val:"Side +3 dB (about 141% width)",
+   see:"Only blue (S) rises by 3 dB across the band",hear:"It widens and the centre recedes a little. Width % is the S-to-M ratio (+3 dB ≈ 141%, +6 dB ≈ 200%)",
+   state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71},sgain:3,lis:'st'}},
+  {t:"S disappears in mono",hot:["lis"],
+   touch:"Keep Side at +3 dB and press Mono",val:"In L + R, +S and −S cancel",
+   see:"In mono, every Side setting sounds the same",hear:"The extra width vanishes in mono and the stereo/mono balance drifts apart. Keep S boosts to +2–3 dB",
+   state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71},sgain:3,lis:'mono'}},
+  {t:"EQ on M only",hot:["tgt","g"],
+   touch:"Reset Side, then apply a +3 dB bell at 2.5 kHz to Mid only",val:"Peak 2.5 kHz, +3 dB, Q 1 → mid only",
+   see:"Only grey (M) rises at 2.5 kHz; blue (S) is unchanged",hear:"Only the centred lead comes forward. Raising M lowers S relatively, so it sounds a little narrower",
+   state:{tgt:'mid',band:{type:'peaking',f:2500,g:3,q:1},sgain:0,lis:'st'}},
+  {t:"Boosting only the S highs",hot:["g"],
+   touch:"Set a +3 dB high shelf at 6 kHz on Side only",val:"High shelf 6 kHz, +3 dB → side only",
+   see:"Only blue (S) above 6 kHz rises",hear:"Only the top widens while the lows and centre stay put — one of the safest ways to widen a 2-mix",
+   state:{tgt:'side',band:{type:'highshelf',f:6000,g:3,q:0.71},sgain:0,lis:'st'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

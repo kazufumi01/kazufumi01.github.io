@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 8 ディザとノイズシェーピング｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 8：量子化のひずみ、TPDF ディザ、ノイズシェーピング。1 kHz のテスト音とフェードアウトで、誤差を聴いてスペクトラムで見る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/sn-bits.js"></script>
+<script>
+window.SN={lang:"ja",course:"madv",slug:"8-dither",panel:"bits",mode:"dither",tool:"テスト音／2MIX＋量子化",
+ title:"小さなノイズで、ひずみを消す",
+ goal:"ビット数を減らす（24 bit → 16 bit など）と、波形は<b>決まった段（LSB）に丸められます</b>。小さな音ほど丸めの誤差が音と連動して<b>ひずみ</b>になります。<b>ディザ</b>は丸める前に<b>ごく小さなノイズ</b>を足して、誤差を音と無関係な<b>なめらかなノイズ</b>に変える処理です。<b>ノイズシェーピング</b>はそのノイズを<b>耳の鈍い高域へ寄せます</b>。",
+ note:"Tips：Live は書き出し時に Bit Depth を 16 にすると Dither Options（Triangular／Rectangular／POW-r 1〜3）を選べます。ディザは<b>最後の書き出しで1回だけ</b>。24 bit や 32 bit float で書き出すなら、通常は不要です。音量に注意して、モニターは少しずつ上げてください。",
+ after:"16 bit で書き出す場面と配信の入稿形式は中級 12 で。",
+ steps:[
+  {t:"丸めるだけの誤差",hot:["mon","lis"],
+   touch:"−60 dBFS のテスト音を 16 bit・ディザなしで再生し、モニターを +30 dB まで上げます",val:"16 bit・ディザなし：誤差 約 −101 dBFS",
+   see:"1 kHz の右に 3・5・7 kHz… と細い山が並ぶ（誤差が音と連動している）",hear:"音そのものはきれいでも、倍音のような「ジー」が混ざる。「足された誤差だけ聴く」にすると、ひずんだ音がはっきり聴こえる",
+   state:{bits:16,dith:'none',mon:30}},
+  {t:"フェードアウトで目立つ",hot:["fade"],
+   touch:"「フェードアウト」にチェックを入れ、モニター +40 dB で聴きます",val:"−60 → −120 dBFS へ 8 秒で下がる",
+   see:"小さくなるほど山の形が崩れ、最後は 1 kHz も消える",hear:"残響やフェードの最後で「ジリジリ」とした粗い音になり、途中でプツッと消える",
+   state:{bits:16,dith:'none',mon:40,fade:true}},
+  {t:"TPDF ディザ",hot:["dith"],
+   touch:"フェードアウトのまま、ディザを「TPDF」にします",val:"TPDF（±1 LSB の三角分布）：誤差 約 −96 dBFS",
+   see:"倍音の山が消え、平らなノイズの床になる。1 kHz は床の下まで見え続ける",hear:"ノイズは 5 dB ほど増えるが、ひずみがなくなり、フェードの最後までなめらかに消えていく",
+   state:{bits:16,dith:'tpdf',mon:40,fade:true}},
+  {t:"8 bit で大げさに",hot:["bits","dith"],
+   touch:"フェードを外し、8 bit にして、ディザ「なし」と「TPDF」を比べます",val:"8 bit（1 段＝約 −42 dBFS）",
+   see:"ディザなしでは −60 dBFS の音が段より小さく、出力がゼロになる。TPDF ではノイズの中に 1 kHz の山が残る",hear:"ディザなしは無音。TPDF は「サー」の中に音が聴こえる。ディザは段より小さい音も残す",
+   state:{bits:8,dith:'tpdf',mon:0}},
+  {t:"ノイズシェーピング",hot:["dith"],
+   touch:"16 bit に戻し、「TPDF＋ノイズシェーピング」にしてスペクトラムを比べます",val:"2次のノイズシェーピング：合計は約 −88 dBFS",
+   see:"ノイズの床が右上がりになる。1〜4 kHz の床は TPDF より下がり、10 kHz より上は上がる",hear:"合計のノイズは増えるのに、耳の敏感な中域では静かに聴こえる。シェーピングしたファイルを、あとで加工したり再びディザしたりしない",
+   state:{bits:16,dith:'shaped',mon:30}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

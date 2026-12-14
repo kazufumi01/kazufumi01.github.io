@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 2 Detecting true peak｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 2: sample peak versus true peak, 4x oversampled metering and how true-peak limiting works, seen in a zoomed waveform.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"madv",slug:"2-truepeak",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,tp:true,scope:true,limKnobs:['lgain','ceil','la','lrel'],
+ title:"The peak hiding between samples",
+ goal:"A digital waveform is a row of points (samples), but after DA conversion or MP3/AAC encoding it becomes <b>a smooth wave through those points</b>. The top of that wave is the <b>true peak</b>, and it can sit above the highest sample. Meters <b>oversample 4x</b> and fill in the gaps by calculation (BS.1770).",
+ note:"Tip: Turn on True Peak in Live’s Limiter and it also watches between samples, pulling down a little earlier. dBTP is the true-peak dB; dBFS is the sample dB.",
+ after:"Inside the limiter (lookahead and release): Advanced 3. How peaks move after encoding: Advanced 9.",
+ steps:[
+  {t:"Peak stops at 0, true peak goes over",hot:["ceil"],
+   touch:"Play with Gain +6 and Ceiling 0.0, and compare Peak with True peak on the right",val:"Peak 0.0 dBFS, true peak above 0",
+   see:"Every point in the zoom is at or below 0, but the wave through them passes above 0",hear:"It may sound fine as a WAV, yet distort after encoding or in a player’s DA",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"Filling the gaps 4x",hot:[],
+   touch:"Watch the zoom and see how the points relate to the line",val:"The meter adds three points between samples and searches at 4x resolution",
+   see:"The gap between the highest point and the real top is largest when two samples straddle the top",hear:"The gap grows with high frequencies and with heavily limited audio, where many samples sit at the ceiling",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"Ceiling −1 alone may not be enough",hot:["ceil"],
+   touch:"Set Ceiling to −1.0 and read True peak",val:"True peak around −0.9 (just over −1)",
+   see:"Ceiling caps the points; between them it goes slightly over −1",hear:"“Ceiling −1 dB” is not the same as “−1 dBTP or lower”",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5}})},
+  {t:"True Peak mode",hot:["tpm"],
+   touch:"Press True Peak and compare True peak and GR",val:"True peak stays at −1.0; GR grows a little",
+   see:"It treats the tops between samples as the ceiling too, and pulls down a little earlier",hear:"The difference in sound is tiny. Leave it on for streaming masters",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

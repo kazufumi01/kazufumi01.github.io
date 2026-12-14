@@ -7,7 +7,7 @@
 (function(){
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
 const TYPES={peaking:['ピーキング','Peak'],lowshelf:['ローシェルフ','Low shelf'],highshelf:['ハイシェルフ','High shelf'],highpass:['ハイパス','High-pass'],lowpass:['ローパス','Low-pass'],allpass:['オールパス','All-pass']};
-const SRCS={click:['クリック（インパルス）','Click (impulse)'],drums:['ドラム','Drums'],bass:['ベース','Bass'],lead:['リード','Lead'],keys:['キーボード','Keys']};
+const SRCS={click:['クリック（インパルス）','Click (impulse)'],drums:['ドラム','Drums'],bass:['ベース','Bass'],lead:['リード','Lead'],keys:['キーボード','Keys'],mix:['2MIX（4トラックのミックス）','2-mix (4-track mix)']};
 const NF=4096;
 function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}
   for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const ur=re[i+k],ui=im[i+k],vr=re[i+k+len/2]*cr-im[i+k+len/2]*ci,vi=re[i+k+len/2]*ci+im[i+k+len/2]*cr;re[i+k]=ur+vr;im[i+k]=ui+vi;re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t;}}}
@@ -66,7 +66,7 @@ function mount(root,C,L){
     const re=new Float32Array(NF),im=new Float32Array(NF);for(let i=0;i<M;i++){re[i]=mag[i];if(i>0&&i<NF/2)re[NF-i]=mag[i];}fft(re,im,true);
     const b=ctx.createBuffer(1,NF,fs),d=b.getChannelData(0);for(let i=0;i<NF;i++){const j=(i+NF/2)%NF,w=0.5-0.5*Math.cos(2*Math.PI*i/(NF-1));d[i]=re[j]*w;}return b;}
   function setSrc(){if(!ctx)return;if(srcN){try{srcN.stop();}catch(e){}srcN.disconnect();}srcN=ctx.createBufferSource();srcN.buffer=S.src==='click'?clickBuf():stems[S.src];srcN.loop=true;srcN.connect(inN);srcN.start();G.src=S.src;}
-  async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();stems=SNStems.make(ctx);
+  async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();stems=SNStems.make(ctx);{const b=ctx.createBuffer(2,stems.len,stems.sr);for(let c=0;c<2;c++){const o=b.getChannelData(c);for(const [k,g] of [['drums',0.6],['bass',0.4],['keys',0.3],['lead',0.4]]){const d=stems[k].getChannelData(c);for(let i=0;i<stems.len;i++)o[i]+=d[i]*g;}}stems.mix=b;}
       inN=ctx.createGain();dryG=ctx.createGain();wetG=ctx.createGain();dly=ctx.createDelay(1);conv=ctx.createConvolver();conv.normalize=false;outN=ctx.createGain();an=ctx.createAnalyser();an.fftSize=2048;
       dryG.connect(dly);dly.connect(outN);conv.connect(wetG);wetG.connect(outN);outN.connect(an);an.connect(ctx.destination);build();setSrc();calcIR();calcPeak();}
     else if(G.src!==S.src)setSrc();

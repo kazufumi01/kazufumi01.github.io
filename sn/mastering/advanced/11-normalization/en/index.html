@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 11 How normalization is calculated｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 11: the loudness normalization formula, the peak limit on turning up, turn-down-only services, and PLR at equal playback level.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"madv",slug:"11-normalization",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,services:true,
+ title:"How many dB the services move your track",
+ goal:"Loudness normalization computes <b>playback gain = target LUFS − the track’s Integrated</b>. Loud tracks are turned down; quiet tracks are turned up <b>only as far as the peak headroom allows (Spotify: up to −1 dBTP)</b>. Some services, like YouTube, <b>only turn down</b>. So <b>a louder master plays back at the same level</b>, and its smaller PLR makes <b>the attacks sound weaker</b>.",
+ note:"Tip: Spotify targets −14 LUFS (Loud −11, Quiet −19). In album playback one gain is used for the whole album, keeping the differences between songs. Apple Music (about −16) and YouTube (about −14, turn-down only) figures come from outside reports, not official documents.",
+ after:"How LUFS is measured: Advanced 1. Service differences: Intermediate 2.",
+ steps:[
+  {t:"Loud masters are turned down",hot:["norm"],
+   touch:"With Gain +9, press Play as streamed and read the playback gain",val:"Integrated about −9 LUFS → gain −14 − (−9) = about −5 dB",
+   see:"The playback gain goes negative and Short-term settles near −14",hear:"Every dB of extra loudness is simply taken away",
+   state:ST('lim',{lim:{gain:9,ceil:-1},norm:true,svc:'spotify'})},
+  {t:"Quiet masters go up only as far as the peaks allow",hot:["norm"],
+   touch:"Do the same with the limiter off (about −16 LUFS)",val:"Needs +1.6 dB → gets +1 dB (it stops when the −2 dBTP true peak reaches −1)",
+   see:"The playback gain is smaller than the gap to the target",hear:"A master with high peaks and a low average plays back slightly under the target",
+   state:ST('lim',{norm:true,svc:'spotify'})},
+  {t:"YouTube only turns down",hot:["svc"],
+   touch:"Same master, switch the service to YouTube",val:"About −16 LUFS → gain 0 dB",
+   see:"The playback gain stays at 0",hear:"Quiet tracks stay quiet. Because some services only turn down, mastering very quiet has a cost too",
+   state:ST('lim',{norm:true,svc:'youtube'})},
+  {t:"Equal level, different PLR",hot:["lgain"],
+   touch:"Back on Spotify, switch between Gain +9 and Gain +1.5 with Play as streamed on",val:"Both play at about −14 LUFS; PLR about 8.5 versus 13.5",
+   see:"Short-term is about the same; true peak is higher with Gain +1.5",hear:"Gain +1.5 has a punchier kick and snare and can even sound louder. With normalization, PLR becomes the punch",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1},norm:true,svc:'spotify'})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

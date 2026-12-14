@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 11 ノーマライズの計算｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 11：ラウドネスノーマライズの計算式、上げるときのピーク制限、下げるだけのサービス、同じ再生音量での PLR の違い。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"madv",slug:"11-normalization",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,services:true,
+ title:"配信サービスは何 dB 動かすか",
+ goal:"ラウドネスノーマライズは<b>再生ゲイン＝目標 LUFS − 曲の Integrated</b>で計算します。大きい曲は下げられ、小さい曲は<b>ピークの余裕（Spotify は −1 dBTP まで）だけ</b>上げられます。YouTube のように<b>下げるだけ</b>のサービスもあります。結果として<b>大きく仕上げても再生音量は同じ</b>で、PLR（ピークの余裕）が小さい分だけ<b>アタックが弱く聴こえます</b>。",
+ note:"Tips：Spotify は −14 LUFS（Loud は −11、Quiet は −19）。アルバム再生ではアルバム全体で1つのゲインを使い、曲どうしの差を残します。Apple Music（約 −16）や YouTube（約 −14、下げるだけ）の数値は公式ではなく外部の報告です。",
+ after:"LUFS の計り方は上級 1、サービスごとの違いは中級 2 で。",
+ steps:[
+  {t:"大きいマスターは下げられる",hot:["norm"],
+   touch:"Gain +9 のマスターで「配信で再生」を押し、再生ゲインを読みます",val:"Integrated 約 −9 LUFS → ゲイン −14 −(−9)＝ −5 dB 前後",
+   see:"再生ゲインがマイナスになり、Short-term が −14 付近に下がる",hear:"大きく仕上げた分は、そのまま下げられる",
+   state:ST('lim',{lim:{gain:9,ceil:-1},norm:true,svc:'spotify'})},
+  {t:"小さいマスターはピークの分だけ上がる",hot:["norm"],
+   touch:"リミッターを OFF にしたマスター（約 −16 LUFS）で同じように読みます",val:"必要 +1.6 dB → 実際は +1 dB（True peak −2 dBTP を −1 まで上げた所で止まる）",
+   see:"再生ゲインが「目標までの差」より小さい",hear:"ピークが高く平均が小さいマスターは、目標まで上がらず少し小さく再生される",
+   state:ST('lim',{norm:true,svc:'spotify'})},
+  {t:"YouTube は下げるだけ",hot:["svc"],
+   touch:"同じマスターで、サービスを YouTube にします",val:"約 −16 LUFS → ゲイン 0 dB",
+   see:"再生ゲインは 0 のまま",hear:"小さい曲は小さいまま。下げるだけのサービスがあるので、極端に小さく仕上げるのも損",
+   state:ST('lim',{norm:true,svc:'youtube'})},
+  {t:"同じ音量で、PLR の差を聴く",hot:["lgain"],
+   touch:"Spotify に戻し、Gain +9 と Gain +1.5 を「配信で再生」のまま切り替えます",val:"どちらも約 −14 LUFS で再生。PLR 約 8.5 と 約 13.5",
+   see:"Short-term はほぼ同じ。True peak は Gain +1.5 の方が高い",hear:"Gain +1.5 の方がキックとスネアが前に出て、大きく聴こえることさえある。ノーマライズのある配信では、PLR が「音の強さ」になる",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1},norm:true,svc:'spotify'})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 7 Inside wideners｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 7: how M/S, Haas and chorus wideners work, polarity flips, and reading the correlation meter and vectorscope.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"madv",slug:"7-widener",panel:"strip",devices:["img","mod"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,
+ title:"Each widening method breaks differently in mono",
+ goal:"Wideners come in three main kinds: <b>(1) M/S</b> (raise S), <b>(2) Haas</b> (delay one side by a few ms) and <b>(3) chorus</b> (add moving delays, opposite on each side). (1) simply <b>falls back</b> in mono; (2) and (3) cause <b>comb filtering</b> in mono (frequencies cancel in a regular pattern). <b>Flipping polarity</b> is the extreme case: the sound disappears in mono.",
+ note:"Tip: Utility’s Width in Live is the M/S kind. If the correlation meter (−1 to +1) sits below 0 for long, the mono sound thins out.",
+ after:"The M/S maths: Advanced 6. Choosing a method: Intermediate 7.",
+ steps:[
+  {t:"M/S type: change the amount of S",hot:["width"],
+   touch:"Raise Width from 100 to 150% and watch the vectorscope and correlation",val:"Width 150% (S up about 3.5 dB)",
+   see:"The vectorscope widens and the correlation dips a little",hear:"In mono it is identical to 100%; the tone does not change",
+   state:ST('img',{img:{width:1.5}})},
+  {t:"Width 0% = mono, 200% = double S",hot:["width"],
+   touch:"Compare Width at 0% and 200%",val:"Width 0% and 200%",
+   see:"0% is a single vertical line with correlation +1; 200% spreads wide",hear:"At 200% the centre gets distant and thin. Keep a 2-mix around 120% at most",
+   state:ST('img',{img:{width:2}})},
+  {t:"Haas type: delay one side",hot:["haas"],
+   touch:"Reset Width to 100%, set Haas to 12 ms and press Mono",val:"Haas 12 ms",
+   see:"The correlation drops to around 0",hear:"Wide in stereo, hollow and phasey in mono: with 12 ms, notches appear every 83 Hz starting at 42 Hz",
+   state:ST('img',{img:{haas:12}})},
+  {t:"Chorus type: moving delays",hot:["mmix"],
+   touch:"Reset Haas and turn on modulation (chorus) at 30% Mix",val:"Chorus, Rate 0.8 Hz, Mix 30%",
+   see:"The delay time swings in opposite directions on each side and the correlation drifts",hear:"The width moves. In mono the comb notches drift and the pitch wavers — not for bass or vocals",
+   state:ST('mod',{mod:{mix:0.3}})},
+  {t:"Polarity flip: gone in mono",hot:["pol"],
+   touch:"Turn off modulation, press “Flip R polarity” in Stereo and then Mono",val:"R polarity flipped",
+   see:"The correlation swings toward −1 and the vectorscope turns sideways",hear:"In stereo it feels strangely outside your head; in mono the centre vanishes. A correlation stuck below 0 means a polarity flip somewhere",
+   state:ST('img',{img:{pol:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

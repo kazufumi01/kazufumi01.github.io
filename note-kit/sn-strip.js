@@ -284,6 +284,7 @@ function mount(root,C,L){
     else{const g=b.dyn&&amt&&amt[S.sel]!=null?b.g*amt[S.sel]:b.g;t=`${tn(b.type)} <b>${fHz(b.f)} / ${fdB(b.g)}${b.type==='bell'?' / Q'+(+b.q).toFixed(1):''}</b>：${T(`${zone(b.f)}を${b.g<0?'下げて':b.g>0?'上げて':'そのままにして'}います。`,`${b.g<0?'lowering':b.g>0?'raising':'leaving'} the ${zone(b.f)}.`)}`;
       if(b.dyn)t+=`<br>${T('ダイナミック：今の効き','Dynamic: now')} <b>${amt&&amt[S.sel]!=null&&E.playing?fdB(g)+'（'+Math.round(amt[S.sel]*100)+'%）':'—'}</b>`;}
     if(E.byp.all)t+=`<br>${T('<b>Bypass 中</b>：マスターの処理をすべて外した、元の2MIXです。','<b>Bypassed</b>: the original 2-mix, with every master process off.')}`;
+    if(C.loud){const m=E.mStat||{},c=loudCalc(),f=v=>v!=null&&v>-70?v.toFixed(1):'—';t+=`<br>Momentary <b>${E.playing&&m.lufs?f(m.lufs[0]):'—'}</b>　Short-term <b>${E.playing&&m.lufs?f(m.lufs[1]):'—'}</b>　Integrated <b>${f(c.I)} LUFS</b>`;}
     if(E.byp.eq)t+=`<br>${T('<b>Bypass 中</b>：EQ なしの音です。','<b>Bypassed</b>: you hear the track without EQ.')}`;
     if(E.solo)t+=`<br>${T('<b>Solo 中</b>：このトラックだけを聴いています。','<b>Solo</b>: this track alone.')}`;
     $('#q-now').innerHTML=`<small>${T('いまの音の変化','What you hear now')}</small>${t}`;}
@@ -301,7 +302,7 @@ function mount(root,C,L){
     if(s.solo!=null){$('#q-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
     E.setBands(S.bands);bandsUI();knobs();draw();now();}
   $('#q-trk').value=S.target;
-  self.__eng={E,S,changed};
+  self.__eng={E,S,changed,LM,loudCalc};
   return {apply,toggle:()=>E.toggle(),engine:E};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.eq=self.SN_PANELS.strip={mount};

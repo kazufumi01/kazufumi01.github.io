@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 7 ワイドナーの仕組み｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 7：M/S 型・Haas 型・コーラス型ワイドナーの仕組み、極性反転、相関メーターとベクトルスコープの読み方。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"madv",slug:"7-widener",panel:"strip",devices:["img","mod"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,
+ title:"広げる方法ごとに、モノで起きることが違う",
+ goal:"ワイドナーの中身は主に3種類です。<b>①M/S 型</b>（S を上げる）、<b>②Haas 型</b>（片側を数 ms 遅らせる）、<b>③コーラス型</b>（揺れる遅れを左右で逆に足す）。①はモノで<b>元に戻るだけ</b>、②③はモノで<b>くし形フィルター</b>（ある周波数が交互に消える）が出ます。<b>極性反転</b>は最も極端な例で、モノで音が消えます。",
+ note:"Tips：Live の Utility の Width は M/S 型です。相関メーター（−1〜＋1）が 0 を下回る時間が長いと、モノで音が痩せます。",
+ after:"M/S の計算そのものは上級 6、使い分けは中級 7 で。",
+ steps:[
+  {t:"M/S 型：S の量を変える",hot:["width"],
+   touch:"Width を 100 → 150% にして、ベクトルスコープと相関を見ます",val:"Width 150%（S を約 +3.5 dB）",
+   see:"ベクトルスコープが横に広がり、相関が少し下がる",hear:"Mono では 100% と同じ音に戻るだけ。音色は変わらない",
+   state:ST('img',{img:{width:1.5}})},
+  {t:"Width 0%＝モノ、200%＝S が2倍",hot:["width"],
+   touch:"Width を 0% と 200% にして比べます",val:"Width 0%・200%",
+   see:"0% はベクトルスコープが縦の1本、相関は ＋1。200% は横に大きく広がる",hear:"200% では真ん中が遠く薄くなる。2MIX は 120% 前後まで",
+   state:ST('img',{img:{width:2}})},
+  {t:"Haas 型：片側を遅らせる",hot:["haas"],
+   touch:"Width を 100% に戻し、Haas を 12 ms にして、Mono を押します",val:"Haas 12 ms",
+   see:"相関が 0 付近まで下がる",hear:"ステレオでは広いが、Mono では「シュワッ」とこもる。12 ms なら 42 Hz から 83 Hz おきに谷ができる",
+   state:ST('img',{img:{haas:12}})},
+  {t:"コーラス型：揺れる遅れ",hot:["mmix"],
+   touch:"Haas を 0 に戻し、モジュレーション（コーラス）を Mix 30% で ON にします",val:"コーラス・Rate 0.8 Hz・Mix 30%",
+   see:"遅れ時間が左右で逆向きに揺れ、相関がゆっくり上下する",hear:"広がりに動きが出る。Mono ではくし形の谷が動き、音程も少し揺れる。ベースやボーカルには不向き",
+   state:ST('mod',{mod:{mix:0.3}})},
+  {t:"極性反転：モノで消える",hot:["pol"],
+   touch:"モジュレーションを OFF にし、ステレオの「R の極性 反転」を押してから Mono を押します",val:"R の極性 反転",
+   see:"相関が −1 側に振れ、ベクトルスコープが横向きになる",hear:"ステレオでは「頭の外に広がる」ような変な広さ。Mono では真ん中の音が消える。相関がマイナスに張り付いたら、どこかで極性が逆になっている",
+   state:ST('img',{img:{pol:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

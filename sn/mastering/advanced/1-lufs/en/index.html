@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 1 How LUFS is measured｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 1: BS.1770 K-weighting, Momentary, Short-term and Integrated, gating, LRA and PLR, checked by moving an EQ and a limiter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"madv",slug:"1-lufs",panel:"strip",devices:["eq","lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,loud:true,
+ title:"Weight it like the ear, then average",
+ goal:"LUFS is the ITU-R BS.1770 calculation. <b>(1) K-weighting</b> (lows count less, everything above 2 kHz about 4 dB more), then <b>(2) square and average</b>. The averaging time gives <b>Momentary (0.4 s), Short-term (3 s) and Integrated (the whole song)</b>, and Integrated also passes <b>(3) a gate</b> that skips silence below −70 LUFS and parts more than 10 LU below the average.",
+ note:"Tip: Live 12 has no built-in LUFS meter. Youlean Loudness Meter (free version available), iZotope Insight or Logic’s Loudness Meter show Integrated, Short-term, LRA and PLR. LU is a difference between two LUFS values (1 LU = 1 dB).",
+ after:"How peaks between samples (true peak) are measured: Advanced 2.",
+ steps:[
+  {t:"Three averaging times",hot:[],
+   touch:"Play and compare Momentary, Short-term and Integrated on the right",val:"This 2-mix reads about −16 LUFS integrated",
+   see:"Momentary jumps with the beat, Short-term is smooth, Integrated slowly settles",hear:"Same sound, different numbers depending on the averaging time. Streaming services use Integrated",
+   state:ST('eq')},
+  {t:"K-weighting: lows count less",hot:["gain"],
+   touch:"Set the 100 Hz low shelf to +6 dB and read how much Integrated rises",val:"100 Hz low shelf +6 dB → peaks up 3.5 dB, Integrated up about 1.5 dB",
+   see:"The peak meter jumps, but LUFS hardly moves",hear:"Lows sound less loud, so K-weighting counts them less. Pushing lows for loudness barely raises LUFS but eats peak headroom",
+   state:ST('eq',{eq:{ls:6}})},
+  {t:"K-weighting: upper mids count more",hot:["gain"],
+   touch:"Reset the low shelf and set the 3 kHz bell to +6 dB",val:"3 kHz bell +6 dB → Integrated up about 2 dB",
+   see:"This 2-mix has far more energy in the lows than at 3 kHz, yet LUFS rises more at 3 kHz",hear:"The more sensitive the ear, the more it counts. LUFS is closer to the ear than a peak or RMS meter",
+   state:ST('eq',{eq:{bell:6}})},
+  {t:"PLR: peak minus average",hot:["lgain"],
+   touch:"Reset the EQ and set the limiter Gain to +8 dB",val:"PLR from 13.5 to about 9",
+   see:"True peak barely moves while Integrated rises, so PLR (true peak − integrated) shrinks",hear:"PLR shows how much the peaks were shaved. Below about 8, attacks start to soften noticeably",
+   state:ST('lim',{lim:{gain:8,ceil:-1}})},
+  {t:"LRA: loudness range",hot:[],
+   touch:"Read LRA on the right",val:"LRA is the spread of Short-term values from the 10th to 95th percentile (with a −20 LU relative gate)",
+   see:"This loop repeats the same four bars, so LRA is small, about 1 LU",hear:"LRA is the gap between quiet and loud sections. Limiting changes it little; compression and automation change it more",
+   state:ST('lim',{lim:{gain:8,ceil:-1}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

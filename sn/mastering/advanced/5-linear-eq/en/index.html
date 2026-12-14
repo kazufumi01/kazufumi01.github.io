@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Advanced 5 Linear-phase EQ｜Study Note Mastering Advanced</title>
+<meta name="description" content="Mastering advanced 5: linear-phase EQ on a 2-mix. Phase compared with minimum phase, steep low cuts and pre-ringing, and when to use which.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-filt.js"></script>
+<script>
+window.SN={lang:"en",course:"madv",slug:"5-linear-eq",panel:"filt",tool:"2-mix / click + EQ",types:['peaking','lowshelf','highshelf','highpass'],lin:true,srcs:['mix','click','drums','bass'],
+ title:"What it gains and costs on a 2-mix",
+ goal:"An ordinary (minimum-phase) EQ <b>also shifts the timing (phase)</b> of the band you touch. A linear-phase EQ <b>delays every band equally</b>, so the phase stays intact, but <b>pre-ringing</b> appears before sounds and <b>latency</b> grows. In mastering it matters for steep low cuts and for recombining bands split by M/S or multiband processing.",
+ note:"Tip: Live’s EQ Eight is minimum phase. Pro-Q offers Zero Latency, Natural Phase and Linear Phase; Ozone’s EQ has Linear Phase too. Shorter linear-phase resolution reduces both low-frequency precision and pre-ringing.",
+ after:"Phase and ringing in minimum-phase EQ: MIX Advanced 1. All-pass filters: MIX Advanced 2.",
+ steps:[
+  {t:"A gentle shelf: little difference",hot:["lin"],
+   touch:"On the 2-mix, apply a +2 dB low shelf at 100 Hz and switch between minimum and linear phase",val:"Low shelf 100 Hz, +2 dB",
+   see:"Even minimum phase shifts little, and the impulse response settles quickly",hear:"Almost impossible to tell apart. For gentle mastering moves, minimum phase is usually fine",
+   state:{src:'mix',bands:[{type:'lowshelf',f:100,g:2,q:0.71}],lin:false}},
+  {t:"A steep low cut",hot:["type","slope"],
+   touch:"Switch to a 30 Hz, 24 dB/oct high-pass and look at the minimum-phase curve",val:"High-pass 30 Hz, 24 dB/oct",
+   see:"The phase turns a lot between 30 and 100 Hz (the lower, the later)",hear:"The low part of the kick lags, pulling the body away from the attack a little",
+   state:{src:'mix',bands:[{type:'highpass',f:30,g:0,q:0.71,slope:24}],lin:false}},
+  {t:"Going linear phase",hot:["lin"],
+   touch:"Keep the same high-pass and switch to Linear phase",val:"High-pass 30 Hz, 24 dB/oct, linear phase",
+   see:"The phase stays flat at 0°; the impulse response rings long on both sides of 0 ms",hear:"The kick stays together, at the cost of long latency",
+   state:{src:'mix',bands:[{type:'highpass',f:30,g:0,q:0.71,slope:24}],lin:true}},
+  {t:"Hearing pre-ringing",hot:["src","g"],
+   touch:"Switch the source to Click and set a 60 Hz bell, +9 dB, Q 4, still linear phase",val:"Peak 60 Hz, +9 dB, Q 4",
+   see:"A long low swing appears before 0 ms (on the left) in the impulse response",hear:"A soft low swell starts before the click. Sharp low boosts make it worse, so avoid big low boosts in linear phase",
+   state:{src:'click',bands:[{type:'peaking',f:60,g:9,q:4}],lin:true}},
+  {t:"Choosing",hot:["lin"],
+   touch:"Go back to the 2-mix and compare minimum and linear phase with the same setting",val:"Peak 60 Hz, +9 dB, Q 4 (exaggerated)",
+   see:"The level curve is identical; only phase and impulse response differ",hear:"Minimum phase keeps attacks tight; linear phase smears them forward. Use linear phase for steep cuts and M/S or band splits, minimum phase for boosts and tone shaping",
+   state:{src:'mix',bands:[{type:'peaking',f:60,g:9,q:4}],lin:false}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

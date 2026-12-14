@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 上級 5 リニアフェイズ EQ｜Study Note マスタリング 上級</title>
+<meta name="description" content="マスタリング上級 5：2MIX にかけるリニアフェイズ EQ。最小位相との位相の違い、低域の急なカットとプリリンギング、使い分け。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-filt.js"></script>
+<script>
+window.SN={lang:"ja",course:"madv",slug:"5-linear-eq",panel:"filt",tool:"2MIX／クリック音＋EQ",types:['peaking','lowshelf','highshelf','highpass'],lin:true,srcs:['mix','click','drums','bass'],
+ title:"2MIX に使うときの得と損",
+ goal:"普通の EQ（最小位相）は、触った帯域の<b>位相（タイミング）もずらします</b>。リニアフェイズ EQ は<b>すべての帯域を同じだけ遅らせる</b>ので位相はずれませんが、<b>音の前に予兆（プリリンギング）</b>が出て、<b>レイテンシー</b>も増えます。マスタリングでは「低域の急なカット」や「M/S・マルチバンドで分けた帯域を戻すとき」に意味があります。",
+ note:"Tips：Live の EQ Eight は最小位相です。Pro-Q は Zero Latency／Natural Phase／Linear Phase、Ozone の EQ も Linear Phase を選べます。リニアフェイズの「長さ（Resolution）」を短くすると、低域の精度とプリリンギングが減ります。",
+ after:"最小位相 EQ の位相とリンギングの基本は MIX 上級 1、オールパスは MIX 上級 2 で。",
+ steps:[
+  {t:"ゆるいシェルフ：違いは小さい",hot:["lin"],
+   touch:"2MIX でローシェルフ 100 Hz +2 dB をかけ、最小位相とリニアフェイズを切り替えます",val:"ローシェルフ 100 Hz・+2 dB",
+   see:"最小位相でも位相のずれは小さく、インパルス応答もすぐ収まる",hear:"ほとんど区別できない。マスタリングのゆるい EQ なら、最小位相で十分なことが多い",
+   state:{src:'mix',bands:[{type:'lowshelf',f:100,g:2,q:0.71}],lin:false}},
+  {t:"急なローカット",hot:["type","slope"],
+   touch:"ハイパス 30 Hz・24 dB/oct にして、最小位相の位相を見ます",val:"ハイパス 30 Hz・24 dB/oct",
+   see:"30〜100 Hz で位相が大きく回る（低域ほど遅れる）",hear:"キックの低い部分が遅れ、アタックと胴鳴りが少し離れる",
+   state:{src:'mix',bands:[{type:'highpass',f:30,g:0,q:0.71,slope:24}],lin:false}},
+  {t:"リニアフェイズにすると",hot:["lin"],
+   touch:"同じハイパスのまま「リニアフェイズ」に切り替えます",val:"ハイパス 30 Hz・24 dB/oct・リニアフェイズ",
+   see:"位相は 0° のまま平ら。インパルス応答は 0 ms の左右に長く揺れる",hear:"キックのまとまりは保たれる。代わりに長いレイテンシー",
+   state:{src:'mix',bands:[{type:'highpass',f:30,g:0,q:0.71,slope:24}],lin:true}},
+  {t:"プリリンギングを聴く",hot:["src","g"],
+   touch:"音源を「クリック」にし、リニアフェイズのままベル 60 Hz・+9 dB・Q 4 にします",val:"ピーキング 60 Hz・+9 dB・Q 4",
+   see:"インパルス応答の 0 ms より前（左）に、低い揺れが長く出る",hear:"クリックの前から「ふわっ」と低音が始まる。鋭い低域ブーストほど目立つ。リニアフェイズで低域を大きく持ち上げない",
+   state:{src:'click',bands:[{type:'peaking',f:60,g:9,q:4}],lin:true}},
+  {t:"使い分け",hot:["lin"],
+   touch:"音源を 2MIX に戻し、同じ設定で最小位相とリニアフェイズを聴き比べます",val:"ピーキング 60 Hz・+9 dB・Q 4（確認用に大きめ）",
+   see:"振幅の図は同じ。違うのは位相とインパルス応答だけ",hear:"最小位相はアタックが締まり、リニアフェイズは前ににじむ。急なカットや M/S・帯域分割はリニアフェイズ、ブーストや音色づくりは最小位相が目安",
+   state:{src:'mix',bands:[{type:'peaking',f:60,g:9,q:4}],lin:false}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
