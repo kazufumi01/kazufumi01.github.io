@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 10 Dynamics and choosing the loudness｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 10: PLR and loudness, how a squashed master sounds after normalisation, and level between album tracks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"mint",slug:"10-dynamics",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,tp:true,
+ title:"Squashing for loudness gains nothing on streaming",
+ goal:"Streaming turns loud tracks down, so <b>a squashed master ends up sounding smaller and flatter after normalisation</b>. Within a loudness that fits the genre, keeping <b>PLR (peak headroom)</b> gives more impact. On an album, tracks don’t all need the same number.",
+ note:"Tip: when an album is played through, Spotify normalises the album as a whole (keeping the differences between songs). Don’t force a ballad up to the same LUFS as the loudest track.",
+ after:"Peaks after conversion: Intermediate 11.",
+ steps:[
+  {t:"A master around −14 LUFS",hot:[],
+   touch:"Play for at least one loop and read Integrated and PLR",val:"Gain +1.5, Integrated about −14, PLR about 12 dB",
+   see:"The peaks still have room",hear:"The drum fronts come through clearly",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5}})},
+  {t:"Squash it loud",hot:["lgain"],
+   touch:"Set Gain to +9 dB and read Integrated and PLR",val:"Integrated about −9; PLR shrinks",
+   see:"Loudness rises but the peaks stop at the ceiling",hear:"On its own it seems loud and punchy",
+   state:ST('lim',{lim:{gain:9,ceil:-1,la:1.5}})},
+  {t:"Compare as streamed",hot:[],
+   touch:"Keep Gain +9, press “Play as streamed” and compare with step 1",val:"Playback gain around −5 dB",
+   see:"Streaming brings it down to about −14",hear:"At equal loudness the squashed master sounds flatter and smaller",
+   state:ST('lim',{lim:{gain:9,ceil:-1,la:1.5},norm:true})},
+  {t:"Between album tracks",hot:["lgain"],
+   touch:"Set Gain to 0 to stand in for a quieter song (−15 to −16 LUFS) and compare with Gain +1.5",val:"A quiet song can sit at −16 to −18 LUFS",
+   see:"With album normalisation this difference is kept",hear:"Set each song to suit its character. Don’t force every track to one number",
+   state:ST('lim',{lim:{gain:0,ceil:-1,la:1.5}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

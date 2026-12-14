@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 6 M/S basics and use｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 6: using M/S EQ. Lifting the mid, cleaning the side, side highs, side gain, overdoing it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-ms.js"></script>
+<script>
+window.SN={lang:"en",course:"mint",slug:"6-ms",panel:"ms",tool:"2-mix + M/S EQ",
+ title:"Centre and sides, separately and gently",
+ goal:"M/S splits the 2-mix into <b>M (L+R, the centre)</b> and <b>S (L−R, the difference)</b>, processes each and recombines them. On a master: <b>bring the lead forward in M</b>, <b>clean up mud in S</b>, <b>open the top in S</b>. Too much S means <b>more that vanishes in mono</b>.",
+ note:"Tip: in Live, set EQ Eight’s Mode to M/S. Utility’s Width changes the overall amount of side (the gain of S).",
+ after:"Other ways to widen: Intermediate 7. Making the lows mono: Intermediate 8.",
+ steps:[
+  {t:"Bring the lead forward in the mid",hot:["tgt","g"],
+   touch:"Apply a 2.5 kHz +2 dB peak to “Mid only” and compare with “Stereo”",val:"Peak 2.5 kHz, +2 dB, Q 1, mid only",
+   see:"Only grey (M) rises at 2.5 kHz; blue (S) is unchanged",hear:"The lead comes forward while the width stays the same",
+   state:{tgt:'mid',band:{type:'peaking',f:2500,g:2,q:1}}},
+  {t:"Clean up the side",hot:["f","g"],
+   touch:"Apply a 300 Hz −3 dB peak to “Side only”",val:"Peak 300 Hz, −3 dB, Q 1, side only",
+   see:"Only blue (S) dips around 300 Hz",hear:"The haze on the sides clears and the centre gets clearer",
+   state:{tgt:'side',band:{type:'peaking',f:300,g:-3,q:1}}},
+  {t:"Widen with the side highs",hot:["g"],
+   touch:"Set an 8 kHz high shelf on “Side only” to +2 dB",val:"High shelf 8 kHz, +2 dB, side only",
+   see:"Only blue (S) above 8 kHz rises",hear:"Only the top opens to the sides; lows and centre stay put",
+   state:{tgt:'side',band:{type:'highshelf',f:8000,g:2,q:0.71}}},
+  {t:"Overall width with side gain",hot:["sgain"],
+   touch:"Compare the Side knob at +2 dB and −2 dB",val:"On a master, within ±2 dB",
+   see:"At +2 dB all of blue (S) rises",hear:"Everything widens, lows included. Widening selected bands is safer",
+   state:{tgt:'side',band:{type:'peaking',f:1000,g:0,q:1},sgain:2}},
+  {t:"Hear overdoing it in mono",hot:["lis"],
+   touch:"Boost the side highs to +6 dB, then listen in “Mono”",val:"Keep side boosts within +3 dB",
+   see:"In mono all of S disappears",hear:"Whatever you widened in stereo turns thin in mono",
+   state:{tgt:'side',band:{type:'highshelf',f:8000,g:6,q:0.71},lis:'mono'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 5 Master compressor｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 5: Ratio, Attack, Release and Knee on a master compressor, compared at matched level.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"mint",slug:"5-comp",panel:"strip",devices:["comp"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,compKnee:true,
+ title:"Choose Ratio, Attack, Release and Knee for cohesion",
+ goal:"A master compressor usually means <b>low Ratio (1.5 to 2:1), slowish Attack, a Release that fits the tempo and a soft Knee</b>. For each knob, hear what changes within <b>1 to 2 dB of GR</b>.",
+ note:"Tip: Live’s Glue Compressor at Ratio 2, Attack 10 or 30 ms and Release Auto is a common starting point. Its Dry/Wet lets you blend in the original (parallel).",
+ after:"Splitting work between compressor and limiter: Intermediate 9.",
+ steps:[
+  {t:"Keep Ratio low",hot:["ratio"],
+   touch:"Compare Ratio 1.5:1 with 4:1 (Threshold −20 dB)",val:"On the master, 1.5 to 2:1",
+   see:"At 4:1 the GR is larger and the curve bends sharply",hear:"1.5:1 gently holds everything together; 4:1 feels pressed flat",
+   state:ST('comp',{comp:{thr:-20,ratio:1.5,att:30,rel:100}})},
+  {t:"Keep the attacks with Attack",hot:["att"],
+   touch:"Compare Attack 30 ms with 10 ms",val:"Pick between 10 and 30 ms",
+   see:"At 10 ms the GR also catches the drum fronts",hear:"30 ms keeps kick and snare fronts; 10 ms is tighter but tamer",
+   state:ST('comp',{comp:{thr:-20,ratio:1.5,att:10,rel:100}})},
+  {t:"Fit Release to the tempo",hot:["rel"],
+   touch:"Compare Release 100 ms with 600 ms",val:"For this song (92 BPM) an eighth note is about 326 ms",
+   see:"At 600 ms the red line (GR) never fully recovers",hear:"Too fast wobbles, too slow sinks everything. Recovering between beats feels natural",
+   state:ST('comp',{comp:{thr:-20,ratio:1.5,att:30,rel:600}})},
+  {t:"Keep the Knee soft",hot:["knee"],
+   touch:"Change Knee from 6 dB to 0 dB and look at the curve",val:"On the master, a soft knee of about 6 dB",
+   see:"At 0 dB the curve bends sharply at the threshold",hear:"A soft knee eases in, so you can’t hear where it starts",
+   state:ST('comp',{comp:{thr:-20,ratio:2,att:30,rel:300,knee:0}})},
+  {t:"Compare at matched level",hot:[],
+   touch:"Press “Match level” and compare with Bypass",val:"Ratio 1.5 to 2, Attack 30 ms, Release about 300 ms, Knee 6 dB, GR 1 to 2 dB",
+   see:"A match gain (green) appears",hear:"At equal loudness, judge whether cohesion and depth improved",
+   state:ST('comp',{comp:{thr:-20,ratio:2,att:30,rel:300,knee:6},match:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

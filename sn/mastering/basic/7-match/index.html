@@ -22,7 +22,10 @@ const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low 
 const ST=(dev,o={})=>{const m={};
  if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
  if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
- return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
 window.SN={lang:"ja",course:"mbasic",slug:"7-match",panel:"strip",devices:["eq","comp","lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,loud:true,tp:true,
  title:"大きいほうが良く聴こえる、を外して判断する",
  goal:"人は<b>少しでも大きいほうを「良い音」と感じます</b>。処理の前後は、必ず<b>同じラウドネスにそろえて</b>比べます。そろえても良くなっていれば、その処理は正解です。",

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 10 ダイナミクスと音量の決め方｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 10：PLR とラウドネス、潰した曲が正規化でどう聴こえるか、アルバムの曲間。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"mint",slug:"10-dynamics",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,tp:true,
+ title:"潰して大きくしても、配信では得をしない",
+ goal:"配信では大きい曲は下げられるので、<b>潰して大きくした曲は、正規化後にかえって小さく平らに</b>聴こえます。ジャンルに合った大きさの中で、<b>PLR（ピークの余裕）</b>を残すほうが迫力が出ます。アルバムでは、曲ごとに同じ数字にそろえる必要はありません。",
+ note:"Tips：Spotify はアルバムを通して聴くとき、アルバム単位で正規化します（曲の間の大小は保たれる）。バラードを無理にサビの曲と同じ LUFS にしないこと。",
+ after:"変換後のピークは「中級 11 コーデック後の確認」で。",
+ steps:[
+  {t:"−14 LUFS 前後の仕上げ",hot:[],
+   touch:"1 周以上再生して、Integrated と PLR を読みます",val:"Gain +1.5・Integrated −14 前後・PLR 12 dB 前後",
+   see:"ピークの余裕が残っている",hear:"ドラムの頭がはっきり聴こえる",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5}})},
+  {t:"潰して大きくする",hot:["lgain"],
+   touch:"Gain を +9 dB にして、Integrated と PLR を読みます",val:"Integrated −9 前後・PLR が小さくなる",
+   see:"ラウドネスは上がるが、ピークは天井で止まる",hear:"このままだと大きく迫力があるように聴こえる",
+   state:ST('lim',{lim:{gain:9,ceil:-1,la:1.5}})},
+  {t:"配信で比べる",hot:[],
+   touch:"Gain +9 のまま「配信で再生」を押し、ステップ 1 の音と比べます",val:"再生ゲイン −5 dB 前後",
+   see:"配信では −14 前後まで下げられる",hear:"同じ大きさになると、潰した曲のほうが平らで小さく聴こえる",
+   state:ST('lim',{lim:{gain:9,ceil:-1,la:1.5},norm:true})},
+  {t:"アルバムの曲間",hot:["lgain"],
+   touch:"Gain を 0 にして、静かな曲（−15〜−16 LUFS）を想定して聴き、Gain +1.5 と比べます",val:"静かな曲は −16〜−18 LUFS でもよい",
+   see:"アルバム単位の正規化なら、この差は保たれる",hear:"曲の性格に合った大きさにする。全部を同じ数字にそろえない",
+   state:ST('lim',{lim:{gain:0,ceil:-1,la:1.5}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 6 M/S の基本と使い方｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 6：M/S EQ の使い方。ミッドの持ち上げ、サイドの濁り取り、サイドの高域、Side ゲイン、やりすぎ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-ms.js"></script>
+<script>
+window.SN={lang:"ja",course:"mint",slug:"6-ms",panel:"ms",tool:"2MIX＋M/S EQ",
+ title:"真ん中と左右を、別々に少しずつ",
+ goal:"M/S 処理は 2MIX を<b>M（L＋R＝真ん中）</b>と<b>S（L−R＝左右の差）</b>に分けて処理し、戻します。マスターでは「<b>M で主役を前に</b>」「<b>S の濁りを減らす</b>」「<b>S の高域で広げる</b>」が主な使い方です。S を上げすぎると<b>モノラルで消える音</b>が増えます。",
+ note:"Tips：Live では EQ Eight の Mode を M/S にします。Utility の Width はサイド全体の量（S のゲイン）を変えるつまみです。",
+ after:"M/S 以外の広げ方は「中級 7 ステレオ幅の技術」、低域のモノ化は「中級 8」で。",
+ steps:[
+  {t:"ミッドで主役を前に",hot:["tgt","g"],
+   touch:"「ミッドだけ」にピーキング 2.5 kHz +2 dB をかけ、「ステレオ」と比べます",val:"ピーキング 2.5 kHz・+2 dB・Q 1・ミッドだけ",
+   see:"灰（M）の 2.5 kHz だけが上がり、青（S）は変わらない",hear:"リードが前に出るのに、左右の広がりは変わらない",
+   state:{tgt:'mid',band:{type:'peaking',f:2500,g:2,q:1}}},
+  {t:"サイドの濁りを減らす",hot:["f","g"],
+   touch:"「サイドだけ」にピーキング 300 Hz −3 dB をかけます",val:"ピーキング 300 Hz・−3 dB・Q 1・サイドだけ",
+   see:"青（S）の 300 Hz 付近だけが下がる",hear:"左右のもやもやが減り、真ん中がはっきりする",
+   state:{tgt:'side',band:{type:'peaking',f:300,g:-3,q:1}}},
+  {t:"サイドの高域で広げる",hot:["g"],
+   touch:"「サイドだけ」のハイシェルフ 8 kHz を +2 dB にします",val:"ハイシェルフ 8 kHz・+2 dB・サイドだけ",
+   see:"青（S）の 8 kHz より上だけが上がる",hear:"上のほうだけが左右に広がる。低域と中央は動かない",
+   state:{tgt:'side',band:{type:'highshelf',f:8000,g:2,q:0.71}}},
+  {t:"Side ゲインで全体の幅",hot:["sgain"],
+   touch:"Side のつまみを +2 dB と −2 dB で比べます",val:"マスターでは ±2 dB まで",
+   see:"+2 dB で青（S）全体が上がる",hear:"全帯域が広がるので、低域まで左右に散る。帯域を選んで広げるほうが安全",
+   state:{tgt:'side',band:{type:'peaking',f:1000,g:0,q:1},sgain:2}},
+  {t:"やりすぎをモノで聴く",hot:["lis"],
+   touch:"サイドの高域を +6 dB にしてから、「Mono」で聴きます",val:"サイドのブーストは +3 dB まで",
+   see:"Mono では S がすべて消える",hear:"ステレオで広げた分だけ、モノラルでは音が細くなる",
+   state:{tgt:'side',band:{type:'highshelf',f:8000,g:6,q:0.71},lis:'mono'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

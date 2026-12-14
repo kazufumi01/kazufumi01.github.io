@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 9 Limiter settings｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 9: limiter Release, Lookahead, gain staging with a compressor, and −1 versus −2 dBTP.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"mint",slug:"9-limiter",panel:"strip",devices:["comp","lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,tp:true,scope:true,loud:true,limKnobs:['lgain','ceil','la','lrel'],
+ title:"Release, Lookahead and gain staging change how it squashes",
+ goal:"A limiter’s sound depends on <b>Release (how fast it recovers)</b> and <b>Lookahead</b>. To get louder, <b>sharing the work between a compressor and the limiter</b> sounds more natural than piling GR onto one limiter. Above −14 LUFS, aim for <b>−2 dBTP</b> (Spotify’s recommendation).",
+ note:"Tip: Live’s Limiter offers Lookahead 1.5 / 3 / 6 ms, Release (with Auto) and True Peak. Inside a limiter (lookahead and gain smoothing): Advanced 3.",
+ after:"Loudness versus dynamics: Intermediate 10.",
+ steps:[
+  {t:"Release: fast distorts, slow sinks",hot:["lrel"],
+   touch:"With Gain +6 dB, compare Release 10 ms with 300 ms",val:"Start at 50 to 100 ms (or Auto)",
+   see:"At 10 ms GR recovers instantly; at 300 ms it stays down for longer",hear:"Fast tends to distort the lows; slow makes everything dip after each drum hit",
+   state:ST('lim',{lim:{gain:6,ceil:-1,rel:10}})},
+  {t:"Lookahead reduces distortion",hot:["la"],
+   touch:"Change Lookahead from 0 to 1.5 ms and compare the black line in the zoom",val:"1.5 ms or more",
+   see:"At 0 ms the wave bends abruptly at the peak; at 1.5 ms it eases down beforehand",hear:"With lookahead, the same GR distorts less",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
+  {t:"Share the work with a compressor",hot:["lgain"],
+   touch:"Add the compressor (GR 1 to 2 dB) and lower the limiter Gain from 6 to 4.5 dB. Watch both GRs",val:"Compressor 1 to 2 dB plus limiter within 3 dB",
+   see:"The limiter GR gets shallower",hear:"At the same loudness it sounds more natural than one device working hard",
+   state:ST('lim',{comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:4.5,ceil:-1,la:1.5}})},
+  {t:"Louder masters: −2 dBTP",hot:["ceil","tpm"],
+   touch:"Set Ceiling to −2 dB with True Peak ON",val:"Louder than −14 LUFS: −2 dBTP or lower (Spotify’s recommendation)",
+   see:"True peak stays at −2 or lower",hear:"The louder the source, the more conversion (AAC, Ogg) tends to add to the peaks",
+   state:ST('lim',{comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:4.5,ceil:-2,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 8 低域モノ化・位相・モノ互換｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 8：サイドの低域カット（ローモノ化）の周波数 80・150・300 Hz、モノ互換の確認。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-ms.js"></script>
+<script>
+window.SN={lang:"ja",course:"mint",slug:"8-low-mono",panel:"ms",tool:"2MIX＋M/S EQ",
+ title:"低域をどこから真ん中に集めるか",
+ goal:"低域は左右に広がっていても聴き分けにくく、<b>モノラル再生やクラブの PA、レコード</b>で問題になりやすい帯域です。<b>サイドの低域だけを切る</b>（ローモノ化）と、低域が締まり、どの環境でも安定します。境目の周波数で効き方が変わります。",
+ note:"Tips：Live の Utility には Bass Mono があり、周波数を決めてそれより下をモノにできます。100〜150 Hz が出発点です。",
+ after:"M/S の計算そのものは上級 6 で。",
+ steps:[
+  {t:"80 Hz：最小限",hot:["f"],
+   touch:"「サイドだけ」にハイパス 80 Hz をかけて、Bypass と比べます",val:"ハイパス 80 Hz・サイドだけ",
+   see:"青（S）の 80 Hz より下が消える",hear:"違いはほとんど分からない。超低域だけを真ん中に",
+   state:{tgt:'side',band:{type:'highpass',f:80,g:0,q:0.71}}},
+  {t:"150 Hz：よく使う所",hot:["f"],
+   touch:"ハイパスを 150 Hz にして、Bypass と比べます",val:"ハイパス 100〜150 Hz・サイドだけ",
+   see:"キックとベースの帯域のサイドがなくなる",hear:"低域が真ん中で締まる。ステレオの広がりはほとんど変わらない",
+   state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71}}},
+  {t:"300 Hz：やりすぎ",hot:["f"],
+   touch:"ハイパスを 300 Hz にして、キーの広がりを聴きます",val:"ローミッドの広がりまで消える",
+   see:"青（S）の 300 Hz より下が消える",hear:"キーの厚みのある広がりが細くなる。必要以上に上げない",
+   state:{tgt:'side',band:{type:'highpass',f:300,g:0,q:0.71}}},
+  {t:"モノ互換を確かめる",hot:["lis"],
+   touch:"ハイパス 150 Hz のまま、「Mono」と「ステレオ」を切り替えます",val:"モノでも低域の量が変わらない",
+   see:"Mono では S が消えるが、低域にはもともと S がない",hear:"低域がモノで変わらなければ、スマホでもクラブでも安定する",
+   state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71},lis:'mono'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

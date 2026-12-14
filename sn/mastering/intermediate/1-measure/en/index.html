@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 1 Reading loudness meters｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 1: Momentary, Short-term, Integrated, gating, PLR and LRA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"mint",slug:"1-measure",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,loud:true,
+ title:"Three time windows, and the gate",
+ goal:"Loudness is measured over three windows: <b>Momentary (0.4 s), Short-term (3 s) and Integrated (whole track)</b>. Integrated leaves out quiet parts with a <b>gate</b>. <b>PLR</b> and <b>LRA</b> tell you how much dynamics are left.",
+ note:"Tip: the measurement rules come from ITU-R BS.1770 (K-weighting and gating). Loudness meters follow this standard, so their readings agree closely.",
+ after:"How each service treats loudness: Intermediate 2. The calculation itself: Advanced 1.",
+ steps:[
+  {t:"Momentary and Short-term",hot:[],
+   touch:"Play and compare the blue line (0.4 s) with the black line (3 s)",val:"Momentary 0.4 s, Short-term 3 s, Integrated whole track",
+   see:"Blue jumps up and down; black stays smooth",hear:"Decide with Short-term (each section) and Integrated (the whole track)",
+   state:ST('lim')},
+  {t:"The gate leaves out quiet parts",hot:[],
+   touch:"Keep playing and wait for Integrated to settle",val:"Anything below −70 LUFS, or 10 LU or more below the average, is left out",
+   see:"This loop has no silences, so Integrated is close to the average Short-term",hear:"This keeps silences and fades from pulling Integrated down",
+   state:ST('lim')},
+  {t:"PLR: peak versus loudness",hot:["lgain"],
+   touch:"Raise Gain from 0 to +6 dB (Ceiling −1 dB) and compare PLR",val:"PLR from about 13 dB down to about 10 dB",
+   see:"Loudness rises while the peak stays at the ceiling, so the gap shrinks",hear:"The smaller the PLR, the less room the peaks (attacks) have, meaning more squashed",
+   state:ST('lim',{lim:{gain:6,ceil:-1}})},
+  {t:"LRA: loudness range",hot:[],
+   touch:"Set Gain back to 0 and read LRA",val:"About 1 LU for this loop. It varies widely between songs and genres",
+   see:"Raising Gain barely changes LRA (the loop itself varies little)",hear:"The bigger the gap between verse and chorus, the larger the LRA. Heavy limiting shrinks it",
+   state:ST('lim')}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

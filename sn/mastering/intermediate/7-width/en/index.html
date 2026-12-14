@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 7 Ways to control stereo width｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 7: Width, Haas and chorus, and their side effects. Whole mix versus individual parts, with the correlation meter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"mint",slug:"7-width",panel:"strip",devices:["img","mod"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,targets:['master','keys'],
+ title:"Each way of widening has its own side effects",
+ goal:"Width can come from <b>Width (the M/S ratio), Haas (delaying one side) or chorus (layering a wobbling copy)</b>. On a whole 2-mix, only <b>a little Width</b> is safe. Haas and chorus <b>change the tone in mono</b>, so use them on individual parts.",
+ note:"Tip: Utility’s Width in Live works the M/S way. Put Chorus-Ensemble or short Haas-style delays on tracks, not on the master. To widen only some bands, use the M/S EQ from Intermediate 6 (the side highs).",
+ after:"Keeping the lows in the centre: Intermediate 8. Inside wideners: Advanced 7.",
+ steps:[
+  {t:"Width: the one safe on a 2-mix",hot:["width"],
+   touch:"Set the master Width from 100% to 120% and compare with Mono",val:"On a 2-mix, up to 110 to 120%",
+   see:"The vectorscope widens a little and the correlation dips a little",hear:"In mono it simply falls back to the original; the tone does not change",
+   state:ST('img',{img:{width:1.2}})},
+  {t:"No Haas on a 2-mix",hot:["haas"],
+   touch:"Set the master Haas to 10 ms and press Mono",val:"If at all, on individual parts at 10 ms or less",
+   see:"The correlation drops close to 0",hear:"In mono it turns hollow and phasey (comb filtering)",
+   state:ST('img',{img:{haas:10}})},
+  {t:"No chorus on a 2-mix",hot:["mmix"],
+   touch:"Turn on master modulation (chorus) at 20% Mix",val:"Not for a 2-mix (here only to hear it)",
+   see:"The delay-time sweep (red and blue) moves slowly",hear:"It widens, but bass and lead start to wobble in pitch",
+   state:ST('mod',{mod:{mix:0.2}})},
+  {t:"Widen individual parts",hot:["width"],
+   touch:"Switch the track to Keys and set Width to 150%",val:"120 to 150% on the parts you want wide",
+   see:"Only the keys widen; the centre of the master stays put",hear:"Lead and bass stay centred and only the decoration widens, so mono holds up",
+   state:ST('img',{target:'keys',tr:{keys:{img:{on:true,width:1.5,haas:0,pol:false}}}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

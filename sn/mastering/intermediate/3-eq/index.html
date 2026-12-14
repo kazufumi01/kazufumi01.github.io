@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 3 マスタリングEQ｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 3：シェルフの周波数、ベルの Q、仕上げのローパス、小さな動きの組み合わせ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"mint",slug:"3-eq",panel:"strip",devices:["eq"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,loud:true,
+ title:"周波数と Q の選び方で、効き方が変わる",
+ goal:"マスターの EQ は<b>広い Q（0.5〜1）・小さいゲイン（±1〜2 dB）</b>が基本です。シェルフは<b>どこから効かせるか</b>、ベルは<b>どれだけ広く</b>かで印象が変わります。最後に<b>ローパス</b>で超高域を整えることもあります。",
+ note:"Tips：マスターではリニアフェーズ EQ（位相を変えない EQ）もよく使われます。Live の EQ Eight は Oversampling を ON にすると、高域のカーブがアナログに近くなります。リニアフェーズの仕組みは上級 5 で。",
+ after:"帯域ごとに強さを変えたいときは「中級 4 ディエッサーとマルチバンド」へ。",
+ steps:[
+  {t:"シェルフの周波数",hot:["freq"],
+   touch:"ローシェルフ +1.5 dB のまま、Freq を 60 Hz → 150 Hz に動かします",val:"60〜150 Hz・+1〜1.5 dB",
+   see:"150 Hz では、持ち上がる範囲がローミッドまで広がる",hear:"60 Hz は「重さ」、150 Hz は「厚み・こもり」。同じ +1.5 dB でも別の変化",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:60,g:1.5,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:0,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:20000,slope:12,label:['ローパス','Low-pass']}],sel:1})},
+  {t:"ベルの Q は広く",hot:["q"],
+   touch:"ベル 300 Hz −1.5 dB の Q を 0.8 → 4 にして聴き比べます",val:"マスターのベルは Q 0.5〜1",
+   see:"Q 4 は細い谷、Q 0.8 はなだらかな谷",hear:"細い Q は特定の楽器だけを削る。それはミックスで直す仕事",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:-1.5,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:20000,slope:12,label:['ローパス','Low-pass']}],sel:2})},
+  {t:"仕上げのローパス",hot:["freq"],
+   touch:"ローパスを 20 kHz → 18 kHz にして、ハットの響きを聴きます",val:"18〜20 kHz・12 dB/oct",
+   see:"18 kHz より上がなだらかに下がる",hear:"耳に痛い超高域が少し和らぐ。下げすぎると空気感が消える",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:0,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:18000,slope:12,label:['ローパス','Low-pass']}],sel:4})},
+  {t:"小さな動きを足して比べる",hot:[],
+   touch:"全部の帯域を少しずつ動かした状態で、「音量そろえ」を押して Bypass と比べます",val:"ローシェルフ +1・ベル −1・ハイシェルフ +1・ローパス 19 kHz",
+   see:"1 つ 1 つは小さいが、足すとはっきり分かる",hear:"音量をそろえても良くなっていれば OK。どれか 1 つを戻して、本当に必要かも確かめる",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:1,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:-1,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:1,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:19000,slope:12,label:['ローパス','Low-pass']}],match:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

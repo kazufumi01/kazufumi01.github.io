@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 12 書き出しと納品｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 12：24 bit と 16 bit、ディザ、サンプルレート、ファイル名とメタデータ、測定値の記録。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"mint",slug:"12-export",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,tp:true,
+ title:"ビット深度・サンプルレート・ディザ・記録",
+ goal:"配信用には<b>24 bit WAV・プロジェクトのサンプルレートのまま</b>が基本です。16 bit に下げるときだけ<b>ディザ</b>を入れます。サンプルレートの変換は<b>最後に 1 回</b>だけ。測った数値（Integrated・True peak・LRA）を記録して、ファイルと一緒に残します。",
+ note:"Tips：配信代行サービス（ディストリビューター）によって、受け付ける形式（16／24 bit、44.1／48 kHz 以上）が違います。提出前に確認します。ISRC（曲ごとの番号）は、配信代行が発行することが多いです。",
+ after:"これでマスタリング中級は終わりです。上級では、測定・リミッター・ディザ・コーデックの中の仕組みを見ます。",
+ steps:[
+  {t:"ビット深度とディザ",hot:[],
+   touch:"書き出し画面でビット深度を選びます（画面は変わりません）",val:"24 bit：ディザなし／16 bit：ディザあり",
+   see:"ディザは、ビットを減らすときの小さなノイズ",hear:"16 bit に下げるとき、ディザがないと静かな部分がざらつく",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})},
+  {t:"サンプルレート",hot:[],
+   touch:"プロジェクトのサンプルレートのまま書き出します",val:"44.1 kHz または 48 kHz（変換は最後に 1 回）",
+   see:"変換が必要なら、ディザより前に行う",hear:"変換を重ねるほど高域がわずかに変わる",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})},
+  {t:"測った数値を記録する",hot:[],
+   touch:"1 周以上再生して、Integrated・True peak・LRA をメモします",val:"例：−14.1 LUFS／−1.2 dBTP／LRA 5 LU",
+   see:"数字が落ち着いてから読む",hear:"あとで修正するときや、別の曲と並べるときの基準になる",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})},
+  {t:"ファイル名とメタデータ",hot:[],
+   touch:"ファイル名と、曲の情報を整えます",val:"例：曲名_Master_24bit_48k_v2.wav",
+   see:"曲名・アーティスト・ISRC は配信代行の画面で入力することが多い",hear:"版（v1、v2）を必ず残す。どれを提出したかが分かるように",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

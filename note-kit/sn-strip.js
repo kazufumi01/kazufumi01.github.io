@@ -13,6 +13,8 @@ const cut=t=>t==='lc'||t==='hc';
 const DEVN={eq:['EQ','EQ'],sat:['サチュレーション','Saturation'],comp:['コンプ','Compressor'],mod:['モジュレーション','Modulation'],img:['ステレオ','Stereo'],lim:['リミッター','Limiter']};
 const MODT={chorus:['コーラス','Chorus'],flanger:['フランジャー','Flanger']};
 const SATT={tape:['テープ','Tape'],tube:['真空管','Tube']};
+// streaming playback models: target LUFS, raises quiet tracks (up to the peak headroom)?, name. Only Spotify publishes its figures.
+const SVC={spotify:[-14,true,['Spotify（−14）','Spotify (−14)']],apple:[-16,true,['Apple Music（約 −16）','Apple Music (about −16)']],youtube:[-14,false,['YouTube（約 −14・下げのみ）','YouTube (about −14, down only)']]};
 const DEFSTRIP=()=>({sat:{on:false,drive:0,type:'tape',mix:1},comp:{on:false,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0},mod:{on:false,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5},img:{on:false,width:1,haas:0,pol:false},lim:{on:false,gain:0,ceil:-1,rel:80,la:0,clip:'off',clthr:-3,tpm:false}});
 function mount(root,C,L){
   const T=(ja,en)=>L==='en'?en:ja,tn=t=>TYPE[t][L==='en'?1:0],zone=f=>{const z=ZONES.find(z=>f<z[1])||ZONES[ZONES.length-1];return z[L==='en'?3:2];};
@@ -32,6 +34,7 @@ function mount(root,C,L){
     <button class="sn-btn sn-tog solo" id="q-solo" type="button" aria-pressed="false" title="${T('このトラックだけを聴く','Hear this track alone')}">Solo</button>
     ${C.match?`<button class="sn-btn sn-tog solo" id="q-match" type="button" aria-pressed="false" title="${T('Bypass と比べるとき、音量を自動でそろえる','Auto-match the level when you compare with Bypass')}">${T('音量そろえ','Match level')}</button>`:''}
     ${C.norm?`<button class="sn-btn sn-tog solo" id="q-norm" type="button" aria-pressed="false" title="${T('配信サービスが −14 LUFS にそろえて再生する様子を再現','Hear it the way a streaming service plays it, normalised to −14 LUFS')}">${T('配信で再生（−14 LUFS）','Play as streamed (−14 LUFS)')}</button>`:''}
+    ${C.services?`<select id="q-svc" aria-label="${T('配信サービス','Streaming service')}">${Object.keys(SVC).map(k=>`<option value="${k}">${SVC[k][2][L==='en'?1:0]}</option>`).join('')}</select>`:''}
     ${DEVS.some(d=>d==='img'||d==='lim')?`<button class="sn-btn sn-tog solo" id="q-mono" type="button" aria-pressed="false" title="${T('全体をモノラルで聴く','Hear the whole mix in mono')}">Mono</button>`:''}
     <select id="q-trk" aria-label="${T('EQをかけるトラック','Track to EQ')}">${(C.targets||SNEQ.NAMES).map(k=>`<option value="${k}">${TRACK[k][L==='en'?1:0]}</option>`).join('')}</select>
     ${DEVS.length>1?`<span class="sn-slots" id="q-slots">${DEVS.map((d,i)=>`${i?'<i>→</i>':''}<button type="button" class="sn-btn" data-dev="${d}">${DEVN[d][L==='en'?1:0]}</button>`).join('')}</span>`:''}
@@ -119,12 +122,13 @@ function mount(root,C,L){
   $('#q-types').addEventListener('click',e=>{const tq=e.target.closest('[data-tpm]');if(tq){strip().lim.tpm=!strip().lim.tpm;changed();return;}const cl=e.target.closest('[data-clip]');if(cl){strip().lim.clip=cl.dataset.clip;changed();return;}const p=e.target.closest('[data-pol]');if(p){strip().img.pol=!strip().img.pol;changed();return;}const b=e.target.closest('[data-st]');if(!b)return;strip()[S.dev].type=b.dataset.st;changed();});
   const tog=(id,key)=>{const b=$(id);if(!b)return;b.addEventListener('click',()=>{LM[key]=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',LM[key]);if(key==='norm'&&LM.norm&&$('#q-match')){LM.match=false;$('#q-match').setAttribute('aria-pressed','false');}if(key==='match'&&LM.match&&$('#q-norm')){LM.norm=false;$('#q-norm').setAttribute('aria-pressed','false');}if(!LM.norm&&!LM.match)E.setOutTrim(0);now();});};
   tog('#q-match','match');tog('#q-norm','norm');
+  if($('#q-svc'))$('#q-svc').addEventListener('change',e=>{LM.svc=e.target.value;now();});
   if($('#q-mono'))$('#q-mono').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setMono(v);now();});
   root.addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(!b)return;setDev(b.dataset.dev);});
   function setDev(d){if(!C.bypAll&&E.byp[S.dev]){E.setBypass(false,S.dev);$('#q-byp').setAttribute('aria-pressed','false');}S.dev=d;knobs();draw();now();meters(!E.playing);}
   let lastD={},xyBuf=[],scope=null,tpH=-90,tpT=0;const lh=[];
   // running loudness for the readouts (Integrated / LRA / PLR), the level-matched A/B and the streaming demo
-  const LM={mom:[],st:[],tpMax:-90,t0:0,ew:{f:null,t:null},match:false,norm:false};
+  const LM={mom:[],st:[],tpMax:-90,t0:0,ew:{f:null,t:null},match:false,norm:false,svc:'spotify'};
   const loudC={n:-1,I:null,R:null};
   const pw=v=>Math.pow(10,v/10),lg=p=>10*Math.log10(p);
   function loudCalc(){if(loudC.n===LM.mom.length+LM.st.length)return loudC;loudC.n=LM.mom.length+LM.st.length;
@@ -134,7 +138,7 @@ function mount(root,C,L){
     return loudC;}
   function loudReset(){LM.mom.length=0;LM.st.length=0;LM.tpMax=-90;LM.t0=performance.now();LM.ew={f:null,t:null};loudC.n=-1;}
   function outGain(){let g=0;
-    if(LM.norm){const c=loudCalc();if(c.I!=null&&LM.mom.length>60){g=-14-c.I;if(g>0)g=Math.min(g,-1-LM.tpMax);g=Math.max(-24,Math.min(6,g));}}
+    if(LM.norm){const c=loudCalc();if(c.I!=null&&LM.mom.length>60){const sv=SVC[LM.svc]||SVC.spotify;g=sv[0]-c.I;if(g>0)g=sv[1]?Math.min(g,-1-LM.tpMax):0;g=Math.max(-24,Math.min(6,g));}}
     else if(LM.match&&E.byp.all&&LM.ew.f&&LM.ew.t)g=Math.max(-12,Math.min(12,lg(LM.ew.f.p/LM.ew.t.p)));
     if(Math.abs(g-E.outTrim)>0.05)E.setOutTrim(Math.round(g*10)/10);}
   E.onLv=(v,d)=>{lvNow=v;hist.push(v);if(hist.length>1200)hist.splice(0,hist.length-1200);lastD=d||{};if(d&&d.xy){xyBuf.push(...d.xy);if(xyBuf.length>1600)xyBuf.splice(0,xyBuf.length-1600);}
@@ -234,7 +238,7 @@ function mount(root,C,L){
       h+=`<text x="${cx}" y="${top+20}" font-size="11" fill="#776d60">Integrated</text><text x="${cx}" y="${top+46}" font-size="24" ${mono} fill="#2b2722">${I!=null?I.toFixed(1):'—'}</text><text x="${cx}" y="${top+62}" font-size="10" fill="#776d60">LUFS（${T('再生開始から','since play')}）</text>`;
       h+=`<text x="${cx}" y="${top+92}" font-size="11" fill="#776d60">LRA</text><text x="${cx}" y="${top+114}" font-size="18" ${mono} fill="#2b2722">${E.playing&&c.R!=null?c.R.toFixed(1):'—'}</text><text x="${cx}" y="${top+130}" font-size="10" fill="#776d60">LU（${T('変動幅','range')}）</text>`;
       h+=`<text x="${cx}" y="${top+150}" font-size="11" fill="#776d60">PLR</text><text x="${cx}" y="${top+170}" font-size="16" ${mono} fill="#2b2722">${E.playing&&I!=null&&tpm!=null?(tpm-I).toFixed(1):'—'}</text><text x="${cx}" y="${top+184}" font-size="10" fill="#776d60">dB（${T('ピーク − 大きさ','peak − loudness')}）</text>`;
-      if(LM.norm||LM.match){const g=E.outTrim;h+=`<text x="${cx}" y="${top+214}" font-size="11" fill="#5d7a4a">${LM.norm?T('配信の再生ゲイン','Streaming gain'):T('そろえ用ゲイン','Match gain')}</text><text x="${cx}" y="${top+234}" font-size="16" ${mono} fill="#5d7a4a">${(g>0?'+':'')+g.toFixed(1)} dB</text>`;}}
+      if(LM.norm||LM.match){const g=E.outTrim;h+=`<text x="${cx}" y="${top+214}" font-size="11" fill="#5d7a4a">${LM.norm?T('配信の再生ゲイン','Streaming gain')+(C.services?'（'+SVC[LM.svc][2][L==='en'?1:0].replace(/（.*$| \(.*$/,'')+'）':''):T('そろえ用ゲイン','Match gain')}</text><text x="${cx}" y="${top+234}" font-size="16" ${mono} fill="#5d7a4a">${(g>0?'+':'')+g.toFixed(1)} dB</text>`;}}
     h+=`<text x="${W-130}" y="${top+214}" font-size="11" fill="#776d60">${T('リミッター GR','Limiter GR')}</text><text x="${W-130}" y="${top+234}" font-size="16" font-family="IBM Plex Mono,monospace" fill="#a5472a">${E.playing&&m.lim<-0.05?m.lim.toFixed(1):'0.0'}</text>`;
     h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('黒＝ラウドネス（3秒）　青＝瞬間（0.4秒）　灰＝ピーク　赤＝リミッターGR','black = loudness (3 s), blue = momentary (0.4 s), grey = peak, red = limiter GR')}</text>`;
     return h;}
@@ -291,7 +295,7 @@ function mount(root,C,L){
     S.strips=JSON.parse(JSON.stringify(s.strips||{}));for(const k in S.strips){const D=DEFSTRIP(),o=S.strips[k];for(const d in D)D[d]={...D[d],...(o[d]||{})};S.strips[k]=D;}
     if(tg!==S.target){S.target=tg;$('#q-trk').value=tg;E.setTarget(tg);hist.length=0;}amt=null;E.setAll(S.tracks);E.setAllStrip(S.strips);
     for(const d of ['eq','sat','comp','mod','img','lim','all'])if(E.byp[d])E.setBypass(false,d);
-    LM.match=!!s.match;LM.norm=!!s.norm;for(const [id,k] of [['#q-match','match'],['#q-norm','norm']])if($(id))$(id).setAttribute('aria-pressed',LM[k]);E.setOutTrim(0);loudReset();xyBuf.length=0;$('#q-byp').setAttribute('aria-pressed','false');S.dev=s.dev||DEVS[0];
+    LM.match=!!s.match;LM.norm=!!s.norm;LM.svc=s.svc||'spotify';if($('#q-svc'))$('#q-svc').value=LM.svc;for(const [id,k] of [['#q-match','match'],['#q-norm','norm']])if($(id))$(id).setAttribute('aria-pressed',LM[k]);E.setOutTrim(0);loudReset();xyBuf.length=0;$('#q-byp').setAttribute('aria-pressed','false');S.dev=s.dev||DEVS[0];
     if(s.mix)E.setMix(s.mix);
     if($('#q-mono')){const mv=!!s.mono;$('#q-mono').setAttribute('aria-pressed',mv);E.setMono(mv);}
     if(s.solo!=null){$('#q-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}

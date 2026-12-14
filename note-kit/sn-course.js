@@ -40,18 +40,18 @@ self.SN_COURSE={
     title:{ja:'仕上げの精度を上げる',en:'Sharpen your finishing'},
     label:{ja:'マスタリング 中級',en:'Mastering · Intermediate'},
     items:[
-      {slug:'1-measure',ja:'測定を読む',en:'Reading meters',ready:false},
-      {slug:'2-services',ja:'配信サービス別',en:'By service',ready:false},
-      {slug:'3-eq',ja:'マスタリングEQ',en:'Mastering EQ',ready:false},
-      {slug:'4-deess-mb',ja:'ディエッサー・マルチバンド',en:'De-esser & multiband',ready:false},
-      {slug:'5-comp',ja:'マスターコンプ',en:'Master comp',ready:false},
-      {slug:'6-ms',ja:'M/Sの使い方',en:'Using M/S',ready:false},
-      {slug:'7-width',ja:'ステレオ幅の技術',en:'Width techniques',ready:false},
-      {slug:'8-low-mono',ja:'低域モノ・位相',en:'Low mono & phase',ready:false},
-      {slug:'9-limiter',ja:'リミッター設定',en:'Limiter settings',ready:false},
-      {slug:'10-dynamics',ja:'ダイナミクスと音量',en:'Dynamics & level',ready:false},
-      {slug:'11-codec',ja:'コーデック後の確認',en:'After the codec',ready:false},
-      {slug:'12-export',ja:'書き出しと納品',en:'Export & delivery',ready:false}
+      {slug:'1-measure',ja:'測定を読む',en:'Reading meters',ready:true},
+      {slug:'2-services',ja:'配信サービス別',en:'By service',ready:true},
+      {slug:'3-eq',ja:'マスタリングEQ',en:'Mastering EQ',ready:true},
+      {slug:'4-deess-mb',ja:'ディエッサー・マルチバンド',en:'De-esser & multiband',ready:true},
+      {slug:'5-comp',ja:'マスターコンプ',en:'Master comp',ready:true},
+      {slug:'6-ms',ja:'M/Sの使い方',en:'Using M/S',ready:true},
+      {slug:'7-width',ja:'ステレオ幅の技術',en:'Width techniques',ready:true},
+      {slug:'8-low-mono',ja:'低域モノ・位相',en:'Low mono & phase',ready:true},
+      {slug:'9-limiter',ja:'リミッター設定',en:'Limiter settings',ready:true},
+      {slug:'10-dynamics',ja:'ダイナミクスと音量',en:'Dynamics & level',ready:true},
+      {slug:'11-codec',ja:'コーデック後の確認',en:'After the codec',ready:true},
+      {slug:'12-export',ja:'書き出しと納品',en:'Export & delivery',ready:true}
     ]
   },
   madv:{

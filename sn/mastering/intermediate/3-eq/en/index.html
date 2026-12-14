@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Intermediate 3 Mastering EQ｜Study Note Mastering Intermediate</title>
+<meta name="description" content="Mastering intermediate 3: shelf frequency, bell Q, a finishing low-pass, and combining small moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"en",course:"mint",slug:"3-eq",panel:"strip",devices:["eq"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,loud:true,
+ title:"Frequency and Q choices change how it works",
+ goal:"Mastering EQ means <b>wide Q (0.5 to 1) and small gains (±1 to 2 dB)</b>. With shelves, <b>where they start</b> matters; with bells, <b>how wide</b> they are. A gentle <b>low-pass</b> at the end can tidy the extreme top.",
+ note:"Tip: linear-phase EQs (which leave phase alone) are common on the master. In Live, EQ Eight’s Oversampling makes its top-end curves closer to analogue. How linear phase works: Advanced 5.",
+ after:"To control each band dynamically: Intermediate 4.",
+ steps:[
+  {t:"Where the shelf starts",hot:["freq"],
+   touch:"Keep the low shelf at +1.5 dB and move Freq from 60 Hz to 150 Hz",val:"60 to 150 Hz, +1 to 1.5 dB",
+   see:"At 150 Hz the lift reaches into the low mids",hear:"60 Hz adds weight, 150 Hz adds thickness or mud. Same +1.5 dB, different result",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:60,g:1.5,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:0,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:20000,slope:12,label:['ローパス','Low-pass']}],sel:1})},
+  {t:"Keep the bell wide",hot:["q"],
+   touch:"With the 300 Hz bell at −1.5 dB, change Q from 0.8 to 4 and compare",val:"On the master, bells at Q 0.5 to 1",
+   see:"Q 4 is a narrow notch; Q 0.8 a gentle dip",hear:"A narrow Q only hits one instrument; that is a job for the mix",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:-1.5,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:20000,slope:12,label:['ローパス','Low-pass']}],sel:2})},
+  {t:"A finishing low-pass",hot:["freq"],
+   touch:"Move the low-pass from 20 kHz to 18 kHz and listen to the hats",val:"18 to 20 kHz, 12 dB/oct",
+   see:"Everything above 18 kHz slopes down gently",hear:"Harsh extreme highs soften. Too low and the air disappears",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:0,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:0,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:0,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:18000,slope:12,label:['ローパス','Low-pass']}],sel:4})},
+  {t:"Combine small moves and compare",hot:[],
+   touch:"With every band nudged a little, press “Match level” and compare with Bypass",val:"Low shelf +1, bell −1, high shelf +1, low-pass 19 kHz",
+   see:"Each move is small, but together they are clearly audible",hear:"If it is still better at matched level, keep it. Undo one move to check it is really needed",
+   state:ST('eq',{bands:[{type:'lc',f:25,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:1,q:0.707,label:['ローシェルフ','Low shelf']},{type:'bell',f:300,g:-1,q:0.8,label:['ベル','Bell']},{type:'hs',f:10000,g:1,q:0.707,label:['ハイシェルフ','High shelf']},{type:'hc',f:19000,slope:12,label:['ローパス','Low-pass']}],match:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

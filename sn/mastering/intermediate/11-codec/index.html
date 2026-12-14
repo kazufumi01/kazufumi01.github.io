@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 11 コーデック後の確認｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 11：変換後のピーク超過、Ceiling 0・−1・−2 dB、True Peak モード、確認の方法。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"mint",slug:"11-codec",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,tp:true,limKnobs:['lgain','ceil','la','lrel'],
+ title:"変換でピークは増える。だから余白を残す",
+ goal:"配信サービスは WAV を <b>AAC や Ogg Vorbis</b> などに変換して届けます。変換すると波形が少し変わり、<b>トゥルーピークが増えることがあります</b>。天井を 0 dB にすると変換後に割れることがあるので、<b>−1 dBTP（大きい曲は −2 dBTP）</b>の余白を残します。",
+ note:"Tips：書き出した WAV を MP3／AAC に変換して聴き比べると確認できます。Apple は変換後のクリップを調べる afclip というツールを公開しています。",
+ after:"トゥルーピークの検出方法は上級 2、コーデックの仕組みは上級 9 で。",
+ steps:[
+  {t:"天井 0 dB は危ない",hot:["ceil"],
+   touch:"Gain +6・Ceiling 0 で、True peak を読みます",val:"True peak が 0 を越える",
+   see:"Peak は 0 で止まるのに、True peak は 0 を越える",hear:"このまま変換すると、ピークがさらに増えて割れることがある",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"−1 dBTP の余白",hot:["tpm"],
+   touch:"Ceiling −1 dB・Lookahead 1.5 ms・True Peak ON にします",val:"True peak −1 dBTP 以下",
+   see:"True peak が −1 に収まる",hear:"変換で少し増えても 0 を越えにくい",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})},
+  {t:"大きい曲は −2 dBTP",hot:["ceil"],
+   touch:"Ceiling を −2 dB にします（Gain +6 のまま）",val:"−14 LUFS より大きいなら −2 dBTP 以下",
+   see:"True peak が −2 に収まり、ラウドネスは 1 dB ほど下がる",hear:"大きい音源ほど、変換で増えるピークも大きい",
+   state:ST('lim',{lim:{gain:6,ceil:-2,la:1.5,tpm:true}})},
+  {t:"変換して確かめる",hot:[],
+   touch:"書き出した WAV を MP3 や AAC に変換し、元の WAV と聴き比べます（画面は変わりません）",val:"高域のにじみ・ひずみ・ピーク超過がないか",
+   see:"変換後のファイルもラウドネスメーターで測る",hear:"シンバルやリバーブの余韻で違いが出やすい",
+   state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

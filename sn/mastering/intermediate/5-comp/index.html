@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 中級 5 マスターコンプ｜Study Note マスタリング 中級</title>
+<meta name="description" content="マスタリング中級 5：マスターコンプの Ratio、Attack、Release、Knee、音量そろえでの比較。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ if(o.img)m.img={on:true,width:1,haas:0,pol:false,...o.img};
+ if(o.mod)m.mod={on:true,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5,...o.mod};
+ const strips={...JSON.parse(JSON.stringify(B.strips)),master:m};for(const k in (o.tr||{}))strips[k]={...(strips[k]||{}),...o.tr[k]};
+ return {target:o.target||'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:o.bands||EQB(o.eq)},strips,match:!!o.match,norm:!!o.norm,mono:!!o.mono,svc:o.svc};};
+window.SN={lang:"ja",course:"mint",slug:"5-comp",panel:"strip",devices:["comp"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,compKnee:true,
+ title:"Ratio・Attack・Release・Knee を「まとまり」のために選ぶ",
+ goal:"マスターのコンプは<b>低い Ratio（1.5〜2:1）・遅めの Attack・曲のテンポに合う Release・柔らかい Knee</b> が基本です。どのつまみも、<b>GR 1〜2 dB</b> の範囲で音がどう変わるかを聴き分けます。",
+ note:"Tips：Live の Glue Compressor は Ratio 2・Attack 10 または 30 ms・Release Auto がよく使われる出発点です。Dry/Wet で原音を混ぜる（パラレル）こともできます。",
+ after:"コンプとリミッターの役割分担は「中級 9 リミッター設定」で。",
+ steps:[
+  {t:"Ratio は低く",hot:["ratio"],
+   touch:"Ratio を 1.5:1 と 4:1 で比べます（Threshold −20 dB）",val:"マスターは 1.5〜2:1",
+   see:"4:1 では GR が大きく、入出力カーブの曲がりが急",hear:"1.5:1 は全体がふわっとまとまる。4:1 は押しつぶされた感じ",
+   state:ST('comp',{comp:{thr:-20,ratio:1.5,att:30,rel:100}})},
+  {t:"Attack でアタックを残す",hot:["att"],
+   touch:"Attack を 30 ms と 10 ms で比べます",val:"10〜30 ms から選ぶ",
+   see:"10 ms では、ドラムの頭にも GR が入る",hear:"30 ms はキックやスネアの頭が残る。10 ms はまとまるが少しおとなしい",
+   state:ST('comp',{comp:{thr:-20,ratio:1.5,att:10,rel:100}})},
+  {t:"Release はテンポに合わせる",hot:["rel"],
+   touch:"Release を 100 ms と 600 ms で比べます",val:"この曲（92 BPM）の 8 分音符 ≒ 326 ms が目安",
+   see:"600 ms では赤い線（GR）が戻りきらず、ずっと下がったまま",hear:"速すぎるとうねり、遅すぎると全体が沈む。拍の間で戻るのが自然",
+   state:ST('comp',{comp:{thr:-20,ratio:1.5,att:30,rel:600}})},
+  {t:"Knee は柔らかく",hot:["knee"],
+   touch:"Knee を 6 dB → 0 dB にして、入出力カーブを見ます",val:"マスターは 6 dB 前後のソフトニー",
+   see:"0 dB では Threshold の所でカーブが折れ曲がる",hear:"ソフトニーは効き始めが自然で、どこから効いたか分かりにくい",
+   state:ST('comp',{comp:{thr:-20,ratio:2,att:30,rel:300,knee:0}})},
+  {t:"音量をそろえて比べる",hot:[],
+   touch:"「音量そろえ」を押して、Bypass と比べます",val:"Ratio 1.5〜2・Attack 30 ms・Release 300 ms 前後・Knee 6 dB・GR 1〜2 dB",
+   see:"そろえ用ゲイン（緑）が表示される",hear:"同じ大きさで、まとまりと奥行きが良くなっているかを判断する",
+   state:ST('comp',{comp:{thr:-20,ratio:2,att:30,rel:300,knee:6},match:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
