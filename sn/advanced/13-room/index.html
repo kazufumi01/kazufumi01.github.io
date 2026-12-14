@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上級 13 ルームモードと残響の物理｜Study Note 上級</title>
+<meta name="description" content="上級コース 13：部屋の寸法で決まる定在波（ルームモード）。聴く位置・スピーカー位置・寸法比・吸音で低音がどう変わるか、シュレーダー周波数と RT60 を図で見る。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-room.js"></script>
+<script>
+window.SN={lang:'ja',course:'advanced',slug:'13-room',panel:'room',tool:'部屋のモデル＋低音',
+ title:'低音は部屋が決める',
+ goal:'部屋の壁の間を音が往復すると、<b>寸法で決まる周波数（ルームモード）</b>だけが強く残ります。1次モードは <b>343 ÷ (2×長さ)</b>。<b>聴く位置・スピーカーの位置</b>で同じ周波数が ±10 dB 以上も変わり、<b>寸法比</b>が悪いとモードが重なって一つの音程だけブーミーに。<b>シュレーダー周波数</b>より上は響きが平均化され、リバーブ（RT60）の世界になります。',
+ note:'Tips：低音のミックス判断は、部屋の位置で大きく変わります。EQ で直す前に、聴く位置を長さの 38% 付近へ、スピーカーを壁から離す、厚いベーストラップを置く。確認にはヘッドホンや Live の Spectrum も併用を。',
+ after:'MIX 編の上級はここまで。マスタリング編では、この部屋で聴く最終の音を仕上げます。',
+ steps:[
+  {t:'寸法と1次モード',hot:['L'],
+   touch:'スイープで再生し、長さを 4.2 m から 6 m へ',val:'長さ 6 m',
+   see:'表の (1,0,0) が 40.8 Hz から 28.6 Hz に下がり、下の太い縦線（軸モード）が左へ動く',hear:'スイープの途中で、特定の音程だけ大きく・小さくなる場所が移る',
+   state:{src:'sweep'}},
+  {t:'聴く位置で低音が変わる',hot:['lx','tone'],
+   touch:'82 Hz のトーンで、聴く位置を 50% から 25% へ',val:'聴く位置 25%',
+   see:'上の図で、82 Hz（長さ2次）の色の濃い所（腹）から白い帯（節）へ移る。青い点が大きく下がる',hear:'同じ音量なのに、数歩動くだけで 82 Hz がほとんど消える。部屋の真ん中で聴くと長さ方向の奇数次が消える',
+   state:{src:'tone',tone:82,lx:0.5}},
+  {t:'寸法の比：重なると強い',hot:['L','W','H'],
+   touch:'3.5 m の立方体から、長さ 4.0・幅 3.3・高さ 2.6 m へ',val:'1 : 1.27 : 1.54',
+   see:'立方体では表に「重なり」が並び、同じ周波数に3つのモードが重なって大きな山になる。比をずらすと最大の山が約 +8 dB から +3 dB に下がる',hear:'立方体は 49 Hz 付近だけが「ボーン」と鳴る。比をずらすとベースの音程ごとの差が減る',
+   state:{src:'bass',L:3.5,W:3.5,H:3.5,lx:0.38,tone:49}},
+  {t:'吸音と RT60・シュレーダー周波数',hot:['a'],
+   touch:'吸音 α を 0.10 から 0.40 へ',val:'α 0.40',
+   see:'山が低く太くなり、RT60（サビン式 0.161×容積÷吸音面積）が短くなる。シュレーダー周波数の線も左へ',hear:'低音の「伸び」と「こもり」が減る。ただし実際の部屋で低域を吸うには、厚いベーストラップが必要',
+   state:{src:'bass',a:0.1,lx:0.38}},
+  {t:'スピーカーの位置',hot:['sx'],
+   touch:'スピーカーを壁から 5% の位置から 25% へ',val:'スピーカー 25%',
+   see:'82 Hz（長さ2次）の青い点が大きく下がり、「凹凸の幅」がほぼ倍に。スピーカーがモードの節にあると、そのモードは鳴らない',hear:'82 Hz 付近のベースの音だけが抜ける。長さの 1/4 の位置は避け、聴く位置と組み合わせて凹凸が小さい所を探す',
+   state:{src:'sweep',sx:0.05,lx:0.38}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
