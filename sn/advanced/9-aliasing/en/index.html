@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 9 Aliasing and oversampling｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 9: harmonics a clipper makes above Nyquist fold back down as unrelated tones. See oversampling remove them on a spectrum.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-alias.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'9-aliasing',panel:'alias',tool:'Test tone + clipper',
+ title:'Harmonics above Nyquist fold back',
+ goal:'Digital audio cannot hold anything above <b>half the sample rate (Nyquist)</b>. When harmonics from a clipper or saturator pass it, they <b>fold back down like a mirror image</b> and become tones unrelated to the note (aliases).',
+ note:'Tip: Live\'s Saturator has Hi Quality, and Roar and many saturators and limiters have Oversampling: they raise the sample rate inside, process, and come back down. It costs CPU and latency, so raise it only where you can hear it.',
+ after:'How much folds back depends on the shape of the curve; that continues in Advanced 8 (inside saturation). Using clippers is in Advanced 10.',
+ steps:[
+  {t:'Harmonics and Nyquist',hot:['shape'],
+   touch:'Play with Clean, then choose Hard',val:'440 Hz, Drive +12 dB, 1x',
+   see:'Hard adds 3rd, 5th, 7th… harmonics (gold ticks) to the right. For a low note they almost all stay below Nyquist',hear:'A round tone turns buzzy. So far it is ordinary distortion',
+   state:{f:440,shape:'none',drive:12,os:1}},
+  {t:'A high note folds back',hot:['f'],
+   touch:'Raise Freq from 440 Hz to 3.5 kHz',val:'3.5 kHz, Hard, Drive +12 dB, 1x',
+   see:'Only a few gold ticks (true harmonics) remain; between them, peaks rise at the red ticks: aliases folded back from Nyquist',hear:'Lower, unrelated tones muddy the sound',
+   state:{f:440,shape:'hard',drive:12,os:1}},
+  {t:'Hear it as a sweep',hot:['sweep'],
+   touch:'Tick Sweep and listen to the rising tone',val:'200 Hz → 12 kHz in 8 s',
+   see:'True harmonics move right while the folded lines move left',hear:'The note rises, yet another whistle falls. That is aliasing at its clearest',
+   state:{f:3500,shape:'hard',drive:12,os:1}},
+  {t:'Oversampling',hot:['os'],
+   touch:'Untick Sweep, switch 1x → 2x → 4x → 8x and read "Aliases now"',val:'About 1x −21 dB → 2x −38 → 4x −49 → 8x −63 dB',
+   see:'The higher the factor, the lower the peaks between the gold ticks',hear:'At 8x the muddiness is almost gone and only the buzz remains',
+   state:{f:3500,shape:'hard',drive:12,os:1}},
+  {t:'The curve matters too',hot:['shape'],
+   touch:'Go back to 1x and compare Hard with Soft (tanh)',val:'About Hard −21 dB → Soft −25 dB (1x)',
+   see:'With Soft the high harmonics fall away faster, so less folds back',hear:'Even at 1x Soft is a little less muddy. Sharper corners mean more high harmonics and more aliasing',
+   state:{f:3500,shape:'hard',drive:12,os:1}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

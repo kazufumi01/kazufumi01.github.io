@@ -50,7 +50,7 @@ self.SN_COURSE={
       {slug:'6-multiband',ja:'マルチバンド',en:'Multiband',ready:false},
       {slug:'7-transient',ja:'トランジェント',en:'Transient',ready:false},
       {slug:'8-sat',ja:'サチュの仕組み',en:'Inside sat',ready:false},
-      {slug:'9-aliasing',ja:'エイリアシング',en:'Aliasing',ready:false},
+      {slug:'9-aliasing',ja:'エイリアシング',en:'Aliasing',ready:true},
       {slug:'10-limiter',ja:'リミッター・クリッパー',en:'Limiter & clipper',ready:true},
       {slug:'11-delay',ja:'ディレイの仕組み',en:'Inside delay',ready:false},
       {slug:'12-reverb',ja:'リバーブの仕組み',en:'Inside reverb',ready:false},
