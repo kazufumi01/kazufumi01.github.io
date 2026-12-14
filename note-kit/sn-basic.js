@@ -10,6 +10,7 @@ const prev=items[idx-1],next=items[idx+1];
 const lb=(it,i)=>`${i+S0} ${it[L]}`;
 document.body.innerHTML=`
 <header class="sn-head">
+  <a class="sn-back" href="${L==='en'?'/#notes':'/ja/#notes'}">← ${T('スタディノート目次','Study Notes index')}</a>
   <a class="sn-course" href="${C.home||(L==='en'?'/':'/ja/')}">Study Note · ${course.label[L]}<b>${course.title[L]}</b></a>
   <ol class="sn-flow ${items.length>11?'many':''}">${items.map((it,i)=>`<li data-n="${i+S0}" title="${it[L]||it.ja}" class="${i<idx&&seq?'done':i===idx?'cur':''} ${it.ready?'':'soon'}">${link(it,i)}</li>`).join('')}</ol>
   <nav class="sn-links">
@@ -27,6 +28,7 @@ document.body.innerHTML=`
     ${C.note?`<p class="sn-note">${C.note}</p>`:''}
     <ol class="sn-steps" id="sn-steps"></ol>
     <p class="sn-next">${C.after||''}</p>
+    <p class="sn-backwrap"><a class="sn-back" href="${L==='en'?'/#notes':'/ja/#notes'}">← ${T('スタディノートの目次に戻る','Back to the Study Notes index')}</a></p>
   </section>
   <section class="sn-card sn-plug" id="sn-panel"></section>
 </main>
