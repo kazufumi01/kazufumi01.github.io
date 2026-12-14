@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 Musical cleaning｜Study Note Basic</title>
+<meta name="description" content="Basic course 4: with the balance set, play the whole mix and gently cut mud and harshness with EQ. Includes a first look at dynamic EQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-eq.js"></script>
+<script>
+const LC={type:'lc',f:100,slope:12,label:['ローカット（2で設定済み）','Low cut (set in 2)']};
+window.SN={lang:'en',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ 2',target:'lead',home:'/',
+ title:'Musical cleaning: clear the mud in context',
+ goal:'With the balance set, play the whole mix and cut mud and harshness a little at a time. Aim for −1.5 to −3 dB. The low cut was already done in “2 Prep clean”.',
+ deeper:{href:'/eq-note/en/?level=intermediate',label:'Go deeper (Intermediate EQ)'},
+ after:'When all three are done, move on to “5 Comp”. Try the same steps on the other tracks (keys, bass) too.',
+ zones:[[150,350,'ローミッド','low mids'],[2500,6000,'刺さり','harsh']],
+ steps:[
+  {t:'Cut the low-mid build-up',hot:['freq'],
+   touch:'Track: Keys. Keep Solo off, press Play and move the Freq of bell 2 between 150 and 350 Hz (it is boosted +6 dB for searching)',
+   val:'When found: Gain −2 dB, Q 1.2',see:'the hill becomes a wide, gentle dip',hear:'stop where the whole mix clears up. Don’t decide in Solo',
+   state:{target:'keys',sel:1,solo:false,bands:[LC,{type:'bell',f:150,g:6,q:1.2}]}},
+  {t:'Tame the harshness',hot:['freq','gain','q'],
+   touch:'Switch the track to Lead; on bell 3 set Freq to 3.5 kHz and Q to 3',val:'Gain −3 dB',see:'a narrow dip at 3.5 kHz',hear:'the “ouch” on loud notes softens',
+   state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},
+  {t:'Cut only when it pokes out (dynamic EQ)',hot:['thr'],
+   touch:'On bell 3, turn Dynamic ON and move Threshold',val:'start at −25 dB; lower = acts more often',see:'the dip deepens and recovers with the music (dashed line = deepest)',hear:'normally untouched; only the loud, harsh moments get softer',
+   state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-6,q:2,dyn:true,thr:-25,spd:1}]}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

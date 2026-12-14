@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 音楽的クリーニング｜Study Note 初級</title>
+<meta name="description" content="初級コース 4：バランスを取った状態で、全体で鳴らしながら EQ で濁り・刺さりを少しずつ削る。ダイナミックEQ入門つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-eq.js"></script>
+<script>
+const LC={type:'lc',f:100,slope:12,label:['ローカット（2で設定済み）','Low cut (set in 2)']};
+window.SN={lang:'ja',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ ②',target:'lead',
+ title:'音楽的クリーニング：全体の中で濁りを取る',
+ goal:'バランスを取った状態で、全体を鳴らしながら濁りと刺さりを少しずつ削ります。削る量の目安は −1.5〜−3 dB です。ローカットは「2 下ごしらえ」で済ませてあります。',
+ deeper:{href:'/eq-note/?level=intermediate',label:'EQを深く（中級）'},
+ after:'3つできたら「5 コンプ」へ進みます。ほかのトラック（キーボード・ベース）でも同じ手順を試してみてください。',
+ zones:[[150,350,'ローミッド','low mids'],[2500,6000,'刺さり','harsh']],
+ steps:[
+  {t:'ローミッドの膨らみを削る',hot:['freq'],
+   touch:'トラックは「キーボード」。Solo は OFF のまま再生し、2番のベルの Freq を 150〜350 Hz の間で動かしてください（今は +6 dB で探す状態です）',
+   val:'見つけたら Gain −2 dB・Q 1.2',see:'山が広くなだらかな谷に変わる',hear:'全体のもやが晴れる所で止める。Solo で聴いて決めない',
+   state:{target:'keys',sel:1,solo:false,bands:[LC,{type:'bell',f:150,g:6,q:1.2}]}},
+  {t:'刺さりを抑える',hot:['freq','gain','q'],
+   touch:'トラックを「リード」に替え、3番のベルで Freq を 3.5 kHz、Q を 3 にします',val:'Gain −3 dB',see:'3.5 kHz に細い谷ができる',hear:'強く鳴った音の「耳に痛い」感じが和らぐ',
+   state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},
+  {t:'膨らむ瞬間だけ削る（ダイナミックEQ）',hot:['thr'],
+   touch:'3番のベルで Dynamic を ON にし、Threshold を動かします',val:'−25 dB から。下げるほど効く回数が増える',see:'谷が音に合わせて深くなったり戻ったりする（点線が最大の深さ）',hear:'普段はそのまま、強く鳴った所だけ痛さが消える',
+   state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-6,q:2,dyn:true,thr:-25,spd:1}]}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
