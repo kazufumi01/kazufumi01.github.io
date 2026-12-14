@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 12 Inside reverb｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 12: a reverb is many delays combined. See pre-delay, early reflections, diffusers, a feedback delay network, RT60 and damping.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-rev.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'12-reverb',panel:'rev',tool:'Click / stems + reverb',
+ title:'Stack echoes into a room',
+ goal:'An algorithmic reverb is <b>a set of delays</b>. <b>Pre-delay</b> separates it from the dry sound, <b>early reflections</b> (a few taps) give the room shape, <b>diffusers</b> break echoes into fine grains, and <b>8 delays with a feedback matrix</b> build the tail. <b>Decay (RT60)</b> is how much the loop loses each pass; <b>Damp</b> is a high cut inside the loop.',
+ note:'Tip: in Live\'s Reverb, Predelay, Early Reflections (Spin / Shape), Diffusion Network (High / Low decay) and Chorus match the blocks in the diagram below.',
+ after:'The room itself, and its low-end build-up (room modes), comes in Advanced 13.',
+ steps:[
+  {t:'Pre-delay: the gap before the room',hot:['pre'],
+   touch:'Raise Pre-delay from 0 to 40 ms',val:'Pre-delay 40 ms',
+   see:'Top left: the gap between the click at 0 ms and the first reflection grows',hear:'On drums, the attack stays in front instead of sinking into the reverb. In larger rooms the first reflection arrives later',
+   state:{src:'drums',pre:0,decay:1.4,mix:0.35}},
+  {t:'Early reflections and room size',hot:['er','size'],
+   touch:'Raise Early ref. from −24 to 0 dB, and Size from ×0.5 to ×1.6',val:'Early ref. 0 dB · Size ×1.6',
+   see:'The blue lines (early reflections) grow and spread apart; the grey onset on the right changes too',hear:'×0.5 is a small room, ×1.6 a large hall. Early reflections tell the ear the room\'s shape and distance',
+   state:{src:'click',er:-24,size:0.5,decay:1.4}},
+  {t:'Decay = RT60',hot:['decay'],
+   touch:'Move Decay from 1.2 s to 3 s',val:'Decay 3 s',
+   see:'The red energy-decay line gets flatter and the dotted RT60 mark (−60 dB) moves right. The measured value matches the setting',hear:'The tail lasts longer. Inside, it is how much quieter each pass round the loop gets, set so all 8 lines reach −60 dB at the same time',
+   state:{src:'click',decay:1.2}},
+  {t:'Damp: highs die first',hot:['damp'],
+   touch:'Lower Damp from Off to 3 kHz',val:'Damp 3 kHz',
+   see:'Bottom left: the 2 kHz and 8 kHz RT60 bars get shorter while 125 Hz stays',hear:'The tail gets darker and more like a real room: air and walls absorb highs',
+   state:{src:'keys',decay:2.5,damp:20000,mix:0.4}},
+  {t:'Diffusion and modulation',hot:['diff','mod'],
+   touch:'With the click, raise Diffusion from 0 to 90% and Mod from 0 to 50%',val:'Diffusion 90% · Mod 50%',
+   see:'Top left: the sparse reflections fill in and turn into a dense band',hear:'At 0 it sounds grainy and springy, a little metallic; higher is smoother. Mod smears pitches that ring on in the tail',
+   state:{src:'click',diff:0,mod:0,decay:2}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
