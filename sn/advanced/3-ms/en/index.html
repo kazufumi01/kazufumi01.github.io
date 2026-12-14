@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced 3 M/S processing｜Study Note Advanced</title>
+<meta name="description" content="Advanced course 3: turn L/R into Mid (L+R) and Side (L−R) and EQ them separately: cut Side lows, widen with Side highs, lift only the Mid, and check in mono.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-ms.js"></script>
+<script>
+window.SN={lang:'en',course:'advanced',slug:'3-ms',panel:'ms',tool:'2-mix + M/S EQ',
+ title:'Centre and sides, separately',
+ goal:'M/S is only a sum: <b>L and R become "centre" (M = L+R) and "sides" (S = L−R)</b>. EQ them separately and convert back, and you can shape <b>placement and width band by band</b>.',
+ note:'Tip: set Live\'s EQ Eight Mode to M/S and switch Edit between M and S. Utility\'s Width and Mid/Side mode also let you hear M/S.',
+ after:'Changing strength per band (multiband) is Advanced 6; measuring M/S is Intermediate 8 (stereo and phase).',
+ steps:[
+  {t:'Hear M and S apart',hot:['lis'],
+   touch:'Play and switch between Mid solo and Side solo',val:'No EQ (Bypass)',
+   see:'Grey (M) covers everything; blue (S) only mids and highs, with almost no low S',hear:'M holds kick, bass and lead; S holds the widened keys and some hats',
+   state:{byp:true,lis:'st'}},
+  {t:'Cut the Side lows',hot:['tgt','f'],
+   touch:'Put a 150 Hz high-pass on Side only and compare with Bypass',val:'High-pass 150 Hz → Side only',
+   see:'Blue (S) below 150 Hz disappears; grey (M) is untouched',hear:'Little change in stereo, but the low end tightens: useful for vinyl cutting and small speakers',
+   state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71}}},
+  {t:'Widen with Side highs',hot:['g'],
+   touch:'Set a Side-only high shelf at 6 kHz to +4 dB',val:'High shelf 6 kHz, +4 dB → Side only',
+   see:'Only blue (S) above 6 kHz lifts; the whole-loop side level barely moves, so only the top gets wider',hear:'The lead stays centred; only the top spreads out',
+   state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71}}},
+  {t:'Lift only the Mid',hot:['tgt','g'],
+   touch:'Put a peak at 2.5 kHz, +3 dB on Mid only, and compare with Stereo',val:'Peak 2.5 kHz, +3 dB, Q 1 → Mid only',
+   see:'Only the grey (M) 2.5 kHz rises; blue (S) stays',hear:'The lead comes forward while the keys keep their width; in Stereo both come forward',
+   state:{tgt:'mid',band:{type:'peaking',f:2500,g:0,q:1}}},
+  {t:'Check in mono',hot:['lis','sgain'],
+   touch:'Set Side to +3 dB, then press Mono',val:'Side +3 dB → Mono',
+   see:'In mono all of S disappears (in L+R the side cancels)',hear:'The added width vanishes and the keys get thin and small; too much S upsets the mono balance',
+   state:{tgt:'side',band:{type:'highshelf',f:6000,g:4,q:0.71},sgain:0,lis:'st'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 // Display: magnitude (top), phase (middle) and impulse response (bottom). The response shown is the whole
 // path: (1 − Mix)·dry + Mix·filtered, so an all-pass mixed with the dry signal shows its notch.
 // Linear phase: the magnitude of the biquads is turned into a symmetric FIR (zero phase, then delayed by N/2).
+// Note: for Web Audio high-pass / low-pass biquads, Q is in dB (Butterworth 0.7071 = −3.01 dB).
 (function(){
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
 const TYPES={peaking:['ピーキング','Peak'],lowshelf:['ローシェルフ','Low shelf'],highshelf:['ハイシェルフ','High shelf'],highpass:['ハイパス','High-pass'],lowpass:['ローパス','Low-pass'],allpass:['オールパス','All-pass']};
@@ -56,7 +57,7 @@ function mount(root,C,L){
   function clickBuf(){const sr=ctx.sampleRate,b=ctx.createBuffer(2,sr,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);d[Math.round(sr*0.1)]=0.9;d[Math.round(sr*0.6)]=0.9;}return b;}
   let dryG,wetG,dly,conv,inN,outN,an;
   function build(){if(!ctx)return;for(const n of nodes)n.disconnect();nodes=[];inN.disconnect();
-    for(const b of S.bands){const k=(b.type==='highpass'||b.type==='lowpass')&&b.slope===24?2:1;for(let i=0;i<k;i++){const n=ctx.createBiquadFilter();n.type=b.type;n.frequency.value=b.f;n.Q.value=(b.type==='highpass'||b.type==='lowpass')?(k===2?[0.5412,1.3066][i]:0.7071):b.q;n.gain.value=b.g||0;nodes.push(n);}}
+    for(const b of S.bands){const k=(b.type==='highpass'||b.type==='lowpass')&&b.slope===24?2:1;for(let i=0;i<k;i++){const n=ctx.createBiquadFilter();n.type=b.type;n.frequency.value=b.f;n.Q.value=(b.type==='highpass'||b.type==='lowpass')?20*Math.log10(k===2?[0.5412,1.3066][i]:0.7071):b.q;n.gain.value=b.g||0;nodes.push(n);}}
     inN.connect(dryG);
     if(S.lin){conv.buffer=linIR();inN.connect(conv);dly.delayTime.value=(NF/2)/ctx.sampleRate;}else{let p=inN;for(const n of nodes){p.connect(n);p=n;}p.connect(wetG);dly.delayTime.value=0;}
     const w=S.byp?0:S.mix;wetG.gain.value=w;dryG.gain.value=S.byp?1:1-S.mix;}
@@ -76,7 +77,7 @@ function mount(root,C,L){
   function loop(){if(S.lfo&&nodes.length){lfoT+=1/60;const f=Math.exp(Math.log(200)+(Math.log(3000)-Math.log(200))*(0.5-0.5*Math.cos(2*Math.PI*0.25*lfoT)));band().f=Math.round(f);for(const n of nodes)n.frequency.value=f;}
     an.getFloatTimeDomainData(td);let m=0;for(const v of td)m=Math.max(m,Math.abs(v));pk=Math.max(m,pk*0.995);
     draw();now();raf=requestAnimationFrame(loop);}
-  function chain(oc,s,wg){let p=s;for(const b2 of S.bands){const k=(b2.type==='highpass'||b2.type==='lowpass')&&b2.slope===24?2:1;for(let i=0;i<k;i++){const n=oc.createBiquadFilter();n.type=b2.type;n.frequency.value=b2.f;n.Q.value=(b2.type==='highpass'||b2.type==='lowpass')?(k===2?[0.5412,1.3066][i]:0.7071):b2.q;n.gain.value=b2.g||0;p.connect(n);p=n;}}p.connect(wg);}
+  function chain(oc,s,wg){let p=s;for(const b2 of S.bands){const k=(b2.type==='highpass'||b2.type==='lowpass')&&b2.slope===24?2:1;for(let i=0;i<k;i++){const n=oc.createBiquadFilter();n.type=b2.type;n.frequency.value=b2.f;n.Q.value=(b2.type==='highpass'||b2.type==='lowpass')?20*Math.log10(k===2?[0.5412,1.3066][i]:0.7071):b2.q;n.gain.value=b2.g||0;p.connect(n);p=n;}}p.connect(wg);}
   // peak of the whole loop through the current path (and dry), rendered offline so it does not depend on timing
   let lp=null,lpBusy=false,lpAgain=false;
   async function calcPeak(){if(!ctx||S.src==='click'||S.lin)return lp=null;if(lpBusy){lpAgain=true;return;}lpBusy=true;const buf=stems[S.src],fs=buf.sampleRate,oc=new OfflineAudioContext(1,buf.length,fs);

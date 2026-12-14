@@ -44,7 +44,7 @@ self.SN_COURSE={
     items:[
       {slug:'1-eq',ja:'EQの仕組み',en:'Inside EQ',ready:true},
       {slug:'2-phase',ja:'位相とオールパス',en:'Phase & all-pass',ready:true},
-      {slug:'3-ms',ja:'M/S処理',en:'M/S',ready:false},
+      {slug:'3-ms',ja:'M/S処理',en:'M/S',ready:true},
       {slug:'4-comp',ja:'コンプの仕組み',en:'Inside comp',ready:false},
       {slug:'5-sidechain',ja:'サイドチェーン',en:'Sidechain',ready:false},
       {slug:'6-multiband',ja:'マルチバンド',en:'Multiband',ready:false},
