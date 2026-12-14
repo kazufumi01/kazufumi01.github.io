@@ -7,13 +7,13 @@
   var root = document.documentElement; root.classList.add('nk'); root.setAttribute('data-theme', 'light');
   var mq = matchMedia('(min-width:1100px) and (min-height:660px)');
   /* ---- header ---- */
+  var LVLAB = { basic: ['初級', 'Basic'], intermediate: ['中級', 'Interm.'], advanced: ['上級', 'Advanced'], all: ['総合', 'Complete'] };
+  var LVSET = C.levelSet || ['basic', 'intermediate', 'all'];
   var head = document.createElement('header'); head.className = 'nk-head';
   head.innerHTML = '<div class="nk-brand"><span class="nk-eb">' + (ja ? 'Study Note' : 'Study Note') + '</span><h1>' + C.title + '<small>' + C.sub + '</small></h1></div>' +
     '<nav class="nk-nav">' + (C.links || []).map(function (l) { return '<a href="' + l[1] + '"' + (l[2] ? ' ' + l[2] : '') + '>' + l[0] + '</a>'; }).join('') + '</nav>' +
     '<div class="nk-levels" role="group" aria-label="' + (ja ? '学習レベル' : 'Study level') + '">' +
-      '<button type="button" data-lv="basic">' + (ja ? '初級' : 'Basic') + '</button>' +
-      '<button type="button" data-lv="intermediate">' + (ja ? '中級' : 'Interm.') + '</button>' +
-      '<button type="button" data-lv="all">' + (ja ? '総合' : 'Complete') + '</button>' +
+      LVSET.map(function (k) { return '<button type="button" data-lv="' + k + '">' + (ja ? LVLAB[k][0] : LVLAB[k][1]) + '</button>'; }).join('') +
     '</div><div class="nk-tp"></div>';
   var tp = $('.nk-tp', head);
   [].concat(C.transport).forEach(function (q) { $$(q).forEach(function (el) { tp.appendChild(el); }); });
@@ -50,7 +50,7 @@
   var panes = [];
   (C.notes || []).forEach(function (n) {
     var el = $(n.sel); if (!el) return;
-    el.classList.add('nk-pane'); body.appendChild(el); panes.push({ el: el, label: n.label });
+    el.classList.add('nk-pane'); body.appendChild(el); panes.push({ el: el, label: n.label, only: n.only });
   });
   if (guide.length) {
     var gd = document.createElement('div'); gd.className = 'nk-pane nk-guide';
@@ -62,11 +62,23 @@
     '<p>' + (ja ? 'PCでは一画面にグラフ・操作・解説を並べ、スマホでは縦にスクロールして読むノートとして使えます。DSPと機能は旧版と同じです。' : 'On desktop the graphs, controls and notes fit on one screen; on a phone it reads as a scrolling notebook. The DSP and features are the same as the previous version.') + '</p>';
   $$(C.about || '').forEach(function (el) { ab.appendChild(el); });
   var cp = document.createElement('p'); cp.className = 'nk-copy'; cp.innerHTML = '© 2026 Johan Plus Kei. All rights reserved. ' + (ja ? '無料で公開していますが、著作権その他の権利は Johan Plus Kei に帰属します。学習・授業での利用やリンクの共有は歓迎します。無断での転載・再配布・販売はご遠慮ください。' : 'Free to use, but the copyright and all other rights belong to Johan Plus Kei. Study, classroom use and sharing links are welcome; please do not republish, redistribute or sell without permission.'); ab.appendChild(cp);
-  body.appendChild(ab); panes.push({ el: ab, label: ja ? 'このページ' : 'About' });
+  /* 学習の目的・ポイント（元の説明文の先頭）を目立たせ、補足文は小さくする */
+  var pu = $('p[data-en]', ab);
+  $$('p', ab).forEach(function (p) { if (!p.classList.contains('eyebrow') && !p.classList.contains('nk-copy') && !p.classList.contains('nk-lead') && !p.hasAttribute('data-en')) p.classList.add('nk-sub'); });
+  var puP = null;
+  if (C.purpose) { if (pu) pu.style.display = 'none'; puP = document.createElement('p'); puP.className = 'nk-purpose'; var h3a = $('h3', ab); if (h3a) h3a.parentNode.insertBefore(puP, h3a.nextSibling); }
+  else if (pu) { pu.classList.add('nk-purpose'); var h3c = $('h3', ab); if (h3c) h3c.parentNode.insertBefore(pu, h3c.nextSibling); }
+  body.appendChild(ab);
+  /* 学習手順どおり：このページ → 解説・読み方 → レッスン・耳トレ（左から順） */
+  var isLes = function (p) { return /レッスン|耳トレ|Lesson|Ear/i.test(p.label || ''); };
+  var firstEx = panes[0] && panes[0].el; /* 元の先頭の解説ペイン（聴き比べ枠の持ち上げ用） */
+  panes = [{ el: ab, label: ja ? 'このページ' : 'About' }].concat(panes.filter(function (p) { return !isLes(p); }), panes.filter(isLes));
+  panes.forEach(function (p) { body.appendChild(p.el); }); /* スマホの縦並びも同じ順に */
+  function exIdx() { for (var k = 1; k < panes.length; k++) if (!panes[k].off) return k; return 0; } /* 操作したとき戻る先＝最初の解説タブ */
   var cur = 0;
   function setTab(i) {
     cur = i; var pc = mq.matches;
-    panes.forEach(function (p, k) { p.el.hidden = pc ? k !== i : false; });
+    panes.forEach(function (p, k) { p.el.hidden = pc ? k !== i : !!p.off; });
     $$('button', tabs).forEach(function (b, k) { b.setAttribute('aria-selected', k === i); });
     body.scrollTop = 0;
   }
@@ -79,8 +91,8 @@
   setTab(0);
   mq.addEventListener ? mq.addEventListener('change', function () { setTab(cur); }) : mq.addListener(function () { setTab(cur); });
   /* first explanation pane: back to it when a control is used */
-  ctrls.addEventListener('pointerdown', function () { if (mq.matches && cur !== 0) setTab(0); }, true);
-  if (C.toEx) document.addEventListener('click', function (e) { if (mq.matches && cur !== 0 && e.target.closest && e.target.closest(C.toEx)) setTab(0); }, true);
+  ctrls.addEventListener('pointerdown', function () { if (mq.matches && cur === 0) setTab(exIdx()); }, true);
+  if (C.toEx) document.addEventListener('click', function (e) { if (mq.matches && cur !== exIdx() && e.target.closest && e.target.closest(C.toEx)) setTab(exIdx()); }, true);
   /* ---- 聴き比べ・見比べ：目立つ枠に入れて解説の冒頭へ ---- */
   function lift(pane) {
     if (pane.__nkBusy) return; pane.__nkBusy = true;
@@ -96,7 +108,7 @@
     });
     pane.__nkBusy = false;
   }
-  if (panes[0]) { var p0 = panes[0].el; lift(p0); new MutationObserver(function () { lift(p0); }).observe(p0, { childList: true, subtree: false }); }
+  if (firstEx) { var p0 = firstEx; lift(p0); new MutationObserver(function () { lift(p0); }).observe(p0, { childList: true, subtree: false }); }
 
   /* ---- いまの音の変化 ---- */
   if (C.key && window.NK_OBS && window.NK_OBS[C.key]) {
@@ -122,12 +134,18 @@
   function getInitialLevel() {
     try {
       var lv = new URLSearchParams(location.search).get('level');
-      if (lv === 'basic' || lv === 'intermediate' || lv === 'all') return lv;
+      if (LVSET.indexOf(lv) >= 0) return lv;
     } catch (e) {}
-    return 'all';
+    return C.levelDefault || 'all';
+  }
+  function visTabs(lv) {
+    panes.forEach(function (p, k) { p.off = !!(p.only && p.only.indexOf(lv) < 0); var b = tabs.children[k]; if (b) b.hidden = p.off; });
+    if (panes[cur] && panes[cur].off) setTab(0); else setTab(cur);
   }
   function applyLevel(lv, fromUser) {
     root.setAttribute('data-level', lv);
+    visTabs(lv);
+    if (puP) { var pl = (C.purpose || {})[lv]; puP.innerHTML = pl || ''; puP.style.display = pl ? '' : 'none'; }
     $$('.nk-levels button', head).forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lv') === lv ? 'true' : 'false');
     });
@@ -147,7 +165,7 @@
     if (fromUser && window.history && history.replaceState) {
       try {
         var u = new URL(location.href);
-        if (lv === 'all') u.searchParams.delete('level'); else u.searchParams.set('level', lv);
+        if (lv === (C.levelDefault || 'all')) u.searchParams.delete('level'); else u.searchParams.set('level', lv);
         history.replaceState(null, '', u.toString());
       } catch (e) {}
     }

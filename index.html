@@ -355,16 +355,19 @@ a.app:hover::after{border-color:var(--line)}
         items: [
           {
             slug: "eq-note/en/",
-            title: { basic: "3. EQ Basics", intermediate: "3. EQ Intermediate", all: "3. EQ Study Note" },
+            title: { basic: "3. EQ Basics", intermediate: "3. EQ Intermediate (analog EQ)", all: "3. EQ Advanced (phase &amp; linear phase)" },
+            pill: { all: "Advanced" },
             desc: {
-              basic: "Shape tone with low-cut, bell and shelf filters, and train your ears to spot frequencies.",
-              intermediate: "Compare zero-latency, analog and linear phase: phase shift, group delay & pre-ringing.",
-              all: "EQ curve, phase, impulse response and a single hit side by side across all three modes."
-            }
+              basic: "Three jobs in mix order: early cleaning, middle carving, late colour. Learn bells, shelves and low/high cuts, plus dynamic EQ.",
+              intermediate: "How analog-style EQs think: differences from digital, constant vs proportional Q, shelf shoulders, the Pultec trick.",
+              all: "Compare zero-latency, analog-matched and linear phase: phase, group delay, impulse response and pre-ringing."
+            },
+            q: { basic: "?level=basic", intermediate: "?level=intermediate", all: "?level=advanced" }
           },
           {
             slug: "reso-note/en/",
-            title: { basic: "4. Resonance Basics", intermediate: "4. Resonance Intermediate", all: "4. Resonance Study Note" },
+            only: ["intermediate", "all"],
+            title: { basic: "Resonance Basics", intermediate: "Resonance Intermediate", all: "Resonance Study Note" },
             desc: {
               basic: "Find and tame harsh ringing frequencies with Selectivity, Depth and Delta listening.",
               intermediate: "Detect width, harmonic hold, GR smoothing, FFT resolution and 13 practical recipes.",
@@ -389,7 +392,7 @@ a.app:hover::after{border-color:var(--line)}
         items: [
           {
             slug: "comp-note/en/",
-            title: { basic: "5. Compressor Basics", intermediate: "5. Compressor Intermediate", all: "5. Compressor Study Note" },
+            title: { basic: "4. Compressor Basics", intermediate: "4. Compressor Intermediate", all: "4. Compressor Study Note" },
             desc: {
               basic: "Master the 5 core VCA knobs (Threshold, Ratio, Attack, Release, Makeup) and GR curves.",
               intermediate: "Compare VCA, FET, Opto & Vari-Mu, FF/FB, Peak/RMS, parallel mix and single-hit zoom.",
@@ -405,7 +408,7 @@ a.app:hover::after{border-color:var(--line)}
         items: [
           {
             slug: "sat-note/en/",
-            title: { basic: "6. Saturator Basics", intermediate: "6. Saturator Intermediate", all: "6. Saturator Study Note" },
+            title: { basic: "5. Saturator Basics", intermediate: "5. Saturator Intermediate", all: "5. Saturator Study Note" },
             desc: {
               basic: "Hear even vs odd harmonics across Tape, Tube and Hard Clip with Delta listening.",
               intermediate: "Compare all 6 circuits, bias asymmetry, hardness, aliasing and oversampling.",
@@ -414,13 +417,14 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "eq-note/en/",
-            title: { basic: "7. Tone &amp; Colour EQ", intermediate: "7. Colour EQ (Analog / Pultec)", all: "7. Tone &amp; Colour EQ" },
+            title: { basic: "6. Tone &amp; Colour EQ", intermediate: "6. Colour EQ (Analog / Pultec)", all: "6. Tone &amp; Colour EQ" },
+            pill: { all: "Advanced" },
             desc: {
-              basic: "Shape the harmonics from saturation using broad shelves and gentle bells for sheen and weight.",
+              basic: "Shape the harmonics from saturation using broad shelves and wide bells for sheen and weight (the “late stage” of 3).",
               intermediate: "Use Analog mode and the Pultec trick (boost + cut at one frequency) for punch and warmth.",
               all: "Compare zero-latency, analog and linear phase while shaping tone and watching phase."
             },
-            q: { basic: "?level=intermediate", intermediate: "?level=intermediate", all: "" }
+            q: { basic: "?level=basic", intermediate: "?level=intermediate", all: "?level=advanced" }
           }
         ]
       },
@@ -440,7 +444,7 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "delay-basics-note/en/",
-            title: { basic: "8. Delay Basics", intermediate: "8. Delay Basics Intermediate", all: "8. Delay Basics Study Note" },
+            title: { basic: "7. Delay Basics", intermediate: "7. Delay Basics Intermediate", all: "7. Delay Basics Study Note" },
             desc: {
               basic: "Four essential uses: slapback, doubling, ping-pong and short ambience on the timeline.",
               intermediate: "Haas widening + mono check, dotted-8th + quarter polyrhythms, dub throw and plug-in recipes.",
@@ -449,7 +453,7 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "analog-delay-note/en/",
-            title: { basic: "9. Analog Delay Basics", intermediate: "9. Analog Delay Intermediate", all: "9. Analog Delay Study Note" },
+            title: { basic: "8. Analog Delay Basics", intermediate: "8. Analog Delay Intermediate", all: "8. Analog Delay Study Note" },
             desc: {
               basic: "Compare Tape, BBD and early digital delays and see why highs roll off naturally.",
               intermediate: "All 7 machines, Wow/Flutter/Age, per-repeat EQ and tape-speed / BBD calculators.",
@@ -467,7 +471,7 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "er-note/en/",
-            title: { basic: "10. Reverb Basics", intermediate: "10. Reverb &amp; Early Reflections", all: "10. Reverb / Early Reflection Note" },
+            title: { basic: "9. Reverb Basics", intermediate: "9. Reverb &amp; Early Reflections", all: "9. Reverb / Early Reflection Note" },
             desc: {
               basic: "Explore room size and pre-delay distance to learn how reverb and early reflections place sounds in space.",
               intermediate: "Split early reflections and tail: absorption α, comb filtering, image-source paths and tail blend.",
@@ -522,7 +526,7 @@ a.app:hover::after{border-color:var(--line)}
           return '<a class="sitem" data-lv="' + course + '" href="' + BASE + it.slug + itemQ + '">' +
             '<div class="sitem-ill" aria-hidden="true">' + ic + '</div>' +
             '<div class="sitem-main">' +
-              '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + lb.pill + '</span></div>' +
+              '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + ((it.pill && it.pill[course]) || lb.pill) + '</span></div>' +
               '<p>' + it.desc[course] + '</p>' +
               '<span class="go">' + lb.go + '</span>' +
             '</div>' +

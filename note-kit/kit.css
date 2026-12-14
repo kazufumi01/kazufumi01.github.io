@@ -24,7 +24,7 @@ html.nk h1,html.nk h2,html.nk h3{font-family:var(--nk-serif);letter-spacing:.03e
 .nk-levels button:hover{color:var(--nk-ink);background:var(--nk-hl)}
 .nk-levels button[aria-pressed="true"]{background:var(--nk-red);color:var(--nk-on)}
 .nk-levels button[data-lv="intermediate"][aria-pressed="true"]{background:var(--nk-blue)}
-.nk-levels button[data-lv="all"][aria-pressed="true"]{background:var(--nk-ink)}
+.nk-levels button[data-lv="all"][aria-pressed="true"],.nk-levels button[data-lv="advanced"][aria-pressed="true"]{background:var(--nk-ink)}
 .nk-head .nk-tp{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .nk-head .nk-tp>*{margin:0}
 /* cards */
@@ -52,12 +52,18 @@ html.nk h1,html.nk h2,html.nk h3{font-family:var(--nk-serif);letter-spacing:.03e
 .nk-guide p,.nk-guide li{font-size:13px}
 .nk-guide .nk-leg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--nk-muted)}
 .nk-about p{font-size:12.5px}
+/* このページについて：学習の目的・ポイントを目立たせる */
+.nk-purpose{display:block;background:var(--nk-hl)!important;border:1px solid var(--nk-kline)!important;border-left:5px solid var(--nk-red)!important;padding:10px 12px!important;margin:8px 0 12px!important;font-size:14px!important;line-height:1.75;color:var(--nk-ink);font-weight:500}
+.nk-purpose::before{content:"学習の目的・ポイント";display:block;font-family:var(--nk-serif);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--nk-red);margin-bottom:4px}
+html[lang=en] .nk-purpose::before{content:"Purpose & key points"}
+.nk-about .nk-sub{font-size:11.5px;color:var(--nk-muted)}
 .nk-about .nk-lead{font-size:13.5px;color:var(--nk-ink)}
 /* PC：一画面 */
 @media (min-width:1100px) and (min-height:660px){
   html.nk,html.nk body{height:100%;overflow:hidden}
   html.nk body{display:flex;flex-direction:column;padding:0!important}
-  .nk-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) var(--nk-cw,272px) var(--nk-nw,350px);gap:10px;padding:10px 14px 12px}
+  .nk-main{flex:1;min-height:0;display:grid;grid-template-columns:var(--nk-nw,380px) minmax(0,1fr) var(--nk-cw,272px);gap:10px;padding:10px 14px 12px}
+  .nk-notes{order:-1}
   .nk-graphs{display:grid;gap:10px;min-height:0;grid-template-areas:var(--nk-areas);grid-template-columns:var(--nk-cols);grid-template-rows:var(--nk-rows)}
   .nk-graphs>.nk-card{display:flex;flex-direction:column;overflow:hidden}
   .nk-ctrls{min-height:0;overflow:auto}
@@ -66,8 +72,8 @@ html.nk h1,html.nk h2,html.nk h3{font-family:var(--nk-serif);letter-spacing:.03e
   .nk-cv>canvas{position:absolute;left:0;top:0;width:100%!important}
   .nk-cv>svg{width:100%;height:100%}
 }
-@media (min-width:1100px) and (max-width:1379px) and (min-height:660px){ .nk-main{grid-template-columns:minmax(0,1fr) var(--nk-cw-s,250px) var(--nk-nw-s,312px);gap:8px;padding:8px 10px 10px} .nk-graphs{gap:8px} }
-@media (min-width:1500px) and (min-height:660px){ .nk-main{grid-template-columns:minmax(0,1fr) var(--nk-cw-l,290px) var(--nk-nw-l,400px)} }
+@media (min-width:1100px) and (max-width:1379px) and (min-height:660px){ .nk-main{grid-template-columns:var(--nk-nw-s,330px) minmax(0,1fr) var(--nk-cw-s,250px);gap:8px;padding:8px 10px 10px} .nk-graphs{gap:8px} }
+@media (min-width:1500px) and (min-height:660px){ .nk-main{grid-template-columns:var(--nk-nw-l,460px) minmax(0,1fr) var(--nk-cw-l,290px)} }
 /* スマホ・タブレット：縦スクロール */
 @media not all and (min-width:1100px) and (min-height:660px){
   .nk-main{display:flex;flex-direction:column;gap:14px;padding:12px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}
@@ -96,3 +102,7 @@ html.nk body{padding:0!important}
 .nk-obs b{margin-right:6px}
 @media not all and (min-width:1100px) and (min-height:660px){.nk-obs{order:-1;max-height:none;border:1px solid var(--nk-blue)}.nk-notes>.nk-obs{display:block}}
 .nk-copy{margin-top:12px!important;padding-top:8px;border-top:1px dotted var(--nk-kline);font-size:12px}
+
+.nk-tabs button{padding:7px 1px!important;font-size:11px!important;letter-spacing:0}
+.nk-tabs button[hidden]{display:none}
+.nk-body>.nk-pane[hidden]{display:none!important}

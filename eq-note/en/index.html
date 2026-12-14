@@ -147,6 +147,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .lessons .body p{margin:0 0 8px}
 .lessons .body ul{margin:0 0 8px;padding-left:1.2em}
 .lessons .try{margin-top:4px}
+.lessons>li.lgroup{border:0;background:transparent;font-family:var(--font-ui);font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--nk-red,#a5472a);padding:10px 2px 3px;border-bottom:1px solid var(--line);border-radius:0}
+.dynhint{display:block;font-size:11.5px;color:var(--muted);margin:2px 0}
+#o-now{display:block;font-family:var(--font-mono);font-size:12px;margin-top:2px}
+.scope-grid:has(>.nk-lv-hide){grid-template-columns:minmax(0,1fr)}
 .quiz .q{font-size:14px;font-weight:700;margin:6px 0 10px}
 .quiz .ans{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .quiz .ans .btn{min-width:64px;font-family:var(--font-mono)}
@@ -237,6 +241,9 @@ footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:
       </div>
       <div class="ctl"><div class="top-l"><label for="b-f" data-en="Frequency">周波数</label><output id="o-f"></output></div><input type="range" id="b-f" min="0" max="1000" step="1"></div>
       <div class="ctl" id="c-g"><div class="top-l"><label for="b-g" data-en="Gain">ゲイン</label><output id="o-g"></output></div><input type="range" id="b-g" min="-18" max="18" step="0.1"></div>
+      <div class="ctl" id="c-dyn"><div class="top-l"><span data-en="Dynamic (acts only when loud)">ダイナミック（大きいときだけ効く）</span><button class="btn sm" id="b-dyn" type="button" aria-pressed="false">オフ</button></div><small class="dynhint" data-en="When on, the Gain above becomes the maximum effect.">オンにすると、上の「ゲイン」が最大の効きになります。</small><output id="o-now"></output></div>
+      <div class="ctl" id="c-thr"><div class="top-l"><label for="b-thr" data-en="Threshold">スレッショルド</label><output id="o-thr"></output></div><input type="range" id="b-thr" min="-60" max="-10" step="1"></div>
+      <div class="ctl" id="c-spd"><div class="top-l"><span data-en="Speed">スピード</span></div><div class="seg" id="b-spd" role="group" aria-label="スピード" data-en-aria="Speed"><button type="button" data-v="0" data-en="Fast">速い</button><button type="button" data-v="1" data-en="Mid">中</button><button type="button" data-v="2" data-en="Slow">遅い</button></div></div>
       <div class="ctl"><div class="top-l"><label for="b-q" id="l-q">Q</label><output id="o-q"></output></div><input type="range" id="b-q" min="0" max="1000" step="1"></div>
       <div class="ctl" id="c-sl"><div class="top-l"><span data-en="Slope">スロープ</span><output id="o-sl"></output></div><div class="seg" id="b-sl" role="group" aria-label="スロープ" data-en-aria="Slope"></div></div>
     </div>
@@ -567,9 +574,9 @@ class EQLabProc extends AudioWorkletProcessor{
   set(d){
     const key=JSON.stringify([d.qMode,d.lat,d.out,d.bands.map(b=>[b.on,b.type,b.slope])]);
     const cur=this.chains[this.chains.length-1];
-    if(cur&&cur.key===key){cur.bands.forEach((b,i)=>{b.tgt=this.tgtOf(d.bands[i]);});return;}
+    if(cur&&cur.key===key){cur.bands.forEach((b,i)=>{const s=d.bands[i];b.tgt=this.tgtOf(s);b.dyn=!!s.dyn;b.thr=s.thr==null?-45:s.thr;b.spd=s.spd==null?1:s.spd;if(!b.dyn)b.amt=1;});return;}
     // structural change (band on/off, type, slope, Q mode, latency, bypass/delta): new chain, warmed on recent input, then crossfaded
-    const ch={key,lat:Math.min(this.N-8192,d.lat|0),out:d.out,qMode:d.qMode,fade:cur?0:this.xf,bands:d.bands.map(b=>{const t=this.tgtOf(b);return {on:b.on,type:b.type,slope:b.slope,cur:{...t},tgt:{...t},secs:[]};})};
+    const ch={key,lat:Math.min(this.N-8192,d.lat|0),out:d.out,qMode:d.qMode,fade:cur?0:this.xf,bands:d.bands.map((b,i)=>{const t=this.tgtOf(b),pb=cur&&cur.bands[i],dyn=!!b.dyn;const o={on:b.on,type:b.type,slope:b.slope,cur:{...t},tgt:{...t},secs:[],dyn,thr:b.thr==null?-45:b.thr,spd:b.spd==null?1:b.spd,amt:1,env:0,bp:{z1:0,z2:0},bpc:null};if(dyn&&pb&&pb.dyn){o.amt=pb.amt;o.env=pb.env;o.bp={z1:pb.bp.z1,z2:pb.bp.z2};o.cur.g=t.g*o.amt;}return o;})};
     this.coefs(ch,true);
     const W=Math.min(8192,this.N-ch.lat-8);
     for(let n=W;n>0;n--){const r=(this.w-ch.lat-n+this.N*4)%this.N;this.run(ch,this.ring[0][r],this.ring[1][r]);}
@@ -578,12 +585,18 @@ class EQLabProc extends AudioWorkletProcessor{
   coefs(ch,init){
     for(const b of ch.bands){
       if(!b.on){b.secs=[];continue;}
-      if(!init){b.cur.f+=(b.tgt.f-b.cur.f)*this.k;b.cur.g+=(b.tgt.g-b.cur.g)*this.k;b.cur.q+=(b.tgt.q-b.cur.q)*this.k;}
+      if(b.dyn&&!init){const db=20*Math.log10(b.env+1e-9);b.amt=Math.max(0,Math.min(1,(db-b.thr)/6));}else if(!b.dyn)b.amt=1;
+      if(!init){b.cur.f+=(b.tgt.f-b.cur.f)*this.k;b.cur.g+=((b.dyn?b.tgt.g*b.amt:b.tgt.g)-b.cur.g)*this.k;b.cur.q+=(b.tgt.q-b.cur.q)*this.k;}
+      if(b.dyn){const f=Math.pow(2,b.cur.f),Q=Math.max(1,Math.pow(2,b.cur.q)),w0=2*Math.PI*Math.min(f,this.fs*0.45)/this.fs,al=Math.sin(w0)/(2*Q),a0=1+al;b.bpc={b0:al/a0,b2:-al/a0,a1:-2*Math.cos(w0)/a0,a2:(1-al)/a0};const T=[[3,60],[10,150],[30,400]][b.spd]||[10,150];b.ak=1-Math.exp(-1/(this.fs*T[0]/1000));b.rk=1-Math.exp(-1/(this.fs*T[1]/1000));}
       const p={type:b.type,slope:b.slope,f:Math.pow(2,b.cur.f),g:b.cur.g,q:Math.pow(2,b.cur.q)};
       const ss=EQCore.sections(p,ch.qMode);
       ss.forEach((s,i)=>{const c=EQCore.digitalSec(s,p.f,this.fs);const o=b.secs[i]||(b.secs[i]={z:[0,0,0,0]});o.b0=c.b0;o.b1=c.b1;o.b2=c.b2;o.a1=c.a1;o.a2=c.a2;});
       b.secs.length=ss.length;
     }
+  }
+  side(ch,l,r){ // dynamic bands: band-pass sidechain -> peak envelope (mono)
+    const x=(l+r)*0.5;
+    for(const b of ch.bands){if(!b.dyn||!b.on||!b.bpc)continue;const c=b.bpc,y=c.b0*x+b.bp.z1;b.bp.z1=-c.a1*y+b.bp.z2;b.bp.z2=c.b2*x-c.a2*y;const a=Math.abs(y);b.env+=(a-b.env)*(a>b.env?b.ak:b.rk);}
   }
   run(ch,xl,xr){ // Transposed Direct Form II, both channels; result in this.yl / this.yr (no allocation per sample)
     let l=xl,r=xr;
@@ -603,7 +616,7 @@ class EQLabProc extends AudioWorkletProcessor{
         this.coefs(ch,false);
         for(let i=i0;i<Math.min(n,i0+32);i++){
           const r=(this.w+i-ch.lat+this.N*4)%this.N,dl=this.ring[0][r],dr=this.ring[1][r];
-          this.run(ch,dl,dr);let l=this.yl,rr=this.yr;
+          this.side(ch,dl,dr);this.run(ch,dl,dr);let l=this.yl,rr=this.yr;
           if(ch.out==='dry'){l=dl;rr=dr;}else if(ch.out==='delta'){l-=dl;rr-=dr;}
           let wgt=1;
           if(chs.length>1){const nf=Math.min(1,(chs[last].fade+(i-0))/this.xf);wgt=c===last?nf:1-nf;}
@@ -613,6 +626,7 @@ class EQLabProc extends AudioWorkletProcessor{
     }
     if(chs.length>1){chs[last].fade+=n;if(chs[last].fade>=this.xf)chs.splice(0,last);}
     this.w=(this.w+n)%this.N;
+    if(((this.pc=(this.pc|0)+1)&7)===0&&last>=0)this.port.postMessage({amt:chs[last].bands.map(b=>b.dyn&&b.on?b.amt:1)});
     return true;
   }
 }
@@ -637,6 +651,7 @@ const DEF=()=>[
   {on:true,type:'hs',f:10000,g:2,q:0.707,slope:24},
   {on:false,type:'bell',f:1000,g:0,q:1,slope:24},
   {on:false,type:'hc',f:18000,g:0,q:0.707,slope:24}];
+const LV=()=>document.documentElement.getAttribute('data-level')||'advanced';const ADV=()=>LV()==='advanced';let dynAmt=null;
 const S={bands:DEF(),qMode:'const',mode:'iir',res:'mid',sel:2,phTab:'phase',phLay:'overlay',phRange:{phase:360,gd:20},irView:'db',irZoom:50,hit:'kick',trView:'over',trMatch:true,bypass:false,delta:false,autoGain:true};
 const FR=[];for(let i=0;i<=480;i++)FR.push(FMIN*Math.pow(FMAX/FMIN,i/480));
 let model,cur,ghost,gIIR,imp=null,pr={db:-Infinity,ms:0},actual=null,trc=null,heavyT=0,audioT=0;
@@ -671,7 +686,7 @@ function yGrid(x,w,h,lo,hi,step,fmt,lane){
 }
 function path(x,w,arr,Y,color,lw,dash,lane){const t=lane?lane.t:PAD.t,b=lane?lane.b:9999;x.save();x.beginPath();x.rect(PAD.l,t-1,w-PAD.l-PAD.r,b-t+2);x.clip();x.strokeStyle=color;x.lineWidth=lw;x.setLineDash(dash||[]);x.lineJoin='round';x.beginPath();
   for(let i=0;i<FR.length;i++){const X=fx(FR[i],w),yy=Y(arr[i]);if(!isFinite(yy))continue;i?x.lineTo(X,yy):x.moveTo(X,yy);}x.stroke();x.restore();}
-function lanes(h){const top=PAD.t,bot=h-PAD.b;if(S.phLay==='overlay')return {amp:{t:top,b:bot},ph:{t:top,b:bot},over:true};const gap=22,a=Math.round((bot-top-gap)*0.62);return {amp:{t:top,b:top+a},ph:{t:top+a+gap,b:bot}};}
+function lanes(h){const top=PAD.t,bot=h-PAD.b;if(S.phLay==='overlay'||!ADV())return {amp:{t:top,b:bot},ph:{t:top,b:bot},over:true};const gap=22,a=Math.round((bot-top-gap)*0.62);return {amp:{t:top,b:top+a},ph:{t:top+a+gap,b:bot}};}
 const ampY=(v,L)=>L.amp.t+(GR-v)/(2*GR)*(L.amp.b-L.amp.t);
 const ampV=(y,L)=>GR-(y-L.amp.t)/(L.amp.b-L.amp.t)*2*GR;
 
@@ -740,12 +755,15 @@ function drawEQ(){
     x.save();x.beginPath();x.rect(PAD.l,L.amp.t,w-PAD.l-PAD.r,L.amp.b-L.amp.t);x.clip();x.beginPath();x.moveTo(fx(FR[0],w),Y(0));
     for(let i=0;i<FR.length;i++)x.lineTo(fx(FR[i],w),Y(Math.max(-GR-2,Math.min(GR+2,one[i]))));x.lineTo(fx(FMAX,w),Y(0));x.closePath();
     x.fillStyle=col('--b'+(S.sel+1));x.globalAlpha=.16;x.fill();x.restore();}
-  if(S.mode==='iir')path(x,w,ghost.mag,Y,col('--ghost'),1.3,[4,3],L.amp);
+  if(S.mode==='iir'&&LV()!=='basic')path(x,w,ghost.mag,Y,col('--ghost'),1.3,[4,3],L.amp);
   if(S.mode==='linear'&&actual)path(x,w,actual,Y,col('--ink'),1.3,[4,3],L.amp);
   if(S.mode==='analog')path(x,w,gIIR.mag,Y,col('--ghost'),1.3,[4,3],L.amp);
   path(x,w,cur.mag,Y,col('--accent'),2.4,null,L.amp);
+  if(sb&&sb.on&&sb.dyn&&S.mode==='iir'&&dynAmt&&live&&live.on&&dynAmt[S.sel]!=null){const am=dynAmt[S.sel];
+    const mg=EQCore.curves(EQCore.build({bands:S.bands.map((b,i)=>i===S.sel?Object.assign({},b,{g:b.g*am}):b),qMode:S.qMode},FS),FR,'iir').mag;path(x,w,mg,Y,col('--b'+(S.sel+1)),3,null,L.amp);
+    const on=$('#o-now');if(on)on.textContent=Lg('今の効き：','Now: ')+fdB(sb.g*am)+' ('+Math.round(am*100)+'%)';}
   // phase / group delay lane
-  drawPhLane(x,w,h,L,font);
+  if(ADV())drawPhLane(x,w,h,L,font);
   // band markers: thin vertical guide through both lanes for the selected band
   if(sb&&sb.on&&!L.over){const X=Math.round(fx(sb.f,w))+.5;x.save();x.strokeStyle=col('--b'+(S.sel+1));x.globalAlpha=.55;x.setLineDash([2,3]);x.beginPath();x.moveTo(X,L.ph.t);x.lineTo(X,L.ph.b);x.stroke();x.restore();}
   // Q handles
@@ -760,7 +778,7 @@ function drawEQ(){
   // lane titles
   x.font='700 11px '+col('--font-ui');x.textAlign='left';x.textBaseline='top';x.fillStyle=col('--muted');
   const phName=S.phTab==='gd'?Lg('群遅延（ms）','Group delay (ms)'):Lg('位相（度）','Phase (deg)');
-  if(L.over){x.fillText(Lg('振幅（dB・左の目盛り）','Magnitude (dB, left scale)'),PAD.l+4,L.amp.t+3);x.fillStyle=col('--phase');x.textAlign='right';x.fillText(phName+Lg('・右の目盛り',', right scale'),w-PAD.r-84,L.amp.t+3);x.textAlign='left';x.fillStyle=col('--muted');}
+  if(!ADV()){x.fillText(Lg('振幅（dB）','Magnitude (dB)'),PAD.l+4,L.amp.t+3);}else if(L.over){x.fillText(Lg('振幅（dB・左の目盛り）','Magnitude (dB, left scale)'),PAD.l+4,L.amp.t+3);x.fillStyle=col('--phase');x.textAlign='right';x.fillText(phName+Lg('・右の目盛り',', right scale'),w-PAD.r-84,L.amp.t+3);x.textAlign='left';x.fillStyle=col('--muted');}
   else{x.fillText(Lg('振幅（dB）','Magnitude (dB)'),PAD.l+4,L.amp.t+3);x.fillStyle=col('--phase');x.fillText(phName,PAD.l+4,L.ph.t+3);x.fillStyle=col('--muted');}
   if(S.bypass){x.textAlign='left';x.fillText(Lg('バイパス中','Bypassed'),PAD.l+4,L.amp.t+18);}
 }
@@ -854,10 +872,16 @@ function syncEditor(){
   const eq=EQCore.effQ(b,S.qMode);
   $('#l-q').textContent=cut?Lg('Q（カットオフの盛り上がり）','Q (resonance at cutoff)'):b.type==='ap'?Lg('Q（位相の回り方の急さ）','Q (how fast phase turns)'):b.type==='bell'||b.type==='notch'?Lg('Q（幅）','Q (width)'):Lg('Q（傾きの形）','Q (shape of the slope)');
   $('#o-q').textContent=b.q.toFixed(2)+(b.type==='bell'?Lg(`（約${bw(eq).toFixed(2)}オクターブ${S.qMode==='prop'?'・実効Q '+eq.toFixed(2):''}）`,` (≈${bw(eq).toFixed(2)} oct${S.qMode==='prop'?', effective Q '+eq.toFixed(2):''})`):'');
-  $$('#b-sl button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===b.slope));$('#o-sl').textContent=b.slope+' dB/oct';
+  $$('#b-sl button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===b.slope));$('#o-sl').textContent=b.slope+' dB/oct';syncDyn(b);
 }
 $('#chips').addEventListener('click',e=>{const pw=e.target.closest('[data-pw]');if(pw){const i=+pw.dataset.pw;S.bands[i].on=!S.bands[i].on;S.sel=i;syncEditor();compute();return;}const c=e.target.closest('[data-i]');if(!c)return;S.sel=+c.dataset.i;syncEditor();compute();});
 $('#b-type').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;const b=S.bands[S.sel];b.type=v;b.on=true;if(v==='lc'||v==='hc'){b.q=0.707;}syncEditor();compute();});
+function syncDyn(b){if(b.thr==null){b.thr=-45;b.spd=1;b.dyn=false;}const show=b.type==='bell'&&S.mode==='iir';$('#c-dyn').hidden=!show;const on=show&&!!b.dyn;$('#c-thr').hidden=!on;$('#c-spd').hidden=!on;$('#o-now').hidden=!on;
+  $('#b-dyn').setAttribute('aria-pressed',!!b.dyn);$('#b-dyn').textContent=b.dyn?Lg('オン','On'):Lg('オフ','Off');$('#b-thr').value=b.thr;$('#o-thr').textContent=b.thr+' dB';
+  $$('#b-spd button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===b.spd));if(!on)$('#o-now').textContent='';}
+$('#b-dyn').addEventListener('click',()=>{const b=S.bands[S.sel];b.dyn=!b.dyn;syncEditor();compute();});
+$('#b-thr').addEventListener('input',e=>{S.bands[S.sel].thr=+e.target.value;syncEditor();compute();});
+$('#b-spd').addEventListener('click',e=>{const v=e.target.dataset.v;if(v==null)return;S.bands[S.sel].spd=+v;syncEditor();compute();});
 $('#b-sl').addEventListener('click',e=>{const v=+e.target.dataset.v;if(!v)return;S.bands[S.sel].slope=v;syncEditor();compute();});
 $('#b-f').addEventListener('input',e=>{S.bands[S.sel].f=s2f(+e.target.value);syncEditor();compute();});
 $('#b-g').addEventListener('input',e=>{S.bands[S.sel].g=+e.target.value;syncEditor();compute();});
@@ -979,13 +1003,13 @@ async function ensureCtx(){
     const src=$('#eq-core').textContent+'\n'+$('#eq-worklet').textContent;
     await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));
     wnode=new AudioWorkletNode(ctx,'eqlab-proc',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'});
-    wg=ctx.createGain();wg.gain.value=0;wnode.connect(wg);wg.connect(outG);
+    wnode.port.onmessage=e=>{if(e.data&&e.data.amt)dynAmt=e.data.amt;};wg=ctx.createGain();wg.gain.value=0;wnode.connect(wg);wg.connect(outG);
   }catch(e){wnode=null;}
   mstr=ctx.createGain();mstr.gain.value=0;outG.connect(mstr);mstr.connect(an);an.connect(ctx.destination);live={ctx,an,buf:new Float32Array(an.frequencyBinCount),on:false};
   postWorklet();pushAudio();
 }
 const outMode=()=>S.bypass?'dry':S.delta?'delta':'wet';
-function postWorklet(){if(wnode)wnode.port.postMessage({bands:S.bands.map(b=>({on:b.on,type:b.type,f:b.f,g:b.g,q:b.q,slope:b.slope})),qMode:S.qMode,lat:EQCore.RES[S.res]/2,out:outMode()});}
+function postWorklet(){if(wnode)wnode.port.postMessage({bands:S.bands.map(b=>({on:b.on,type:b.type,f:b.f,g:b.g,q:b.q,slope:b.slope,dyn:S.mode==='iir'&&!!b.dyn,thr:b.thr,spd:b.spd})),qMode:S.qMode,lat:EQCore.RES[S.res]/2,out:outMode()});}
 function ramp(g,v,t0,dur){g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setValueAtTime(g.gain.value,ctx.currentTime);g.gain.setValueAtTime(g.gain.value,t0);g.gain.linearRampToValueAtTime(v,t0+dur);}
 function pushAudio(){
   if(!ctx)return;const sr=ctx.sampleRate,m=EQCore.build(S,sr);
@@ -1065,49 +1089,91 @@ for(const [id,key] of [['#mode','mode'],['#res','res'],['#qmode','qMode']])$(id)
 function syncSegs(){for(const [id,key] of [['#mode','mode'],['#res','res'],['#qmode','qMode']])$$(id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[key]));}
 
 /* ---------- lessons ---------- */
-const B=(o)=>Object.assign({on:true,type:'bell',f:1000,g:0,q:1,slope:24},o);
+const B=(o)=>Object.assign({on:true,type:'bell',f:1000,g:0,q:1,slope:24,dyn:false,thr:-45,spd:1},o);
 let offN=0;const OFF=()=>B({on:false,f:[100,500,2000,6000,15000][offN++%5]});
 const LESSONS=[
- {t:'ベルの基本：周波数・ゲイン・Q',te:'Bell basics: frequency, gain, Q',src:'pink',set:{mode:'iir',qMode:'const',bands:[B({f:1000,g:9,q:1})],sel:0},
+ {lv:'b',g:1,t:'ローカットで不要な低域を捨てる',te:'Low cut: throw away the low end you do not need',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'lc',f:30,q:0.707,slope:12})],sel:0},
+  b:`<p>ローカット（HPF）は、聴こえない・不要な低域をまとめて捨てる、クリーニングの最初の一手です。ドラム＋ベース＋コードで試します。</p><ul><li><b>触る</b>：バンド1（ローカット、スロープ12 dB/oct）の周波数を 30 → 60 → 120 Hz と上げます。</li><li><b>見る</b>：カーブの左端が持ち上がる位置が右へ動き、再生中のスペクトルの低域が減ります。</li><li><b>聴く</b>：60 Hz付近までは違いがほとんど分かりません。120 Hzを超えるとキックとベースの芯が細くなります。「痩せる一歩手前」で止めます。</li><li>目安：ボーカルやギターは 80〜120 Hz、キック・ベースは 30〜40 Hz。</li></ul>`,
+  be:`<p>A low cut (high-pass filter) throws away low frequencies you cannot hear or do not need. It is the first move in cleaning up. Try it on drums + bass + chords.</p><ul><li><b>Touch</b>: raise the frequency of band 1 (low cut, 12 dB/oct) from 30 to 60 to 120 Hz.</li><li><b>Look</b>: the point where the left end of the curve lifts moves right, and the low end of the live spectrum shrinks.</li><li><b>Listen</b>: up to about 60 Hz you hardly notice. Past 120 Hz the kick and bass lose their core. Stop just before it thins out.</li><li>Rule of thumb: 80–120 Hz for vocals and guitars, 30–40 Hz for kick and bass.</li></ul>`},
+ {lv:'b',g:1,t:'こもり（200〜400 Hz）を探して削る',te:'Find and cut the mud (200–400 Hz)',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:300,g:9,q:3})],sel:0},
+  b:`<p>「ブーストして探し、カットして直す」が定番の手順です。まず +9 dB の細いベルで、こもる位置を探します。</p><ul><li><b>触る（探す）</b>：周波数を 150 → 500 Hz でゆっくり動かし、箱鳴り・もこもこが最も強まる位置を見つけます。</li><li><b>触る（直す）</b>：その位置で、ゲインを −3 dB（−2〜−4 dB）に、Qを 1.4 にします。</li><li><b>見る</b>：点が下へ動き、カーブがなだらかにへこみます。</li><li><b>聴く</b>：カット後は音が抜けて輪郭が見えます。バイパスと交互に聴いてください。</li></ul>`,
+  be:`<p>The standard routine is: boost to find it, cut to fix it. First find the muddy spot with a narrow +9 dB bell.</p><ul><li><b>Touch (find)</b>: slowly sweep the frequency from 150 to 500 Hz and find where the boxy, woolly sound is strongest.</li><li><b>Touch (fix)</b>: at that spot set gain to −3 dB (−2 to −4 dB) and Q to 1.4.</li><li><b>Look</b>: the dot moves down and the curve dips gently.</li><li><b>Listen</b>: after the cut the sound opens up and its outline appears. Compare with Bypass.</li></ul>`},
+ {lv:'b',g:1,t:'耳に痛い帯域（2〜5 kHz）を狭く削る',te:'Narrow cut for the harsh range (2–5 kHz)',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:3500,g:-4,q:3})],sel:0},
+  b:`<p>キンキン・刺さる帯域は、狭く浅く削ると、他の部分を傷めずに和らげられます。</p><ul><li><b>触る</b>：周波数を 2 → 5 kHz で動かし、刺さりが和らぐ位置を探します。ゲインは −4 dB、Qは 3（幅は約0.5オクターブ）が出発点です。</li><li><b>見る</b>：細いへこみが、動かした位置に移ります。</li><li><b>聴く</b>：Qを 0.7 まで下げると、削る範囲が広がって音がこもります。細いほど、削った感じが目立ちません。</li><li>目安：1回のカットは −2〜−6 dB。深く削るほど、不自然になります。</li></ul>`,
+  be:`<p>A narrow, shallow cut tames harshness without hurting everything around it.</p><ul><li><b>Touch</b>: sweep the frequency from 2 to 5 kHz and find where the harshness eases. Start with −4 dB and Q 3 (about half an octave wide).</li><li><b>Look</b>: the narrow dip follows the frequency you set.</li><li><b>Listen</b>: lower Q to 0.7 and the cut spreads out and the sound gets dull. The narrower the cut, the less you notice it.</li><li>Rule of thumb: −2 to −6 dB per cut. The deeper the cut, the less natural it gets.</li></ul>`},
+ {lv:'b',g:1,t:'ハイカット（LPF）で不要な高域を整える',te:'High cut (LPF) to tidy the top',src:'drums',set:{mode:'iir',qMode:'const',bands:[B({type:'hc',f:14000,q:0.707,slope:12})],sel:0},
+  b:`<p>ハイカット（LPF）は、不要な高域ノイズやシャリつきを取り除きます。ドラムで試します。</p><ul><li><b>触る</b>：バンド1（ハイカット、12 dB/oct）の周波数を 20 k → 14 k → 8 k Hz と下げます。</li><li><b>見る</b>：カーブの右端が落ちはじめる位置が左へ動きます。</li><li><b>聴く</b>：14 kHzでは違いがほとんど分かりません。8 kHzではハイハットの輝きが消えて暗くなります。</li><li>目安：ミックスでは、楽器ごとに 10〜16 kHz あたりから試します。全体にかけると暗くなります。</li></ul>`,
+  be:`<p>A high cut (low-pass filter) removes unwanted high-frequency noise and fizz. Try it on drums.</p><ul><li><b>Touch</b>: lower the frequency of band 1 (high cut, 12 dB/oct) from 20 k to 14 k to 8 k Hz.</li><li><b>Look</b>: the point where the right end of the curve starts to fall moves left.</li><li><b>Listen</b>: at 14 kHz you barely notice. At 8 kHz the hi-hat sparkle is gone and it gets dark.</li><li>Rule of thumb: on single instruments start around 10–16 kHz. On the whole mix it just makes things dull.</li></ul>`},
+ {lv:'b',g:2,t:'ベルで「削って譲り、足して抜ける」',te:'Bell: cut to give way, boost to come through',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:250,g:-3,q:1.4}),B({f:2500,g:2,q:1})],sel:0},
+  b:`<p>同じ帯域に楽器が重なると濁ります。ぶつかる帯域を片方が譲り、必要な帯域を少し押し出すのが「棲み分け」です。</p><ul><li><b>触る</b>：バンド1（250 Hz、−3 dB、Q 1.4）と、バンド2（2.5 kHz、+2 dB、Q 1）のゲインをそれぞれ 0 dB に戻して、足し引きの効果を比べます。</li><li><b>見る</b>：中低域に浅いへこみ、中高域にゆるやかな山ができています。</li><li><b>聴く</b>：250 Hzのカットで濁りが減り、2.5 kHzのブーストでアタックが前に出ます。</li><li>目安：主役は「削る」で作り、「足す」は補助にします。1回の調整は ±2〜4 dB。</li></ul>`,
+  be:`<p>When instruments pile up in the same range, the mix turns muddy. Carving space means one part gives way in the clash zone and the part that needs to be heard is pushed forward a little.</p><ul><li><b>Touch</b>: set band 1 (250 Hz, −3 dB, Q 1.4) and band 2 (2.5 kHz, +2 dB, Q 1) back to 0 dB one at a time and compare.</li><li><b>Look</b>: a shallow dip in the low mids and a gentle hill in the upper mids.</li><li><b>Listen</b>: the 250 Hz cut clears the mud; the 2.5 kHz boost brings the attack forward.</li><li>Rule of thumb: do most of the work with cuts and use boosts as a helper. Keep each move within ±2–4 dB.</li></ul>`},
+ {lv:'b',g:2,t:'シェルフとベルの使い分け',te:'Shelf or bell: which one to use',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'ls',f:120,g:4,q:0.707}),B({f:120,g:4,q:1.4,on:false})],sel:0},
+  b:`<p>同じ 120 Hz・+4 dB でも、シェルフとベルでは持ち上がり方が違います。</p><ul><li><b>触る</b>：バンド1（ローシェルフ、120 Hz、+4 dB）を鳴らしたまま、バンド2（ベル、120 Hz、+4 dB、Q 1.4）の●を押してオン／オフして、交互に聴き比べます。</li><li><b>見る</b>：シェルフは 120 Hz より下がすべて持ち上がり、そのまま平らに続きます。ベルは山になり、両側で元に戻ります。</li><li><b>聴く</b>：シェルフは土台全体が太く、ベルは 120 Hz付近だけが張り出します。</li><li>使い分け：全体の傾きを変えるなら「シェルフ」、特定の帯域だけを触るなら「ベル」。</li></ul>`,
+  be:`<p>The same 120 Hz and +4 dB lifts the sound in a different way with a shelf than with a bell.</p><ul><li><b>Touch</b>: keep band 1 (low shelf, 120 Hz, +4 dB) on, and press the ● of band 2 (bell, 120 Hz, +4 dB, Q 1.4) to switch it on and off while you compare.</li><li><b>Look</b>: the shelf lifts everything below 120 Hz and stays flat. The bell makes a hill and returns on both sides.</li><li><b>Listen</b>: the shelf thickens the whole foundation; the bell only pushes out the area around 120 Hz.</li><li>Rule: change the overall tilt with a shelf; work on one specific range with a bell.</li></ul>`},
+ {lv:'b',g:2,t:'ダイナミックEQ：鳴ったときだけ削る',te:'Dynamic EQ: cut only when it sounds',src:'drums',set:{mode:'iir',qMode:'const',bands:[B({f:3500,g:-6,q:2,dyn:true,thr:-45,spd:1})],sel:0},
+  b:`<p>通常のEQは、静かな部分も常に削ります。ダイナミックEQは、その帯域が大きくなった瞬間だけ削ります。再生して試します。</p><ul><li><b>触る</b>：バンド1（ベル、3.5 kHz、Q 2）で「ダイナミック」をオンにします。ゲイン −6 dB が「最大の効き」になります。スレッショルドを −60 → −45 → −30 dB と動かします。スピードは「中」のままにします。</li><li><b>見る</b>：再生中、濃い色の曲線が、音が強まる瞬間だけ深くへこみます。「今の効き」の数値も動きます。</li><li><b>聴く</b>：−60 dBでは常に削った音（ふつうのEQと同じ）。−45 dBでは強いアタックのときだけ削れます。−30 dBではほとんど効きません。</li><li>この機能は、ゼロレイテンシーの方式で動きます。バイパスと比べて確かめます。</li></ul>`,
+  be:`<p>A normal EQ always cuts, even in quiet moments. A dynamic EQ cuts only when that band gets loud. Press play and try it.</p><ul><li><b>Touch</b>: on band 1 (bell, 3.5 kHz, Q 2) turn Dynamic on. The −6 dB gain becomes the maximum effect. Move Threshold from −60 to −45 to −30 dB and keep Speed on Mid.</li><li><b>Look</b>: while playing, the bold curve dips deeper only at the moments the sound gets strong. The “Now” readout moves too.</li><li><b>Listen</b>: at −60 dB it cuts all the time (like a normal EQ). At −45 dB only the strong hits are cut. At −30 dB it barely works.</li><li>This runs in the zero-latency mode. Compare with Bypass.</li></ul>`},
+ {lv:'b',g:3,t:'ハイシェルフで空気感を足す',te:'High shelf: add air',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'hs',f:10000,g:3,q:0.707})],sel:0},
+  b:`<p>ミックスの後半で、艶や抜けを足す定番です。</p><ul><li><b>触る</b>：バンド1（ハイシェルフ、Q 0.707）の周波数を 6 k → 10 k → 14 k Hz。ゲインを +1.5 → +3 → +5 dB。</li><li><b>見る</b>：右端が持ち上がった平らな棚ができます。周波数は、棚が立ち上がる位置です。</li><li><b>聴く</b>：+3 dBまでは艶と空気感。+5 dB以上ではシャリシャリして耳に痛くなります。</li></ul>`,
+  be:`<p>A standard move late in the mix to add sheen and openness.</p><ul><li><b>Touch</b>: band 1 (high shelf, Q 0.707): frequency 6 k, 10 k, 14 kHz; gain +1.5, +3, +5 dB.</li><li><b>Look</b>: a flat shelf lifts the right end. The frequency is where the shelf starts to rise.</li><li><b>Listen</b>: up to +3 dB you get sheen and air. At +5 dB and above it becomes fizzy and harsh.</li></ul>`},
+ {lv:'b',g:3,t:'ローシェルフで太さを足す',te:'Low shelf: add weight',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'ls',f:100,g:2,q:0.707})],sel:0},
+  b:`<p>土台に厚みを足すときは、ローシェルフです。</p><ul><li><b>触る</b>：バンド1（ローシェルフ、Q 0.707）の周波数を 60 → 100 → 150 Hz。ゲインは +2 dB から、+4 dB まで上げます。</li><li><b>見る</b>：左側が持ち上がった棚になります。</li><li><b>聴く</b>：+2 dBで土台が太くなり、+4 dBを超えるとボワつきます。</li><li>ボワついたら、ローカット（30〜40 Hz）と併用して、超低域を捨てます。</li></ul>`,
+  be:`<p>To add weight to the foundation, use a low shelf.</p><ul><li><b>Touch</b>: band 1 (low shelf, Q 0.707): frequency 60, 100, 150 Hz. Gain from +2 up to +4 dB.</li><li><b>Look</b>: a shelf lifts the left side.</li><li><b>Listen</b>: +2 dB thickens the foundation; past +4 dB it turns boomy.</li><li>If it gets boomy, add a low cut at 30–40 Hz to drop the sub.</li></ul>`},
+ {lv:'b',g:3,t:'広いベルで音色を整える',te:'A wide bell for tone colour',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:3000,g:2,q:0.5})],sel:0},
+  b:`<p>色付けでは、広い（低いQ）ベルを使うと自然に聴こえます。</p><ul><li><b>触る</b>：バンド1（ベル、3 kHz、+2 dB）のQを 0.5 → 1.5 → 4 と上げます。</li><li><b>見る</b>：Qが高いほど山が細く尖り、低いほど広く丸くなります。</li><li><b>聴く</b>：Q 0.5は音色が自然に明るくなります。Q 4は特定の帯域だけが突き出て、不自然になります。</li><li>使い分け：クリーニングと棲み分けは狭く、色付けは広く。</li></ul>`,
+  be:`<p>For colouring, a wide (low Q) bell sounds natural.</p><ul><li><b>Touch</b>: raise Q of band 1 (bell, 3 kHz, +2 dB) from 0.5 to 1.5 to 4.</li><li><b>Look</b>: the higher the Q, the narrower and sharper the hill; the lower, the wider and rounder.</li><li><b>Listen</b>: Q 0.5 brightens the tone naturally. Q 4 makes one narrow range stick out unnaturally.</li><li>Rule: narrow for cleaning and carving, wide for colouring.</li></ul>`},
+ {lv:'b',g:3,t:'まとめ：3つの使いどころと、フィルターの使い分け',te:'Summary: three jobs and which filter to use',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'lc',f:40,q:0.707,slope:12}),B({f:300,g:-3,q:1.4}),B({f:3000,g:2,q:0.6}),B({type:'hs',f:10000,g:2,q:0.707})],sel:0},
+  b:`<p>典型的な4バンドの構成です。バンドを1つずつオフにして、働きを聴き比べます。</p><ul><li><b>① 初期（クリーニング）</b>：バンド1 ローカット 40 Hz、バンド2 ベル 300 Hz −3 dB。「削る」が中心。ローカット／ハイカットと狭いベル。</li><li><b>② 中盤（棲み分け）</b>：ベルを中心に、ぶつかる帯域を削り、必要な帯域を少し足します。</li><li><b>③ 後半（色付け）</b>：バンド3 ベル 3 kHz +2 dB（Q 0.6）、バンド4 ハイシェルフ 10 kHz +2 dB。「足す」が中心。シェルフと広いベル。</li><li><b>触る</b>：各バンドの●でオン／オフし、バイパスとも比べます。</li></ul>`,
+  be:`<p>A typical four-band setup. Switch the bands off one by one and listen to what each does.</p><ul><li><b>1. Early (cleaning)</b>: band 1 low cut at 40 Hz, band 2 bell at 300 Hz −3 dB. Mostly cuts: low/high cuts and narrow bells.</li><li><b>2. Middle (carving)</b>: mainly bells: cut where parts clash and add a little where something needs to come through.</li><li><b>3. Late (colour)</b>: band 3 bell 3 kHz +2 dB (Q 0.6), band 4 high shelf 10 kHz +2 dB. Mostly boosts: shelves and wide bells.</li><li><b>Touch</b>: switch each band on and off with its ●, and compare with Bypass.</li></ul>`},
+ {lv:'b',g:0,t:'ベルの基本：周波数・ゲイン・Q',te:'Bell basics: frequency, gain, Q',src:'pink',set:{mode:'iir',qMode:'const',bands:[B({f:1000,g:9,q:1})],sel:0},
   b:`<p>ピンクノイズに1 kHzを+9 dB。点を左右に動かすと周波数、上下でゲインが変わります。幅（Q）は、点の左右に出る縦長の幅ハンドルを横にドラッグ（PCならShift＋上下ドラッグでも可）。</p><ul><li>Q 1 ≒ 1.4オクターブ、Q 4 ≒ 0.36オクターブ。Qを上げるほど「ピー」という音程感が出ます。</li><li>「差分を聴く」で、足した成分だけを聴けます。</li></ul>`,
   be:`<p>Pink noise with +9 dB at 1 kHz. Drag the dot sideways for frequency and up or down for gain. To change the width (Q), drag one of the tall handles either side of the dot (on a computer, Shift + drag up or down also works).</p><ul><li>Q 1 ≈ 1.4 octaves, Q 4 ≈ 0.36 octaves. The higher the Q, the more you hear a pitched whistle.</li><li>“Hear the difference” plays only what the EQ added.</li></ul>`},
- {t:'一定Qと比例Q',te:'Constant Q vs proportional Q',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:2500,g:3,q:1})],sel:0},
+ {lv:'i',t:'一定Qと比例Q',te:'Constant Q vs proportional Q',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:2500,g:3,q:1})],sel:0},
   b:`<p>同じQ 1でも、比例Qにするとゲインが小さいときは幅が広く、大きいときは細くなります。API 550やSSL Eシリーズで知られる振る舞いです。</p><ul><li>ゲインを+3 dBと+12 dBで行き来し、「一定Q」「比例Q」を切り替えて塗りの形を比べてください。</li><li>小さく足す補正は広く自然に、大きく削る処理はピンポイントに。手で触るEQとしての使いやすさの理由です。</li></ul>`,
   be:`<p>At the same Q of 1, proportional Q makes the band wide at small gains and narrow at large gains. This is the behaviour associated with the API 550 and SSL E-series.</p><ul><li>Move the gain between +3 dB and +12 dB and switch between “Constant Q” and “Proportional Q” to compare the shaded shape.</li><li>Small boosts stay broad and natural; big cuts become surgical. That is why these EQs feel easy by hand.</li></ul>`},
- {t:'シェルフの「肩」とレゾナンス',te:'Shelf shoulders and resonance',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'ls',f:120,g:6,q:0.707})],sel:0},
+ {lv:'i',t:'シェルフの「肩」とレゾナンス',te:'Shelf shoulders and resonance',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({type:'ls',f:120,g:6,q:0.707})],sel:0},
   b:`<p>ローシェルフ +6 dB。Qを0.7より上げると、持ち上げた帯域のすぐ上に小さなへこみ、境目に山ができます。</p><ul><li>Q 0.5前後：なだらかで自然。マスタリングの低域補正向き。</li><li>Q 1.5前後：低域に芯が出て、すぐ上の濁りが少し減る。キックやベースで使いやすい形です。</li></ul>`,
   be:`<p>A +6 dB low shelf. Raise Q above 0.7 and a small bump appears at the corner, with a dip just above the boosted range.</p><ul><li>Around Q 0.5: smooth and natural, good for low-end correction in mastering.</li><li>Around Q 1.5: a firmer low end with a little less mud just above, handy on kick and bass.</li></ul>`},
- {t:'Pultecトリック（同じ周波数でブーストとカット）',te:'The Pultec trick (boost and cut at one frequency)',src:'mix',set:{mode:'analog',qMode:'const',bands:[B({type:'ls',f:60,g:8,q:1.2}),B({type:'ls',f:60,g:-6,q:0.5})],sel:0},
+ {lv:'i',t:'Pultecトリック（同じ周波数でブーストとカット）',te:'The Pultec trick (boost and cut at one frequency)',src:'mix',set:{mode:'analog',qMode:'const',bands:[B({type:'ls',f:60,g:8,q:1.2}),B({type:'ls',f:60,g:-6,q:0.5})],sel:0},
   b:`<p>同じ60 Hzに、ブーストとカットのシェルフを重ねています。傾きの形（Q）が違うので、差し引きで「45 Hz付近が+4 dB、100 Hz付近が−3 dB」というカーブになります。</p><ul><li>バンド2の●を押してオフにすると、ただのブーストとの違いが分かります。</li><li>低域の量感を足しつつ、すぐ上のもたつきを減らす。PultecのEQP-1Aで知られる使い方を、2つのバンドで再現した形です。</li></ul>`,
   be:`<p>A boosting and a cutting shelf, both at 60 Hz. Their slopes (Q) differ, so together they give about +4 dB around 45 Hz and −3 dB around 100 Hz.</p><ul><li>Press band 2’s ● to switch it off and compare with a plain boost.</li><li>More low-end weight with less flab just above: the well-known Pultec EQP-1A move, rebuilt with two bands.</li></ul>`},
- {t:'カットのスロープと位相の回転',te:'Cut slope and phase rotation',src:'bass',set:{ph:720,mode:'iir',qMode:'const',bands:[B({type:'lc',f:100,q:0.707,slope:12})],sel:0},
+ {lv:'a',t:'カットのスロープと位相の回転',te:'Cut slope and phase rotation',src:'bass',set:{ph:720,mode:'iir',qMode:'const',bands:[B({type:'lc',f:100,q:0.707,slope:12})],sel:0},
   b:`<p>ローカット100 Hz。スロープを6→48 dB/octと上げながら、位相の線（黄色の点線）を見てください。目盛りは±720°にすると全体が入ります。</p><ul><li>6 dB/octごとに、最低域で位相が90°ずつ回ります。48 dB/octなら720°。</li><li>「群遅延」に切り替えると、カットオフ付近の帯域だけが数ms遅れて出てくるのが分かります。低音が「後ろに引っ込む」感じの正体です。</li></ul>`,
   be:`<p>A 100 Hz low cut. Raise the slope from 6 to 48 dB/oct and watch the phase line (yellow dots). Set the scale to ±720° to see all of it.</p><ul><li>Each 6 dB/oct adds 90° of rotation at the very bottom, so 48 dB/oct gives 720°.</li><li>Switch to “Group delay” to see the band near the cutoff arrive a few ms late. That is why a steep low cut can make the low end feel pushed back.</li></ul>`},
- {t:'最小位相では、ゲインと位相はセットで動く',te:'In minimum phase, gain and phase move together',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:200,g:-6,q:4})],sel:0},
+ {lv:'a',t:'最小位相では、ゲインと位相はセットで動く',te:'In minimum phase, gain and phase move together',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:200,g:-6,q:4})],sel:0},
   b:`<p>200 Hzを細く−6 dB。位相の線は、カーブがへこんだ200 Hzの前後で上下に振れます。同じ周波数軸に重ねているので、そのまま見比べてください。</p><ul><li>最小位相フィルターでは、振幅のカーブが決まると位相のカーブも一つに決まります（ヒルベルト変換の関係）。</li><li>なのでゼロレイテンシーとアナログ一致は、低〜中域では位相も同じ。違いはナイキスト付近だけです。</li></ul>`,
   be:`<p>A narrow −6 dB cut at 200 Hz. The phase line swings up and down on either side of the dip. Both share one frequency axis, so compare them directly.</p><ul><li>In a minimum-phase filter, the magnitude curve fixes the phase curve (they are linked by the Hilbert transform).</li><li>That is why zero latency and analog-matched have the same phase in the lows and mids; they only differ near Nyquist.</li></ul>`},
- {t:'リニア位相：位相は動かない、でも応答が前に広がる',te:'Linear phase: no phase shift, but the response spreads forward',src:'mix',set:{mode:'linear',res:'mid',qMode:'const',bands:[B({f:200,g:-6,q:4})],sel:0},
+ {lv:'a',t:'リニア位相：位相は動かない、でも応答が前に広がる',te:'Linear phase: no phase shift, but the response spreads forward',src:'mix',set:{mode:'linear',res:'mid',qMode:'const',bands:[B({f:200,g:-6,q:4})],sel:0},
   b:`<p>前のレッスンと同じカーブをリニア位相で。位相の線は0のまま動きません。代わりに右のインパルスレスポンスが0 msを中心に左右対称になります。</p><ul><li>インパルスレスポンスを「±50 ms」「dB」で見ると、0 msより左（赤）にも響きがあります。これがプリリンギングです。</li><li>方式を切り替えて、赤の部分が消えたり現れたりするのを確認してください。</li></ul>`,
   be:`<p>The same curve as the previous lesson, now in linear phase. The phase line stays flat at 0. Instead, the impulse response on the right becomes symmetric around 0 ms.</p><ul><li>View the impulse response at “±50 ms” in “dB”: there is ringing left of 0 ms too (red). That is pre-ringing.</li><li>Switch modes and watch the red part appear and disappear.</li></ul>`},
- {t:'プリリンギングを聴く',te:'Hearing pre-ringing',src:'hits',set:{mode:'linear',res:'high',qMode:'const',bands:[B({f:70,g:15,q:8})],sel:0},
+ {lv:'a',t:'プリリンギングを聴く',te:'Hearing pre-ringing',src:'hits',set:{mode:'linear',res:'high',qMode:'const',bands:[B({f:70,g:15,q:8})],sel:0},
   b:`<p>キック単発に、70 Hzの細く強いブースト。リニア位相（解像度：高）では、キックの前に「ブォーン」という吸い込むような音が出ます。</p><ul><li>下の「トランジェント比較」で「処理後」や「プリリンギングだけ」を再生。0 msより左に低音の波が出ているのが見えます。</li><li>ゼロレイテンシーに切り替えると、響きはアタックの後ろだけになります。</li><li>低い周波数ほど、Qが高いほど、カットが急なほどプリリンギングは長くなります。</li></ul>`,
   be:`<p>Single kick hits with a strong, narrow boost at 70 Hz. In linear phase (high resolution) a swelling, sucked-in “whoom” starts before each kick.</p><ul><li>In “Transient comparison” below, play “EQ’d” or “Pre-ringing only”. You can see a low wave left of 0 ms.</li><li>Switch to zero latency and the ringing only follows the attack.</li><li>Lower frequencies, higher Q and steeper cuts all make pre-ringing longer.</li></ul>`},
- {t:'解像度（タップ数）とレイテンシー',te:'Resolution (taps) and latency',src:'bass',set:{mode:'linear',res:'low',qMode:'const',bands:[B({type:'lc',f:40,q:0.707,slope:48})],sel:0},
+ {lv:'a',t:'解像度（タップ数）とレイテンシー',te:'Resolution (taps) and latency',src:'bass',set:{mode:'linear',res:'low',qMode:'const',bands:[B({type:'lc',f:40,q:0.707,slope:48})],sel:0},
   b:`<p>40 Hzの48 dB/octローカットをリニア位相で。解像度「低」では、点線（実際に作れた特性）が目標のカーブより手前で崩れています。</p><ul><li>FIRの長さ（タップ数）が、表現できる最も低い周波数の細かさを決めます。低域を急に切るには長いFIRが必要です。</li><li>「中」「高」と上げるとカーブは正確になりますが、レイテンシーとプリリンギングの長さも伸びます。</li></ul>`,
   be:`<p>A 48 dB/oct low cut at 40 Hz in linear phase. At “Low” resolution, the dashed line (the response actually achieved) falls away from the target curve.</p><ul><li>The FIR length (taps) sets how fine the low-frequency detail can be. A steep low cut needs a long FIR.</li><li>“Mid” and “High” make the curve accurate, but latency and pre-ringing get longer too.</li></ul>`},
- {t:'ナイキスト付近のクランプ',te:'Cramping near Nyquist',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:16000,g:6,q:2})],sel:0},
+ {lv:'i',t:'ナイキスト付近のクランプ',te:'Cramping near Nyquist',src:'mix',set:{mode:'iir',qMode:'const',bands:[B({f:16000,g:6,q:2})],sel:0},
   b:`<p>16 kHzに+6 dB。ゼロレイテンシーでは、カーブの右側（16〜20 kHz）が細く詰まっています。点線がアナログの理想です。</p><ul><li>デジタルの双一次変換は、20 kHz付近を「ナイキスト周波数に押し込む」ため、高域ほど形がゆがみます。</li><li>アナログ一致かリニア位相にすると、点線と同じ形に戻ります。EQ EightのOversamplingは、この詰まりを軽くする機能です。</li></ul>`,
   be:`<p>+6 dB at 16 kHz. In zero latency, the right side of the curve (16–20 kHz) is squeezed. The dashed line is the analog ideal.</p><ul><li>The bilinear transform squeezes the top of the spectrum into the Nyquist frequency, so the higher the band, the more its shape is distorted.</li><li>Analog-matched or linear phase restores the dashed shape. EQ Eight’s Oversampling reduces this cramping.</li></ul>`},
- {t:'オールパス：振幅を変えずに位相だけ回す',te:'All-pass: turning phase without changing level',src:'hits',set:{ph:360,mode:'iir',qMode:'const',bands:[B({type:'ap',f:100,q:0.7})],sel:0},
+ {lv:'a',t:'オールパス：振幅を変えずに位相だけ回す',te:'All-pass: turning phase without changing level',src:'hits',set:{ph:360,mode:'iir',qMode:'const',bands:[B({type:'ap',f:100,q:0.7})],sel:0},
   b:`<p>100 Hzのオールパス。振幅は真っ平らなのに、位相の線（黄色の点線）は100 Hzで180°、全体で360°回ります。目盛りは±360°にすると全体が入ります。</p><ul><li>トランジェント比較を「差分」にすると、キックの波形が時間方向にずれて、差分が残るのが見えます。音量は同じでも、アタックが少し丸くなります。</li><li>使いどころ：キックとベースの低域の位相をそろえる、ピークを下げてヘッドルームを作る、など。</li><li>リニア位相に切り替えると、オールパスは何もしなくなります。リニア位相は振幅しか再現しないからです。</li></ul>`,
   be:`<p>An all-pass at 100 Hz. The magnitude is perfectly flat, yet the phase line (yellow dots) reaches 180° at 100 Hz and 360° overall. Set the scale to ±360° to see all of it.</p><ul><li>Set Transient comparison to “Difference”: the kick shifts in time and a difference remains. The level is the same, but the attack gets slightly rounder.</li><li>Uses: lining up the low end of kick and bass, or lowering peaks to gain headroom.</li><li>Switch to linear phase and the all-pass does nothing, because linear phase only rebuilds the magnitude.</li></ul>`},
- {t:'実践：どの方式を選ぶか',te:'In practice: which mode to choose',src:'mix',set:{mode:'linear',res:'mid',qMode:'const',bands:[B({type:'ls',f:90,g:1,q:0.6}),B({f:3200,g:-1,q:0.7}),B({type:'hs',f:12000,g:1.5,q:0.6})],sel:1},
+ {lv:'a',t:'実践：どの方式を選ぶか',te:'In practice: which mode to choose',src:'mix',set:{mode:'linear',res:'mid',qMode:'const',bands:[B({type:'ls',f:90,g:1,q:0.6}),B({f:3200,g:-1,q:0.7}),B({type:'hs',f:12000,g:1.5,q:0.6})],sel:1},
   b:`<p>マスタリングでよくある、±1.5 dB程度の緩やかな補正です。このくらいならプリリンギングは数msで、ほとんど聴こえません。</p><ul><li><b>ゼロレイテンシー</b>：ミックス中の大半の処理。特にキック、ベース、スネアのローカットや強いブースト。</li><li><b>アナログ一致</b>：ボーカルやバスの高域を大きく持ち上げるとき。</li><li><b>リニア位相</b>：マスタリングの緩やかな補正、M/S処理、複数マイクや並列処理で位相のずれを避けたいとき。急なローカットや低域の強いブーストには使わない。</li></ul>`,
   be:`<p>A gentle mastering-style correction of about ±1.5 dB. At this size the pre-ringing lasts a few ms and is practically inaudible.</p><ul><li><b>Zero latency</b>: most mixing moves, especially low cuts and strong boosts on kick, bass and snare.</li><li><b>Analog-matched</b>: big high-frequency boosts on vocals or buses.</li><li><b>Linear phase</b>: gentle mastering moves, M/S work, and keeping multi-mic or parallel paths phase-aligned. Avoid it for steep low cuts and strong low boosts.</li></ul>`}
 ];
+const LVK={basic:'b',intermediate:'i',advanced:'a'};
+const GROUPS=[['基本の操作','The basics'],['① 初期：音のクリーニング','1. Early stage: cleaning up'],['② 中盤：音の棲み分け','2. Middle stage: carving out space'],['③ 後半：キャラクターの色付け','3. Late stage: adding character']];
 function buildLessons(){
-  $('#lessons').innerHTML=LESSONS.map((l,i)=>`<li><details${i===0?' open':''}><summary><span class="n">${String(i+1).padStart(2,'0')}</span><span>${Lg(l.t,l.te)}</span></summary><div class="body">${Lg(l.b,l.be)}<button class="btn sm try" type="button" data-l="${i}">${Lg('この設定で試す','Load these settings')}</button></div></details></li>`).join('');
+  const k=LVK[LV()]||'a';let n=0,lg=null,h='';
+  const idx=LESSONS.map((l,i)=>i).filter(i=>LESSONS[i].lv===k);if(k==='b')idx.sort((a,b)=>LESSONS[a].g-LESSONS[b].g||a-b);
+  idx.forEach(i=>{const l=LESSONS[i];
+    if(k==='b'&&l.g!==lg){lg=l.g;h+=`<li class="lgroup">${Lg(GROUPS[l.g][0],GROUPS[l.g][1])}</li>`;}
+    n++;h+=`<li><details${n===1?' open':''}><summary><span class="n">${String(n).padStart(2,'0')}</span><span>${Lg(l.t,l.te)}</span></summary><div class="body">${Lg(l.b,l.be)}<button class="btn sm try" type="button" data-l="${i}">${Lg('この設定で試す','Load these settings')}</button></div></details></li>`;
+  });
+  $('#lessons').innerHTML=h;
 }
+window.EQ_ONLEVEL=()=>{buildLessons();const h=$('#p-eq .ph h2');if(h){const a=ADV();h.dataset.en=a?'EQ curve · phase · impulse response':'EQ curve';h.dataset.ja=a?'EQカーブ・位相・インパルスレスポンス':'EQカーブ';h.innerHTML=Lg(h.dataset.ja,h.dataset.en);}syncEditor();drawEQ();};
 function applyLesson(l){
   const st=l.set;const bands=st.bands.slice(0,6);while(bands.length<6)bands.push(OFF());
   Object.assign(S,{mode:st.mode,res:st.res||S.res,qMode:st.qMode,bands:bands.map(b=>Object.assign({},b)),sel:st.sel||0,bypass:false,delta:false});
@@ -1303,7 +1369,7 @@ labels();
 })();
 </script>
 <script src="/note-kit/obs.js"></script>
-<script>window.NK={"key": "eq", "lang": "en", "title": "EQ Study Note", "sub": "EQ Anatomy Lab", "links": [["← All labs", "https://kazufumi01.github.io/"], ["Previous version", "https://kazufumi01.github.io/eq-lab/en/"], ["Article (Japanese)", "https://jpk.seesaa.net/article/521891797.html", "target=\"_blank\" rel=\"noopener\" hreflang=\"ja\""], ["日本語", "../", "hreflang=\"ja\" lang=\"ja\""]], "transport": [".top .transport", "#status"], "graphs": [{"sel": "#p-eq", "area": "eq", "fill": ["#eqc", "#irc"]}, {"sel": "#p-tr", "area": "tr", "fill": ["#trc"]}], "areas": "\"eq\" \"tr\"", "cols": "minmax(0,1fr)", "rows": "minmax(0,1.7fr) minmax(0,1fr)", "cw": "300px", "ctrls": ["#p-eq .modes", "#chips", "#editor"], "notes": [{"sel": "#p-exp", "label": "Mode"}, {"sel": "#p-les", "label": "Lessons"}], "about": ".top .brand > p:not(.eyebrow), .wrap > footer", "hide": ".wrap", "levels": {"basic": {"areas": "\"eq\"", "rows": "minmax(0,1fr)", "hide": [".sc-side", "#p-tr", ".modes > .seg", "#chips .chip:nth-child(n+4)", "#b-type button:nth-child(n+6)", "#qtype [data-v=phase]"], "onEnter": function(){ var b = document.querySelector(".modes > .seg button"); if(b && b.getAttribute("aria-pressed")!=="true") b.click(); }}, "intermediate": {}}};</script>
+<script>window.NK={"key": "eq", "lang": "en", "title": "EQ Study Note", "sub": "EQ Anatomy Lab", "links": [["← All labs", "https://kazufumi01.github.io/"], ["Previous version", "https://kazufumi01.github.io/eq-lab/en/"], ["Article (Japanese)", "https://jpk.seesaa.net/article/521891797.html", "target=\"_blank\" rel=\"noopener\" hreflang=\"ja\""], ["日本語", "../", "hreflang=\"ja\" lang=\"ja\""]], "transport": [".top .transport", "#status"], "graphs": [{"sel": "#p-eq", "area": "eq", "fill": ["#eqc", "#irc"]}, {"sel": "#p-tr", "area": "tr", "fill": ["#trc"]}], "areas": "\"eq\" \"tr\"", "cols": "minmax(0,1fr)", "rows": "minmax(0,1.7fr) minmax(0,1fr)", "cw": "300px", "ctrls": ["#p-eq .modes", "#chips", "#editor"], "notes": [{"sel": "#p-exp", "label": "Mode", "only": ["intermediate", "advanced"]}, {"sel": "#p-les", "label": "Lessons"}], "about": ".top .brand > p:not(.eyebrow), .wrap > footer", "hide": ".wrap", "levelSet": ["basic", "intermediate", "advanced"], "levelDefault": "basic", "purpose": {"basic": "Learn the three jobs of EQ in the order of a mix. 1. Early: cleaning up by removing what you do not need. 2. Middle: carving out space between instruments. 3. Late: adding character. It covers when to use bells (peaking), shelves and low/high cuts, and a dynamic EQ that acts only when the sound gets loud.", "intermediate": "Learn how analog-style EQs think: the difference between zero-latency (digital) and analog-matched, constant vs proportional Q, shelf shoulders and resonance, and the Pultec trick, and why EQs differ in tone.", "advanced": "Learn how the same EQ curve changes in time depending on how it is built (zero latency, analog-matched, linear phase). Hear and see phase, group delay, the impulse response, pre-ringing and latency."}, "levels": {"basic": {"areas": "\"eq\"", "rows": "minmax(0,1fr)", "hide": [".sc-side", "#p-tr", ".sc-main .sc-head", "#ph-note", ".sc-main .legend", "#res-wrap", ".modes > .seg", ".modes > div:has(#qmode)", "#chips .chip:nth-child(n+5)", "#b-type button:nth-child(n+6)", "#qtype [data-v=phase]"], "onEnter": function(){ var b = document.querySelector(".modes > .seg button"); if(b && b.getAttribute("aria-pressed")!=="true") b.click(); }}, "intermediate": {"areas": "\"eq\"", "rows": "minmax(0,1fr)", "hide": [".sc-side", "#p-tr", ".sc-main .sc-head", "#ph-note", "#res-wrap", ".legend span:has(#lg-ph)", ".modes > .seg button:nth-child(3)", "#b-type button:nth-child(7)", "#qtype [data-v=phase]"]}, "advanced": {}, "onLevel": function(lv){ if(window.EQ_ONLEVEL) window.EQ_ONLEVEL(lv); }}};</script>
 <script src="/note-kit/kit.js"></script>
 </body>
 </html>

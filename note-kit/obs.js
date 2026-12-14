@@ -22,6 +22,18 @@
     eq: function (ja) {
       var mode = P('#mode'), lat = T('#r-lat'), pre = T('#r-pre'), prel = T('#r-prel'), ag = T('#r-ag'), d = N('#tr-d'), L = [];
       if (!mode) return null;
+      var lv = document.documentElement.getAttribute('data-level');
+      if (lv === 'basic' || lv === 'intermediate') {
+        var ty = P('#b-type'), fq = T('#o-f'), gn = T('#o-g'), qv = T('#o-q'), fh = N('#o-f'), no = T('#o-now'), bn = T('#chips .chip[data-sel="true"] .pw'), M = [];
+        var zone = fh < 120 ? (ja ? '低域（土台・太さ）' : 'low end (foundation, weight)') : fh < 350 ? (ja ? '低中域（こもり・濁り）' : 'low mids (mud, boxiness)') : fh < 2000 ? (ja ? '中域（密度・音の抜け）' : 'mids (body, presence)') : fh < 6000 ? (ja ? '高中域（輪郭・刺さり）' : 'upper mids (definition, harshness)') : (ja ? '高域（空気感・シャリつき）' : 'highs (air, fizz)');
+        var what = /ローカット|Low cut/.test(ty) ? (ja ? fq + ' より下を削っています' : 'cutting everything below ' + fq) : /ハイカット|High cut/.test(ty) ? (ja ? fq + ' より上を削っています' : 'cutting everything above ' + fq) : /ローシェルフ|Low shelf/.test(ty) ? (ja ? fq + ' より下をまとめて ' + gn + ' 動かしています' : 'moving everything below ' + fq + ' by ' + gn) : /ハイシェルフ|High shelf/.test(ty) ? (ja ? fq + ' より上をまとめて ' + gn + ' 動かしています' : 'moving everything above ' + fq + ' by ' + gn) : (ja ? fq + ' 付近だけを ' + gn + ' 動かしています' : 'moving only the area around ' + fq + ' by ' + gn);
+        if (ty) M.push([ja ? 'バンド ' + bn : 'Band ' + bn, ty + ' — ' + what + (/ベル|Bell/.test(ty) ? (ja ? '。Q ' + qv.split('（')[0] : '. Q ' + qv.split(' (')[0]) : '')]);
+        if (!isNaN(fh)) M.push([ja ? 'この帯域' : 'This range', zone]);
+        if (no) M.push([ja ? 'ダイナミック' : 'Dynamic', no]);
+        if (lv === 'intermediate') M.unshift([ja ? '方式' : 'Mode', mode]);
+        if (ag) M.push([ja ? '音量' : 'Level', (ja ? '音量補正 ' : 'Gain compensation ') + ag]);
+        return M;
+      }
       L.push([ja ? '方式' : 'Mode', mode + (lat ? (ja ? ' — レイテンシー ' : ' — latency ') + lat : '')]);
       var none = !pre || /なし|none|—/i.test(pre);
       L.push([ja ? 'アタックの前' : 'Before the attack', none ? (ja ? 'プリリンギングなし。音の頭より前には何も出ません' : 'No pre-ringing: nothing comes before the onset') : (ja ? 'プリリンギング ' + pre + '（' + prel + '）— キックやスネアの頭がにじむことがあります' : 'Pre-ringing ' + pre + ' (' + prel + ') — kick and snare onsets can smear')]);

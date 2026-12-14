@@ -355,16 +355,19 @@ a.app:hover::after{border-color:var(--line)}
         items: [
           {
             slug: "eq-note/",
-            title: { basic: "③ EQ入門", intermediate: "③ EQ中級", all: "③ EQ・スタディノート" },
+            title: { basic: "③ EQ入門", intermediate: "③ EQ中級（アナログEQ）", all: "③ EQ上級（位相・リニアフェイズ）" },
+            pill: { all: "上級" },
             desc: {
-              basic: "ローカット・ベル・シェルフの基本3操作で帯域を整理し、初級耳トレで帯域感を掴む。",
-              intermediate: "3方式比較（ゼロレイテンシー／アナログ／リニア位相）、位相・群遅延・プリリンギングと Pultec。",
-              all: "EQカーブ・位相・インパルス応答・1発の波形を並べ、3方式の違いをタイミングで見比べる。"
-            }
+              basic: "初期のクリーニング → 中盤の棲み分け → 後半の色付けの3用途で、ベル・シェルフ・ローカット／ハイカットを使い分け、ダイナミックEQまで体験。",
+              intermediate: "アナログEQの考え方：デジタルとの違い、一定Q／比例Q、シェルフの肩とレゾナンス、Pultecトリック。",
+              all: "ゼロレイテンシー／アナログ／リニア位相の3方式で、位相・群遅延・インパルス応答・プリリンギングを聴いて見て比べる。"
+            },
+            q: { basic: "?level=basic", intermediate: "?level=intermediate", all: "?level=advanced" }
           },
           {
             slug: "reso-note/",
-            title: { basic: "④ レゾナンス入門", intermediate: "④ レゾナンス中級", all: "④ レゾナンス・スタディノート" },
+            only: ["intermediate", "all"],
+            title: { basic: "レゾナンス入門", intermediate: "レゾナンス中級", all: "レゾナンス・スタディノート" },
             desc: {
               basic: "EQでは取りにくい「耳に刺さる共鳴」だけを見つけて削り、Delta試聴で確認する。",
               intermediate: "Detect width・倍音ホールド・GR smoothing・FFTサイズの調整、失敗例と実践レシピ13本。",
@@ -389,7 +392,7 @@ a.app:hover::after{border-color:var(--line)}
         items: [
           {
             slug: "comp-note/",
-            title: { basic: "⑤ コンプレッサー入門", intermediate: "⑤ コンプレッサー中級", all: "⑤ コンプ・スタディノート" },
+            title: { basic: "④ コンプレッサー入門", intermediate: "④ コンプレッサー中級", all: "④ コンプ・スタディノート" },
             desc: {
               basic: "VCA固定・基本5ノブ（Threshold / Ratio / Attack / Release / Makeup）で「揃える」を体感。",
               intermediate: "VCA / FET / 光学 / Vari-Mu 比較、FF/FB・Peak/RMS検出・パラレルMix・1打拡大。",
@@ -405,7 +408,7 @@ a.app:hover::after{border-color:var(--line)}
         items: [
           {
             slug: "sat-note/",
-            title: { basic: "⑥ サチュレーター入門", intermediate: "⑥ サチュレーター中級", all: "⑥ サチュレーター・スタディノート" },
+            title: { basic: "⑤ サチュレーター入門", intermediate: "⑤ サチュレーター中級", all: "⑤ サチュレーター・スタディノート" },
             desc: {
               basic: "テープ・真空管・クリップの3回路で、偶数／奇数倍音の違いとDelta試聴を体験する。",
               intermediate: "全6回路比較、バイアス（非対称性）・ハードネス・折り返しノイズとオーバーサンプリング比較。",
@@ -414,13 +417,14 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "eq-note/",
-            title: { basic: "⑦ 音色加工・質感EQ", intermediate: "⑦ 質感EQ（アナログ／Pultec）", all: "⑦ 音色加工・質感EQ" },
+            title: { basic: "⑥ 音色加工・質感EQ", intermediate: "⑥ 質感EQ（アナログ／Pultec）", all: "⑥ 音色加工・質感EQ" },
+            pill: { all: "上級" },
             desc: {
-              basic: "サチュレーターで増えた倍音やロー／ハイを、シェルフやゆるいベルで好みの質感に整える。",
+              basic: "サチュレーターで増えた倍音やロー／ハイを、シェルフや広いベルで好みの質感に整える（③の「後半：色付け」）。",
               intermediate: "アナログ一致モードや Pultec トリック（同じ帯域のブースト＋カット）で太さと艶を出す。",
               all: "ゼロレイテンシー／アナログ／リニア位相を切り替えて、音色作りと位相変化を同時に確認。"
             },
-            q: { basic: "?level=intermediate", intermediate: "?level=intermediate", all: "" }
+            q: { basic: "?level=basic", intermediate: "?level=intermediate", all: "?level=advanced" }
           }
         ]
       },
@@ -440,7 +444,7 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "delay-basics-note/",
-            title: { basic: "⑧ ディレイ基本入門", intermediate: "⑧ ディレイ基本中級", all: "⑧ ディレイ基本・スタディノート" },
+            title: { basic: "⑦ ディレイ基本入門", intermediate: "⑦ ディレイ基本中級", all: "⑦ ディレイ基本・スタディノート" },
             desc: {
               basic: "スラップ・ダブリング・ピンポン・ショートアンビエンスの定番4用途とタイムライン。",
               intermediate: "Haasワイドとモノラル互換チェック、付点8分＋4分、ダブ・スロー、実機プラグイン再現設定。",
@@ -449,7 +453,7 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "analog-delay-note/",
-            title: { basic: "⑨ アナログディレイ入門", intermediate: "⑨ アナログディレイ中級", all: "⑨ アナログディレイ・スタディノート" },
+            title: { basic: "⑧ アナログディレイ入門", intermediate: "⑧ アナログディレイ中級", all: "⑧ アナログディレイ・スタディノート" },
             desc: {
               basic: "テープ・BBD・初期デジタルの3方式を聴き比べ、高域が丸く馴染む理由を知る。",
               intermediate: "全7方式の図解、Wow/Flutter/Age、リピート別周波数特性、テープ速度・BBD計算機。",
@@ -467,7 +471,7 @@ a.app:hover::after{border-color:var(--line)}
           },
           {
             slug: "er-note/",
-            title: { basic: "⑩ リバーブ入門", intermediate: "⑩ リバーブ中級（初期反射の構造）", all: "⑩ リバーブ／初期反射・スタディノート" },
+            title: { basic: "⑨ リバーブ入門", intermediate: "⑨ リバーブ中級（初期反射の構造）", all: "⑨ リバーブ／初期反射・スタディノート" },
             desc: {
               basic: "部屋の広さや距離感（プリディレイ）を変えながら、リバーブの基本と「初期反射」の働きを体感。",
               intermediate: "初期反射とテールを分解。吸音率α・コムフィルター・鏡像法で部屋の響きの正体を深掘り。",
@@ -522,7 +526,7 @@ a.app:hover::after{border-color:var(--line)}
           return '<a class="sitem" data-lv="' + course + '" href="' + BASE + it.slug + itemQ + '">' +
             '<div class="sitem-ill" aria-hidden="true">' + ic + '</div>' +
             '<div class="sitem-main">' +
-              '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + lb.pill + '</span></div>' +
+              '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + ((it.pill && it.pill[course]) || lb.pill) + '</span></div>' +
               '<p>' + it.desc[course] + '</p>' +
               '<span class="go">' + lb.go + '</span>' +
             '</div>' +
