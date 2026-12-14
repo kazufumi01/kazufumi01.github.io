@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 8 書き出しと最終チェック｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 8：最終の数値確認、モノ確認、書き出し設定（24 bit WAV・ディザ）、曲頭と曲尾。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"8-export",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,tp:true,
+ title:"数値・耳・ファイル形式の3つで確認する",
+ goal:"最後に<b>Integrated −14 LUFS 前後・True peak −1 dBTP 以下</b>を確かめ、<b>24 bit WAV</b> で書き出します。曲の頭と終わり、モノラル、小さい音量でも聴き直します。",
+ note:"Tips：Live の書き出し画面では、ビット深度・サンプルレート・ディザを選べます。24 bit のまま書き出すならディザは不要です。16 bit に下げるときだけ入れます。",
+ after:"これでマスタリング初級は1周です。中級では、各パラメーターの意味と精度を上げるコツを扱います。",
+ steps:[
+  {t:"最終の数値",hot:[],
+   touch:"1 周以上再生して、Integrated と True peak を読みます",val:"Integrated −14 LUFS 前後・True peak −1 dBTP 以下",
+   see:"数字が落ち着いてから読む",hear:"数字が合っていても、音が良くなければやり直す",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true}})},
+  {t:"配信で聴いてみる",hot:[],
+   touch:"「配信で再生」を押して聴きます",val:"再生ゲインが 0 dB に近い",
+   see:"配信の再生ゲイン（緑）がほとんど動かない",hear:"配信でもこのままの大きさで再生される",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true},norm:true})},
+  {t:"書き出し設定",hot:[],
+   touch:"DAW の書き出し画面で設定します（画面は変わりません）",val:"24 bit WAV・サンプルレートは曲のまま・ディザなし（16 bit にするときだけ入れる）",
+   see:"ファイル名に曲名とバージョンを入れておく",hear:"配信サービスへの提出は、この WAV を1本だけ",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true}})},
+  {t:"頭と終わり、聴き直し",hot:[],
+   touch:"曲の頭が欠けていないか、終わりの余韻が最後まで残っているかを確かめます",val:"スピーカー・ヘッドホン・モノ・小さい音量の4通り",
+   see:"Mono を押して最後にもう一度確かめる",hear:"どの環境でも主役が聴こえれば完成",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true},mono:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

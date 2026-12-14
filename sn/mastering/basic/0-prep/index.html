@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 0 準備：2MIXの受け取り｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 0：2MIXのピーク、ヘッドルーム、リミッターなしで受け取る理由、ファイル形式。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"0-prep",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,
+ title:"マスタリングは「余裕のある2MIX」から始める",
+ goal:"マスタリングは、ミックスで出来上がった<b>2MIX（ステレオ1本）</b>を配信用に仕上げる作業です。まず、<b>ピークに余裕があり、マスターのリミッターが入っていない</b>2MIXを受け取ります。",
+ note:"Tips：Live では、マスタートラックの Limiter などをすべて外して書き出します。ピークは −6〜−3 dBFS が目安です。",
+ after:"次は「測る」。同じ 2MIX の大きさとピークを数字で読みます。",
+ steps:[
+  {t:"2MIXのピークを読む",hot:[],
+   touch:"再生し、右の Peak を読みます。何も変えません",val:"Peak が 0 dBFS 未満で、余裕がある（この素材は最大 −2 前後）",
+   see:"黒い線（ラウドネス）より、灰色の線（ピーク）がずっと上にある",hear:"ミックスのままの音。ここが比べるときの「元の音」",
+   state:ST('lim')},
+  {t:"余裕（ヘッドルーム）を残す理由",hot:["lgain"],
+   touch:"リミッターの Gain を +6 dB にして、Bypass と聴き比べます",val:"受け取る 2MIX は、リミッターなし・ピーク −6〜−3 dBFS",
+   see:"Gain +6 でピークが天井（0）まで届き、赤い線（GR）がドラムのたびに動く",hear:"音量は上がるが、詰まった音になる。マスターで潰れた 2MIX は、あとから元に戻せない",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"モノラルで確認する",hot:[],
+   touch:"Mono ボタンを押して聴きます",val:"主役（リード・ベース・キック）が小さくならない",
+   see:"左右に振った音（キー・ハット）だけが、少し小さくなる",hear:"ここで大きく変わるなら、マスタリングの前にミックスへ戻す",
+   state:ST('lim',{mono:true})},
+  {t:"受け取るファイル",hot:[],
+   touch:"2MIX は WAV で受け取ります（画面は変わりません）",val:"24 bit WAV・サンプルレートは曲のまま（44.1 / 48 kHz など）",
+   see:"MP3 や 16 bit に一度でも落とした 2MIX は避ける",hear:"変換を重ねるほど音は劣化する。最後の1回だけ変換する",
+   state:ST('lim')}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Basic 2 Know the streaming targets｜Study Note Mastering Basic</title>
+<meta name="description" content="Mastering basic 2: −14 LUFS, −1 dBTP, loudness normalisation, and why a louder master gets turned down.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"en",course:"mbasic",slug:"2-target",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,tp:true,
+ title:"The target: around −14 LUFS, −1 dBTP or lower",
+ goal:"Streaming services level-match tracks on playback (<b>loudness normalisation</b>). Spotify is the one that publishes official figures: <b>−14 LUFS, true peak −1 dBTP or lower</b>.",
+ note:"Tip: figures for Apple Music (about −16) and YouTube (about −14) come from outside measurements, so treat them as guides. One master at about −14 LUFS and −1 dBTP or lower works everywhere. Spotify recommends −2 dBTP or lower for sources louder than −14.",
+ after:"Next: shape the 2-mix in this order: spectrum, dynamics, then space.",
+ steps:[
+  {t:"The target is about −14 LUFS",hot:[],
+   touch:"Compare the green dotted line (−14 LUFS) with the black line",val:"Spotify: −14 LUFS (official). Others: about −14 to −16 (guides)",
+   see:"This material sits around −16 LUFS, a little below the target",hear:"Nothing is processed yet. This tells you how many dB to add",
+   state:ST('lim')},
+  {t:"A louder master is turned down",hot:["lgain"],
+   touch:"Press “Play as streamed” (a 2-mix pushed up with Gain +7)",val:"It is lowered on playback by however much it exceeds −14 LUFS",
+   see:"The “Streaming gain” on the right goes negative. It takes a few seconds to settle",hear:"Loudness ends up the same on streaming. Only the squashed sound remains",
+   state:ST('lim',{lim:{gain:7,ceil:-1},norm:true})},
+  {t:"Quiet sources can be raised",hot:[],
+   touch:"Leave the limiter off and listen with “Play as streamed”",val:"Spotify raises quiet sources (within the peak headroom). YouTube is reported to only turn down",
+   see:"The playback gain goes positive, or stops at the peak headroom",hear:"A quieter master is not necessarily penalised. Services differ",
+   state:ST('lim',{norm:true})},
+  {t:"Ceiling at −1 dBTP",hot:["ceil","tpm"],
+   touch:"Set Ceiling −1.0 dB, press “True Peak”, and read True peak on the right",val:"Ceiling −1 dB, True Peak ON, true peak at −1 or lower",
+   see:"True Peak ON also watches the peaks between samples and brings the level down a touch earlier",hear:"Peaks grow slightly after AAC/Ogg conversion, so keep a −1 dBTP margin",
+   state:ST('lim',{lim:{gain:3,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

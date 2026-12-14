@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 6 リミッターで音量を決める｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 6：リミッターの Ceiling −1 dB、Gain で −14 LUFS、上げすぎの見分け方、True Peak。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"6-limiter",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,tp:true,limKnobs:['lgain','ceil','la','lrel'],
+ title:"天井を決めてから、Gain で持ち上げる",
+ goal:"リミッターは<b>Ceiling（天井）</b>を越える所だけを瞬時に抑えます。先に Ceiling を −1 dB にし、<b>Gain</b> で Short-term が −14 LUFS 付近になるまで上げます。<b>GR は 3 dB 以内</b>が目安です。",
+ note:"Tips：Live の Limiter は Ceiling と Gain、Lookahead（1.5／3／6 ms）、True Peak を選べます。リミッターはチェーンの最後に置きます。",
+ after:"次は、処理の前後を同じ大きさで聴き比べます。",
+ steps:[
+  {t:"天井を決める",hot:["ceil"],
+   touch:"Ceiling を −1.0 dB にします（Gain は 0 のまま）",val:"Ceiling −1.0 dB",
+   see:"右の Peak が −1 を越えない",hear:"まだ音はほとんど変わらない（天井を決めただけ）",
+   state:ST('lim',{lim:{gain:0,ceil:-1}})},
+  {t:"−14 LUFS まで上げる",hot:["lgain"],
+   touch:"Gain を上げ、Short-term が −14 LUFS 付近になる所で止めます",val:"Gain +1.5〜2 dB 前後・Ceiling −1 dB・GR 3 dB 以内",
+   see:"黒い線が緑の線（−14）に届く。ピークは −1 で止まる",hear:"大きくなっても、キックやスネアの頭がつぶれていない所まで",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1}})},
+  {t:"上げすぎを聴く",hot:["lgain"],
+   touch:"Gain を +8 dB にして、GR と音を確かめます",val:"GR が 3 dB を越えたら上げすぎ",
+   see:"赤い線（GR）がドラムのたびに 5〜7 dB 下がる",hear:"大きいのに迫力が減る。ひずみや「息つぎ」のような揺れが出る",
+   state:ST('lim',{lim:{gain:8,ceil:-1}})},
+  {t:"True Peak で仕上げる",hot:["tpm","la"],
+   touch:"Gain を戻し、Lookahead 1.5 ms・True Peak ON で True peak を読みます",val:"True peak が −1 dBTP 以下",
+   see:"True Peak ON で、サンプルの間のピークも −1 に収まる",hear:"変換後に割れにくい。配信に出すときはこの状態にする",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

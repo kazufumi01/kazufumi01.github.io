@@ -7,7 +7,7 @@ const base=document.currentScript?new URL('.',document.currentScript.src).href:'
 const NAMES=['drums','hats','bass','keys','lead'],BUSES=['drbus','inbus'],ALLCH=['master'].concat(BUSES,NAMES);
 const db=v=>v<=-60?0:Math.pow(10,v/20);
 function create(opt){
-  const E={target:opt.target||'lead',bands:{},strip:{},byp:{eq:false,sat:false,comp:false,mod:false,img:false,lim:false},mono:false,qMode:'const',bypass:false,onLv:null,solo:false,playing:false,dyn:null,onDyn:null,onState:null,
+  const E={target:opt.target||'lead',bands:{},strip:{},byp:{eq:false,sat:false,comp:false,mod:false,img:false,lim:false,all:false},outTrim:0,mono:false,qMode:'const',bypass:false,onLv:null,solo:false,playing:false,dyn:null,onDyn:null,onState:null,
     names:NAMES,buses:BUSES,vol:{},pan:{},trim:{},raw:opt.raw||{},mute:{},solos:new Set(),route:{},
     sends:{},fx:{rev:{pre:20,decay:1.4,damp:6000,lc:200,hc:12000,ret:0},dly:{time:652,fb:0.3,lc:200,hc:4000,ret:0,toRev:-60}}};
   E.byp.rev=false;E.byp.dly=false;let R={};
@@ -83,10 +83,10 @@ function create(opt){
   E.setFx=(fx,sends)=>{if(fx){if(fx.rev)Object.assign(E.fx.rev,fx.rev);if(fx.dly)Object.assign(E.fx.dly,fx.dly);}if(sends)E.sends=JSON.parse(JSON.stringify(sends));fxApply();};
   E.fxMeter=w=>{const a=R[w==='rev'?'anRev':'anDly'];if(!a)return -90;a.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return 10*Math.log10(s/buf.length+1e-12);};
   function post(n){const t=T[n];if(!t)return;const B=E.bands[n]||[];
-    t.w.port.postMessage({bands:B.map(b=>({on:b.on!==false,type:b.type,f:b.f,g:b.g||0,q:b.q||0.707,slope:b.slope||12,dyn:!!b.dyn,thr:b.thr==null?-25:b.thr,spd:b.spd==null?1:b.spd})),qMode:E.qMode,lat:0,out:(E.byp.eq&&n===E.target)?'dry':'wet'});}
+    t.w.port.postMessage({bands:B.map(b=>({on:b.on!==false,type:b.type,f:b.f,g:b.g||0,q:b.q||0.707,slope:b.slope||12,dyn:!!b.dyn,thr:b.thr==null?-25:b.thr,spd:b.spd==null?1:b.spd})),qMode:E.qMode,lat:0,out:((E.byp.eq&&n===E.target)||(E.byp.all&&n==='master'))?'dry':'wet'});}
   const DEV=['mod','sat','comp','img','lim'];
   function postStrip(n){const t=T[n];if(!t)return;const s=E.strip[n]||{},m={byp:{},meas:n==='master'};
-    for(const d of DEV){m[d]=s[d]?{...s[d]}:{on:false};m.byp[d]=!!(E.byp[d]&&n===E.target);}
+    for(const d of DEV){m[d]=s[d]?{...s[d]}:{on:false};m.byp[d]=!!((E.byp[d]&&n===E.target)||(E.byp.all&&n==='master'));}
     m.img={width:1,haas:0,pol:false,mono:false,...m.img};if(n==='master'&&E.mono){m.img.on=true;m.img.mono=true;}
     t.st.port.postMessage(m);}
   const ALL=()=>ALLCH;
@@ -96,6 +96,8 @@ function create(opt){
   E.setAllStrip=all=>{for(const n of ALL()){E.strip[n]=all[n]||{};postStrip(n);}};
   E.setBypass=(v,dev)=>{dev=dev||'eq';E.byp[dev]=!!v;E.bypass=E.byp.eq;ALL().forEach(n=>{post(n);postStrip(n);});fxApply();};
   E.setStrip=(s,n)=>{n=n||E.target;E.strip[n]=s;postStrip(n);};
+  // playback gain after the whole mix (dB): loudness-matched A/B and the streaming-normalisation demo
+  E.setOutTrim=v=>{E.outTrim=v;if(master&&E.playing)master.gain.setTargetAtTime(0.8*db(v),ctx.currentTime,0.03);};
   E.setMono=v=>{E.mono=!!v;postStrip('master');};
   E.setSolo=v=>{E.solo=!!v;E.solos=new Set(v?[E.target]:[]);levels();};
   E.setTarget=n=>{E.target=n;E.dyn=null;if(E.solo)E.solos=new Set([n]);levels();ALL().forEach(n=>{post(n);postStrip(n);});};
@@ -103,7 +105,7 @@ function create(opt){
   E.setMix=m=>{for(const k of ['vol','pan','trim','mute'])if(m[k])Object.assign(E[k],m[k]);if(m.route){E.route={...m.route};routeAll();}if(m.solos)E.solos=new Set(m.solos);levels();};
   E.play=async()=>{await init();if(ctx.state!=='running')await ctx.resume();
     const t=ctx.currentTime+0.03;srcs=NAMES.map(n=>{const s=ctx.createBufferSource();s.buffer=stems[n];s.loop=true;s.connect(T[n].inG);s.start(t);return s;});
-    fade(0.8,0.02);E.playing=true;E.onState&&E.onState(true);};
+    fade(0.8*db(E.outTrim),0.02);E.playing=true;E.onState&&E.onState(true);};
   E.stop=()=>{if(!ctx)return;fade(0,0.04);const old=srcs;srcs=[];setTimeout(()=>old.forEach(s=>{try{s.stop();}catch(e){}s.disconnect();}),60);E.playing=false;E.onState&&E.onState(false);};
   E.toggle=()=>E.playing?E.stop():E.play();
   const an=w=>T[E.target]&&T[E.target][w==='in'?'anIn':'anOut'];

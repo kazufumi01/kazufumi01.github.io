@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 3 ヨコ：EQで整える｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 3：2MIX への EQ。ローカット、ローシェルフ・ハイシェルフ ±1 dB、刺さりの調整。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"3-eq",panel:"strip",devices:["eq"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,bypAll:true,
+ title:"全体の傾きを、±1 dB 単位で整える",
+ goal:"マスタリングの EQ は<b>2MIX 全体に ±1〜2 dB</b> だけかけます。「不要な超低域を切る → 低域の厚み → 高域の抜け → 刺さりを少し」の順に、変化が分かる最小の量で止めます。",
+ note:"Tips：Live では EQ Eight をマスターに置きます。大きく動かしたくなったら、マスターではなくミックスの該当トラックへ戻ります。",
+ after:"次は、ダイナミクス（タテ）。コンプで軽くまとめます。",
+ steps:[
+  {t:"超低域を切る",hot:["freq"],
+   touch:"ローカットを 25 Hz にして、Bypass と比べます",val:"20〜30 Hz・12 dB/oct",
+   see:"スペクトラムの 30 Hz より下が下がる",hear:"音の印象はほとんど変わらないのが正解。不要な帯域だけを切る",
+   state:ST('eq',{eq:{lc:25}})},
+  {t:"低域の厚み",hot:["gain"],
+   touch:"ローシェルフ（100 Hz）を +1 dB にして、Bypass と比べます",val:"+1 dB 前後（±2 dB まで）",
+   see:"100 Hz より下がなだらかに持ち上がる",hear:"キックとベースが少し太くなる。上げすぎるとこもる",
+   state:ST('eq',{eq:{lc:25,ls:1},sel:1})},
+  {t:"高域の抜け",hot:["gain"],
+   touch:"ハイシェルフ（10 kHz）を +1 dB にして、Bypass と比べます",val:"+1 dB 前後（±2 dB まで）",
+   see:"10 kHz より上がなだらかに持ち上がる",hear:"ハットやリバーブが少し開く。上げすぎると疲れる音になる",
+   state:ST('eq',{eq:{lc:25,ls:1,hs:1},sel:3})},
+  {t:"刺さりを少し下げる",hot:["gain"],
+   touch:"ベル（3 kHz）を −1 dB にして、聴き比べます",val:"−1 dB・Q 1（刺さるときだけ）",
+   see:"3 kHz 付近がなだらかに下がる",hear:"リードの角が少し丸くなる。必要がなければ触らない",
+   state:ST('eq',{eq:{lc:25,ls:1,hs:1,bell:-1},sel:2})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

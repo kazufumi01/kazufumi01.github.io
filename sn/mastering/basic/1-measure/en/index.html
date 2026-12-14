@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Basic 1 Measure: LUFS and peak｜Study Note Mastering Basic</title>
+<meta name="description" content="Mastering basic 1: how to read Short-term, Integrated, LRA, PLR and true peak.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"en",course:"mbasic",slug:"1-measure",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,loud:true,
+ title:"Loudness (LUFS) and peak (dB) are different things",
+ goal:"<b>Peak</b> is the instantaneous maximum; <b>loudness (LUFS)</b> is the average level people perceive. Streaming services level-match by <b>loudness</b>, so first learn to read both.",
+ note:"Tip: Live has no LUFS meter. Put a loudness-meter plug-in (for example the free version of Youlean Loudness Meter) at the end of the master and measure with that.",
+ after:"Next: find out what LUFS the streaming services aim for.",
+ steps:[
+  {t:"Read Short-term",hot:[],
+   touch:"Press play and read Short-term (loudness over the last 3 seconds)",val:"Unit: LUFS, the unit of loudness",
+   see:"Black line = loudness, grey line = peak. The peak is far above",hear:"A high peak does not mean it sounds loud",
+   state:ST('lim')},
+  {t:"Same peak, different loudness",hot:["lgain"],
+   touch:"Raise Gain from 0 to +4 dB (Ceiling stays −1 dB) and compare how Peak and LUFS change",val:"Gain +4, Ceiling −1 dB",
+   see:"LUFS rises by about 4 but Peak never passes the Ceiling (−1). PLR (peak − loudness) gets smaller",hear:"With the same peak, the one with the higher average sounds louder",
+   state:ST('lim',{lim:{gain:4,ceil:-1}})},
+  {t:"Integrated and LRA",hot:[],
+   touch:"Play for at least one loop and read Integrated and LRA",val:"Integrated = loudness of the whole track. LRA = how much the loudness varies (LU)",
+   see:"The numbers settle after a few seconds. This loop has a small LRA, about 1 LU. Pressing play again restarts the measurement",hear:"The more a song swells in the chorus, the larger the LRA. Streaming aims at Integrated",
+   state:ST('lim')},
+  {t:"True peak",hot:["ceil"],
+   touch:"Set Gain +6, Ceiling 0 and read True peak on the right",val:"True peak can read higher than Peak",
+   see:"Peak stops at 0.0 but True peak goes above 0 (the peak happens between samples)",hear:"After MP3/AAC conversion this can cause clipping, so the ceiling is set at −1 dBTP",
+   state:ST('lim',{lim:{gain:6,ceil:0}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

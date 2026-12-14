@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Basic 4 Dynamics: glue with a compressor｜Study Note Mastering Basic</title>
+<meta name="description" content="Mastering basic 4: master glue compression. Threshold, 2:1, Attack, Release, GR of 1 to 2 dB.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"en",course:"mbasic",slug:"4-comp",panel:"strip",devices:["comp"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,loud:true,
+ title:"Glue compression stops at 1 to 2 dB",
+ goal:"A master compressor is not for squashing; it <b>makes everything feel like one piece</b>. Stop where <b>gain reduction (GR) is 1 to 2 dB</b>.",
+ note:"Tip: in Live, the Glue Compressor is the usual choice. A compressor makes the mix slightly quieter, so use “Match level” when you compare.",
+ after:"Next: shape the space, meaning width and the low end.",
+ steps:[
+  {t:"Gentle glue",hot:["cthr"],
+   touch:"Lower Threshold until GR reads 1 to 2 dB, then stop",val:"Threshold about −17 dB, 2:1, Attack 30 ms, Release 100 ms",
+   see:"The red line (GR) dips only 1 to 2 dB on the loud parts",hear:"The mix holds together. The change is subtle",
+   state:ST('comp',{comp:{thr:-17,ratio:2,att:30,rel:100}})},
+  {t:"Too much",hot:["cthr","ratio"],
+   touch:"Set Threshold to −26 dB and Ratio to 4:1, and watch GR",val:"If GR goes well past 3 dB, it is too much",
+   see:"The red line keeps dropping hard",hear:"Kick and snare heads sink back and the sound flattens",
+   state:ST('comp',{comp:{thr:-26,ratio:4,att:30,rel:100}})},
+  {t:"Keep Attack slow",hot:["att"],
+   touch:"Change Attack from 30 ms to 3 ms and compare",val:"For glue, start with Attack 10 to 30 ms",
+   see:"At 3 ms the GR also bites into the initial peaks",hear:"The sharp fronts are shaved off and the sound gets tame",
+   state:ST('comp',{comp:{thr:-17,ratio:2,att:3,rel:100}})},
+  {t:"Compare at matched level",hot:[],
+   touch:"Press “Match level” and compare with Bypass. Play a few seconds in each state to set the correction",val:"A match gain (green) appears",
+   see:"With the level matched, the difference gets small",hear:"Judge only the cohesion, not the loudness difference",
+   state:ST('comp',{comp:{thr:-17,ratio:2,att:30,rel:100},match:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

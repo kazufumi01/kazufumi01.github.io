@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Basic 0 Prepare: receive the 2-mix｜Study Note Mastering Basic</title>
+<meta name="description" content="Mastering basic 0: peak, headroom, why the 2-mix comes without a limiter, and file format.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"en",course:"mbasic",slug:"0-prep",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,
+ title:"Mastering starts from a 2-mix with room to spare",
+ goal:"Mastering finishes the <b>2-mix (one stereo file)</b> for streaming. First, get a 2-mix with <b>room below the peak and no limiter on the master</b>.",
+ note:"Tip: in Live, remove the Limiter and other devices on the master before exporting. Aim for peaks of −6 to −3 dBFS.",
+ after:"Next: measure the same 2-mix. Read its loudness and peak as numbers.",
+ steps:[
+  {t:"Read the 2-mix peak",hot:[],
+   touch:"Press play and read Peak on the right. Change nothing",val:"Peak stays below 0 dBFS with room to spare (this mix tops out around −2)",
+   see:"The grey line (peak) sits well above the black line (loudness)",hear:"The mix as it is. This is the “before” you will compare against",
+   state:ST('lim')},
+  {t:"Why leave headroom",hot:["lgain"],
+   touch:"Set the limiter Gain to +6 dB and compare with Bypass",val:"Receive the 2-mix without a limiter, peaks at −6 to −3 dBFS",
+   see:"With Gain +6 the peak reaches the ceiling (0) and the red line (GR) moves on every drum hit",hear:"It gets louder but denser. A 2-mix already squashed on the master cannot be undone later",
+   state:ST('lim',{lim:{gain:6,ceil:0}})},
+  {t:"Check it in mono",hot:[],
+   touch:"Press Mono and listen",val:"The main parts (lead, bass, kick) do not get smaller",
+   see:"Only the panned parts (keys, hats) get a little smaller",hear:"If it changes a lot here, go back to the mix before mastering",
+   state:ST('lim',{mono:true})},
+  {t:"The file to receive",hot:[],
+   touch:"Receive the 2-mix as WAV (the screen does not change)",val:"24-bit WAV, sample rate as in the project (44.1 / 48 kHz etc.)",
+   see:"Avoid a 2-mix that was ever reduced to MP3 or 16 bit",hear:"Every conversion costs quality. Convert only once, at the very end",
+   state:ST('lim')}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

@@ -30,6 +30,8 @@ function mount(root,C,L){
     <button class="sn-btn pri" id="q-play" type="button">▶ ${T('再生','Play')}</button>
     <button class="sn-btn sn-tog byp" id="q-byp" type="button" aria-pressed="false" title="${T('EQを一時的に外して聴き比べる','Hear the track without EQ')}">Bypass</button>
     <button class="sn-btn sn-tog solo" id="q-solo" type="button" aria-pressed="false" title="${T('このトラックだけを聴く','Hear this track alone')}">Solo</button>
+    ${C.match?`<button class="sn-btn sn-tog solo" id="q-match" type="button" aria-pressed="false" title="${T('Bypass と比べるとき、音量を自動でそろえる','Auto-match the level when you compare with Bypass')}">${T('音量そろえ','Match level')}</button>`:''}
+    ${C.norm?`<button class="sn-btn sn-tog solo" id="q-norm" type="button" aria-pressed="false" title="${T('配信サービスが −14 LUFS にそろえて再生する様子を再現','Hear it the way a streaming service plays it, normalised to −14 LUFS')}">${T('配信で再生（−14 LUFS）','Play as streamed (−14 LUFS)')}</button>`:''}
     ${DEVS.some(d=>d==='img'||d==='lim')?`<button class="sn-btn sn-tog solo" id="q-mono" type="button" aria-pressed="false" title="${T('全体をモノラルで聴く','Hear the whole mix in mono')}">Mono</button>`:''}
     <select id="q-trk" aria-label="${T('EQをかけるトラック','Track to EQ')}">${(C.targets||SNEQ.NAMES).map(k=>`<option value="${k}">${TRACK[k][L==='en'?1:0]}</option>`).join('')}</select>
     ${DEVS.length>1?`<span class="sn-slots" id="q-slots">${DEVS.map((d,i)=>`${i?'<i>→</i>':''}<button type="button" class="sn-btn" data-dev="${d}">${DEVN[d][L==='en'?1:0]}</button>`).join('')}</span>`:''}
@@ -88,7 +90,7 @@ function mount(root,C,L){
     if(S.dev!=='eq'){const o=strip()[S.dev];$('#q-on').checked=!!o.on;
       const ids=S.dev==='comp'?['cthr','ratio','att','rel'].concat(C.compKnee?['knee']:[],['makeup']):IDSBY[S.dev];
       const TY=S.dev==='sat'?SATT:S.dev==='mod'?MODT:null;
-      $('#q-types').innerHTML=TY?Object.keys(TY).map(k=>`<button type="button" class="sn-btn" data-st="${k}" aria-pressed="${o.type===k}">${TY[k][L==='en'?1:0]}</button>`).join(''):S.dev==='lim'&&C.clip?Object.keys(CLIPT).map(k=>`<button type="button" class="sn-btn ${S.hot.includes('clip')?'hot':''}" data-clip="${k}" aria-pressed="${(o.clip||'off')===k}">${CLIPT[k][L==='en'?1:0]}</button>`).join('')+`<button type="button" class="sn-btn ${S.hot.includes('tpm')?'hot':''}" data-tpm="1" aria-pressed="${!!o.tpm}">True Peak</button>`:S.dev==='img'?`<button type="button" class="sn-btn ${S.hot.includes('pol')?'hot':''}" data-pol="1" aria-pressed="${!!o.pol}">${T('R の極性 反転','Flip R polarity')} Ø</button>`:'';
+      $('#q-types').innerHTML=TY?Object.keys(TY).map(k=>`<button type="button" class="sn-btn" data-st="${k}" aria-pressed="${o.type===k}">${TY[k][L==='en'?1:0]}</button>`).join(''):S.dev==='lim'&&(C.clip||C.tp)?(C.clip?Object.keys(CLIPT).map(k=>`<button type="button" class="sn-btn ${S.hot.includes('clip')?'hot':''}" data-clip="${k}" aria-pressed="${(o.clip||'off')===k}">${CLIPT[k][L==='en'?1:0]}</button>`).join(''):'')+`<button type="button" class="sn-btn ${S.hot.includes('tpm')?'hot':''}" data-tpm="1" aria-pressed="${!!o.tpm}">True Peak</button>`:S.dev==='img'?`<button type="button" class="sn-btn ${S.hot.includes('pol')?'hot':''}" data-pol="1" aria-pressed="${!!o.pol}">${T('R の極性 反転','Flip R polarity')} Ø</button>`:'';
       $('#q-dknobs2').innerHTML=ids.map(id=>{const d=KD[id],v=d.get(o);return `<div class="sn-knob ${S.hot.includes(id)?'hot':''} ${o.on?'':'dim'}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
       root.querySelectorAll('.sn-knob svg').forEach(el=>{const k=el.parentNode.dataset.k;el.setAttribute('aria-label',KD[k].lab);el.setAttribute('aria-valuetext',el.parentNode.querySelector('.val').textContent);});
       return;}
@@ -115,16 +117,35 @@ function mount(root,C,L){
   $('#q-dyn').addEventListener('change',e=>{S.bands[S.sel].dyn=e.target.checked;changed();});
   $('#q-on').addEventListener('change',e=>{strip()[S.dev].on=e.target.checked;changed();});
   $('#q-types').addEventListener('click',e=>{const tq=e.target.closest('[data-tpm]');if(tq){strip().lim.tpm=!strip().lim.tpm;changed();return;}const cl=e.target.closest('[data-clip]');if(cl){strip().lim.clip=cl.dataset.clip;changed();return;}const p=e.target.closest('[data-pol]');if(p){strip().img.pol=!strip().img.pol;changed();return;}const b=e.target.closest('[data-st]');if(!b)return;strip()[S.dev].type=b.dataset.st;changed();});
+  const tog=(id,key)=>{const b=$(id);if(!b)return;b.addEventListener('click',()=>{LM[key]=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',LM[key]);if(key==='norm'&&LM.norm&&$('#q-match')){LM.match=false;$('#q-match').setAttribute('aria-pressed','false');}if(key==='match'&&LM.match&&$('#q-norm')){LM.norm=false;$('#q-norm').setAttribute('aria-pressed','false');}if(!LM.norm&&!LM.match)E.setOutTrim(0);now();});};
+  tog('#q-match','match');tog('#q-norm','norm');
   if($('#q-mono'))$('#q-mono').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setMono(v);now();});
   root.addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(!b)return;setDev(b.dataset.dev);});
-  function setDev(d){if(E.byp[S.dev]){E.setBypass(false,S.dev);$('#q-byp').setAttribute('aria-pressed','false');}S.dev=d;knobs();draw();now();meters(!E.playing);}
+  function setDev(d){if(!C.bypAll&&E.byp[S.dev]){E.setBypass(false,S.dev);$('#q-byp').setAttribute('aria-pressed','false');}S.dev=d;knobs();draw();now();meters(!E.playing);}
   let lastD={},xyBuf=[],scope=null,tpH=-90,tpT=0;const lh=[];
+  // running loudness for the readouts (Integrated / LRA / PLR), the level-matched A/B and the streaming demo
+  const LM={mom:[],st:[],tpMax:-90,t0:0,ew:{f:null,t:null},match:false,norm:false};
+  const loudC={n:-1,I:null,R:null};
+  const pw=v=>Math.pow(10,v/10),lg=p=>10*Math.log10(p);
+  function loudCalc(){if(loudC.n===LM.mom.length+LM.st.length)return loudC;loudC.n=LM.mom.length+LM.st.length;
+    const gate=a=>{const x=a.filter(v=>v>-70);if(x.length<4)return null;return {x,m:lg(x.reduce((q,v)=>q+pw(v),0)/x.length)};};
+    let a=gate(LM.mom);loudC.I=null;if(a){const y=a.x.filter(v=>v>a.m-10);if(y.length)loudC.I=lg(y.reduce((q,v)=>q+pw(v),0)/y.length);}
+    a=gate(LM.st);loudC.R=null;if(a){const y=a.x.filter(v=>v>a.m-20).sort((p,q)=>p-q);if(y.length>=20)loudC.R=y[Math.floor(.95*(y.length-1))]-y[Math.floor(.1*(y.length-1))];}
+    return loudC;}
+  function loudReset(){LM.mom.length=0;LM.st.length=0;LM.tpMax=-90;LM.t0=performance.now();LM.ew={f:null,t:null};loudC.n=-1;}
+  function outGain(){let g=0;
+    if(LM.norm){const c=loudCalc();if(c.I!=null&&LM.mom.length>60){g=-14-c.I;if(g>0)g=Math.min(g,-1-LM.tpMax);g=Math.max(-24,Math.min(6,g));}}
+    else if(LM.match&&E.byp.all&&LM.ew.f&&LM.ew.t)g=Math.max(-12,Math.min(12,lg(LM.ew.f.p/LM.ew.t.p)));
+    if(Math.abs(g-E.outTrim)>0.05)E.setOutTrim(Math.round(g*10)/10);}
   E.onLv=(v,d)=>{lvNow=v;hist.push(v);if(hist.length>1200)hist.splice(0,hist.length-1200);lastD=d||{};if(d&&d.xy){xyBuf.push(...d.xy);if(xyBuf.length>1600)xyBuf.splice(0,xyBuf.length-1600);}
-    const m=E.mStat;if(m&&m.scope){const t=performance.now(),pk=Math.max(...m.scope.a.map(Math.abs));if(!scope||pk>=scope.pk||t-scope.t>1500)scope={...m.scope,pk,t};}if(m&&m.tp!=null){const t=performance.now();if(m.tp>tpH||t-tpT>2000){tpH=m.tp;tpT=t;}}if(m&&m.lufs){lh.push([m.lufs[0],m.lufs[1],m.lv[1],m.lim||0]);if(lh.length>1200)lh.splice(0,lh.length-1200);}};
+    const m=E.mStat;if(m&&m.scope){const t=performance.now(),pk=Math.max(...m.scope.a.map(Math.abs));if(!scope||pk>=scope.pk||t-scope.t>1500)scope={...m.scope,pk,t};}if(m&&m.tp!=null){const t=performance.now();if(m.tp>tpH||t-tpT>2000){tpH=m.tp;tpT=t;}}if(m&&m.tp!=null)LM.tpMax=Math.max(LM.tpMax,m.tp);
+    if(m&&m.lufs){const now=performance.now();if(now-LM.t0>400)LM.mom.push(m.lufs[0]);if(now-LM.t0>3000)LM.st.push(m.lufs[1]);if(LM.mom.length>7000)LM.mom.splice(0,2000);if(LM.st.length>7000)LM.st.splice(0,2000);
+      if(m.lufs[0]>-70){const k=E.byp.all?'t':'f',e=LM.ew[k],q=pw(m.lufs[0]);if(!e)LM.ew[k]={p:q,t:now};else{const a=1-Math.exp(-(now-e.t)/2500);e.p+=(q-e.p)*a;e.t=now;}}}
+    if(m&&m.lufs){lh.push([m.lufs[0],m.lufs[1],m.lv[1],m.lim||0]);if(lh.length>1200)lh.splice(0,lh.length-1200);}};
   // ---------- transport ----------
-  E.onState=p=>{$('#q-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#q-hint').style.display=p?'none':'';cancelAnimationFrame(raf);if(p)loop();else{amt=null;draw();meters(true);}};
+  E.onState=p=>{if(p)loudReset();$('#q-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#q-hint').style.display=p?'none':'';cancelAnimationFrame(raf);if(p)loop();else{amt=null;draw();meters(true);}};
   $('#q-play').addEventListener('click',()=>E.toggle());
-  $('#q-byp').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setBypass(v,S.dev);now();});
+  $('#q-byp').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setBypass(v,C.bypAll?'all':S.dev);now();});
   $('#q-solo').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setSolo(v);now();});
   $('#q-trk').addEventListener('change',e=>{S.target=e.target.value;E.setTarget(S.target);hist.length=0;S.sel=Math.min(S.sel,S.bands.length-1);E.setBands(S.bands);amt=null;bandsUI();knobs();draw();now();});
   $('#q-reset').addEventListener('click',()=>step&&apply(step));
@@ -194,7 +215,7 @@ function mount(root,C,L){
     h+=`<text x="${X0}" y="12" font-size="10.5" fill="#776d60">${T('ベクトルスコープ：縦に細い＝中央、横に広がる＝左右に広い','Vectorscope: tall and thin = centre, wide = spread')}</text>`;
     return h;}
   let cs=1;
-  function drawLim(){const o=strip().lim;let h='';const top=16,bot=H-PADB,X1=W-140,ly=d=>top+(-Math.max(-30,Math.min(0,d)))/30*(bot-top);
+  function drawLim(){const o=strip().lim;let h='';const top=16,bot=H-PADB,X1=W-(C.loud?280:140),ly=d=>top+(-Math.max(-30,Math.min(0,d)))/30*(bot-top);
     for(const d of [0,-6,-10,-14,-18,-24,-30])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="${d===-14?'#5d7a4a':'#efe7d6'}" ${d===-14?'stroke-dasharray="5 4"':''}/><text x="3" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
     h+=`<text x="${X0+4}" y="${ly(-14)-4}" font-size="10.5" fill="#5d7a4a">${T('配信の目安 −14 LUFS','streaming target −14 LUFS')}</text>`;
     if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.ceil)}" y2="${ly(o.ceil)}" stroke="#a5472a" stroke-dasharray="5 4"/><text x="${X1-4}" y="${ly(o.ceil)+12}" font-size="10.5" fill="#a5472a" text-anchor="end">Ceiling ${KD.ceil.fmt(o.ceil)}</text>`;
@@ -209,6 +230,11 @@ function mount(root,C,L){
     if(C.scope&&scope){const sx=X0+10,sw=Math.min(420,(X1-X0)*0.5),sh=150,sy=bot-sh-22,sk=1/Math.max(1.05,...scope.a.map(Math.abs),...scope.b.map(Math.abs)),yy=v=>sy+sh/2-v*sk*(sh/2-14),P=a=>a.map((v,i)=>(i?' L':'M')+(sx+i/(a.length-1)*sw).toFixed(1)+' '+yy(v).toFixed(1)).join('');
       h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
       h+=`<path d="${P(scope.a)}" fill="none" stroke="#b9ad98" stroke-width="3"/><path d="${P(scope.b)}" fill="none" stroke="#2b2722" stroke-width="1.3"/><text x="${sx+4}" y="${sy+12}" font-size="10" fill="#776d60">${T('一番大きいピークの拡大（約 4 ms）：灰＝処理前　黒＝処理後','Loudest peak, zoomed (about 4 ms): grey = before, black = after')}</text>`;}
+    if(C.loud){const c=loudCalc(),cx=W-270,I=E.playing?c.I:null,tpm=LM.tpMax>-80?LM.tpMax:null,mono='font-family="IBM Plex Mono,monospace"';
+      h+=`<text x="${cx}" y="${top+20}" font-size="11" fill="#776d60">Integrated</text><text x="${cx}" y="${top+46}" font-size="24" ${mono} fill="#2b2722">${I!=null?I.toFixed(1):'—'}</text><text x="${cx}" y="${top+62}" font-size="10" fill="#776d60">LUFS（${T('再生開始から','since play')}）</text>`;
+      h+=`<text x="${cx}" y="${top+92}" font-size="11" fill="#776d60">LRA</text><text x="${cx}" y="${top+114}" font-size="18" ${mono} fill="#2b2722">${E.playing&&c.R!=null?c.R.toFixed(1):'—'}</text><text x="${cx}" y="${top+130}" font-size="10" fill="#776d60">LU（${T('変動幅','range')}）</text>`;
+      h+=`<text x="${cx}" y="${top+150}" font-size="11" fill="#776d60">PLR</text><text x="${cx}" y="${top+170}" font-size="16" ${mono} fill="#2b2722">${E.playing&&I!=null&&tpm!=null?(tpm-I).toFixed(1):'—'}</text><text x="${cx}" y="${top+184}" font-size="10" fill="#776d60">dB（${T('ピーク − 大きさ','peak − loudness')}）</text>`;
+      if(LM.norm||LM.match){const g=E.outTrim;h+=`<text x="${cx}" y="${top+214}" font-size="11" fill="#5d7a4a">${LM.norm?T('配信の再生ゲイン','Streaming gain'):T('そろえ用ゲイン','Match gain')}</text><text x="${cx}" y="${top+234}" font-size="16" ${mono} fill="#5d7a4a">${(g>0?'+':'')+g.toFixed(1)} dB</text>`;}}
     h+=`<text x="${W-130}" y="${top+214}" font-size="11" fill="#776d60">${T('リミッター GR','Limiter GR')}</text><text x="${W-130}" y="${top+234}" font-size="16" font-family="IBM Plex Mono,monospace" fill="#a5472a">${E.playing&&m.lim<-0.05?m.lim.toFixed(1):'0.0'}</text>`;
     h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('黒＝ラウドネス（3秒）　青＝瞬間（0.4秒）　灰＝ピーク　赤＝リミッターGR','black = loudness (3 s), blue = momentary (0.4 s), grey = peak, red = limiter GR')}</text>`;
     return h;}
@@ -245,6 +271,7 @@ function mount(root,C,L){
       else if(S.dev==='img')t=`${T('ステレオ','Stereo')} <b>Width ${Math.round(o.width*100)}% / Haas ${o.haas} ms${o.pol?' / Ø R':''}</b>：${o.pol?T('R の極性が逆です。モノラルにすると、左右に共通の音が消えます。','R is polarity-flipped: in mono, anything common to L and R cancels.'):o.haas>0?T(`R を ${o.haas} ms 遅らせて広げています。モノラルではくし形に音色が変わります。`,`R is delayed ${o.haas} ms to widen; in mono the tone turns comb-filtered.`):o.width>1?T('サイド（左右の差）を強めて広げています。','the side (L–R difference) is boosted to widen.'):o.width<1?T('サイドを弱めて中央に寄せています。','the side is reduced, pulling the sound to the centre.'):T('元の広さのままです。','original width.')}${E.mono?T('<br><b>Mono 中</b>：全体をモノラルで聴いています。','<br><b>Mono</b>: the whole mix in mono.'):''}`;
       else if(S.dev==='lim'){const m=E.mStat||{};t=`${o.on?T('リミッター','Limiter'):T('リミッター OFF','Limiter OFF')} <b>Gain +${o.gain} dB / Ceiling ${KD.ceil.fmt(o.ceil)}${o.la?' / Lookahead '+o.la+' ms':''}${o.tpm?' / True Peak':''}${o.clip&&o.clip!=='off'?' / '+T('クリップ','Clip')+' '+CLIPT[o.clip][L==='en'?1:0]+' '+KD.clthr.fmt(o.clthr):''}</b>：${T('Gain で全体を持ち上げ、Ceiling を超える所だけ瞬時に抑えます。','Gain lifts everything; only what would pass the ceiling is held down instantly.')}<br>${T('いまのラウドネス','Loudness now')} <b>${E.playing&&m.lufs&&m.lufs[1]>-70?m.lufs[1].toFixed(1)+' LUFS':'—'}</b>　GR <b>${E.playing&&m.lim<-0.05?m.lim.toFixed(1)+' dB':'0 dB'}</b>${E.mono?T('<br><b>Mono 中</b>','<br><b>Mono</b>'):''}`;}
       else t=`${T('サチュ','Sat')} ${SATT[o.type][L==='en'?1:0]} <b>Drive +${o.drive} dB / Mix ${Math.round(o.mix*100)}%</b>：${o.drive<3?T('ほとんど歪んでいません。','almost clean.'):T(`強い所の角が丸まり、${o.type==='tube'?'偶数次と奇数次':'奇数次'}の倍音が増えています。`,`peaks are rounded off and ${o.type==='tube'?'even and odd':'odd'} harmonics are added.`)}`;
+      if(E.byp.all)t+=`<br>${T('<b>Bypass 中</b>：マスターの処理をすべて外した、元の2MIXです。','<b>Bypassed</b>: the original 2-mix, with every master process off.')}`;
       if(E.byp[S.dev])t+=`<br>${T(`<b>Bypass 中</b>：${DEVN[S.dev][0]}なしの音です。`,`<b>Bypassed</b>: you hear the track without the ${DEVN[S.dev][1].toLowerCase()}.`)}`;
       if(E.solo)t+=`<br>${T('<b>Solo 中</b>：このトラックだけを聴いています。','<b>Solo</b>: this track alone.')}`;
       $('#q-now').innerHTML=`<small>${T('いまの音の変化','What you hear now')}</small>${t}`;return;}
@@ -252,17 +279,19 @@ function mount(root,C,L){
     if(cut(b.type))t=`${tn(b.type)} <b>${fHz(b.f)} / ${b.slope||12} dB/oct</b>：${T(`${fHz(b.f)} より${b.type==='lc'?'下':'上'}の${zone(b.type==='lc'?Math.max(20,b.f*0.6):Math.min(19000,b.f*1.4))}を切っています。`,`cutting the ${zone(b.type==='lc'?Math.max(20,b.f*0.6):Math.min(19000,b.f*1.4))} ${b.type==='lc'?'below':'above'} ${fHz(b.f)}.`)}`;
     else{const g=b.dyn&&amt&&amt[S.sel]!=null?b.g*amt[S.sel]:b.g;t=`${tn(b.type)} <b>${fHz(b.f)} / ${fdB(b.g)}${b.type==='bell'?' / Q'+(+b.q).toFixed(1):''}</b>：${T(`${zone(b.f)}を${b.g<0?'下げて':b.g>0?'上げて':'そのままにして'}います。`,`${b.g<0?'lowering':b.g>0?'raising':'leaving'} the ${zone(b.f)}.`)}`;
       if(b.dyn)t+=`<br>${T('ダイナミック：今の効き','Dynamic: now')} <b>${amt&&amt[S.sel]!=null&&E.playing?fdB(g)+'（'+Math.round(amt[S.sel]*100)+'%）':'—'}</b>`;}
+    if(E.byp.all)t+=`<br>${T('<b>Bypass 中</b>：マスターの処理をすべて外した、元の2MIXです。','<b>Bypassed</b>: the original 2-mix, with every master process off.')}`;
     if(E.byp.eq)t+=`<br>${T('<b>Bypass 中</b>：EQ なしの音です。','<b>Bypassed</b>: you hear the track without EQ.')}`;
     if(E.solo)t+=`<br>${T('<b>Solo 中</b>：このトラックだけを聴いています。','<b>Solo</b>: this track alone.')}`;
     $('#q-now').innerHTML=`<small>${T('いまの音の変化','What you hear now')}</small>${t}`;}
   function changed(fast){if(S.dev==='eq')E.setBands(S.bands);else E.setStrip(strip());knobs();if(!E.playing)draw();now();}
-  let fr=0;function loop(){fr++;draw();meters();if(fr%6===0)now();raf=requestAnimationFrame(loop);}
+  let fr=0;function loop(){fr++;draw();meters();if(fr%6===0){outGain();now();}raf=requestAnimationFrame(loop);}
   // ---------- step ----------
   function apply(st){step=st;const s=st.state||{};const tg=s.target||S.target;
     S.tracks=JSON.parse(JSON.stringify(s.tracks||{[tg]:s.bands||[]}));S.sel=s.sel||0;S.hot=st.hot||[];S.zones=st.zones||C.zones||[];
     S.strips=JSON.parse(JSON.stringify(s.strips||{}));for(const k in S.strips){const D=DEFSTRIP(),o=S.strips[k];for(const d in D)D[d]={...D[d],...(o[d]||{})};S.strips[k]=D;}
     if(tg!==S.target){S.target=tg;$('#q-trk').value=tg;E.setTarget(tg);hist.length=0;}amt=null;E.setAll(S.tracks);E.setAllStrip(S.strips);
-    for(const d of ['eq','sat','comp','mod','img','lim'])if(E.byp[d])E.setBypass(false,d);xyBuf.length=0;$('#q-byp').setAttribute('aria-pressed','false');S.dev=s.dev||DEVS[0];
+    for(const d of ['eq','sat','comp','mod','img','lim','all'])if(E.byp[d])E.setBypass(false,d);
+    LM.match=!!s.match;LM.norm=!!s.norm;for(const [id,k] of [['#q-match','match'],['#q-norm','norm']])if($(id))$(id).setAttribute('aria-pressed',LM[k]);E.setOutTrim(0);loudReset();xyBuf.length=0;$('#q-byp').setAttribute('aria-pressed','false');S.dev=s.dev||DEVS[0];
     if(s.mix)E.setMix(s.mix);
     if($('#q-mono')){const mv=!!s.mono;$('#q-mono').setAttribute('aria-pressed',mv);E.setMono(mv);}
     if(s.solo!=null){$('#q-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}

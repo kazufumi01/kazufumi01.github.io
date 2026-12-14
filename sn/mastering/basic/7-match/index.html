@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 7 音量をそろえて比較｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 7：Bypass との比較、音量そろえ（ラウドネスマッチ）、処理ごとの ON/OFF、モノ確認。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"7-match",panel:"strip",devices:["eq","comp","lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,bypAll:true,match:true,loud:true,tp:true,
+ title:"大きいほうが良く聴こえる、を外して判断する",
+ goal:"人は<b>少しでも大きいほうを「良い音」と感じます</b>。処理の前後は、必ず<b>同じラウドネスにそろえて</b>比べます。そろえても良くなっていれば、その処理は正解です。",
+ note:"Tips：Live では、比べるときにマスターの最後に Utility を置き、Gain で大きさを合わせます。ラウドネスメーターの Short-term を見ながら合わせます。",
+ after:"最後は、書き出しと最終チェックです。",
+ steps:[
+  {t:"そろえずに比べる",hot:[],
+   touch:"Bypass を押して、処理前と聴き比べます",val:"EQ ±1 dB・コンプ GR 1〜2 dB・リミッター Gain +2.5 dB",
+   see:"Bypass で黒い線（ラウドネス）が数 dB 下がる",hear:"処理後のほうが「良く」聴こえる。でもその大半は、大きいから",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5}})},
+  {t:"そろえて比べる",hot:[],
+   touch:"「音量そろえ」を押し、Bypass と比べます。両方の状態を数秒ずつ再生すると補正が決まります",val:"そろえ用ゲイン（緑）が表示される",
+   see:"Bypass でも黒い線の高さがほぼ同じになる",hear:"同じ大きさでも「良くなった」と言えるか。差は思ったより小さい",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true})},
+  {t:"処理を1つずつ確かめる",hot:[],
+   touch:"上のスロットで EQ・コンプ・リミッターを選び、それぞれ ON のチェックを外して比べます",val:"効いていない処理は外す",
+   see:"リミッターを OFF にすると、ラウドネスが下がる（そろえ用ゲインは Bypass のときだけ）",hear:"EQ とコンプは「少し」、リミッターは「大きさ」の担当",
+   state:ST('eq',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true})},
+  {t:"モノラルで確認",hot:[],
+   touch:"Mono を押して、Bypass と比べます",val:"処理の前後で、モノのバランスが変わらない",
+   see:"左右に振った音だけが少し小さくなる",hear:"スマホや店内放送でも崩れないかを想像する",
+   state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true,mono:true})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

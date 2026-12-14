@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 5 立体：幅と低域｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 5：M/S の聴き分け、サイドの低域カット、高域だけ広げる、モノ確認。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-ms.js"></script>
+<script>
+window.SN={lang:"ja",course:"mbasic",slug:"5-stereo",panel:"ms",tool:"2MIX＋M/S EQ",
+ title:"低域は真ん中に、広げるのは高域",
+ goal:"2MIX を<b>M（真ん中）</b>と<b>S（左右の差）</b>に分けて整えます。目安は「<b>低域は M に集める</b>」「<b>広げたいのは高域だけ</b>」「<b>モノラルで確かめる</b>」です。",
+ note:"Tips：Live の EQ Eight は Mode を M/S にして M と S を別々に触れます。Utility の Width・Mono でも確認できます。",
+ after:"次は、リミッターで音量を決めます。",
+ steps:[
+  {t:"M と S を聴き分ける",hot:["lis"],
+   touch:"「M だけ聴く」と「S だけ聴く」を切り替えます",val:"EQ なし（Bypass）",
+   see:"灰（M）は全帯域、青（S）は中高域が中心。S の低域はほとんどない",hear:"M はリード・ベース・キック、S は広げたキーとハットの残り",
+   state:{byp:true,lis:'mid'}},
+  {t:"サイドの低域を切る",hot:["tgt","f"],
+   touch:"「サイドだけ」にハイパス 120 Hz をかけて、Bypass と比べます",val:"ハイパス 120 Hz前後 → サイドだけ",
+   see:"青（S）の 120 Hz より下が消え、灰（M）は変わらない",hear:"ステレオでは違いが小さいのに、低域が締まる。小さなスピーカーでも崩れにくい",
+   state:{tgt:'side',band:{type:'highpass',f:120,g:0,q:0.71}}},
+  {t:"高域だけ少し広げる",hot:["g"],
+   touch:"「サイドだけ」のハイシェルフ 8 kHz を +2 dB にします",val:"ハイシェルフ 8 kHz・+2 dB・サイドだけ",
+   see:"青（S）の 8 kHz より上だけが持ち上がる",hear:"真ん中のリードはそのままで、上のほうだけ左右に広がる",
+   state:{tgt:'side',band:{type:'highshelf',f:8000,g:2,q:0.71}}},
+  {t:"モノラルで確かめる",hot:["lis"],
+   touch:"「Mono」を押して、Bypass と聴き比べます",val:"モノにしても、主役の大きさが変わらない",
+   see:"Mono では S が消える（L と R を足すと S は打ち消し合う）",hear:"広げた分はなくなり、キーが少し小さくなる程度なら OK。大きく変わるなら広げすぎ",
+   state:{tgt:'side',band:{type:'highshelf',f:8000,g:2,q:0.71},lis:'mono'}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

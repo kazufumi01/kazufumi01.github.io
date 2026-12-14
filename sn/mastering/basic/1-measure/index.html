@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 1 測る：LUFS とピーク｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 1：Short-term・Integrated・LRA・PLR・トゥルーピークの読み方。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"1-measure",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,
+ title:"大きさ（LUFS）とピーク（dB）は別のもの",
+ goal:"<b>ピーク</b>は一瞬の最大値、<b>ラウドネス（LUFS）</b>は人が感じる平均的な大きさです。配信サービスは<b>ラウドネス</b>で音量をそろえるので、まず両方を数字で読めるようにします。",
+ note:"Tips：Live には LUFS メーターがありません。ラウドネスメーターのプラグイン（例：Youlean Loudness Meter の無料版）を、マスターの最後に置いて測ります。",
+ after:"次は、配信サービスが何 LUFS を基準にしているかを知ります。",
+ steps:[
+  {t:"Short-term を読む",hot:[],
+   touch:"再生し、右の Short-term（3 秒の平均の大きさ）を読みます",val:"単位は LUFS。「大きさ」の単位",
+   see:"黒い線＝ラウドネス、灰色の線＝ピーク。ピークのほうがずっと上",hear:"ピークが大きくても、大きく聴こえるとは限らない",
+   state:ST('lim')},
+  {t:"ピークが同じでも大きさは違う",hot:["lgain"],
+   touch:"Gain を 0 → +4 dB にして（Ceiling −1 dB のまま）、Peak と LUFS の変化を比べます",val:"Gain +4・Ceiling −1 dB",
+   see:"LUFS は約 4 上がるのに、Peak は Ceiling（−1）を越えない。PLR（ピーク − 大きさ）は小さくなる",hear:"ピークが同じなら、平均が大きいほうが大きく聴こえる",
+   state:ST('lim',{lim:{gain:4,ceil:-1}})},
+  {t:"Integrated と LRA",hot:[],
+   touch:"1 周以上そのまま再生して、Integrated と LRA を読みます",val:"Integrated＝曲全体の大きさ。LRA＝大きさの変動幅（LU）",
+   see:"数字は数秒で落ち着く。このループは LRA 1 LU 前後と小さい。再生し直すと測り直し",hear:"サビで大きくなる曲ほど LRA が大きい。配信が基準にするのは Integrated",
+   state:ST('lim')},
+  {t:"トゥルーピーク",hot:["ceil"],
+   touch:"Gain +6・Ceiling 0 にして、右の True peak を読みます",val:"True peak は Peak より大きく出ることがある",
+   see:"Peak は 0.0 で止まるのに、True peak は 0 を越える（サンプルの間でピークが出る）",hear:"MP3・AAC に変換すると、これが割れの原因になる。だから天井は −1 dBTP にする",
+   state:ST('lim',{lim:{gain:6,ceil:0}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

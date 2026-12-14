@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マスタリング 初級 2 配信の基準を知る｜Study Note マスタリング 初級</title>
+<meta name="description" content="マスタリング初級 2：−14 LUFS・−1 dBTP、ラウドネス正規化、大きく作っても下げられること。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"ja",course:"mbasic",slug:"2-target",panel:"strip",devices:["lim"],targets:['master'],tool:"マスター（2MIX）",target:'master',mix:B.mix,dynamic:false,loud:true,norm:true,tp:true,
+ title:"目標は「−14 LUFS 前後・−1 dBTP 以下」",
+ goal:"配信サービスは、再生時に曲ごとの大きさをそろえます（<b>ラウドネス正規化</b>）。公式に数値を出しているのは Spotify で、<b>−14 LUFS・トゥルーピーク −1 dBTP 以下</b>です。",
+ note:"Tips：Apple Music（約 −16）や YouTube（約 −14）などの数値は、外部の測定・報告にもとづく目安です。まず「−14 LUFS 前後・−1 dBTP 以下」の1本を作れば、どのサービスにも出せます。Spotify は −14 より大きい音源に −2 dBTP 以下を推奨しています。",
+ after:"次は、ヨコ（周波数）・タテ（ダイナミクス）・立体（幅）の順に、2MIX の中身を整えます。",
+ steps:[
+  {t:"基準は −14 LUFS 前後",hot:[],
+   touch:"緑の点線（−14 LUFS）と黒い線を比べます",val:"Spotify の基準：−14 LUFS（公式）。他社は −14〜−16 前後の目安",
+   see:"この素材は −16 LUFS 前後で、目安より少し小さい",hear:"まだ何も処理していない。ここから「何 dB 上げるか」が決まる",
+   state:ST('lim')},
+  {t:"大きく作っても下げられる",hot:["lgain"],
+   touch:"「配信で再生」を押して聴きます（Gain +7 で大きく作った 2MIX）",val:"−14 LUFS より大きい分だけ、再生時に下げられる",
+   see:"右の「配信の再生ゲイン」がマイナスになる。測定が落ち着くまで数秒かかる",hear:"大きく作っても、配信では同じ大きさに聴こえる。残るのは潰れた音だけ",
+   state:ST('lim',{lim:{gain:7,ceil:-1},norm:true})},
+  {t:"小さい音源は上げられることも",hot:[],
+   touch:"リミッターを OFF にしたまま「配信で再生」を聴きます",val:"Spotify は小さい音源を持ち上げる（ピークの余裕の範囲まで）。YouTube は下げるだけとされる（外部報告）",
+   see:"再生ゲインがプラス、またはピークの余裕で止まる",hear:"小さく作って損をするとは限らない。サービスによって扱いが違う",
+   state:ST('lim',{norm:true})},
+  {t:"天井は −1 dBTP",hot:["ceil","tpm"],
+   touch:"Ceiling −1.0 dB にして「True Peak」を押し、右の True peak を読みます",val:"Ceiling −1 dB・True Peak ON・True peak が −1 以下",
+   see:"True Peak ON は、サンプルの間のピークも見て少し早めに下げる",hear:"変換後（AAC・Ogg）にピークが少し増えるので、−1 dBTP の余白を残す",
+   state:ST('lim',{lim:{gain:3,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

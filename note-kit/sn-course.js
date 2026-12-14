@@ -18,6 +18,60 @@ self.SN_COURSE={
       {slug:'10-bus',ja:'バス処理',en:'Bus',ready:true}
     ]
   },
+  // Mastering: finishing the 2-mix for streaming. Basic = working order, Intermediate = parameters and precision, Advanced = inside.
+  mbasic:{
+    root:'/sn/mastering/basic/',
+    title:{ja:'配信向けに仕上げる',en:'Finish a mix for streaming'},
+    label:{ja:'マスタリング 初級',en:'Mastering · Basic'},
+    items:[
+      {slug:'0-prep',ja:'準備',en:'Prepare',ready:true},
+      {slug:'1-measure',ja:'測る',en:'Measure',ready:true},
+      {slug:'2-target',ja:'配信の基準',en:'Targets',ready:true},
+      {slug:'3-eq',ja:'ヨコ：EQ',en:'Spectrum: EQ',ready:true},
+      {slug:'4-comp',ja:'タテ：コンプ',en:'Dynamics: comp',ready:true},
+      {slug:'5-stereo',ja:'立体：幅と低域',en:'Space: width',ready:true},
+      {slug:'6-limiter',ja:'リミッター',en:'Limiter',ready:true},
+      {slug:'7-match',ja:'音量をそろえて比較',en:'Level-matched A/B',ready:true},
+      {slug:'8-export',ja:'書き出し',en:'Export',ready:true}
+    ]
+  },
+  mint:{
+    root:'/sn/mastering/intermediate/',start:1,seq:false,
+    title:{ja:'仕上げの精度を上げる',en:'Sharpen your finishing'},
+    label:{ja:'マスタリング 中級',en:'Mastering · Intermediate'},
+    items:[
+      {slug:'1-measure',ja:'測定を読む',en:'Reading meters',ready:false},
+      {slug:'2-services',ja:'配信サービス別',en:'By service',ready:false},
+      {slug:'3-eq',ja:'マスタリングEQ',en:'Mastering EQ',ready:false},
+      {slug:'4-deess-mb',ja:'ディエッサー・マルチバンド',en:'De-esser & multiband',ready:false},
+      {slug:'5-comp',ja:'マスターコンプ',en:'Master comp',ready:false},
+      {slug:'6-ms',ja:'M/Sの使い方',en:'Using M/S',ready:false},
+      {slug:'7-width',ja:'ステレオ幅の技術',en:'Width techniques',ready:false},
+      {slug:'8-low-mono',ja:'低域モノ・位相',en:'Low mono & phase',ready:false},
+      {slug:'9-limiter',ja:'リミッター設定',en:'Limiter settings',ready:false},
+      {slug:'10-dynamics',ja:'ダイナミクスと音量',en:'Dynamics & level',ready:false},
+      {slug:'11-codec',ja:'コーデック後の確認',en:'After the codec',ready:false},
+      {slug:'12-export',ja:'書き出しと納品',en:'Export & delivery',ready:false}
+    ]
+  },
+  madv:{
+    root:'/sn/mastering/advanced/',start:1,seq:false,
+    title:{ja:'仕上げの中身を見る',en:'Look inside mastering'},
+    label:{ja:'マスタリング 上級',en:'Mastering · Advanced'},
+    items:[
+      {slug:'1-lufs',ja:'LUFSの計算',en:'How LUFS works',ready:false},
+      {slug:'2-truepeak',ja:'トゥルーピーク検出',en:'True-peak detection',ready:false},
+      {slug:'3-limiter',ja:'リミッターの仕組み',en:'Inside a limiter',ready:false},
+      {slug:'4-clipper',ja:'クリッパー',en:'Clippers',ready:false},
+      {slug:'5-linear-eq',ja:'リニアフェーズEQ',en:'Linear-phase EQ',ready:false},
+      {slug:'6-ms-inside',ja:'M/Sの内部',en:'Inside M/S',ready:false},
+      {slug:'7-widener',ja:'ワイドナーの内部',en:'Inside wideners',ready:false},
+      {slug:'8-dither',ja:'ディザ',en:'Dither',ready:false},
+      {slug:'9-codec',ja:'ロッシーコーデック',en:'Lossy codecs',ready:false},
+      {slug:'10-src',ja:'サンプルレート変換',en:'Sample-rate conversion',ready:false},
+      {slug:'11-normalization',ja:'正規化の仕組み',en:'How normalisation works',ready:false}
+    ]
+  },
   // Intermediate: each note raises the precision of what the basic course did, plus parameter details and tips. Any order.
   intermediate:{
     root:'/sn/intermediate/',start:1,seq:false,
@@ -60,6 +114,8 @@ self.SN_COURSE={
 };
 // The EQ each track carries from earlier steps, so later notes start where the learner left off.
 self.SN_CHAIN={
+  // Mastering notes start from the finished mix: each track's EQ and the lead / drum compressors from the basic course.
+  base(){return {tracks:SN_CHAIN.eq(6),mix:SN_CHAIN.mix(10),strips:{lead:{comp:{on:true,thr:-18,ratio:3,att:10,rel:150,knee:6,makeup:3}},drums:{comp:{on:true,thr:-18,ratio:4,att:30,rel:150,knee:6,makeup:0}}}};},
   eq(upto,extra){
     const L=(f,s,n)=>({type:'lc',f,slope:s||12,label:[`ローカット（${n}）`,`Low cut (${n})`]}),B=(f,g,q,n)=>({type:'bell',f,g,q,label:[`ベル（${n}）`,`Bell (${n})`]});
     const t={drums:[],hats:[],bass:[],keys:[],lead:[]};

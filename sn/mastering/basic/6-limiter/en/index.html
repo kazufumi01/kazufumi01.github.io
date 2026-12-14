@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Basic 6 Set the loudness with a limiter｜Study Note Mastering Basic</title>
+<meta name="description" content="Mastering basic 6: limiter Ceiling −1 dB, Gain to −14 LUFS, spotting too much, True Peak.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"en",course:"mbasic",slug:"6-limiter",panel:"strip",devices:["lim"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,tp:true,limKnobs:['lgain','ceil','la','lrel'],
+ title:"Set the ceiling first, then lift with Gain",
+ goal:"A limiter holds down only what would pass the <b>Ceiling</b>. Set the Ceiling to −1 dB first, then raise <b>Gain</b> until Short-term is near −14 LUFS. Keep <b>GR within 3 dB</b>.",
+ note:"Tip: Live’s Limiter has Ceiling, Gain, Lookahead (1.5 / 3 / 6 ms) and True Peak. Always put the limiter last in the chain.",
+ after:"Next: compare before and after at the same loudness.",
+ steps:[
+  {t:"Set the ceiling",hot:["ceil"],
+   touch:"Set Ceiling to −1.0 dB (Gain stays at 0)",val:"Ceiling −1.0 dB",
+   see:"Peak on the right never passes −1",hear:"Hardly any change yet (you only set the ceiling)",
+   state:ST('lim',{lim:{gain:0,ceil:-1}})},
+  {t:"Raise to −14 LUFS",hot:["lgain"],
+   touch:"Raise Gain and stop where Short-term is near −14 LUFS",val:"Gain about +1.5 to 2 dB, Ceiling −1 dB, GR within 3 dB",
+   see:"The black line reaches the green line (−14). The peak stops at −1",hear:"Louder, but only up to where the kick and snare fronts stay intact",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1}})},
+  {t:"Hear too much",hot:["lgain"],
+   touch:"Set Gain to +8 dB and check GR and the sound",val:"GR beyond 3 dB means too much",
+   see:"The red line (GR) dips 5 to 7 dB on every drum hit",hear:"Louder yet less punchy. Distortion and a pumping wobble appear",
+   state:ST('lim',{lim:{gain:8,ceil:-1}})},
+  {t:"Finish with True Peak",hot:["tpm","la"],
+   touch:"Bring Gain back, set Lookahead 1.5 ms and True Peak ON, and read True peak",val:"True peak at −1 dBTP or lower",
+   see:"With True Peak ON, even the peaks between samples stay under −1",hear:"Less likely to clip after conversion. Deliver in this state",
+   state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

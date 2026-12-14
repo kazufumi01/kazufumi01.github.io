@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Basic 3 Spectrum: EQ｜Study Note Mastering Basic</title>
+<meta name="description" content="Mastering basic 3: EQ on the 2-mix. Low cut, ±1 dB shelves, and a little off the harshness.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const B=SN_CHAIN.base();
+const EQB=(o={})=>[{type:'lc',f:o.lc||20,slope:12,label:['ローカット','Low cut']},{type:'ls',f:100,g:o.ls||0,q:0.707,label:['ローシェルフ 100 Hz','Low shelf 100 Hz']},{type:'bell',f:3000,g:o.bell||0,q:1,label:['ベル 3 kHz','Bell 3 kHz']},{type:'hs',f:10000,g:o.hs||0,q:0.707,label:['ハイシェルフ 10 kHz','High shelf 10 kHz']}];
+const ST=(dev,o={})=>{const m={};
+ if(o.comp)m.comp={on:true,thr:0,ratio:2,att:30,rel:100,knee:6,makeup:0,...o.comp};
+ if(o.lim)m.lim={on:true,gain:0,ceil:-1,rel:80,la:0,...o.lim};
+ return {target:'master',dev,sel:o.sel||0,tracks:{...JSON.parse(JSON.stringify(B.tracks)),master:EQB(o.eq)},strips:{...JSON.parse(JSON.stringify(B.strips)),master:m},match:!!o.match,norm:!!o.norm,mono:!!o.mono};};
+window.SN={lang:"en",course:"mbasic",slug:"3-eq",panel:"strip",devices:["eq"],targets:['master'],tool:"Master (2-mix)",target:'master',mix:B.mix,dynamic:false,bypAll:true,
+ title:"Tilt the whole mix in steps of ±1 dB",
+ goal:"Mastering EQ is applied to the <b>whole 2-mix, only ±1 to 2 dB</b>. Go in this order: cut unneeded sub-bass, body in the lows, air in the highs, a little off the harshness. Stop at the smallest move you can hear.",
+ note:"Tip: in Live, put EQ Eight on the master. If you want to move something a lot, go back to that track in the mix instead.",
+ after:"Next: dynamics. Glue the mix lightly with a compressor.",
+ steps:[
+  {t:"Cut the sub-bass",hot:["freq"],
+   touch:"Set the low cut to 25 Hz and compare with Bypass",val:"20 to 30 Hz, 12 dB/oct",
+   see:"The spectrum below 30 Hz drops",hear:"Hardly any change in the sound is the right result. Cut only what is not needed",
+   state:ST('eq',{eq:{lc:25}})},
+  {t:"Body in the lows",hot:["gain"],
+   touch:"Raise the low shelf (100 Hz) to +1 dB and compare with Bypass",val:"About +1 dB (up to ±2 dB)",
+   see:"Everything below 100 Hz lifts gently",hear:"Kick and bass get a little fuller. Too much makes it muddy",
+   state:ST('eq',{eq:{lc:25,ls:1},sel:1})},
+  {t:"Air in the highs",hot:["gain"],
+   touch:"Raise the high shelf (10 kHz) to +1 dB and compare with Bypass",val:"About +1 dB (up to ±2 dB)",
+   see:"Everything above 10 kHz lifts gently",hear:"Hats and reverb open up a little. Too much gets tiring",
+   state:ST('eq',{eq:{lc:25,ls:1,hs:1},sel:3})},
+  {t:"Take a little off the harshness",hot:["gain"],
+   touch:"Set the bell (3 kHz) to −1 dB and compare",val:"−1 dB, Q 1 (only when it is harsh)",
+   see:"A gentle dip around 3 kHz",hear:"The lead’s edge softens a little. Leave it alone if nothing is harsh",
+   state:ST('eq',{eq:{lc:25,ls:1,hs:1,bell:-1},sel:2})}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
