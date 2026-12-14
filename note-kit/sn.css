@@ -72,7 +72,7 @@ a{color:var(--blue)}
 .sn-bands{display:flex;flex-direction:column;gap:4px}
 .sn-bands .sn-btn{text-align:left;min-width:110px}
 .sn-bands .sn-btn[aria-pressed=true]{background:var(--ink);color:var(--page)}
-.sn-knobs{display:flex;gap:12px}
+.sn-knobs{display:flex;gap:12px;flex-wrap:wrap}
 .sn-knob{display:flex;flex-direction:column;align-items:center;width:68px;transition:opacity .2s;user-select:none;-webkit-user-select:none}
 .sn-knob svg{width:52px;height:52px;cursor:ns-resize;touch-action:none}
 .sn-knob svg:focus-visible{outline:2px solid var(--blue);border-radius:50%}
@@ -94,3 +94,9 @@ a{color:var(--blue)}
   .sn-flow li{font-size:0}.sn-flow li.cur{font-size:10.5px}
   .sn-grp{border-bottom:1px solid var(--rule)}
 }
+/* device slots (EQ → Sat → Comp) and gain-reduction meter */
+.sn-slots{display:inline-flex;align-items:center;gap:4px}
+.sn-slots i{font-style:normal;color:var(--muted);font-size:11px}
+.sn-slots .sn-btn[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.sn-meter div.gr i{top:0;bottom:auto;background:var(--red)}
+.sn-bands [data-st][aria-pressed=true]{background:var(--ink);color:var(--page)}

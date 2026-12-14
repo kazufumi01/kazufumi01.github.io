@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 Comp｜Study Note Basic</title>
+<meta name="description" content="Basic course 5: shrink only the loud notes with a compressor. Threshold, Ratio, Attack/Release, Makeup, in that order.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const EQ=SN_CHAIN.eq(4),CP=o=>({comp:{on:true,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0,...o}});
+window.SN={lang:'en',course:'basic',slug:'5-comp',panel:'strip',devices:['comp'],tool:'Comp 1',target:'lead',home:'/',
+ title:'Even it out: first steps with a compressor',
+ goal:'Shrink only the loud parts a little, so the level differences get 3–6 dB smaller. Watch GR (gain reduction): 3–6 dB on the loud notes is enough.',
+ deeper:{href:'/comp-note/en/?level=intermediate',label:'Go deeper (Intermediate Comp)'},
+ after:'When all four are done, move on to “6 Make room”. Try the same order (Threshold → Ratio → Attack/Release → Makeup) on the bass and keys too.',
+ steps:[
+  {t:'Threshold: where it starts to work',hot:['cthr'],
+   touch:'Track: Lead. While playing, lower Threshold from 0 dB',val:'around −18 dB',
+   see:'the red line (GR) dips only on loud notes; in the top-right curve the dot moves past the bend',hear:'the gap between loud and soft notes shrinks',
+   state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({})}}},
+  {t:'Ratio: how much it shrinks',hot:['ratio'],
+   touch:'Compare Ratio 2:1 → 3:1 → 6:1',val:'3:1 (2:1–4:1 for vocals)',
+   see:'the curve bends harder and GR gets deeper',hear:'6:1 sounds squashed; go back to 3:1',
+   state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18,ratio:2})}}},
+  {t:'Attack and Release: the front and the recovery',hot:['att','rel'],
+   touch:'Switch to Drums and compare Attack 1 ms with 30 ms. Leave Release at 150 ms',val:'Attack 30 ms, Release 150 ms',
+   see:'the faster the attack, the earlier GR starts at each hit',hear:'at 1 ms the kick’s click disappears; at 30 ms the front survives and it punches',
+   state:{target:'drums',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:1})}}},
+  {t:'Makeup: win back the level, then compare',hot:['makeup'],
+   touch:'Go back to Lead, raise Makeup, then compare with Bypass',val:'about +3 dB (roughly the average GR)',
+   see:'the OUT meter is about as high as IN',hear:'now you compare evenness, not loudness',
+   state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:30})}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>

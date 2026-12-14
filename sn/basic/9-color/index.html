@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9 色付け｜Study Note 初級</title>
+<meta name="description" content="初級コース 9：EQ のハイシェルフ・サチュレーション・遅いコンプで、少しだけ質感を足す。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>このページは JavaScript を使います。</noscript>
+<script src="/note-kit/sn-course.js"></script>
+<script src="/note-kit/engines/eq-core.js"></script>
+<script src="/note-kit/engines/stems.js"></script>
+<script src="/note-kit/engines/eq-engine.js"></script>
+<script src="/note-kit/sn-strip.js"></script>
+<script>
+const HS=(g)=>({type:'hs',f:10000,g,q:0.707,label:['ハイシェルフ（9）','High shelf (9)']});
+const SAT=o=>({sat:{on:true,drive:0,type:'tape',mix:1,...o}}),CMP=o=>({comp:{on:true,thr:-20,ratio:2,att:30,rel:300,knee:6,makeup:0,...o}});
+window.SN={lang:'ja',course:'basic',slug:'9-color',panel:'strip',devices:['eq','sat','comp'],tool:'EQ ④・サチュ・コンプ ②',target:'lead',
+ title:'色付け：EQ・サチュ・コンプで質感を足す',
+ goal:'ここまでの工程は「削る・整える」でした。ここでは少しだけ「足す」ことで、キャラクターを付けます。どれも Bypass で比べて、効果が分かるぎりぎりの量にとどめます。',
+ deeper:{href:'/sat-note/?level=intermediate',label:'サチュを深く（中級）'},
+ after:'4つできたら「10 バス処理」へ進みます。',
+ steps:[
+  {t:'EQ：ハイシェルフで空気感を足す',hot:['gain'],
+   touch:'トラックは「リード」、上の枠で「EQ」。4番のハイシェルフ（10 kHz）の Gain を上げます',val:'+2〜+3 dB',
+   see:'10 kHz から上が、なだらかに持ち上がる',hear:'上に空気感が足される。4で削った 3.5 kHz の刺さりは戻らない',
+   state:{target:'lead',dev:'eq',sel:3,tracks:SN_CHAIN.eq(6,{lead:[HS(0)]})}},
+  {t:'サチュ（テープ）：ベースを太くする',hot:['drive'],
+   touch:'トラックを「ベース」、上の枠を「サチュレーション」にし、ON にして Drive を上げます',val:'+6〜+9 dB',
+   see:'スペクトルで、ベースの音の上に倍音の山が増える。右上のカーブの両端が丸まる',hear:'小さいスピーカーでもベースの音程が聞こえやすくなる',
+   state:{target:'bass',dev:'sat',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:{sat:{on:false,drive:0,type:'tape',mix:1}}}}},
+  {t:'サチュ（真空管）と Mix：温かさを混ぜる',hot:['mix'],
+   touch:'トラックを「キーボード」にし、真空管で Drive +12 dB。Mix を 100% から下げます',val:'Mix 40〜60%',
+   see:'右上のカーブが、元の直線と歪んだカーブの中間になる',hear:'元の音の輪郭は残ったまま、温かさだけが足される',
+   state:{target:'keys',dev:'sat',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:SAT({drive:8}),keys:SAT({type:'tube',drive:12,mix:1})}}},
+  {t:'遅いコンプ：音をまとめる',hot:['att','rel'],
+   touch:'キーボードのまま上の枠を「コンプ」にし、Attack 30 ms・Release 300 ms・Ratio 2:1 で Threshold を下げます',val:'GR 1〜2 dB',
+   see:'GR がゆっくり浅く動く',hear:'音の粒ではなく、全体の質感が平らにまとまる',
+   state:{target:'keys',dev:'comp',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:SAT({drive:8}),keys:{...SAT({type:'tube',drive:12,mix:0.5}),...CMP({thr:0})}}}}
+ ]};
+</script>
+<script src="/note-kit/sn-basic.js"></script>
+</body>
+</html>
