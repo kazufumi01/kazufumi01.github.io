@@ -303,7 +303,7 @@ a.app:hover::after{border-color:var(--line)}
   <div class="course-tabs" role="tablist" aria-label="Course selection">
     <button type="button" class="ctab active" role="tab" aria-selected="true" data-course="basic">
       <b>★ Basic Course</b>
-      <small>Start here: core controls &amp; the full mix flow</small>
+      <small>Start here: mix one song in 11 steps, in workflow order</small>
     </button>
     <button type="button" class="ctab" role="tab" aria-selected="false" data-course="intermediate">
       <b>Intermediate Course</b>
@@ -513,7 +513,26 @@ a.app:hover::after{border-color:var(--line)}
     var flowEl = document.getElementById("notes-flow");
     var tabs = document.querySelectorAll(".course-tabs .ctab");
 
+
+    // Basic course (split notes, /sn/basic/): one card per step, grouped by stage of the mix. Progress comes from each note's "Done" boxes.
+    var SNB = {"rows": [["Prepare", "Before touching the sound", "Tidy the session, even out the levels and cut useless lows. With programmed or cleanly recorded material you can skip “2 Prep clean”.", [0, 1, 2]], ["Foundation", "Faders and pan", "Set level and position in the order drums → bass → lead → the rest. Bus processing (10) is often done at the same time as balance, or right after.", [3]], ["Shape", "EQ and compression", "Clear the mud, even out the dynamics and make room where parts collide.", [4, 5, 6]], ["Space", "Effects on sends", "Add reverb and delay on sends for depth while the lead stays in front.", [7, 8]], ["Finish", "Colour and buses", "Add a little character, then glue the groups on buses, ready for mastering.", [9, 10]]], "items": [["0-tracks", "Tidy tracks", "Name, order, colour and route to buses", "bal"], ["1-gain", "Gain", "Even out peaks to about −6 dBFS", "meter"], ["2-prep", "Prep clean", "Cut useless lows with a high-pass filter", "eq"], ["3-balance", "Balance", "Build the foundation with faders and pan", "bal"], ["4-cleaning", "Cleaning", "Remove low-mid mud and harshness", "reso"], ["5-comp", "Comp", "Shrink only the loud notes", "comp"], ["6-space-eq", "Make room", "Let colliding parts share the spectrum", "eq"], ["7-reverb", "Reverb", "Send, Decay, Pre-delay, band", "er"], ["8-delay", "Delay", "Tempo-locked Time and Feedback", "dbasic"], ["9-color", "Color", "A little EQ, saturation and comp", "sat"], ["10-bus", "Bus", "Bus comp 1–3 dB GR and bus EQ", "comp"]], "steps": [4, 4, 4, 5, 3, 4, 3, 5, 4, 4, 5], "pill": "Basic", "done": "✓ Done", "go": "Open the note →"};
+    function renderBasic(){
+      var en = true;
+      return SNB.rows.map(function(r){
+        var cards = r[3].map(function(i){
+          var it = SNB.items[i], n = 0;
+          try { n = JSON.parse(localStorage.getItem("sn:basic:" + it[0]) || "[]").length; } catch(e){}
+          var full = n >= SNB.steps[i], pill = full ? SNB.done : (n ? n + " / " + SNB.steps[i] : SNB.pill);
+          return '<a class="sitem" data-lv="basic" href="' + BASE + 'sn/basic/' + it[0] + '/' + (en ? 'en/' : '') + '">' +
+            '<div class="sitem-ill" aria-hidden="true">' + (ICONS[it[3]] || "") + '</div>' +
+            '<div class="sitem-main"><div class="sitem-head"><b>' + i + ' ' + it[1] + '</b><span class="pill">' + pill + '</span></div>' +
+            '<p>' + it[2] + '</p><span class="go">' + SNB.go + '</span></div></a>';
+        }).join("");
+        return '<section class="step-row"><div class="step-meta"><div class="step-tag">' + r[0] + '</div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div><div class="step-items">' + cards + '</div></section>';
+      }).join("");
+    }
     function render(course) {
+      if (course === "basic") { flowEl.innerHTML = renderBasic(); return; }
       var q = course === "all" ? "" : ("?level=" + course);
       var lb = labels[course];
       flowEl.innerHTML = STEPS.map(function(st) {

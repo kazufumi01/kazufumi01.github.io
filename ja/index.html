@@ -303,7 +303,7 @@ a.app:hover::after{border-color:var(--line)}
   <div class="course-tabs" role="tablist" aria-label="コース選択">
     <button type="button" class="ctab active" role="tab" aria-selected="true" data-course="basic">
       <b>★ 初級コース</b>
-      <small>まずはここから：基本操作とMIXの流れを1周</small>
+      <small>まずはここから：作業の流れ順に、11ステップで簡易MIXを1曲</small>
     </button>
     <button type="button" class="ctab" role="tab" aria-selected="false" data-course="intermediate">
       <b>中級コース</b>
@@ -513,7 +513,26 @@ a.app:hover::after{border-color:var(--line)}
     var flowEl = document.getElementById("notes-flow");
     var tabs = document.querySelectorAll(".course-tabs .ctab");
 
+
+    // Basic course (split notes, /sn/basic/): one card per step, grouped by stage of the mix. Progress comes from each note's "Done" boxes.
+    var SNB = {"rows": [["準備", "音を触る前に", "届いたトラックを整え、大きさをそろえ、要らない低域を切ります。打ち込み中心やきれいに録れた素材なら「2 下ごしらえ」は飛ばしてもかまいません。", [0, 1, 2]], ["土台", "フェーダーとパン", "ドラム → ベース → 主役 → 残りの順に音量と左右を決めます。バス処理（10）は、使い方によってはバランスと同時かすぐ後に行うこともあります。", [3]], ["整える", "EQとコンプ", "濁りを抜き、粒をそろえ、ぶつかる所を譲り合わせます。", [4, 5, 6]], ["空間", "センドで響きを足す", "リバーブとディレイをセンドで送り、主役を前に残したまま奥行きを作ります。", [7, 8]], ["まとめ", "質感とバス", "少しだけ足して色を付け、バスでまとめて仕上げの手前まで持っていきます。", [9, 10]]], "items": [["0-tracks", "トラック整理", "聴いて名前を付け、並べ、色分けし、バスにまとめる", "bal"], ["1-gain", "ゲイン", "Gain でピーク −6 dBFS 前後にそろえる", "meter"], ["2-prep", "下ごしらえ", "ローカット（HPF）で要らない低域を切る", "eq"], ["3-balance", "バランス", "フェーダーとパンで土台を作る", "bal"], ["4-cleaning", "クリーニング", "ローミッドの濁りと刺さりを抜く", "reso"], ["5-comp", "コンプ", "強い音だけ縮めて粒をそろえる", "comp"], ["6-space-eq", "棲み分け", "ぶつかる帯域を譲り合う", "eq"], ["7-reverb", "リバーブ", "Send・Decay・Pre-delay・帯域", "er"], ["8-delay", "ディレイ", "テンポに合わせた Time と Feedback", "dbasic"], ["9-color", "色付け", "EQ・サチュ・コンプで少しだけ足す", "sat"], ["10-bus", "バス処理", "バスコンプ GR 1〜3 dB とバスEQ", "comp"]], "steps": [4, 4, 4, 5, 3, 4, 3, 5, 4, 4, 5], "pill": "初級", "done": "✓ できた", "go": "ノートを開く →"};
+    function renderBasic(){
+      var en = false;
+      return SNB.rows.map(function(r){
+        var cards = r[3].map(function(i){
+          var it = SNB.items[i], n = 0;
+          try { n = JSON.parse(localStorage.getItem("sn:basic:" + it[0]) || "[]").length; } catch(e){}
+          var full = n >= SNB.steps[i], pill = full ? SNB.done : (n ? n + " / " + SNB.steps[i] : SNB.pill);
+          return '<a class="sitem" data-lv="basic" href="' + BASE + 'sn/basic/' + it[0] + '/' + (en ? 'en/' : '') + '">' +
+            '<div class="sitem-ill" aria-hidden="true">' + (ICONS[it[3]] || "") + '</div>' +
+            '<div class="sitem-main"><div class="sitem-head"><b>' + i + ' ' + it[1] + '</b><span class="pill">' + pill + '</span></div>' +
+            '<p>' + it[2] + '</p><span class="go">' + SNB.go + '</span></div></a>';
+        }).join("");
+        return '<section class="step-row"><div class="step-meta"><div class="step-tag">' + r[0] + '</div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div><div class="step-items">' + cards + '</div></section>';
+      }).join("");
+    }
     function render(course) {
+      if (course === "basic") { flowEl.innerHTML = renderBasic(); return; }
       var q = course === "all" ? "" : ("?level=" + course);
       var lb = labels[course];
       flowEl.innerHTML = STEPS.map(function(st) {
