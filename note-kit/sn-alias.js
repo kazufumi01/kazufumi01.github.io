@@ -1,5 +1,5 @@
 // Study Note — aliasing panel. A test tone through a clipper at 1x–8x oversampling. The spectrum shows
-// real harmonics (gold ticks) and where harmonics above Nyquist fold back as aliases (red ticks).
+// real harmonics (blue ticks) and where harmonics above Nyquist fold back as aliases (red ticks).
 (function(){
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
 const SHAPES={none:['クリップなし','Clean'],soft:['ソフト（tanh）','Soft (tanh)'],hard:['ハード','Hard']},SHAPES8={none:['なし（素通し）','Clean'],soft:['テープ風（対称 tanh）','Tape-like (symmetric tanh)'],tube:['真空管風（非対称）','Tube-like (asymmetric)'],hard:['ハードクリップ','Hard clip']};
@@ -73,7 +73,7 @@ function mount(root,C,L){
     const f0=S.sweep?(sweepF||200):S.f;
     if(!S.sweep&&S.shape!=='none'){const {H,A}=lines(f0,fs);
       for(const x of A)if(x>20)h+=`<line x1="${fx(x)}" x2="${fx(x)}" y1="${top-2}" y2="${top+8}" stroke="#a5472a" stroke-width="1.5"/>`;
-      for(const x of H)if(x>20)h+=`<line x1="${fx(x)}" x2="${fx(x)}" y1="${top-2}" y2="${top+8}" stroke="#b08a2e" stroke-width="2"/>`;}
+      for(const x of H)if(x>20)h+=`<line x1="${fx(x)}" x2="${fx(x)}" y1="${top-4}" y2="${top+14}" stroke="#2f5d8a" stroke-width="2.5"/>`;}
     meas=null;G={X0,X1,top,bot,fs};
     if(S.sweep){cv.style.display='block';const rr=svg.getBoundingClientRect(),sc=rr.width/W;cv.style.left=(X0*sc)+'px';cv.style.top=((top+40)*sc)+'px';cv.style.width=((X1-X0)*sc)+'px';cv.style.height=((bot-top-40)*sc)+'px';
       const cw=Math.round(X1-X0),ch=Math.round(bot-top-40);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;}
@@ -89,7 +89,7 @@ function mount(root,C,L){
       if(!S.sweep&&S.shape!=='none'){const {H,A}=lines(f0,fs),pw=x=>{const b=Math.round(x/bw);let s=0;for(let j=b-3;j<=b+3;j++)if(j>0&&j<fd.length)s+=Math.pow(10,fd[j]/10);return s;};
         let ph=0,pa=0;for(const x of H)ph+=pw(x);for(const x of A)if(H.every(y=>Math.abs(y-x)>5*bw)&&x>20)pa+=pw(x);
         meas={alias:10*Math.log10(pa/ph+1e-15)};h+=`<text x="${X0+8}" y="${top+26}" font-size="12" fill="#a5472a">${T('折り返し（エイリアス）の合計','Aliases, total')} ${meas.alias.toFixed(0)} dB ${T('（倍音に対して）','(vs. harmonics)')}</text>`;}}
-    h+=`<text x="${X0}" y="${top-12}" font-size="10.5" fill="#776d60">${S.sweep?T('スペクトログラム（濃いほど大きい）','Spectrogram (darker = louder)'):S.shape==='none'?T('黒＝いまのスペクトラム','Black = spectrum now'):T('黒＝いまのスペクトラム　金＝本来の倍音　赤＝ナイキストを越えて折り返す位置','Black = spectrum now   gold = true harmonics   red = where harmonics above Nyquist fold back')}</text>`;
+    h+=`<text x="${X0}" y="${top-12}" font-size="10.5" fill="#776d60">${S.sweep?T('スペクトログラム（濃いほど大きい）','Spectrogram (darker = louder)'):S.shape==='none'?T('黒＝いまのスペクトラム','Black = spectrum now'):T('黒＝いまのスペクトラム　青（長い印）＝本来の倍音　赤（短い印）＝ナイキストを越えて折り返す位置','Black = spectrum now   blue (long ticks) = true harmonics   red (short ticks) = where harmonics above Nyquist fold back')}</text>`;
     svg.innerHTML=h;}
 
   // ---- Advanced 8: transfer curve (left) and harmonics or spectrum (right) ----
