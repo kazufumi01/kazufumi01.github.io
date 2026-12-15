@@ -155,7 +155,7 @@ function mount(root,C,L){
   $('#q-reset').addEventListener('click',()=>step&&apply(step));
   E.onDyn=a=>{amt=a;};
   // ---------- display ----------
-  let W=800,H=320;const X0=34,PADB=20;
+  let W=800,H=320;const X0=34,PADB=20;let LOC={};
   const fx=f=>X0+Math.log(f/FMIN)/Math.log(FMAX/FMIN)*(W-X0-8),xf=x=>FMIN*Math.pow(FMAX/FMIN,(x-X0)/(W-X0-8));
   const RANGE=15,dy=d=>(H-PADB)/2-d*((H-PADB)/2-8)/RANGE,yd=y=>((H-PADB)/2-y)*RANGE/((H-PADB)/2-8);
   const FR=[];for(let i=0;i<=360;i++)FR.push(FMIN*Math.pow(FMAX/FMIN,i/360));
@@ -176,11 +176,12 @@ function mount(root,C,L){
     if(hs.length){let pi=`M${x0} ${H-PADB}`,po='';hs.forEach((v,i)=>{const x=x0+i*2;pi+=` L${x} ${ly(v[0]).toFixed(1)}`;po+=(i?' L':'M')+x+' '+ly(v[1]).toFixed(1);});
       h+=`<path d="${pi} L${x0+(hs.length-1)*2} ${H-PADB} Z" fill="#aea493" opacity=".35"/><path d="${po}" fill="none" stroke="#2b2722" stroke-width="1.4"/>`;
       let pg='';hs.forEach((v,i)=>{pg+=(i?' L':'M')+(x0+i*2)+' '+(8+(-v[2])/24*(H-PADB-8)*0.5).toFixed(1);});h+=`<path d="${pg}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
+    LOC.io=[X0,8,X1-X0,H-PADB-8];LOC.gr=[X0,8,X1-X0,(H-PADB-8)*0.25];if(o.on)LOC.thr=[X0,ly(o.thr)-16,X1-X0,22];
     if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.thr)}" y2="${ly(o.thr)}" stroke="#a5472a" stroke-dasharray="5 4"/><text x="${X0+4}" y="${ly(o.thr)-4}" font-size="10.5" fill="#a5472a">Threshold ${KD.cthr.fmt(o.thr)}</text>`;
     h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('灰＝入力　黒＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, black = output, red = gain reduction (from the top)')}</text>`;
     h+=transfer(W-Math.min(130,W*0.3)-20,14,Math.min(130,W*0.3),(x)=>{if(!o.on)return x;const ov=x-o.thr,K=o.knee;let g=0;if(2*ov<-K)g=0;else if(2*Math.abs(ov)<=K)g=(1/o.ratio-1)*Math.pow(ov+K/2,2)/(2*Math.max(K,1e-6));else g=(1/o.ratio-1)*ov;return x+g+o.makeup;},lvNow[0],T('入出力カーブ','In → out'));
     return h;}
-  function transfer(x,y,sz,fn,cur,lab){const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
+  function transfer(x,y,sz,fn,cur,lab){LOC.curve=[x,y,sz,sz];const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
     let p='';for(let i=0;i<=48;i++){const xi=LMIN+i*(-LMIN)/48,yo=Math.max(LMIN,Math.min(0,fn(xi)));p+=(i?' L':'M')+(x+m(xi)).toFixed(1)+' '+(y+sz-m(yo)).toFixed(1);}
     h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.8"/>`;
     if(E.playing&&cur>LMIN){const yo=Math.max(LMIN,Math.min(0,fn(cur)));h+=`<circle cx="${x+m(cur)}" cy="${y+sz-m(yo)}" r="4" fill="#a5472a"/>`;}
@@ -189,7 +190,7 @@ function mount(root,C,L){
     for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#ebe2cf"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
     if(E.playing)h+=spectrum();
     const G=Math.pow(10,o.drive/20),k=o.type==='tube'?1/(1-Math.pow(Math.tanh(0.35),2)):1,sh=v=>o.type==='tube'?Math.tanh(v+0.35)-Math.tanh(0.35):Math.tanh(v);
-    const sz=Math.min(170,H-60,W*0.32),x=W-sz-20,y=14;let p='',q='';
+    const sz=Math.min(170,H-60,W*0.32),x=W-sz-20,y=14;let p='',q='';LOC.spec=[X0,0,W-8-X0,H-PADB];LOC.curve=[x,y,sz,sz];
     h+=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
     for(let i=0;i<=60;i++){const xi=-1+2*i/60;let yo=o.on?xi+(sh(xi*G)*k/G-xi)*o.mix:xi;yo=Math.max(-1,Math.min(1,yo));p+=(i?' L':'M')+(x+(xi+1)/2*sz).toFixed(1)+' '+(y+sz-(yo+1)/2*sz).toFixed(1);}
     h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.8"/><text x="${x+4}" y="${y+12}" font-size="10" fill="#776d60">${T('波形の入出力','Wave in → out')}</text>`;
@@ -221,6 +222,7 @@ function mount(root,C,L){
   let cs=1;
   function drawLim(){const o=strip().lim;let h='';const top=16,bot=H-PADB,X1=W-(C.loud?280:140),ly=d=>top+(-Math.max(-30,Math.min(0,d)))/30*(bot-top);
     for(const d of [0,-6,-10,-14,-18,-24,-30])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="${d===-14?'#5d7a4a':'#efe7d6'}" ${d===-14?'stroke-dasharray="5 4"':''}/><text x="3" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    LOC.plot=[X0,top,X1-X0,bot-top];LOC.target=[X0,ly(-14)-16,X1-X0,22];LOC.gr=[X0,top,X1-X0,(bot-top)*0.2];if(o.on)LOC.ceil=[X0,ly(o.ceil)-6,X1-X0,20];
     h+=`<text x="${X0+4}" y="${ly(-14)-4}" font-size="10.5" fill="#5d7a4a">${T('配信の目安 −14 LUFS','streaming target −14 LUFS')}</text>`;
     if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.ceil)}" y2="${ly(o.ceil)}" stroke="#a5472a" stroke-dasharray="5 4"/><text x="${X1-4}" y="${ly(o.ceil)+12}" font-size="10.5" fill="#a5472a" text-anchor="end">Ceiling ${KD.ceil.fmt(o.ceil)}</text>`;
     const n=Math.max(2,Math.floor((X1-X0)/2)),hs=lh.slice(-n),x0=X1-hs.length*2;
@@ -228,13 +230,15 @@ function mount(root,C,L){
       h+=`<path d="${P(2)}" fill="none" stroke="#aea493" stroke-width="1"/><path d="${P(0)}" fill="none" stroke="#2c4a6e" stroke-width="1.2" opacity=".6"/><path d="${P(1)}" fill="none" stroke="#2b2722" stroke-width="2.2"/>`;
       h+=`<path d="${hs.map((v,i)=>(i?' L':'M')+(x0+i*2)+' '+(top+(-v[3])/12*(bot-top)*0.4).toFixed(1)).join('')}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
     const m=E.mStat||{},st=m.lufs?m.lufs[1]:null,pk=m.lv?m.lv[1]:null;
+    if(hs.length){const v=hs[hs.length-1][1],x=Math.max(X0,X1-160);LOC.loud=[x,ly(v)-14,X1-x,28];const p=hs[hs.length-1][2];LOC.pkline=[x,ly(p)-12,X1-x,24];}
+    LOC.st=[W-134,top+6,116,60];LOC.peak=[W-134,top+80,116,54];LOC.tp=[W-134,top+138,116,52];LOC.limgr=[W-134,top+202,116,38];
     h+=`<text x="${W-130}" y="${top+20}" font-size="11" fill="#776d60">Short-term</text><text x="${W-130}" y="${top+46}" font-size="24" font-family="IBM Plex Mono,monospace" fill="#2b2722">${E.playing&&st!=null&&st>-70?st.toFixed(1):'—'}</text><text x="${W-130}" y="${top+62}" font-size="10" fill="#776d60">LUFS（3 s）</text>`;
     h+=`<text x="${W-130}" y="${top+92}" font-size="11" fill="#776d60">Peak</text><text x="${W-130}" y="${top+114}" font-size="18" font-family="IBM Plex Mono,monospace" fill="${pk!=null&&pk>-0.05?'#a5472a':'#2b2722'}">${E.playing&&pk!=null?pk.toFixed(1):'—'}</text><text x="${W-130}" y="${top+130}" font-size="10" fill="#776d60">dBFS</text>`;
     h+=`<text x="${W-130}" y="${top+150}" font-size="11" fill="#776d60">True peak</text><text x="${W-130}" y="${top+170}" font-size="16" font-family="IBM Plex Mono,monospace" fill="${tpH>-1?'#a5472a':'#2b2722'}">${E.playing&&tpH>-80?(tpH>0?'+':'')+tpH.toFixed(1):'—'}</text><text x="${W-130}" y="${top+184}" font-size="10" fill="#776d60">dBTP</text>`;
     if(C.scope&&scope){const sx=X0+10,sw=Math.min(420,(X1-X0)*0.5),sh=150,sy=bot-sh-22,sk=1/Math.max(1.05,...scope.a.map(Math.abs),...scope.b.map(Math.abs)),yy=v=>sy+sh/2-v*sk*(sh/2-14),P=a=>a.map((v,i)=>(i?' L':'M')+(sx+i/(a.length-1)*sw).toFixed(1)+' '+yy(v).toFixed(1)).join('');
-      h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#ffffff" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
+      LOC.scope=[sx,sy,sw,sh];h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#ffffff" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
       h+=`<path d="${P(scope.a)}" fill="none" stroke="#b9ad98" stroke-width="3"/><path d="${P(scope.b)}" fill="none" stroke="#2b2722" stroke-width="1.3"/><text x="${sx+4}" y="${sy+12}" font-size="10" fill="#776d60">${T('一番大きいピークの拡大（約 4 ms）：灰＝処理前　黒＝処理後','Loudest peak, zoomed (about 4 ms): grey = before, black = after')}</text>`;}
-    if(C.loud){const c=loudCalc(),cx=W-270,I=E.playing?c.I:null,tpm=LM.tpMax>-80?LM.tpMax:null,mono='font-family="IBM Plex Mono,monospace"';
+    if(C.loud){LOC.int=[W-274,top+6,124,60];LOC.lra=[W-274,top+80,124,54];LOC.plr=[W-274,top+138,124,52];LOC.sgain=[W-274,top+202,124,38];const c=loudCalc(),cx=W-270,I=E.playing?c.I:null,tpm=LM.tpMax>-80?LM.tpMax:null,mono='font-family="IBM Plex Mono,monospace"';
       h+=`<text x="${cx}" y="${top+20}" font-size="11" fill="#776d60">Integrated</text><text x="${cx}" y="${top+46}" font-size="24" ${mono} fill="#2b2722">${I!=null?I.toFixed(1):'—'}</text><text x="${cx}" y="${top+62}" font-size="10" fill="#776d60">LUFS（${T('再生開始から','since play')}）</text>`;
       h+=`<text x="${cx}" y="${top+92}" font-size="11" fill="#776d60">LRA</text><text x="${cx}" y="${top+114}" font-size="18" ${mono} fill="#2b2722">${E.playing&&c.R!=null?c.R.toFixed(1):'—'}</text><text x="${cx}" y="${top+130}" font-size="10" fill="#776d60">LU（${T('変動幅','range')}）</text>`;
       h+=`<text x="${cx}" y="${top+150}" font-size="11" fill="#776d60">PLR</text><text x="${cx}" y="${top+170}" font-size="16" ${mono} fill="#2b2722">${E.playing&&I!=null&&tpm!=null?(tpm-I).toFixed(1):'—'}</text><text x="${cx}" y="${top+184}" font-size="10" fill="#776d60">dB（${T('ピーク − 大きさ','peak − loudness')}）</text>`;
@@ -243,9 +247,9 @@ function mount(root,C,L){
     h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('黒＝ラウドネス（3秒）　青＝瞬間（0.4秒）　灰＝ピーク　赤＝リミッターGR','black = loudness (3 s), blue = momentary (0.4 s), grey = peak, red = limiter GR')}</text>`;
     return h;}
   function draw(){
-    W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||320);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||320);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);LOC={dev:S.dev};
     if(S.dev!=='eq'){svg.innerHTML=S.dev==='comp'?drawComp():S.dev==='mod'?drawMod():S.dev==='img'?drawImg():S.dev==='lim'?drawLim():drawSat();return;}
-    let h='';
+    let h='';LOC.plot=LOC.spec=[X0,0,W-8-X0,H-PADB];
     for(const z of S.zones)h+=`<rect x="${fx(z[0])}" y="0" width="${fx(z[1])-fx(z[0])}" height="${H-PADB}" fill="#a5472a" opacity=".06"/><text x="${fx(z[0])+4}" y="13" font-size="10.5" fill="#a5472a">${z[L==='en'?3:2]}</text>`;
     for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#ebe2cf"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
     for(const d of [12,6,0,-6,-12])h+=`<line x1="${X0}" x2="${W-8}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#efe7d6':'#c4ad82'}"/><text x="3" y="${dy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;
@@ -255,7 +259,8 @@ function mount(root,C,L){
     const live=model(true);
     h+=`<path d="${pathOf(live)}" fill="none" stroke="${E.byp.eq?'#aea493':'#2b2722'}" stroke-width="2.2"/>`;
     S.bands.forEach((b,i)=>{if(b.on===false)return;const y=cut(b.type)?dy(live[Math.round(Math.log(b.f/FMIN)/Math.log(FMAX/FMIN)*360)]):dy(b.dyn&&amt&&amt[i]!=null?b.g*amt[i]:b.g);
-      h+=`<g data-n="${i}" style="cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#a5472a':'#2c4a6e'}" stroke="#ffffff" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
+      LOC['b'+(i+1)]=[fx(b.f)-10,Math.max(8,Math.min(H-PADB-4,y))-10,20,20];
+      h+=`<g data-n="${i}" style=""cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#a5472a':'#2c4a6e'}" stroke="#ffffff" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
     svg.innerHTML=h;
   }
   svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-n]');if(!g)return;S.sel=+g.dataset.n;dragging=S.sel;svg.setPointerCapture(e.pointerId);bandsUI();knobs();e.preventDefault();});
@@ -303,7 +308,12 @@ function mount(root,C,L){
     E.setBands(S.bands);bandsUI();knobs();draw();now();}
   $('#q-trk').value=S.target;
   self.__eng={E,S,changed,LM,loudCalc};
-  return {apply,toggle:()=>E.toggle(),engine:E};
+  // look marks: {k:'gr'|'curve'|'thr'|'plot'|'spec'|'b2'|'loud'|'target'|'peak'|…, f:Hz|[lo,hi], dev:'comp'} → rect in svg units
+  function locate(m){if(m.dev&&m.dev!==LOC.dev)return null;let r=LOC[m.k||(m.f?'plot':'')];if(!r)return null;
+    if(m.f!=null&&(m.k==null||m.k==='plot'||m.k==='spec')){const f=Array.isArray(m.f)?m.f:[m.f/1.18,m.f*1.18],x0=fx(Math.max(FMIN,f[0])),x1=fx(Math.min(FMAX,f[1]));r=[x0,r[1],x1-x0,r[3]];}
+    if(m.y)r=[r[0],r[1]+r[3]*m.y[0],r[2],r[3]*(m.y[1]-m.y[0])];
+    return {svg,W,x:r[0],y:r[1],w:r[2],h:r[3]};}
+  return {apply,toggle:()=>E.toggle(),engine:E,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.eq=self.SN_PANELS.strip={mount};
 })();

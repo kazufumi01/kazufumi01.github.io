@@ -27,19 +27,19 @@ window.SN={lang:'ja',course:'basic',slug:'1-gain',panel:'mixer',tool:'Gain（ク
  steps:[
   {t:'メーターを読む',hot:[],
    touch:'再生して、どのトラックが大きすぎ・小さすぎかを見ます（まだ触らない）',val:'ピーク −12〜−4 dBFS が目安',
-   see:'ドラムとキーは横線（ピーク）が 0 dB 付近。リード・ベース・ハットは低い',hear:'キーとドラムだけが前に出て、リードが遠い',
+   see:'①ドラムと ②キーの横線（ピーク）が 0 dB 付近。リード・ベース・ハットは低い',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'キーとドラムだけが前に出て、リードが遠い',
    state:{}},
   {t:'大きすぎる 2 本を下げる',hot:['gain'],hotOn:['drums','keys'],
    touch:'ドラムとキーの Gain を下げます',val:'ドラム −9 dB、キー −6 dB',
-   see:'2本のピークが −6 dBFS 前後に下がり、CLIP が消える',hear:'耳に痛い大きさがなくなる',
+   see:'①ドラムと ②キーの横線が −6 dBFS 前後に下がり、上の CLIP が消える',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'耳に痛い大きさがなくなる',
    state:{}},
   {t:'小さすぎる 3 本を上げる',hot:['gain'],hotOn:['hats','bass','lead'],
    touch:'ハット・ベース・リードの Gain を上げます',val:'ハット +7 dB、ベース +9 dB、リード +12 dB',
-   see:'5本のピークがほぼ同じ高さにそろう。ハットは平均が低めでもピークで合わせればよい',hear:'どのトラックも同じくらいの大きさで聴こえる',
+   see:'①の横線（ピーク）5本が、ほぼ同じ高さにそろう。ハットは平均が低めでもピークで合わせればよい',look:[{n:1,k:'bars'}],hear:'どのトラックも同じくらいの大きさで聴こえる',
    state:{trim:{drums:-9,keys:-6}}},
   {t:'Bypass で前後を比べる',hot:[],
    touch:'Bypass を押して、Gain を付ける前と比べます',val:'フェーダーは 0 dB のまま',
-   see:'Bypass 中はバラバラ、戻すとそろう',hear:'ここでそろえておくと、次の「バランス」でフェーダーを大きく動かさずに済む',
+   see:'②の Bypass 中は ①の横線がバラバラ、戻すとそろう',look:[{n:1,k:'bars'},{n:2,sel:'#m-byp'}],hear:'ここでそろえておくと、次の「バランス」でフェーダーを大きく動かさずに済む',
    state:{trim:{drums:-9,keys:-6,hats:7,bass:9,lead:12}}}
  ]};
 </script>

@@ -30,15 +30,15 @@ window.SN={lang:'ja',course:'basic',slug:'6-space-eq',panel:'eq',tool:'EQ ③',t
  steps:[
   {t:'キーボードを削って、歌の場所を空ける',hot:['gain'],
    touch:'トラックは「キーボード」。Solo は OFF のまま、2番のベル（2.5 kHz）の Gain を下げます',val:'−3 dB・Q 1.4',
-   see:'キーボードの 2.5 kHz に谷ができる',hear:'リードの輪郭が前に出てくる。Bypass で前後を比べる',
+   see:'①キーボードの 2.5 kHz に谷ができる',look:[{n:1,f:2500}],hear:'リードの輪郭が前に出てくる。Bypass で前後を比べる',
    state:{target:'keys',solo:false,sel:1,tracks:W({keys:[BELL(2500,0,1.4)]})}},
   {t:'リードを、空けた場所に少し足す',hot:['gain'],
    touch:'トラックを「リード」に替え、2番のベル（2.5 kHz）の Gain を上げます',val:'+2 dB・Q 1.0',
-   see:'リードの 2.5 kHz に、なだらかな山ができる',hear:'キーボードを削った場所にリードが収まる。+4 dB 以上にすると刺さるので戻す',
+   see:'①リードの 2.5 kHz に、なだらかな山ができる',look:[{n:1,f:2500}],hear:'キーボードを削った場所にリードが収まる。+4 dB 以上にすると刺さるので戻す',
    state:{target:'lead',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,0,1)]})}},
   {t:'ベースを削って、キックの場所を空ける',hot:['freq','gain'],
    touch:'トラックを「ベース」に替え、2番のベルを 60 Hz に置き、Gain を下げます',val:'60 Hz・−3 dB・Q 2',
-   see:'ベースの 60 Hz に、細めの谷ができる',hear:'キックの「ドン」が聞こえやすくなる。ベースの音程感は残る',
+   see:'①ベースの 60 Hz に、細めの谷ができる',look:[{n:1,f:60}],hear:'キックの「ドン」が聞こえやすくなる。ベースの音程感は残る',
    state:{target:'bass',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,2,1)],bass:[BELL(90,0,2)]})}}
  ]};
 </script>

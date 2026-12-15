@@ -146,3 +146,10 @@ button.sn-sw{height:10px;cursor:pointer}
 .sn-btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .sn-row .v{border-radius:3px;font-weight:600}
 .sn-disp{background:#fff}
+
+/* look marks (①② in 見る = the same numbered badges on the panel) */
+#sn-panel{position:relative}
+.sn-looks{position:absolute;inset:0;pointer-events:none;z-index:6}
+.sn-looks i{position:absolute;border:2px dashed #2b2722;border-radius:6px}
+.sn-lk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f2c94c;border:1.5px solid #2b2722;color:#2b2722;font:700 12px/1 var(--mono);vertical-align:-3px;margin:0 2px;font-style:normal}
+.sn-looks .sn-lk{position:absolute;margin:0;width:22px;height:22px;font-size:13px;box-shadow:0 0 0 2px #fff}

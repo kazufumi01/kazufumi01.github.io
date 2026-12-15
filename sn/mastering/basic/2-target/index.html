@@ -34,19 +34,19 @@ window.SN={lang:"ja",course:"mbasic",slug:"2-target",panel:"strip",devices:["lim
  steps:[
   {t:"基準は −14 LUFS 前後",hot:[],
    touch:"緑の点線（−14 LUFS）と黒い線を比べます",val:"Spotify の基準：−14 LUFS（公式）。他社は −14〜−16 前後の目安",
-   see:"この素材は −16 LUFS 前後で、目安より少し小さい",hear:"まだ何も処理していない。ここから「何 dB 上げるか」が決まる",
+   see:"①の数字は −16 LUFS 前後で、②の目安（緑の線 −14）より少し小さい",look:[{n:1,k:'int'},{n:2,k:'target'}],hear:"まだ何も処理していない。ここから「何 dB 上げるか」が決まる",
    state:ST('lim')},
   {t:"大きく作っても下げられる",hot:["lgain"],
    touch:"「配信で再生」を押して聴きます（Gain +7 で大きく作った 2MIX）",val:"−14 LUFS より大きい分だけ、再生時に下げられる",
-   see:"右の「配信の再生ゲイン」がマイナスになる。測定が落ち着くまで数秒かかる",hear:"大きく作っても、配信では同じ大きさに聴こえる。残るのは潰れた音だけ",
+   see:"①の「配信の再生ゲイン」がマイナスになる。測定が落ち着くまで数秒かかる",look:[{n:1,k:'sgain'}],hear:"大きく作っても、配信では同じ大きさに聴こえる。残るのは潰れた音だけ",
    state:ST('lim',{lim:{gain:7,ceil:-1},norm:true})},
   {t:"小さい音源は上げられることも",hot:[],
    touch:"リミッターを OFF にしたまま「配信で再生」を聴きます",val:"Spotify は小さい音源を持ち上げる（ピークの余裕の範囲まで）。YouTube は下げるだけとされる（外部報告）",
-   see:"再生ゲインがプラス、またはピークの余裕で止まる",hear:"小さく作って損をするとは限らない。サービスによって扱いが違う",
+   see:"①の再生ゲインがプラス、またはピークの余裕で止まる",look:[{n:1,k:'sgain'}],hear:"小さく作って損をするとは限らない。サービスによって扱いが違う",
    state:ST('lim',{norm:true})},
   {t:"天井は −1 dBTP",hot:["ceil","tpm"],
    touch:"Ceiling −1.0 dB にして「True Peak」を押し、右の True peak を読みます",val:"Ceiling −1 dB・True Peak ON・True peak が −1 以下",
-   see:"True Peak ON は、サンプルの間のピークも見て少し早めに下げる",hear:"変換後（AAC・Ogg）にピークが少し増えるので、−1 dBTP の余白を残す",
+   see:"True Peak ON は、サンプルの間のピークも見て少し早めに下げる（①の True peak が −1 以下に収まる）",look:[{n:1,k:'tp'}],hear:"変換後（AAC・Ogg）にピークが少し増えるので、−1 dBTP の余白を残す",
    state:ST('lim',{lim:{gain:3,ceil:-1,la:1.5,tpm:true}})}
  ]};
 </script>

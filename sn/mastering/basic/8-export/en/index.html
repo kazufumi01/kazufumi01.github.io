@@ -34,11 +34,11 @@ window.SN={lang:"en",course:"mbasic",slug:"8-export",panel:"strip",devices:["lim
  steps:[
   {t:"Final numbers",hot:[],
    touch:"Play for at least one loop and read Integrated and True peak",val:"Integrated about −14 LUFS, true peak −1 dBTP or lower",
-   see:"Read once the numbers settle",hear:"Even if the numbers are right, redo it if it does not sound better",
+   see:"Read ① once the numbers settle",look:[{n:1,k:'int'}],hear:"Even if the numbers are right, redo it if it does not sound better",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true}})},
   {t:"Hear it as streamed",hot:[],
    touch:"Press “Play as streamed”",val:"The playback gain is close to 0 dB",
-   see:"The streaming gain (green) barely moves",hear:"It will play at about this level on streaming",
+   see:"① the streaming gain (green) barely moves",look:[{n:1,k:'sgain'}],hear:"It will play at about this level on streaming",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true},norm:true})},
   {t:"Export settings",hot:[],
    touch:"Set these in your DAW’s export dialog (the screen does not change)",val:"24-bit WAV, sample rate as the project, no dither (only when going to 16 bit)",

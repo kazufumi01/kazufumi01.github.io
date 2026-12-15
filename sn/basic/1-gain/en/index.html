@@ -27,19 +27,19 @@ window.SN={lang:'en',course:'basic',slug:'1-gain',panel:'mixer',tool:'Gain (clip
  steps:[
   {t:'Read the meters',hot:[],
    touch:'Play and see which tracks are too hot or too low (no touching yet)',val:'Peaks −12 to −4 dBFS',
-   see:'Drums and Keys peak near 0 dB. Lead, Bass and Hats are low',hear:'Keys and drums jump out; the lead is far away',
+   see:'The lines (peaks) of ① drums and ② keys sit near 0 dB. Lead, bass and hats are low',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'Keys and drums jump out; the lead is far away',
    state:{}},
   {t:'Turn the two hot tracks down',hot:['gain'],hotOn:['drums','keys'],
    touch:'Lower Gain on Drums and Keys',val:'Drums −9 dB, Keys −6 dB',
-   see:'Both peaks drop to about −6 dBFS and CLIP goes away',hear:'Nothing hurts any more',
+   see:'The lines of ① drums and ② keys drop to about −6 dBFS and CLIP disappears',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'Nothing hurts any more',
    state:{}},
   {t:'Bring the three low tracks up',hot:['gain'],hotOn:['hats','bass','lead'],
    touch:'Raise Gain on Hats, Bass and Lead',val:'Hats +7 dB, Bass +9 dB, Lead +12 dB',
-   see:'All five peaks line up. Hats average lower; match them by peak',hear:'Every track sounds about as loud as the others',
+   see:'The five lines (peaks) in ① line up at about the same height. Hats can have a lower average; match the peaks',look:[{n:1,k:'bars'}],hear:'Every track sounds about as loud as the others',
    state:{trim:{drums:-9,keys:-6}}},
   {t:'Compare with Bypass',hot:[],
    touch:'Press Bypass to hear the levels before Gain',val:'Faders stay at 0 dB',
-   see:'Bypassed: all over the place. Back on: even',hear:'With even levels, the faders barely need to move in “Balance”',
+   see:'With ② Bypass on, the lines in ① scatter; turn it off and they line up',look:[{n:1,k:'bars'},{n:2,sel:'#m-byp'}],hear:'With even levels, the faders barely need to move in “Balance”',
    state:{trim:{drums:-9,keys:-6,hats:7,bass:9,lead:12}}}
  ]};
 </script>

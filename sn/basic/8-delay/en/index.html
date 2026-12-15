@@ -31,19 +31,19 @@ window.SN={lang:'en',course:'basic',slug:'8-delay',panel:'send',fx:'dly',tool:'D
  steps:[
   {t:'Send and Time: echo on the quarter',hot:['send'],
    touch:'Track: “Lead”. Leave Time at 1/4 and raise Send',val:'About −15 dB',
-   see:'The red echoes line up on the beat lines',hear:'The melody comes back quietly one beat later, as clear separate repeats',
+   see:'① the red echoes (bars) line up exactly with ② the beat ruler',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'The melody comes back quietly one beat later, as clear separate repeats',
    state:{tracks:TR,strips:STR,sends:SD,fx:DL({})}},
   {t:'Pick the note value',hot:['time'],
    touch:'Compare Time at 1/8, 1/8. (dotted eighth) and 1/4',val:'1/8. (dotted eighth, 489 ms)',
-   see:'With the dotted eighth, the echoes fall between the beats',hear:'Pick the value whose echoes fill the gaps instead of clashing with the melody',
+   see:'With a dotted 8th, ① the echoes fall between ② the beat lines',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'Pick the value whose echoes fill the gaps instead of clashing with the melody',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652/4})}},
   {t:'Feedback: how many repeats',hot:['fb'],
    touch:'Lower Feedback from 70%',val:'20–30% (2–3 clear repeats)',
-   see:'Fewer red lines',hear:'Too many and they spill into the next phrase. For a vocal, 2–3 is plenty',
+   see:'① there are fewer red bars',look:[{n:1,k:'echo'}],hear:'Too many and they spill into the next phrase. For a vocal, 2–3 is plenty',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.7})}},
   {t:'Low cut and High cut: push the echoes back',hot:['lc','hc'],
    touch:'Raise the echoes’ Low cut, lower their High cut, then compare with Bypass',val:'Low cut 300 Hz, High cut 3 kHz',
-   see:'Each repeat gets fainter (the highs wear away)',hear:'The echoes go dark and distant and the vocal stands out. Bypassed, the space feels smaller',
+   see:'① each echo gets fainter (the highs are trimmed away)',look:[{n:1,k:'echo'}],hear:'The echoes go dark and distant and the vocal stands out. Bypassed, the space feels smaller',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.25,lc:20})}}
  ]};
 </script>

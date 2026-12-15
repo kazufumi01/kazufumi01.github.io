@@ -29,23 +29,23 @@ window.SN={lang:'ja',course:'basic',slug:'7-reverb',panel:'send',fx:'rev',tool:'
  steps:[
   {t:'Send：少しずつ送る',hot:['send'],
    touch:'トラックは「リード」。Send を −∞ から上げていきます',val:'−12 dB 前後',
-   see:'下の段で、赤（響き）が灰（元の音）の後ろに尾を引く',hear:'響きが「あるのが分かる」所から少し戻す。Bypass で消すと寂しく感じれば十分',
+   see:'①の下の段で、赤（響き）が灰（元の音）の後ろに尾を引く',look:[{n:1,k:'lower'}],hear:'響きが「あるのが分かる」所から少し戻す。Bypass で消すと寂しく感じれば十分',
    state:ST({fx:RV({})})},
   {t:'Decay：テンポに合わせる',hot:['decay'],
    touch:'Decay を 3.5 s から短くしていきます',val:'1.2〜1.6 s（92 BPM の半小節前後）',
-   see:'赤い斜線が、次のフレーズが始まる前に −60 dB まで落ちる',hear:'長いと次の言葉に響きがかぶって濁る。短すぎると箱のように狭い',
+   see:'①の赤い斜線の終わり（Decay の点線）が、②の拍の目盛りで次のフレーズが始まる前に来る',look:[{n:1,k:'decay'},{n:2,k:'beats'}],hear:'長いと次の言葉に響きがかぶって濁る。短すぎると箱のように狭い',
    state:ST({sends:{lead:{rev:-12}},fx:RV({decay:3.5})})},
   {t:'Pre-delay：主役を前に残す',hot:['pre'],
    touch:'Pre-delay を 0 ms と 30 ms で比べます',val:'20〜40 ms',
-   see:'元の音と響きの始まりの間に、青い隙間ができる',hear:'0 ms では歌が奥に下がる。30 ms では歌は前、響きは後ろに分かれる',
+   see:'①元の音と響きの始まりの間に、青い隙間ができる（右上の拡大図の①と同じ）',look:[{n:1,k:'pre'}],hear:'0 ms では歌が奥に下がる。30 ms では歌は前、響きは後ろに分かれる',
    state:ST({sends:{lead:{rev:-12}},fx:RV({pre:0})})},
   {t:'Low cut と High cut：響きを濁らせない',hot:['lc','hc'],
    touch:'響きの Low cut を上げ、High cut を下げます',val:'Low cut 300 Hz・High cut 6 kHz',
-   see:'（響きの帯域が狭くなる）下の段の赤が少し細くなる',hear:'低音のモヤと「サ行」のシャリシャリが消え、響きだけが後ろに広がる',
+   see:'（響きの帯域が狭くなる）①の下の段の赤が少し細くなる',look:[{n:1,k:'lower'}],hear:'低音のモヤと「サ行」のシャリシャリが消え、響きだけが後ろに広がる',
    state:ST({sends:{lead:{rev:-12}},fx:RV({pre:30,lc:20,hc:20000})})},
   {t:'キーも同じ部屋に入れる',hot:['send'],
    touch:'トラックを「キーボード」に替え、同じリバーブに少し送ります',val:'−20 dB 前後（リードより少なめ）',
-   see:'下の段で、キーの後ろにも赤い尾が出る',hear:'リードとキーが同じ場所で鳴っているようにまとまる。Bypass で前後を比べる',
+   see:'①の下の段で、キーの後ろにも赤い尾が出る',look:[{n:1,k:'lower'}],hear:'リードとキーが同じ場所で鳴っているようにまとまる。Bypass で前後を比べる',
    state:ST({target:'keys',sends:{lead:{rev:-12}},fx:RV({pre:30,lc:300,hc:6000})})}
  ]};
 </script>

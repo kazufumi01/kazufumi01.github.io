@@ -27,23 +27,23 @@ window.SN={lang:'ja',course:'basic',slug:'3-balance',panel:'mixer',tool:'フェ�
  steps:[
   {t:'ドラムだけで基準を作る',hot:['vol'],hotOn:['drums'],
    touch:'ほかを全部下げた状態で、ドラムのフェーダーを動かします',val:'ドラム −3 dB（マスターのピーク −10 dBFS 前後）',
-   see:'右のマスターの横線が −10 付近に来る',hear:'ここが曲全体の基準。ほかはこれに合わせて足していく',
+   see:'①マスターの横線（ピーク）が −10 付近に来る',look:[{n:1,k:'m:master'}],hear:'ここが曲全体の基準。ほかはこれに合わせて足していく',
    state:{route:R,vol:{drums:0,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
   {t:'ベースを足す',hot:['vol'],hotOn:['bass'],
    touch:'ベースのフェーダーを −∞ から上げていきます',val:'−7 dB 前後',
-   see:'ステージ図でベースの丸がドラムより少し下に来る',hear:'キックとベースが1つの低音に聴こえる所で止める。上げすぎるとキックが埋もれる',
+   see:'①ベースの丸が、②ドラムの丸より少し下に来る',look:[{n:1,k:'d:bass',alt:{sel:'[data-ch="bass"]'}},{n:2,k:'d:drums'}],hear:'キックとベースが1つの低音に聴こえる所で止める。上げすぎるとキックが埋もれる',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
   {t:'主役（リード）を足す',hot:['vol'],hotOn:['lead'],
    touch:'リードのフェーダーを上げます',val:'−3 dB 前後',
-   see:'リードの丸が一番上の方に来る',hear:'言葉（メロディ）がいつでもはっきり聴こえる所',
+   see:'①リードの丸が、一番上の方に来る',look:[{n:1,k:'d:lead',alt:{sel:'[data-ch="lead"]'}}],hear:'言葉（メロディ）がいつでもはっきり聴こえる所',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:OFF}}},
   {t:'キーとハットで埋める',hot:['vol'],hotOn:['keys','hats'],
    touch:'キーとハットを上げます。リードより前に出ないように',val:'キー −9 dB、ハット −5 dB',
-   see:'キーの丸はリードより下、ハットは一番下の方',hear:'ないと寂しいが、あっても主役を邪魔しない所',
+   see:'①キーの丸はリードより下、②ハットの丸は一番下の方',look:[{n:1,k:'d:keys',alt:{sel:'[data-ch="keys"]'}},{n:2,k:'d:hats',alt:{sel:'[data-ch="hats"]'}}],hear:'ないと寂しいが、あっても主役を邪魔しない所',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:-3}}},
   {t:'パンで左右に置く',hot:['pan'],hotOn:['keys','hats'],
    touch:'キーを左、ハットを右へ。ドラム・ベース・リードは真ん中のまま',val:'キー L35、ハット R25',
-   see:'ステージ図で丸が左右に分かれ、真ん中が空く',hear:'リードの周りが空いて、さらに聴きやすくなる。M（Mute）で1本ずつ抜いて確認',
+   see:'丸が左右に分かれ、①の真ん中（C の線のまわり）が空く',look:[{n:1,k:'center'}],hear:'リードの周りが空いて、さらに聴きやすくなる。M（Mute）で1本ずつ抜いて確認',
    state:{route:R,vol:{drums:-3,hats:-5,bass:-7,keys:-9,lead:-3}}}
  ]};
 </script>

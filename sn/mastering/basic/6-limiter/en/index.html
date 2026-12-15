@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"mbasic",slug:"6-limiter",panel:"strip",devices:["li
  steps:[
   {t:"Set the ceiling",hot:["ceil"],
    touch:"Set Ceiling to −1.0 dB (Gain stays at 0)",val:"Ceiling −1.0 dB",
-   see:"Peak on the right never passes −1",hear:"Hardly any change yet (you only set the ceiling)",
+   see:"① Peak never passes −1",look:[{n:1,k:'peak'}],hear:"Hardly any change yet (you only set the ceiling)",
    state:ST('lim',{lim:{gain:0,ceil:-1}})},
   {t:"Raise to −14 LUFS",hot:["lgain"],
    touch:"Raise Gain and stop where Short-term is near −14 LUFS",val:"Gain about +1.5 to 2 dB, Ceiling −1 dB, GR within 3 dB",
-   see:"The black line reaches the green line (−14). The peak stops at −1",hear:"Louder, but only up to where the kick and snare fronts stay intact",
+   see:"① the black line reaches ② the green line (−14). The peak stops at −1",look:[{n:1,k:'loud'},{n:2,k:'target'}],hear:"Louder, but only up to where the kick and snare fronts stay intact",
    state:ST('lim',{lim:{gain:1.5,ceil:-1}})},
   {t:"Hear too much",hot:["lgain"],
    touch:"Set Gain to +8 dB and check GR and the sound",val:"GR beyond 3 dB means too much",
-   see:"The red line (GR) dips 5 to 7 dB on every drum hit",hear:"Louder yet less punchy. Distortion and a pumping wobble appear",
+   see:"① the red line (GR) dips 5–7 dB on every drum hit",look:[{n:1,k:'gr'}],hear:"Louder yet less punchy. Distortion and a pumping wobble appear",
    state:ST('lim',{lim:{gain:8,ceil:-1}})},
   {t:"Finish with True Peak",hot:["tpm","la"],
    touch:"Bring Gain back, set Lookahead 1.5 ms and True Peak ON, and read True peak",val:"True peak at −1 dBTP or lower",
-   see:"With True Peak ON, even the peaks between samples stay under −1",hear:"Less likely to clip after conversion. Deliver in this state",
+   see:"With True Peak ON, ① True peak also stays within −1",look:[{n:1,k:'tp'}],hear:"Less likely to clip after conversion. Deliver in this state",
    state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})}
  ]};
 </script>

@@ -34,11 +34,11 @@ window.SN={lang:"ja",course:"mbasic",slug:"8-export",panel:"strip",devices:["lim
  steps:[
   {t:"最終の数値",hot:[],
    touch:"1 周以上再生して、Integrated と True peak を読みます",val:"Integrated −14 LUFS 前後・True peak −1 dBTP 以下",
-   see:"数字が落ち着いてから読む",hear:"数字が合っていても、音が良くなければやり直す",
+   see:"①の数字が落ち着いてから読む",look:[{n:1,k:'int'}],hear:"数字が合っていても、音が良くなければやり直す",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true}})},
   {t:"配信で聴いてみる",hot:[],
    touch:"「配信で再生」を押して聴きます",val:"再生ゲインが 0 dB に近い",
-   see:"配信の再生ゲイン（緑）がほとんど動かない",hear:"配信でもこのままの大きさで再生される",
+   see:"①の配信の再生ゲイン（緑）がほとんど動かない",look:[{n:1,k:'sgain'}],hear:"配信でもこのままの大きさで再生される",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5,tpm:true},norm:true})},
   {t:"書き出し設定",hot:[],
    touch:"DAW の書き出し画面で設定します（画面は変わりません）",val:"24 bit WAV・サンプルレートは曲のまま・ディザなし（16 bit にするときだけ入れる）",

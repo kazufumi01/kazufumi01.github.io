@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"mbasic",slug:"3-eq",panel:"strip",devices:["eq"],ta
  steps:[
   {t:"Cut the sub-bass",hot:["freq"],
    touch:"Set the low cut to 25 Hz and compare with Bypass",val:"20 to 30 Hz, 12 dB/oct",
-   see:"The spectrum below 30 Hz drops",hear:"Hardly any change in the sound is the right result. Cut only what is not needed",
+   see:"① everything below 30 Hz drops",look:[{n:1,f:[20,40]}],hear:"Hardly any change in the sound is the right result. Cut only what is not needed",
    state:ST('eq',{eq:{lc:25}})},
   {t:"Body in the lows",hot:["gain"],
    touch:"Raise the low shelf (100 Hz) to +1 dB and compare with Bypass",val:"About +1 dB (up to ±2 dB)",
-   see:"Everything below 100 Hz lifts gently",hear:"Kick and bass get a little fuller. Too much makes it muddy",
+   see:"① everything below 100 Hz rises gently",look:[{n:1,f:[20,100]}],hear:"Kick and bass get a little fuller. Too much makes it muddy",
    state:ST('eq',{eq:{lc:25,ls:1},sel:1})},
   {t:"Air in the highs",hot:["gain"],
    touch:"Raise the high shelf (10 kHz) to +1 dB and compare with Bypass",val:"About +1 dB (up to ±2 dB)",
-   see:"Everything above 10 kHz lifts gently",hear:"Hats and reverb open up a little. Too much gets tiring",
+   see:"① everything above 10 kHz rises gently",look:[{n:1,f:[10000,20000]}],hear:"Hats and reverb open up a little. Too much gets tiring",
    state:ST('eq',{eq:{lc:25,ls:1,hs:1},sel:3})},
   {t:"Take a little off the harshness",hot:["gain"],
    touch:"Set the bell (3 kHz) to −1 dB and compare",val:"−1 dB, Q 1 (only when it is harsh)",
-   see:"A gentle dip around 3 kHz",hear:"The lead’s edge softens a little. Leave it alone if nothing is harsh",
+   see:"① the area around 3 kHz dips gently",look:[{n:1,f:3000}],hear:"The lead’s edge softens a little. Leave it alone if nothing is harsh",
    state:ST('eq',{eq:{lc:25,ls:1,hs:1,bell:-1},sel:2})}
  ]};
 </script>

@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"mbasic",slug:"1-measure",panel:"strip",devices:["li
  steps:[
   {t:"Read Short-term",hot:[],
    touch:"Press play and read Short-term (loudness over the last 3 seconds)",val:"Unit: LUFS, the unit of loudness",
-   see:"Black line = loudness, grey line = peak. The peak is far above",hear:"A high peak does not mean it sounds loud",
+   see:"① black line = loudness, ② grey line = peak. The peak is far higher",look:[{n:1,k:'loud'},{n:2,k:'pkline'}],hear:"A high peak does not mean it sounds loud",
    state:ST('lim')},
   {t:"Same peak, different loudness",hot:["lgain"],
    touch:"Raise Gain from 0 to +4 dB (Ceiling stays −1 dB) and compare how Peak and LUFS change",val:"Gain +4, Ceiling −1 dB",
-   see:"LUFS rises by about 4 but Peak never passes the Ceiling (−1). PLR (peak − loudness) gets smaller",hear:"With the same peak, the one with the higher average sounds louder",
+   see:"① LUFS rises by about 4 while ② Peak never passes the ceiling (−1). ③ PLR (peak − loudness) gets smaller",look:[{n:1,k:'st'},{n:2,k:'peak'},{n:3,k:'plr'}],hear:"With the same peak, the one with the higher average sounds louder",
    state:ST('lim',{lim:{gain:4,ceil:-1}})},
   {t:"Integrated and LRA",hot:[],
    touch:"Play for at least one loop and read Integrated and LRA",val:"Integrated = loudness of the whole track. LRA = how much the loudness varies (LU)",
-   see:"The numbers settle after a few seconds. This loop has a small LRA, about 1 LU. Pressing play again restarts the measurement",hear:"The more a song swells in the chorus, the larger the LRA. Streaming aims at Integrated",
+   see:"① settles within a few seconds. ② LRA is small on this loop, about 1 LU. Restarting playback starts a new measurement",look:[{n:1,k:'int'},{n:2,k:'lra'}],hear:"The more a song swells in the chorus, the larger the LRA. Streaming aims at Integrated",
    state:ST('lim')},
   {t:"True peak",hot:["ceil"],
    touch:"Set Gain +6, Ceiling 0 and read True peak on the right",val:"True peak can read higher than Peak",
-   see:"Peak stops at 0.0 but True peak goes above 0 (the peak happens between samples)",hear:"After MP3/AAC conversion this can cause clipping, so the ceiling is set at −1 dBTP",
+   see:"① Peak stops at 0.0 but ② True peak goes over 0 (peaks between the samples)",look:[{n:1,k:'peak'},{n:2,k:'tp'}],hear:"After MP3/AAC conversion this can cause clipping, so the ceiling is set at −1 dBTP",
    state:ST('lim',{lim:{gain:6,ceil:0}})}
  ]};
 </script>

@@ -31,23 +31,23 @@ window.SN={lang:'ja',course:'basic',slug:'10-bus',panel:'strip',devices:['eq','c
  steps:[
   {t:'ドラムバスにコンプ：Threshold',hot:['cthr'],
    touch:'トラックは「ドラムバス」。Threshold を 0 dB から下げていきます',val:'−20 dB 前後（GR 1〜3 dB）',
-   see:'赤い線（GR）が、キックとスネアで 1〜3 dB だけ下がる',hear:'キックとスネアとハットが1つにまとまる（「のり」で貼ったように）',
+   see:'①の赤い線（GR）が、キックとスネアで 1〜3 dB だけ下がる',look:[{n:1,k:'gr',dev:'comp'}],hear:'キックとスネアとハットが1つにまとまる（「のり」で貼ったように）',
    state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({}))}},
   {t:'Attack と Release：ノリを残す',hot:['att','rel'],
    touch:'Attack を 3 ms と 30 ms、Release を 100 ms と 600 ms で比べます',val:'Attack 30 ms・Release 100 ms',
-   see:'Release が長いと、GR が次の拍まで戻らない',hear:'Attack 30 ms でアタックが残る。Release 600 ms ではずっと押さえられて息苦しい。92 BPM なら 100〜300 ms',
+   see:'Release が長いと、①の赤い線（GR）が次の拍まで戻らない',look:[{n:1,k:'gr',dev:'comp'}],hear:'Attack 30 ms でアタックが残る。Release 600 ms ではずっと押さえられて息苦しい。92 BPM なら 100〜300 ms',
    state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({thr:-20,att:3,rel:600}))}},
   {t:'Makeup をして Bypass で比べる',hot:['makeup'],
    touch:'Makeup で下がった分を戻し、Bypass で前後を比べます',val:'+1.5 dB 前後',
-   see:'OUT と IN のメーターがほぼ同じ高さ',hear:'大きさは同じで、まとまりと勢いだけが変わる',
+   see:'①の OUT と ②の IN のメーターが、ほぼ同じ高さ',look:[{n:1,sel:'.sn-meter>div:last-child'},{n:2,sel:'.sn-meter>div:first-child'}],hear:'大きさは同じで、まとまりと勢いだけが変わる',
    state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({thr:-20}))}},
   {t:'楽器バスの EQ：まとめて濁りを抜く',hot:['gain'],
    touch:'トラックを「楽器バス」に替え、ベル（300 Hz）を少し下げます',val:'300 Hz −1.5 dB・Q 0.8',
-   see:'広いなだらかな谷。バスでは狭く深くしない',hear:'ベースとキーの重なりがすっきりして、リードの下が空く',
+   see:'①に広いなだらかな谷ができる。バスでは狭く深くしない',look:[{n:1,f:[150,600],dev:'eq'}],hear:'ベースとキーの重なりがすっきりして、リードの下が空く',
    state:{target:'inbus',dev:'eq',sel:0,tracks:{...TR,...BE()},strips:ST(BC({thr:-20,makeup:1.5}))},zones:[[150,500,'ベースとキーが重なる所','where bass and keys overlap']]},
   {t:'ドラムバスの EQ：全体の明るさ',hot:['gain'],
    touch:'トラックを「ドラムバス」に戻し、ハイシェルフを少し上げます',val:'8 kHz +1.5 dB',
-   see:'8 kHz から上がなだらかに持ち上がる',hear:'キットまとめて明るくなる。1本ずつ上げるより自然。Bypass で比べる',
+   see:'①の 8 kHz から上が、なだらかに持ち上がる',look:[{n:1,f:[8000,20000],dev:'eq'}],hear:'キットまとめて明るくなる。1本ずつ上げるより自然。Bypass で比べる',
    state:{target:'drbus',dev:'eq',sel:1,tracks:{...TR,...BE({inbus:[{type:'bell',f:300,g:-1.5,q:0.8,label:['ベル','Bell']},{...HS(0,8000),label:['ハイシェルフ','High shelf']}]})},strips:ST(BC({thr:-20,makeup:1.5}))}}
  ]};
 </script>

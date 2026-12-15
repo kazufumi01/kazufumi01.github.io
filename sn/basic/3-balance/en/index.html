@@ -27,23 +27,23 @@ window.SN={lang:'en',course:'basic',slug:'3-balance',panel:'mixer',tool:'Faders 
  steps:[
   {t:'Set the reference with drums alone',hot:['vol'],hotOn:['drums'],
    touch:'With everything else down, move the drums fader',val:'Drums −3 dB (master peak about −10 dBFS)',
-   see:'The master peak line sits near −10',hear:'This is the reference for the whole song; everything else is added to it',
+   see:'① the master line (peak) sits around −10',look:[{n:1,k:'m:master'}],hear:'This is the reference for the whole song; everything else is added to it',
    state:{route:R,vol:{drums:0,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
   {t:'Add the bass',hot:['vol'],hotOn:['bass'],
    touch:'Bring the bass up from −∞',val:'About −7 dB',
-   see:'The bass circle sits a little below the drums',hear:'Stop where kick and bass sound like one low end. Too much and the kick disappears',
+   see:'① the bass dot sits a little below ② the drums dot',look:[{n:1,k:'d:bass',alt:{sel:'[data-ch="bass"]'}},{n:2,k:'d:drums'}],hear:'Stop where kick and bass sound like one low end. Too much and the kick disappears',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
   {t:'Add the lead',hot:['vol'],hotOn:['lead'],
    touch:'Bring the lead up',val:'About −3 dB',
-   see:'The lead circle is near the top',hear:'The melody is always clear',
+   see:'① the lead dot is near the top',look:[{n:1,k:'d:lead',alt:{sel:'[data-ch="lead"]'}}],hear:'The melody is always clear',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:OFF}}},
   {t:'Fill in with keys and hats',hot:['vol'],hotOn:['keys','hats'],
    touch:'Bring up keys and hats, never above the lead',val:'Keys −9 dB, Hats −5 dB',
-   see:'Keys sit below the lead, hats near the bottom',hear:'You’d miss them if they were gone, but they never get in the lead’s way',
+   see:'① the keys dot sits below the lead, ② the hats dot near the bottom',look:[{n:1,k:'d:keys',alt:{sel:'[data-ch="keys"]'}},{n:2,k:'d:hats',alt:{sel:'[data-ch="hats"]'}}],hear:'You’d miss them if they were gone, but they never get in the lead’s way',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:-3}}},
   {t:'Place them left and right',hot:['pan'],hotOn:['keys','hats'],
    touch:'Keys left, hats right. Drums, bass and lead stay centre',val:'Keys L35, Hats R25',
-   see:'The circles spread out and the centre opens up',hear:'Space opens around the lead. Mute (M) one track at a time to check',
+   see:'The dots spread left and right and ① the centre (around the C line) opens up',look:[{n:1,k:'center'}],hear:'Space opens around the lead. Mute (M) one track at a time to check',
    state:{route:R,vol:{drums:-3,hats:-5,bass:-7,keys:-9,lead:-3}}}
  ]};
 </script>

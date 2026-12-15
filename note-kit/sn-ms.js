@@ -70,9 +70,12 @@ function mount(root,C,L){
   function toggle(){playing?stop():start();}
   const tm=new Float32Array(8192),ts=new Float32Array(8192);
   function loop(){aM.getFloatTimeDomainData(tm);aS.getFloatTimeDomainData(ts);let a=0,b=0;for(let i=0;i<8192;i++){a+=tm[i]*tm[i];b+=ts[i]*ts[i];}mM=mM*0.9+a/8192*0.1;mS=mS*0.9+b/8192*0.1;draw();now();raf=requestAnimationFrame(loop);}
+  let LOC={},LW=800,LFX=null;
+  function locate(m){let r=LOC[m.k||'spec'];if(!r)return null;if(m.f!=null&&LFX){const f=Array.isArray(m.f)?m.f:[m.f/1.18,m.f*1.18],x0=LFX(Math.max(20,f[0])),x1=LFX(Math.min(20000,f[1]));r=[x0,r[1],x1-x0,r[3]];}
+    if(m.y)r=[r[0],r[1]+r[3]*m.y[0],r[2],r[3]*(m.y[1]-m.y[0])];return {svg,W:LW,x:r[0],y:r[1],w:r[2],h:r[3]};}
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(240,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const X0=48,X1=W-16,top=24,bot=H-28,fx=f=>X0+Math.log(f/20)/Math.log(20000/20)*(X1-X0),dy=d=>top+(-Math.max(-100,Math.min(-10,d))-10)/90*(bot-top),ey=d=>top+(bot-top)*0.18-d/12*(bot-top)*0.16;
-    let h='';
+    let h='';LW=W;LFX=fx;LOC={spec:[X0,dy(-10),X1-X0,bot-dy(-10)],eq:[X0,top,X1-X0,(bot-top)*0.36]};
     for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#eee7d8"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
     for(const d of [-20,-40,-60,-80,-100])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eee7d8"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
     if(playing){aM.getFloatFrequencyData(fM);aS.getFloatFrequencyData(fS);const bw=ctx.sampleRate/8192,line=(fd)=>{let p='';for(let x=X0;x<=X1;x+=2){const f1=20*Math.pow(1000,(x-X0)/(X1-X0)),f2=20*Math.pow(1000,(x+2-X0)/(X1-X0));let m=-200;for(let j=Math.floor(f1/bw);j<=Math.max(Math.floor(f1/bw),Math.floor(f2/bw))&&j<fd.length;j++)if(fd[j]>m)m=fd[j];p+=(p?' L':'M')+x+' '+dy(m).toFixed(1);}return p;};
@@ -110,7 +113,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S=JSON.parse(JSON.stringify({...DEF,...(st.state||{}),hot:st.hot||[]}));changed();}
   self.__ms={get st(){return S},changed,get side(){return ratio},band:f=>{const a=new Float32Array([f]),m=new Float32Array(1),p=new Float32Array(1);return [mM,mS];}};
-  return {apply,toggle};
+  return {apply,toggle,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.ms={mount};
 })();

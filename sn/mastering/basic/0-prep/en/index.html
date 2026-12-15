@@ -34,11 +34,11 @@ window.SN={lang:"en",course:"mbasic",slug:"0-prep",panel:"strip",devices:["lim"]
  steps:[
   {t:"Read the 2-mix peak",hot:[],
    touch:"Press play and read Peak on the right. Change nothing",val:"Peak stays below 0 dBFS with room to spare (this mix tops out around −2)",
-   see:"The grey line (peak) sits well above the black line (loudness)",hear:"The mix as it is. This is the “before” you will compare against",
+   see:"② the grey line (peak) sits well above ① the black line (loudness)",look:[{n:1,k:'loud'},{n:2,k:'pkline'}],hear:"The mix as it is. This is the “before” you will compare against",
    state:ST('lim')},
   {t:"Why leave headroom",hot:["lgain"],
    touch:"Set the limiter Gain to +6 dB and compare with Bypass",val:"Receive the 2-mix without a limiter, peaks at −6 to −3 dBFS",
-   see:"With Gain +6 the peak reaches the ceiling (0) and the red line (GR) moves on every drum hit",hear:"It gets louder but denser. A 2-mix already squashed on the master cannot be undone later",
+   see:"At Gain +6 the peaks reach ① the ceiling and ② the red line (GR) moves on every drum hit",look:[{n:1,k:'ceil'},{n:2,k:'gr'}],hear:"It gets louder but denser. A 2-mix already squashed on the master cannot be undone later",
    state:ST('lim',{lim:{gain:6,ceil:0}})},
   {t:"Check it in mono",hot:[],
    touch:"Press Mono and listen",val:"The main parts (lead, bass, kick) do not get smaller",

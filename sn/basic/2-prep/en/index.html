@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'basic',slug:'2-prep',panel:'eq',tool:'EQ 1',target:
  steps:[
   {t:'Lead: cut below 80–120 Hz',hot:['freq'],
    touch:'Track: Lead. Turn Solo ON, press Play and raise the Low Cut Freq from 20 Hz',val:'100 Hz (range 80–120 Hz)',
-   see:'everything below 100 Hz drops and the bump near 40 Hz (rumble) disappears',hear:'the low “whoosh” is gone. Stop just before the sound gets thin',
+   see:'In ① everything below 100 Hz drops and the bump near 40 Hz (rumble) goes',look:[{n:1,f:[20,110]}],hear:'the low “whoosh” is gone. Stop just before the sound gets thin',
    state:{target:'lead',solo:true,sel:0,tracks:{lead:[LC(20)]}}},
   {t:'Keys: cut only below the chords',hot:['freq','slope'],
    touch:'Switch to Keys, raise Freq, then set Slope to 18 dB/oct',val:'120 Hz, 18 dB/oct',
-   see:'only what is below the lowest chord note (about 175 Hz) is cut',hear:'the chords keep their body; only the mud underneath goes',
+   see:'Only ① below about 175 Hz (the lowest chord note) is cut',look:[{n:1,f:[20,175]}],hear:'the chords keep their body; only the mud underneath goes',
    state:{target:'keys',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[LC(20)]}}},
   {t:'Hats: cut below 200–300 Hz',hot:['freq','slope'],
    touch:'Switch to Hats & cymbals, raise Freq to 250 Hz and set Slope to 18 dB/oct',val:'250 Hz, 18 dB/oct (range 200–300 Hz)',
-   see:'the kick bleed bump (50–130 Hz) disappears',hear:'in Solo only the “tss” remains; with Solo off the kick sounds tighter',
+   see:'The kick spill bump in ① (50–130 Hz) disappears',look:[{n:1,f:[50,130]}],hear:'in Solo only the “tss” remains; with Solo off the kick sounds tighter',
    state:{target:'hats',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[{...LC(120),slope:18}],hats:[LC(20)]}}},
   {t:'Bass: cut only the sub-sonic (don’t go higher)',hot:['freq'],
    touch:'Switch to Bass and raise Freq to 30 Hz. Try 60 Hz, then come back',val:'up to 30 Hz',
-   see:'the lowest bass note (about 44 Hz) is still there',hear:'at 30 Hz the weight is unchanged; at 60 Hz it gets thin, so go back to 30 Hz',
+   see:'The lowest bass note at ① (about 44 Hz) stays',look:[{n:1,f:44}],hear:'at 30 Hz the weight is unchanged; at 60 Hz it gets thin, so go back to 30 Hz',
    state:{target:'bass',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[{...LC(120),slope:18}],hats:[{...LC(250),slope:18}],bass:[LC(20)]}}}
  ]};
 </script>

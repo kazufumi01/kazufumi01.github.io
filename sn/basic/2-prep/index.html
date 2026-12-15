@@ -29,19 +29,19 @@ window.SN={lang:'ja',course:'basic',slug:'2-prep',panel:'eq',tool:'EQ ①',targe
  steps:[
   {t:'リード：80〜120 Hz から下を切る',hot:['freq'],
    touch:'トラックは「リード」。Solo を ON にして再生し、Low Cut の Freq を 20 Hz から上げます',val:'100 Hz（目安 80〜120 Hz）',
-   see:'100 Hz より下が下がり、40 Hz 付近の山（ゴロつき）が消える',hear:'低い「ゴーッ」が消える。音が細くなる手前で止める',
+   see:'①の 100 Hz より下が下がり、40 Hz 付近の山（ゴロつき）が消える',look:[{n:1,f:[20,110]}],hear:'低い「ゴーッ」が消える。音が細くなる手前で止める',
    state:{target:'lead',solo:true,sel:0,tracks:{lead:[LC(20)]}}},
   {t:'キーボード：和音の下だけ切る',hot:['freq','slope'],
    touch:'トラックを「キーボード」に替え、Freq を上げてから Slope を 18 dB/oct にします',val:'120 Hz・18 dB/oct',
-   see:'和音の一番低い音（約175 Hz）より下だけが切れる',hear:'和音の厚みは残って、下の濁りだけが減る',
+   see:'①の約175 Hz（和音の一番低い音）より下だけが切れる',look:[{n:1,f:[20,175]}],hear:'和音の厚みは残って、下の濁りだけが減る',
    state:{target:'keys',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[LC(20)]}}},
   {t:'ハイハット：200〜300 Hz から下を切る',hot:['freq','slope'],
    touch:'トラックを「ハイハット・シンバル」に替え、Freq を 250 Hz まで上げ、Slope を 18 dB/oct にします',val:'250 Hz・18 dB/oct（目安 200〜300 Hz）',
-   see:'キックの被り（50〜130 Hz）の山が消える',hear:'Solo では「チッ」だけが残る。Solo を外すとキックが締まって聞こえる',
+   see:'①（50〜130 Hz）にあったキックの被りの山が消える',look:[{n:1,f:[50,130]}],hear:'Solo では「チッ」だけが残る。Solo を外すとキックが締まって聞こえる',
    state:{target:'hats',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[{...LC(120),slope:18}],hats:[LC(20)]}}},
   {t:'ベース：超低域だけ切る（上げすぎない）',hot:['freq'],
    touch:'トラックを「ベース」に替え、Freq を 30 Hz まで上げます。試しに 60 Hz まで上げてから戻します',val:'30 Hz まで',
-   see:'ベースの一番低い音（約44 Hz）は残っている',hear:'30 Hz では量感が変わらない。60 Hz まで上げると細くなるのを確かめて、30 Hz に戻す',
+   see:'①（約44 Hz）のベースの一番低い音は残っている',look:[{n:1,f:44}],hear:'30 Hz では量感が変わらない。60 Hz まで上げると細くなるのを確かめて、30 Hz に戻す',
    state:{target:'bass',solo:true,sel:0,tracks:{lead:[LC(100)],keys:[{...LC(120),slope:18}],hats:[{...LC(250),slope:18}],bass:[LC(20)]}}}
  ]};
 </script>

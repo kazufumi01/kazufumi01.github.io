@@ -38,14 +38,28 @@ const panel=SN_PANELS[C.panel].mount(document.getElementById('sn-panel'),C,L);
 const KEY='sn:'+(C.course||'basic')+':'+C.slug;
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
 let cur=0;
-const R=(k,v,cls)=>v?`<div class="sn-row"><b>${k}</b><span class="${cls||''}">${v}</span></div>`:'';
+const LK='①②③④⑤⑥⑦⑧⑨',badge=t=>String(t).replace(/[①-⑨]/g,c=>`<b class="sn-lk">${LK.indexOf(c)+1}</b>`);
+const R=(k,v,cls)=>v?`<div class="sn-row"><b>${k}</b><span class="${cls||''}">${k===T('見る','Look')?badge(v):v}</span></div>`:'';
+// ---- look marks: numbered badges over the panel that match ①② in the 見る text. step.look=[{n,k,...}|{n,sel}] ----
+const pEl=document.getElementById('sn-panel'),lay=document.createElement('div');lay.className='sn-looks';lay.setAttribute('aria-hidden','true');pEl.appendChild(lay);
+let marks=[],lastL='';
+function place(){let h='';if(marks.length){const pr=pEl.getBoundingClientRect();
+  for(const m0 of marks){let r=null;for(let m=m0;m&&!r;m=m.alt&&{...m0,...m.alt,alt:null}){
+    if(m.sel){const el=[].concat(m.sel).map(q=>pEl.querySelector(q)).find(Boolean);if(el){const b=el.getBoundingClientRect();if(b.width||b.height)r={x:b.left-pr.left,y:b.top-pr.top,w:b.width,h:b.height};}}
+    else if(panel.locate){const q=panel.locate(m);if(q&&q.svg){const sr=q.svg.getBoundingClientRect(),k=sr.width/(q.W||sr.width);r={x:sr.left-pr.left+q.x*k,y:sr.top-pr.top+q.y*k,w:q.w*k,h:q.h*k};}}
+    }const m=m0;if(!r)continue;const p=m.pad==null?4:m.pad,x=Math.round(r.x-p),y=Math.round(r.y-p),w=Math.round(r.w+2*p),hh=Math.round(r.h+2*p);
+    if(m.box!==false)h+=`<i style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"></i>`;
+    const at=m.at||'tl',bx=Math.max(2,Math.min(pr.width-24,at.includes('r')?x+w-11:at==='c'?x+w/2-11:x-11)),by=Math.max(2,Math.min(pr.height-24,at.includes('b')?y+hh-11:at==='c'?y+hh/2-11:y-11));
+    h+=`<b class="sn-lk" style="left:${Math.round(bx)}px;top:${Math.round(by)}px">${m.n}</b>`;}}
+  if(h!==lastL){lay.innerHTML=h;lastL=h;}}
+(function tick(){place();requestAnimationFrame(tick);})();
 function render(){
   document.getElementById('sn-steps').innerHTML=C.steps.map((s,i)=>`<li class="sn-step ${i===cur?'on':''} ${done.has(i)?'ok':''}">
     <button type="button" data-i="${i}" aria-expanded="${i===cur}"><span class="no">${i+1}</span>${s.t}</button>
     <div class="body">${R(T('触る','Touch'),s.touch)}${R(T('値','Value'),s.val,'v')}${R(T('見る','Look'),s.see)}${R(T('聴く','Listen'),s.hear)}
     <label class="sn-check"><input type="checkbox" data-c="${i}" ${done.has(i)?'checked':''}> ${T('できた','Done')}</label></div></li>`).join('');
 }
-function go(i){cur=i;render();panel.apply(C.steps[i]);}
+function go(i){cur=i;render();panel.apply(C.steps[i]);marks=C.steps[i].look||[];}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c==null)return;const i=+c;
   e.target.checked?done.add(i):done.delete(i);try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(x){}

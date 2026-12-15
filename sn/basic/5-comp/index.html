@@ -26,19 +26,19 @@ window.SN={lang:'ja',course:'basic',slug:'5-comp',panel:'strip',devices:['comp']
  steps:[
   {t:'Threshold：どこから効かせるか決める',hot:['cthr'],
    touch:'トラックは「リード」。再生しながら Threshold を 0 dB から下げていきます',val:'−18 dB 前後',
-   see:'赤い線（GR）が強い音のときだけ下がる。右上のカーブで、点が折れ目より右に来る',hear:'大きい音と小さい音の差が縮まる',
+   see:'①の赤い線（GR）が強い音のときだけ下がる。②のカーブで、赤い点が折れ目より右に来る',look:[{n:1,k:'gr'},{n:2,k:'curve'}],hear:'大きい音と小さい音の差が縮まる',
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({})}}},
   {t:'Ratio：どれだけ縮めるか決める',hot:['ratio'],
    touch:'Ratio を 2:1 → 3:1 → 6:1 と変えて比べます',val:'3:1（歌なら 2:1〜4:1）',
-   see:'カーブの折れ方が強くなり、GR が深くなる',hear:'6:1 では押さえつけた感じになる。3:1 に戻す',
+   see:'①のカーブの折れ方が強くなり、②の赤い線（GR）が深くなる',look:[{n:1,k:'curve'},{n:2,k:'gr'}],hear:'6:1 では押さえつけた感じになる。3:1 に戻す',
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18,ratio:2})}}},
   {t:'Attack と Release：音の頭と戻り方',hot:['att','rel'],
    touch:'トラックを「ドラム」に替え、Attack を 1 ms と 30 ms で比べます。Release は 150 ms のまま',val:'Attack 30 ms・Release 150 ms',
-   see:'Attack が速いほど、GR が音の頭から下がる',hear:'1 ms ではキックの「パツッ」が消える。30 ms では頭が残ってパンチが出る',
+   see:'Attack が速いほど、①の赤い線（GR）が音の頭から下がる',look:[{n:1,k:'gr'}],hear:'1 ms ではキックの「パツッ」が消える。30 ms では頭が残ってパンチが出る',
    state:{target:'drums',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:1})}}},
   {t:'Makeup：下がった分を戻して比べる',hot:['makeup'],
    touch:'トラックを「リード」に戻し、Makeup を上げてから Bypass で前後を比べます',val:'+3 dB 前後（GR の平均くらい）',
-   see:'OUT メーターが IN と同じくらいの高さになる',hear:'音量差ではなく、粒のそろい方で比べられる',
+   see:'①の OUT メーターが、②の IN と同じくらいの高さになる',look:[{n:1,sel:'.sn-meter>div:last-child'},{n:2,sel:'.sn-meter>div:first-child'}],hear:'音量差ではなく、粒のそろい方で比べられる',
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:30})}}}
  ]};
 </script>

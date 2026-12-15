@@ -31,19 +31,19 @@ window.SN={lang:'ja',course:'basic',slug:'8-delay',panel:'send',fx:'dly',tool:'�
  steps:[
   {t:'Send と Time：4分で返す',hot:['send'],
    touch:'トラックは「リード」。Time は 1/4 のまま、Send を上げます',val:'−15 dB 前後',
-   see:'上の図で、赤い返りが拍の線にぴったり並ぶ',hear:'メロディが1拍あとに小さく返ってくる。リバーブより「粒」がはっきり聴こえる',
+   see:'①の赤い返り（縦棒）が、②の拍の目盛りにぴったり並ぶ',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'メロディが1拍あとに小さく返ってくる。リバーブより「粒」がはっきり聴こえる',
    state:{tracks:TR,strips:STR,sends:SD,fx:DL({})}},
   {t:'音符の長さを選ぶ',hot:['time'],
    touch:'Time を 1/8、1/8.（付点8分）、1/4 で聴き比べます',val:'1/8.（付点8分・489 ms）',
-   see:'付点8分では、返りが拍の間に入る',hear:'返りがメロディの隙間に入り、元の音とぶつからない長さを選ぶ',
+   see:'付点8分では、①の返りが ②の拍の線の間に入る',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'返りがメロディの隙間に入り、元の音とぶつからない長さを選ぶ',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652/4})}},
   {t:'Feedback：返る回数',hot:['fb'],
    touch:'Feedback を 70% から下げていきます',val:'20〜30%（はっきり 2〜3 回）',
-   see:'赤い線の本数が減る',hear:'多いと次のフレーズまで残って散らかる。歌ものは 2〜3 回で十分',
+   see:'①の赤い縦棒の本数が減る',look:[{n:1,k:'echo'}],hear:'多いと次のフレーズまで残って散らかる。歌ものは 2〜3 回で十分',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.7})}},
   {t:'Low cut と High cut：返りを後ろへ',hot:['lc','hc'],
    touch:'返りの Low cut を上げ、High cut を下げてから、Bypass で比べます',val:'Low cut 300 Hz・High cut 3 kHz',
-   see:'返りがだんだん薄くなる（高域が削れていく）',hear:'返りが暗く遠くなり、元の歌がはっきり前に出る。Bypass で消すと空間が狭く感じる',
+   see:'①の返りがだんだん薄くなる（高域が削れていく）',look:[{n:1,k:'echo'}],hear:'返りが暗く遠くなり、元の歌がはっきり前に出る。Bypass で消すと空間が狭く感じる',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.25,lc:20})}}
  ]};
 </script>

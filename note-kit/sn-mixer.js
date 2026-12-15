@@ -45,8 +45,9 @@ function mount(root,C,L){
   function bridge(){let h='';const top=16,bot=H-44,X1=W-86,yy=d=>top+(6-Math.max(-60,Math.min(6,d)))/66*(bot-top);
     for(const d of [6,0,-6,-12,-18,-24,-36,-48,-60])h+=`<line x1="34" x2="${W-8}" y1="${yy(d)}" y2="${yy(d)}" stroke="${d===0?'#a5472a':'#efe7d6'}" ${d===0?'stroke-dasharray="4 3"':''}/><text x="4" y="${yy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;
     if(C.zone){h+=`<rect x="34" y="${yy(C.zone[1])}" width="${X1-34}" height="${yy(C.zone[0])-yy(C.zone[1])}" fill="#5d7a4a" opacity=".12"/><text x="${X1-4}" y="${yy(C.zone[1])-3}" font-size="10.5" fill="#5d7a4a" text-anchor="end">${C.zone[2][L==='en'?1:0]}</text>`;}
-    const ord=order(),cw=(X1-40)/ord.length;
-    const bar=(x,w,n,lab,col)=>{const v=lev(n);let s='';
+    const ord=order(),cw=(X1-40)/ord.length;LOC.bars=[40,top-14,X1-40,bot-top+46];
+    if(C.zone)LOC.zone=[34,yy(C.zone[1]),X1-34,yy(C.zone[0])-yy(C.zone[1])];
+    const bar=(x,w,n,lab,col)=>{const v=lev(n);let s='';LOC['m:'+n]=[x-4,top-14,w+8,bot-top+46];if(v.peak>-60)LOC['pk:'+n]=[x-7,yy(v.hold)-7,w+14,14];
       s+=`<rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="#ece4d3"/>`;
       if(v.rms>-60)s+=`<rect x="${x}" y="${yy(v.rms)}" width="${w}" height="${bot-yy(v.rms)}" fill="${col}" opacity="${v.est?.35:.8}"/>`;
       if(v.peak>-60)s+=`<line x1="${x-3}" x2="${x+w+3}" y1="${yy(v.hold)}" y2="${yy(v.hold)}" stroke="${v.hold>0?'#a5472a':'#2b2722'}" stroke-width="2" ${v.est?'stroke-dasharray="3 2"':''}/>`;
@@ -62,16 +63,18 @@ function mount(root,C,L){
     for(const p of [-1,-0.5,0,0.5,1])h+=`<line x1="${xx(p)}" x2="${xx(p)}" y1="${top}" y2="${bot}" stroke="${p?'#efe7d6':'#d2c6af'}"/><text x="${xx(p)}" y="${bot+14}" font-size="10" fill="#776d60" text-anchor="middle" font-family="IBM Plex Mono,monospace">${p?pfmt(p):'C'}</text>`;
     h+=`<text x="${X0}" y="13" font-size="10.5" fill="#776d60">${T('ステージ図：左右＝パン、上下＝平均レベル（上ほど大きく前に聴こえる）','Stage: left-right = pan, up-down = average level (higher = louder, closer)')}${E.playing?'':T('　停止中は目安','  (estimates while stopped)')}</text>`;
     const pts=NAMES.map(n=>({n,v:lev(n)})).filter(o=>o.v.rms>-60).sort((a,b)=>a.v.rms-b.v.rms);
-    for(const o of pts){const x=xx(M.pan[o.n]||0),y=yy(o.v.rms),r=8+Math.max(0,o.v.rms+42)*0.45,c=COL[M.color[o.n]||0]===COL[0]?'#2c4a6e':COL[M.color[o.n]];
+    LOC.stage=[X0,top,X1-X0,bot-top];LOC.center=[xx(-0.18),top,xx(0.18)-xx(-0.18),bot-top];
+    for(const o of pts){const x=xx(M.pan[o.n]||0),y=yy(o.v.rms),r=8+Math.max(0,o.v.rms+42)*0.45;LOC['d:'+o.n]=[x-r,y-r,2*r+6+nm(o.n).length*(L==='en'?7:12),2*r];const c=COL[M.color[o.n]||0]===COL[0]?'#2c4a6e':COL[M.color[o.n]];
       h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o.v.est?.35:.75}" stroke="#ffffff" stroke-width="2"/><text x="${x+r+4}" y="${y+4}" font-size="11.5" font-weight="700" fill="#2b2722">${nm(o.n)}</text>`;}
-    const mv=lev('master'),mx=W-60,yt=d=>top+(6-Math.max(-60,Math.min(6,d)))/66*(bot-top);
+    const mv=lev('master'),mx=W-60,yt=d=>top+(6-Math.max(-60,Math.min(6,d)))/66*(bot-top);LOC['m:master']=[mx-24,top-18,64,bot-top+34];if(mv.peak>-60)LOC['pk:master']=[mx-6,yt(mv.hold)-7,34,14];
     h+=`<rect x="${mx}" y="${top}" width="22" height="${bot-top}" fill="#ece4d3"/>`;
     if(mv.rms>-60)h+=`<rect x="${mx}" y="${yt(mv.rms)}" width="22" height="${bot-yt(mv.rms)}" fill="#2b2722" opacity="${mv.est?.35:.8}"/>`;
     if(mv.peak>-60)h+=`<line x1="${mx-3}" x2="${mx+25}" y1="${yt(mv.hold)}" y2="${yt(mv.hold)}" stroke="${mv.hold>0?'#a5472a':'#2b2722'}" stroke-width="2"/>`;
     for(const d of [0,-10,-20])h+=`<text x="${mx-4}" y="${yt(d)+3}" font-size="9.5" fill="${d?'#776d60':'#a5472a'}" text-anchor="end" font-family="IBM Plex Mono,monospace">${d}</text>`;
     h+=`<text x="${mx+11}" y="${bot+14}" font-size="10" text-anchor="middle" font-weight="700">MASTER</text><text x="${mx+11}" y="${top-6}" font-size="10" text-anchor="middle" fill="#776d60" font-family="IBM Plex Mono,monospace">Pk ${mv.peak>-60?mv.hold.toFixed(1):'—'}</text>`;
     return h;}
-  function draw(){W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||300);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=view==='bridge'?bridge():stage();}
+  let LOC={};function locate(m){const r=LOC[m.k];return r?{svg,W,x:r[0],y:r[1],w:r[2],h:r[3]}:null;}
+  function draw(){W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||300);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);LOC={};svg.innerHTML=view==='bridge'?bridge():stage();}
   // ---------- channel strips ----------
   const knob=(r)=>{const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=17,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 40 40" tabindex="0" role="slider"><path d="M${20+R*Math.cos(a0)} ${20+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${20+R*Math.cos(a)} ${20+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="2.6" opacity=".7"/><circle class="face" cx="20" cy="20" r="12" fill="#efe8d8" stroke="#c4ad82"/><line x1="20" y1="20" x2="${20+10*Math.cos(a)}" y2="${20+10*Math.sin(a)}" stroke="#2b2722" stroke-width="2.2" stroke-linecap="round"/></svg>`;};
@@ -136,7 +139,7 @@ function mount(root,C,L){
     M={order:s.order||[...GOOD],vol:s.vol||{},pan:s.pan||{},trim:s.trim||{},mute:{},solos:s.solos||[],route:s.route||{},names:s.names||{},color:s.color||{},named:s.named!==false,hot:st.hot||[],hotOn:st.hotOn};
     before=false;if(C.before)$('#m-byp').setAttribute('aria-pressed','false');changed();draw();}
   self.__eng={E,get M(){return M;},changed};
-  return {apply,toggle:()=>E.toggle(),engine:E};
+  return {apply,toggle:()=>E.toggle(),engine:E,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.mixer={mount};
 })();

@@ -27,19 +27,19 @@ window.SN={lang:'en',course:'basic',slug:'0-tracks',panel:'mixer',tool:'Mixer',v
  steps:[
   {t:'Listen and name',hot:['name','solo'],
    touch:'Solo (S) one track at a time and pick its name below',val:'Five: Drums, Hats, Bass, Keys, Lead',
-   see:'A right name turns green, a wrong one red. The meters show which track is playing',hear:'low sustained = bass, chords = keys, melody = lead, fast ticks = hats',
+   see:'In ① the name boxes turn green when right and red when wrong. ② the meters show which track is playing',look:[{n:1,sel:'#m-ch'},{n:2,k:'bars'}],hear:'low sustained = bass, chords = keys, melody = lead, fast ticks = hats',
    state:{named:false,order:RAW}},
   {t:'Order: rhythm → bass → chords → melody',hot:['order'],
    touch:'Move tracks with ◀ ▶',val:'Drums → Hats → Bass → Keys → Lead',
-   see:'“Order” below gets a ✓',hear:'(No change in sound.) The same order every time means no hunting in any song',
+   see:'① “Order” gets a ✓',look:[{n:1,sel:'#m-now'}],hear:'(No change in sound.) The same order every time means no hunting in any song',
    state:{order:RAW}},
   {t:'Colour: same family, same colour',hot:['color'],
    touch:'Click the colour strip on each track',val:'Drums and Hats the same; Bass, Keys and Lead each different',
-   see:'The meters take the same colours',hear:'(No change in sound.)',
+   see:'Change a colour in ① and ② the meter takes the same colour',look:[{n:1,sel:'#m-ch'},{n:2,k:'bars'}],hear:'(No change in sound.)',
    state:{}},
   {t:'Route to buses',hot:['route'],
    touch:'Choose each output',val:'Drums, Hats → DRUMS / Bass, Keys → INST / Lead → Master',
-   see:'DRUMS and INST buses appear on the right. S on a bus plays its group',hear:'M (mute) on a bus silences the group. Processing comes in “10 Bus”',
+   see:'① DRUMS and INST buses appear on the right. Their S solos the whole group',look:[{n:1,sel:['.sn-chsep~.sn-ch','#m-ch [data-rt]']}],hear:'M (mute) on a bus silences the group. Processing comes in “10 Bus”',
    state:{color:COLS}}
  ]};
 </script>

@@ -34,19 +34,19 @@ window.SN={lang:"ja",course:"mbasic",slug:"6-limiter",panel:"strip",devices:["li
  steps:[
   {t:"天井を決める",hot:["ceil"],
    touch:"Ceiling を −1.0 dB にします（Gain は 0 のまま）",val:"Ceiling −1.0 dB",
-   see:"右の Peak が −1 を越えない",hear:"まだ音はほとんど変わらない（天井を決めただけ）",
+   see:"①の Peak が −1 を越えない",look:[{n:1,k:'peak'}],hear:"まだ音はほとんど変わらない（天井を決めただけ）",
    state:ST('lim',{lim:{gain:0,ceil:-1}})},
   {t:"−14 LUFS まで上げる",hot:["lgain"],
    touch:"Gain を上げ、Short-term が −14 LUFS 付近になる所で止めます",val:"Gain +1.5〜2 dB 前後・Ceiling −1 dB・GR 3 dB 以内",
-   see:"黒い線が緑の線（−14）に届く。ピークは −1 で止まる",hear:"大きくなっても、キックやスネアの頭がつぶれていない所まで",
+   see:"①の黒い線が、②の緑の線（−14）に届く。ピークは −1 で止まる",look:[{n:1,k:'loud'},{n:2,k:'target'}],hear:"大きくなっても、キックやスネアの頭がつぶれていない所まで",
    state:ST('lim',{lim:{gain:1.5,ceil:-1}})},
   {t:"上げすぎを聴く",hot:["lgain"],
    touch:"Gain を +8 dB にして、GR と音を確かめます",val:"GR が 3 dB を越えたら上げすぎ",
-   see:"赤い線（GR）がドラムのたびに 5〜7 dB 下がる",hear:"大きいのに迫力が減る。ひずみや「息つぎ」のような揺れが出る",
+   see:"①の赤い線（GR）が、ドラムのたびに 5〜7 dB 下がる",look:[{n:1,k:'gr'}],hear:"大きいのに迫力が減る。ひずみや「息つぎ」のような揺れが出る",
    state:ST('lim',{lim:{gain:8,ceil:-1}})},
   {t:"True Peak で仕上げる",hot:["tpm","la"],
    touch:"Gain を戻し、Lookahead 1.5 ms・True Peak ON で True peak を読みます",val:"True peak が −1 dBTP 以下",
-   see:"True Peak ON で、サンプルの間のピークも −1 に収まる",hear:"変換後に割れにくい。配信に出すときはこの状態にする",
+   see:"True Peak ON で、①の True peak も −1 に収まる",look:[{n:1,k:'tp'}],hear:"変換後に割れにくい。配信に出すときはこの状態にする",
    state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5,tpm:true}})}
  ]};
 </script>

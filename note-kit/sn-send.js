@@ -61,11 +61,11 @@ function mount(root,C,L){
   root.addEventListener('dblclick',e=>{const k=e.target.closest('.sn-knob svg');if(!k||!step)return;const id=k.parentNode.dataset.k,s=step.state||{};
     const {d,k:p}=sp(id);if(p==='send'){const v=((s.sends||{})[S.target]||{})[d];set(id,v==null?-60:v);}else{const src={...E.fx[d],...((s.fx||{})[d]||{})};set(id,KD[p].get(src));}changed();});
   // ---------- display ----------
-  let W=800,H=320;const X0=40;
+  let W=800,H=320;const X0=40;let LOC={};function locate(m){const r=LOC[m.k];return r?{svg,W,x:r[0],y:r[1],w:r[2],h:r[3]}:null;}
   function draw(){W=Math.max(300,svg.clientWidth||800);H=Math.max(200,svg.clientHeight||320);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const top=22,mid=Math.round(H*0.6),X1=W-12,rv=S.fx.rev,dy=S.fx.dly,hasR=DEVS.includes('rev'),hasD=DEVS.includes('dly');
     const span=Math.max(2.6,hasR?(rv.pre/1000+rv.decay)*1.15:0,hasD?dy.time/1000*5.5:0),tx=t=>X0+t/span*(X1-X0),ly=d=>top+(-Math.max(-60,Math.min(0,d)))/60*(mid-top);
-    let h='';
+    let h='';LOC={upper:[X0,top,X1-X0,mid-top],beats:[X0,H-16,X1-X0,16],dry:[tx(0)-6,ly(0),12,mid-ly(0)]};
     for(let b=0;b*Q/1000<=span;b++){const x=tx(b*Q/1000);h+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${H-16}" stroke="${b%4?'#efe7d6':'#d2c6af'}"/>`+(b<=16?`<text x="${x+2}" y="${H-4}" font-size="9.5" fill="#776d60" font-family="IBM Plex Mono,monospace">${b%4?'♩'+(b%4+1):'|'+(b/4+1)}</text>`:'');}
     for(const d of [0,-20,-40,-60])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="#efe7d6"/><text x="4" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
     h+=`<line x1="${tx(0)}" x2="${tx(0)}" y1="${ly(0)}" y2="${mid}" stroke="#2b2722" stroke-width="4"/><text x="${tx(0)+6}" y="${mid-6}" font-size="10.5">${T('元の音','dry')}</text>`;
@@ -73,16 +73,16 @@ function mount(root,C,L){
       // reverb fed by the track, and (if set) by the delay echoes
       const env=(t0,lv)=>{const x0=tx(t0+rv.pre/1000),x1=tx(t0+rv.pre/1000+rv.decay);return `<path d="M${x0} ${mid} L${x0} ${ly(lv-6)} L${x1} ${ly(lv-66)} L${x1} ${mid} Z" fill="#a5472a" opacity="${.16*dim}"/><path d="M${x0} ${ly(lv-6)} L${x1} ${ly(lv-66)}" stroke="#a5472a" stroke-width="2" opacity="${dim}"/>`;};
       h+=env(0,0);
-      const x0=tx(rv.pre/1000),x1=tx(rv.pre/1000+rv.decay);
+      const x0=tx(rv.pre/1000),x1=tx(rv.pre/1000+rv.decay);LOC.tail=[x0,ly(-6),x1-x0,mid-ly(-6)];LOC.slope=[x0,ly(-6),x1-x0,ly(-60)-ly(-6)];LOC.end=[x1-8,ly(-66+6),16,mid-ly(-60)+12];LOC.pre=[tx(0),ly(-3)-8,Math.max(8,x0-tx(0)),16];LOC.decay=[x1-6,top,12,mid-top];
       h+=`<path d="M${tx(0)} ${ly(-3)} L${x0} ${ly(-3)}" stroke="#2c4a6e" stroke-width="1.5"/><text x="${x0+6}" y="${ly(-3)+4}" font-size="10.5" fill="#2c4a6e">Pre-delay ${rv.pre} ms</text>`;
       h+=`<line x1="${x1}" x2="${x1}" y1="${top}" y2="${mid}" stroke="#a5472a" stroke-dasharray="4 3"/><text x="${x1+4}" y="${top+12}" font-size="10.5" fill="#a5472a">Decay ${rv.decay.toFixed(1)} s</text>`;
       if(S.hot.includes('pre'))h+=preZoom(rv.pre,top,mid,X1);}
-    if(hasD){const dim=E.byp.dly?.35:1,k=Math.ceil(span/(dy.time/1000));
+    if(hasD){const dim=E.byp.dly?.35:1,k=Math.ceil(span/(dy.time/1000));LOC.echo=[tx(dy.time/1000)-6,ly(-6),Math.min(X1,tx(Math.min(span,k*dy.time/1000)))-tx(dy.time/1000)+12,mid-ly(-6)];LOC.echo1=[tx(dy.time/1000)-8,ly(-6),16,mid-ly(-6)];
       for(let i=1;i<=k;i++){const t=i*dy.time/1000;if(t>span)break;const g=20*Math.log10(Math.pow(dy.fb,i-1)+1e-9)-6*Math.max(0,Math.log2(8000/dy.hc))*(i-1)*0.3;if(g<-60)break;
         h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${ly(g)}" y2="${mid}" stroke="${hasR?'#2c4a6e':'#a5472a'}" stroke-width="4" opacity="${dim*Math.max(.25,1-(i-1)*0.12)}"/>`;}}
     h+=`<text x="${X0+4}" y="14" font-size="10.5" fill="#776d60">${hasR&&hasD?T('青＝ディレイの返り、赤＝リバーブの響き。縦線は 92 BPM の拍（太線＝小節）','Blue = delay echoes, red = reverb. Vertical lines: beats at 92 BPM (bold = bar)'):hasR?T('響きの形：Pre-delay（青）のあと、Decay の時間で −60 dB まで減る。縦線は 92 BPM の拍','Reverb shape: after the pre-delay (blue) it falls to −60 dB over the Decay time. Vertical lines: beats at 92 BPM'):T('やまびこの並び：Time の間隔で返り、Feedback で回数が決まる。縦線は 92 BPM の拍（太線＝小節）','Echo taps: spaced by Time; Feedback sets how many. Vertical lines: beats at 92 BPM (bold = bar)')}</text>`;
     const lt=mid+12,lb=H-20,yy=d=>lt+(-Math.max(-60,Math.min(0,d)))/60*(lb-lt);
-    h+=`<rect x="${X0}" y="${lt}" width="${X1-X0}" height="${lb-lt}" fill="#ffffff"/>`;
+    LOC.lower=[X0,lt,X1-X0,lb-lt];h+=`<rect x="${X0}" y="${lt}" width="${X1-X0}" height="${lb-lt}" fill="#ffffff"/>`;
     if(hist.length>1){const n=hist.length,dx=(X1-X0)/400;const path=j=>hist.map((v,i)=>(i?' L':'M')+(X1-(n-1-i)*dx).toFixed(1)+' '+yy(v[j]).toFixed(1)).join('');
       h+=`<path d="${path(0)}" fill="none" stroke="#9c9282" stroke-width="1.4"/><path d="${path(1)}" fill="none" stroke="#a5472a" stroke-width="1.8"/>`;}
     h+=`<text x="${X0+4}" y="${lt+12}" font-size="10" fill="#776d60">${T('灰＝元の音　赤＝響き（リターン）','grey = dry track, red = return')}</text>`;
@@ -98,7 +98,7 @@ function mount(root,C,L){
     h+=`<line x1="${zx(0)}" x2="${zx(0)}" y1="${iy0+6}" y2="${iy1}" stroke="#2b2722" stroke-width="4"/><text x="${zx(0)+5}" y="${iy0+16}" font-size="10">${T('元の音','dry')}</text>`;
     if(pre>0){h+=`<rect x="${zx(0)+2}" y="${by-7}" width="${Math.max(0,zx(pre)-zx(0)-2)}" height="14" fill="#2c4a6e" opacity=".85"/>`;}
     h+=`<path d="M${zx(pre)} ${iy0+10} L${zx(pre)} ${iy1} L${Math.min(ix1-4,zx(pre)+120)} ${iy1} Z" fill="#a5472a" opacity=".18"/><line x1="${zx(pre)}" x2="${zx(pre)}" y1="${iy0+10}" y2="${iy1}" stroke="#a5472a" stroke-width="2"/>`;
-    const c=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" fill="#a5472a"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>`;
+    const c=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10" fill="#f2c94c" stroke="#2b2722" stroke-width="1.5"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="#2b2722" font-weight="700" font-family="IBM Plex Mono,monospace">${n}</text>`;
     h+=c(zx(pre)+10,by-14,'1')+c(ix0+8,iy1+10,'2');
     h+=`<text x="${ix1-6}" y="${by-12}" font-size="11" text-anchor="end" font-weight="700" fill="${hit?'#3c7a3c':'#776d60'}">${hit?T('✓ ①が ②の '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]+' に一致','✓ ① lands on ② '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]):T('①の右端を ②の線に合わせる','Line ① up with a ② tick')}</text>`;
     return h;}
@@ -129,7 +129,7 @@ function mount(root,C,L){
     if(s.solo!=null){$('#f-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
     changed();draw();}
   self.__eng={E,S,changed};
-  return {apply,toggle:()=>E.toggle(),engine:E};
+  return {apply,toggle:()=>E.toggle(),engine:E,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.send={mount};
 })();

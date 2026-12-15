@@ -27,13 +27,13 @@ window.SN={lang:'en',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ 2',tar
  steps:[
   {t:'Cut the low-mid build-up',hot:['freq'],
    touch:'Track: Keys. Keep Solo off, press Play and move the Freq of bell 2 between 150 and 350 Hz (it is boosted +6 dB for searching)',
-   val:'When found: Gain −2 dB, Q 1.2',see:'the hill becomes a wide, gentle dip',hear:'stop where the whole mix clears up. Don’t decide in Solo',
+   val:'When found: Gain −2 dB, Q 1.2',see:'The bump in ① turns into a wide, gentle dip',look:[{n:1,f:[150,350]}],hear:'stop where the whole mix clears up. Don’t decide in Solo',
    state:{target:'keys',sel:1,solo:false,bands:[LK,{type:'bell',f:150,g:6,q:1.2}]}},
   {t:'Tame the harshness',hot:['freq','gain','q'],
-   touch:'Switch the track to Lead; on bell 3 set Freq to 3.5 kHz and Q to 3',val:'Gain −3 dB',see:'a narrow dip at 3.5 kHz',hear:'the “ouch” on loud notes softens',
+   touch:'Switch the track to Lead; on bell 3 set Freq to 3.5 kHz and Q to 3',val:'Gain −3 dB',see:'A narrow dip appears at ① 3.5 kHz',look:[{n:1,f:3500}],hear:'the “ouch” on loud notes softens',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},
   {t:'Cut only when it pokes out (dynamic EQ)',hot:['thr'],
-   touch:'On bell 3, turn Dynamic ON and move Threshold',val:'start at −25 dB; lower = acts more often',see:'the dip deepens and recovers with the music (dashed line = deepest)',hear:'normally untouched; only the loud, harsh moments get softer',
+   touch:'On bell 3, turn Dynamic ON and move Threshold',val:'start at −25 dB; lower = acts more often',see:'The dip in ① deepens and recovers with the sound (the dotted line is its deepest)',look:[{n:1,f:3500}],hear:'normally untouched; only the loud, harsh moments get softer',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-6,q:2,dyn:true,thr:-25,spd:1}]}}
  ]};
 </script>
