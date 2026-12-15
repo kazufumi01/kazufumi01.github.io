@@ -75,7 +75,8 @@ function mount(root,C,L){
       h+=env(0,0);
       const x0=tx(rv.pre/1000),x1=tx(rv.pre/1000+rv.decay);
       h+=`<path d="M${tx(0)} ${ly(-3)} L${x0} ${ly(-3)}" stroke="#2c4a6e" stroke-width="1.5"/><text x="${x0+6}" y="${ly(-3)+4}" font-size="10.5" fill="#2c4a6e">Pre-delay ${rv.pre} ms</text>`;
-      h+=`<line x1="${x1}" x2="${x1}" y1="${top}" y2="${mid}" stroke="#a5472a" stroke-dasharray="4 3"/><text x="${x1+4}" y="${top+12}" font-size="10.5" fill="#a5472a">Decay ${rv.decay.toFixed(1)} s</text>`;}
+      h+=`<line x1="${x1}" x2="${x1}" y1="${top}" y2="${mid}" stroke="#a5472a" stroke-dasharray="4 3"/><text x="${x1+4}" y="${top+12}" font-size="10.5" fill="#a5472a">Decay ${rv.decay.toFixed(1)} s</text>`;
+      if(S.hot.includes('pre'))h+=preZoom(rv.pre,top,mid,X1);}
     if(hasD){const dim=E.byp.dly?.35:1,k=Math.ceil(span/(dy.time/1000));
       for(let i=1;i<=k;i++){const t=i*dy.time/1000;if(t>span)break;const g=20*Math.log10(Math.pow(dy.fb,i-1)+1e-9)-6*Math.max(0,Math.log2(8000/dy.hc))*(i-1)*0.3;if(g<-60)break;
         h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${ly(g)}" y2="${mid}" stroke="${hasR?'#2c4a6e':'#a5472a'}" stroke-width="4" opacity="${dim*Math.max(.25,1-(i-1)*0.12)}"/>`;}}
@@ -86,6 +87,21 @@ function mount(root,C,L){
       h+=`<path d="${path(0)}" fill="none" stroke="#9c9282" stroke-width="1.4"/><path d="${path(1)}" fill="none" stroke="#a5472a" stroke-width="1.8"/>`;}
     h+=`<text x="${X0+4}" y="${lt+12}" font-size="10" fill="#776d60">${T('灰＝元の音　赤＝響き（リターン）','grey = dry track, red = return')}</text>`;
     svg.innerHTML=h;}
+
+  // Pre-delay close-up: the first beat at 92 BPM, with note-value ticks. ① = end of the blue gap, ② = the ticks.
+  function preZoom(pre,top,mid,X1){const ix0=X0+(X1-X0)*0.42,ix1=X1-6,iy0=top+22,iy1=mid-8,span=Q/4*1.06,zx=ms=>ix0+14+ms/span*(ix1-ix0-24),by=(iy0+iy1)/2;
+    const TK=[[Q/16,T('1/64（41 ms）','1/64 (41 ms)')],[Q/8,T('1/32（82 ms）','1/32 (82 ms)')],[Q/4,T('1/16（163 ms）','1/16 (163 ms)')]];
+    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#fffdf7" stroke="#2c4a6e" stroke-width="1.5"/>`;
+    h+=`<text x="${ix0+8}" y="${iy0-3}" font-size="11" font-weight="700" fill="#2c4a6e">${T('拡大：元の音から 16分音符1つ分（92 BPM）','Close-up: one 16th note after the dry hit (92 BPM)')}</text>`;
+    let hit=null;for(const [t] of TK)if(Math.abs(pre-t)<=4)hit=t;
+    for(const [t,lab] of TK){const x=zx(t),on=hit===t;h+=`<line x1="${x}" x2="${x}" y1="${iy0+6}" y2="${iy1}" stroke="${on?'#3c7a3c':'#c9bda6'}" stroke-width="${on?3:1}" stroke-dasharray="${on?'':'3 3'}"/><text x="${x}" y="${iy1+14}" font-size="10.5" text-anchor="${t===Q/4?'end':'middle'}" font-family="IBM Plex Mono,monospace" fill="${on?'#3c7a3c':'#776d60'}" font-weight="${on?700:400}">${lab}</text>`;}
+    h+=`<line x1="${zx(0)}" x2="${zx(0)}" y1="${iy0+6}" y2="${iy1}" stroke="#2b2722" stroke-width="4"/><text x="${zx(0)+5}" y="${iy0+16}" font-size="10">${T('元の音','dry')}</text>`;
+    if(pre>0){h+=`<rect x="${zx(0)+2}" y="${by-7}" width="${Math.max(0,zx(pre)-zx(0)-2)}" height="14" fill="#2c4a6e" opacity=".85"/>`;}
+    h+=`<path d="M${zx(pre)} ${iy0+10} L${zx(pre)} ${iy1} L${Math.min(ix1-4,zx(pre)+120)} ${iy1} Z" fill="#a5472a" opacity=".18"/><line x1="${zx(pre)}" x2="${zx(pre)}" y1="${iy0+10}" y2="${iy1}" stroke="#a5472a" stroke-width="2"/>`;
+    const c=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" fill="#a5472a"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>`;
+    h+=c(zx(pre)+10,by-14,'1')+c(ix0+8,iy1+10,'2');
+    h+=`<text x="${ix1-6}" y="${by-12}" font-size="11" text-anchor="end" font-weight="700" fill="${hit?'#3c7a3c':'#776d60'}">${hit?T('✓ ①が ②の '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]+' に一致','✓ ① lands on ② '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]):T('①の右端を ②の線に合わせる','Line ① up with a ② tick')}</text>`;
+    return h;}
   // ---------- readout ----------
   function now(){const rv=S.fx.rev,dy=S.fx.dly;let t=`${TRACK[S.target][L==='en'?1:0]}`,none=true;
     for(const d of DEVS){const sv=get(d+':send');if(sv>-59.5)none=false;t+=`　${d==='rev'?'Reverb':'Delay'} Send <b>${sdB(sv)}</b>`;}
