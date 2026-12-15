@@ -62,7 +62,7 @@ function mount(root,C,L){
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(260,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const X0=48,X1=W-16,t1=20,b1=t1+(H-60)*0.55,t2=b1+30,b2=H-22;let h='';
     // echo response
-    const mid=(t1+b1)/2;h+=`<rect x="${X0}" y="${t1}" width="${X1-X0}" height="${b1-t1}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${X0}" x2="${X1}" y1="${mid}" y2="${mid}" stroke="#c9bda6"/>`;
+    const mid=(t1+b1)/2;h+=`<rect x="${X0}" y="${t1}" width="${X1-X0}" height="${b1-t1}" fill="#ffffff" stroke="#d2c6af"/><line x1="${X0}" x2="${X1}" y1="${mid}" y2="${mid}" stroke="#c9bda6"/>`;
     h+=`<text x="${X0+6}" y="${t1+13}" font-size="10.5" fill="#776d60">${T('クリック1回へのこだま（上＝L、下＝R）。縦の点線＝Time の間隔','Echoes of one click (above = L, below = R). Dotted lines = every Time')}</text>`;
     if(resp){const n=resp.l.length,tmax=n/resp.fs,tx=t=>X0+t/tmax*(X1-X0),A=(b1-t1)/2-14,px=Math.max(1,Math.floor(n/(X1-X0)));
       for(let k=1;k*S.time/1000<tmax&&k<60;k++){const x=tx(k*S.time/1000);if(S.time>=20)h+=`<line x1="${x}" x2="${x}" y1="${t1}" y2="${b1}" stroke="#e7dfcf" stroke-dasharray="2 3"/>`;}

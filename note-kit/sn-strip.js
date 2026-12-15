@@ -180,7 +180,7 @@ function mount(root,C,L){
     h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('灰＝入力　黒＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, black = output, red = gain reduction (from the top)')}</text>`;
     h+=transfer(W-Math.min(130,W*0.3)-20,14,Math.min(130,W*0.3),(x)=>{if(!o.on)return x;const ov=x-o.thr,K=o.knee;let g=0;if(2*ov<-K)g=0;else if(2*Math.abs(ov)<=K)g=(1/o.ratio-1)*Math.pow(ov+K/2,2)/(2*Math.max(K,1e-6));else g=(1/o.ratio-1)*ov;return x+g+o.makeup;},lvNow[0],T('入出力カーブ','In → out'));
     return h;}
-  function transfer(x,y,sz,fn,cur,lab){const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
+  function transfer(x,y,sz,fn,cur,lab){const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
     let p='';for(let i=0;i<=48;i++){const xi=LMIN+i*(-LMIN)/48,yo=Math.max(LMIN,Math.min(0,fn(xi)));p+=(i?' L':'M')+(x+m(xi)).toFixed(1)+' '+(y+sz-m(yo)).toFixed(1);}
     h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.8"/>`;
     if(E.playing&&cur>LMIN){const yo=Math.max(LMIN,Math.min(0,fn(cur)));h+=`<circle cx="${x+m(cur)}" cy="${y+sz-m(yo)}" r="4" fill="#a5472a"/>`;}
@@ -190,7 +190,7 @@ function mount(root,C,L){
     if(E.playing)h+=spectrum();
     const G=Math.pow(10,o.drive/20),k=o.type==='tube'?1/(1-Math.pow(Math.tanh(0.35),2)):1,sh=v=>o.type==='tube'?Math.tanh(v+0.35)-Math.tanh(0.35):Math.tanh(v);
     const sz=Math.min(170,H-60,W*0.32),x=W-sz-20,y=14;let p='',q='';
-    h+=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
+    h+=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
     for(let i=0;i<=60;i++){const xi=-1+2*i/60;let yo=o.on?xi+(sh(xi*G)*k/G-xi)*o.mix:xi;yo=Math.max(-1,Math.min(1,yo));p+=(i?' L':'M')+(x+(xi+1)/2*sz).toFixed(1)+' '+(y+sz-(yo+1)/2*sz).toFixed(1);}
     h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.8"/><text x="${x+4}" y="${y+12}" font-size="10" fill="#776d60">${T('波形の入出力','Wave in → out')}</text>`;
     h+=`<text x="${X0}" y="14" font-size="10.5" fill="#776d60">${T('スペクトル（Drive を上げると、元の音の上に倍音が増える）','Spectrum (more Drive adds harmonics above the notes)')}</text>`;
@@ -206,7 +206,7 @@ function mount(root,C,L){
     if(fl&&o.on){const f0=1000/base;h+=`<text x="${X1-4}" y="${top+14}" font-size="10.5" fill="#a5472a" text-anchor="end">${T('くし形の谷','comb notches')}：${Math.round(f0/2)} Hz, ${Math.round(f0*1.5)} Hz, ${Math.round(f0*2.5)} Hz …</text>`;}
     return h;}
   function drawImg(){const o=strip().img;let h='';const sz=Math.min(H-PADB-30,W*0.45),cx=X0+20+sz/2,cy=14+sz/2+10;
-    h+=`<rect x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${cx}" y1="${cy-sz/2}" x2="${cx}" y2="${cy+sz/2}" stroke="#e5dbc8"/><line x1="${cx-sz/2}" y1="${cy}" x2="${cx+sz/2}" y2="${cy}" stroke="#e5dbc8"/>`;
+    h+=`<rect x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${cx}" y1="${cy-sz/2}" x2="${cx}" y2="${cy+sz/2}" stroke="#e5dbc8"/><line x1="${cx-sz/2}" y1="${cy}" x2="${cx+sz/2}" y2="${cy}" stroke="#e5dbc8"/>`;
     h+=`<text x="${cx}" y="${cy-sz/2-3}" font-size="10" text-anchor="middle" fill="#776d60">M（${T('中央','centre')}）</text><text x="${cx-sz/2+3}" y="${cy-3}" font-size="10" fill="#776d60">L</text><text x="${cx+sz/2-10}" y="${cy-3}" font-size="10" fill="#776d60">R</text>`;
     if(E.playing&&xyBuf.length){let pk=1e-6;for(const v of xyBuf)pk=Math.max(pk,Math.abs(v));const k=sz*0.45/Math.max(pk,0.05);let p='';
       for(let i=0;i+1<xyBuf.length;i+=2){const l=xyBuf[i],r=xyBuf[i+1],x=cx+(r-l)*0.7071*k,y=cy-(l+r)*0.7071*k;p+=`M${x.toFixed(1)} ${y.toFixed(1)}h1`;}
@@ -232,7 +232,7 @@ function mount(root,C,L){
     h+=`<text x="${W-130}" y="${top+92}" font-size="11" fill="#776d60">Peak</text><text x="${W-130}" y="${top+114}" font-size="18" font-family="IBM Plex Mono,monospace" fill="${pk!=null&&pk>-0.05?'#a5472a':'#2b2722'}">${E.playing&&pk!=null?pk.toFixed(1):'—'}</text><text x="${W-130}" y="${top+130}" font-size="10" fill="#776d60">dBFS</text>`;
     h+=`<text x="${W-130}" y="${top+150}" font-size="11" fill="#776d60">True peak</text><text x="${W-130}" y="${top+170}" font-size="16" font-family="IBM Plex Mono,monospace" fill="${tpH>-1?'#a5472a':'#2b2722'}">${E.playing&&tpH>-80?(tpH>0?'+':'')+tpH.toFixed(1):'—'}</text><text x="${W-130}" y="${top+184}" font-size="10" fill="#776d60">dBTP</text>`;
     if(C.scope&&scope){const sx=X0+10,sw=Math.min(420,(X1-X0)*0.5),sh=150,sy=bot-sh-22,sk=1/Math.max(1.05,...scope.a.map(Math.abs),...scope.b.map(Math.abs)),yy=v=>sy+sh/2-v*sk*(sh/2-14),P=a=>a.map((v,i)=>(i?' L':'M')+(sx+i/(a.length-1)*sw).toFixed(1)+' '+yy(v).toFixed(1)).join('');
-      h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
+      h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#ffffff" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
       h+=`<path d="${P(scope.a)}" fill="none" stroke="#b9ad98" stroke-width="3"/><path d="${P(scope.b)}" fill="none" stroke="#2b2722" stroke-width="1.3"/><text x="${sx+4}" y="${sy+12}" font-size="10" fill="#776d60">${T('一番大きいピークの拡大（約 4 ms）：灰＝処理前　黒＝処理後','Loudest peak, zoomed (about 4 ms): grey = before, black = after')}</text>`;}
     if(C.loud){const c=loudCalc(),cx=W-270,I=E.playing?c.I:null,tpm=LM.tpMax>-80?LM.tpMax:null,mono='font-family="IBM Plex Mono,monospace"';
       h+=`<text x="${cx}" y="${top+20}" font-size="11" fill="#776d60">Integrated</text><text x="${cx}" y="${top+46}" font-size="24" ${mono} fill="#2b2722">${I!=null?I.toFixed(1):'—'}</text><text x="${cx}" y="${top+62}" font-size="10" fill="#776d60">LUFS（${T('再生開始から','since play')}）</text>`;
@@ -255,7 +255,7 @@ function mount(root,C,L){
     const live=model(true);
     h+=`<path d="${pathOf(live)}" fill="none" stroke="${E.byp.eq?'#aea493':'#2b2722'}" stroke-width="2.2"/>`;
     S.bands.forEach((b,i)=>{if(b.on===false)return;const y=cut(b.type)?dy(live[Math.round(Math.log(b.f/FMIN)/Math.log(FMAX/FMIN)*360)]):dy(b.dyn&&amt&&amt[i]!=null?b.g*amt[i]:b.g);
-      h+=`<g data-n="${i}" style="cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#a5472a':'#2c4a6e'}" stroke="#fbf8f0" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
+      h+=`<g data-n="${i}" style="cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#a5472a':'#2c4a6e'}" stroke="#ffffff" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
     svg.innerHTML=h;
   }
   svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-n]');if(!g)return;S.sel=+g.dataset.n;dragging=S.sel;svg.setPointerCapture(e.pointerId);bandsUI();knobs();e.preventDefault();});

@@ -83,6 +83,7 @@ LITE = """
 .sn-btn{border-color:#a89a80;border-radius:4px;font-weight:600}
 .sn-btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .sn-row .v{border-radius:3px;font-weight:600}
+.sn-disp{background:#fff}
 """
 
 def mapping(t):
@@ -101,7 +102,10 @@ def build(key, src, dst):
         if key == 'lite-font':
             s = FONTS + s
             font = ':root{--serif:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;--ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--mono:"M PLUS 1 Code","IBM Plex Mono",ui-monospace,Menlo,monospace}\nbody{font-weight:500}\n'
-        open(css, 'w').write(s + LITE + font); return
+        open(css, 'w').write(s + LITE + font)
+        for p in glob.glob(os.path.join(dst, 'sn-*.js')):  # グラフ内の生成り色を白に
+            j = open(p).read(); open(p, 'w').write(re.sub(r'#(fbf8f0|fffdf7|f4eee0)\b', '#ffffff', j, flags=re.I))
+        return
     flat = key.endswith('-flat'); key = key.replace('-flat', '')
     t = THEMES[key]; m = mapping(t)
     rc = lambda s: re.sub(r'#[0-9a-fA-F]{6}\b', lambda x: m.get(x.group(0).lower(), x.group(0)), s)

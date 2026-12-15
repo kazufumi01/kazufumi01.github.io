@@ -85,7 +85,7 @@ function mount(root,C,L){
     // right panel
     const RX=W-side-24,RY=top+10;
     if(MODE==='comp'||MODE==='sc'){const px=v=>RX+(v+60)/60*side,py=v=>RY+side-(v+60)/60*side;
-      h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${side}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${px(-60)}" y1="${py(-60)}" x2="${px(0)}" y2="${py(0)}" stroke="#c9bda6" stroke-dasharray="3 4"/>`;
+      h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${side}" fill="#ffffff" stroke="#d2c6af"/><line x1="${px(-60)}" y1="${py(-60)}" x2="${px(0)}" y2="${py(0)}" stroke="#c9bda6" stroke-dasharray="3 4"/>`;
       let p='';for(let v=-60;v<=0;v+=0.5)p+=`${v===-60?'M':'L'}${px(v).toFixed(1)} ${py(curve(v)).toFixed(1)} `;h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="2"/>`;
       if(S.knee>0)h+=`<rect x="${px(S.thr-S.knee/2)}" y="${RY}" width="${px(S.thr+S.knee/2)-px(S.thr-S.knee/2)}" height="${side}" fill="#a5472a" opacity=".07"/>`;
       if(playing&&last&&last.detMx>-60){const v=Math.min(0,last.detMx);h+=`<circle cx="${px(v)}" cy="${py(curve(v))}" r="5" fill="#a5472a"/>`;}
@@ -95,7 +95,7 @@ function mount(root,C,L){
         h+=`<rect x="${x0}" y="${RY}" width="${x1-x0}" height="${bh}" fill="${BANDC[b]}" opacity="${S.solo<0||S.solo===b?0.14:0.04}"/><rect x="${x0+4}" y="${RY}" width="${x1-x0-8}" height="${Math.min(bh,-g/24*bh)}" fill="${BANDC[b]}" opacity=".7"/>`+
           `<text x="${(x0+x1)/2}" y="${RY+bh+16}" font-size="11" text-anchor="middle" fill="${BANDC[b]}">${['Low','Mid','High'][b]} ${g<-0.05?g.toFixed(1):'0'} dB</text>`;}
       h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${bh}" fill="none" stroke="#d2c6af"/>`;for(const f of [100,1000,10000])h+=`<text x="${fx(f)}" y="${RY+bh+32}" font-size="9.5" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;}
-    else{const cy=RY+side/2,v=playing?tsHold:0;h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('いまかけているゲイン','Gain applied now')}</text><rect x="${RX+side*0.35}" y="${RY}" width="${side*0.3}" height="${side}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${RX+side*0.3}" x2="${RX+side*0.7}" y1="${cy}" y2="${cy}" stroke="#776d60"/>`+
+    else{const cy=RY+side/2,v=playing?tsHold:0;h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('いまかけているゲイン','Gain applied now')}</text><rect x="${RX+side*0.35}" y="${RY}" width="${side*0.3}" height="${side}" fill="#ffffff" stroke="#d2c6af"/><line x1="${RX+side*0.3}" x2="${RX+side*0.7}" y1="${cy}" y2="${cy}" stroke="#776d60"/>`+
       `<rect x="${RX+side*0.38}" y="${v>0?cy-v/12*side/2:cy}" width="${side*0.24}" height="${Math.abs(v)/12*side/2}" fill="#a5472a"/><text x="${RX+side/2}" y="${RY+side+16}" font-size="12" text-anchor="middle" fill="#a5472a">${sdB(v)}</text>`;}
     svg.innerHTML=h;}
   function now(){let t='';const k=id=>`${KD[id].lab} <b>${KD[id].fmt(KD[id].get())}</b>`;

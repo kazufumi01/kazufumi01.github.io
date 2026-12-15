@@ -63,7 +63,7 @@ function mount(root,C,L){
     h+=`<text x="${X0}" y="13" font-size="10.5" fill="#776d60">${T('ステージ図：左右＝パン、上下＝平均レベル（上ほど大きく前に聴こえる）','Stage: left-right = pan, up-down = average level (higher = louder, closer)')}${E.playing?'':T('　停止中は目安','  (estimates while stopped)')}</text>`;
     const pts=NAMES.map(n=>({n,v:lev(n)})).filter(o=>o.v.rms>-60).sort((a,b)=>a.v.rms-b.v.rms);
     for(const o of pts){const x=xx(M.pan[o.n]||0),y=yy(o.v.rms),r=8+Math.max(0,o.v.rms+42)*0.45,c=COL[M.color[o.n]||0]===COL[0]?'#2c4a6e':COL[M.color[o.n]];
-      h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o.v.est?.35:.75}" stroke="#fbf8f0" stroke-width="2"/><text x="${x+r+4}" y="${y+4}" font-size="11.5" font-weight="700" fill="#2b2722">${nm(o.n)}</text>`;}
+      h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o.v.est?.35:.75}" stroke="#ffffff" stroke-width="2"/><text x="${x+r+4}" y="${y+4}" font-size="11.5" font-weight="700" fill="#2b2722">${nm(o.n)}</text>`;}
     const mv=lev('master'),mx=W-60,yt=d=>top+(6-Math.max(-60,Math.min(6,d)))/66*(bot-top);
     h+=`<rect x="${mx}" y="${top}" width="22" height="${bot-top}" fill="#ece4d3"/>`;
     if(mv.rms>-60)h+=`<rect x="${mx}" y="${yt(mv.rms)}" width="22" height="${bot-yt(mv.rms)}" fill="#2b2722" opacity="${mv.est?.35:.8}"/>`;

@@ -67,7 +67,7 @@ function mount(root,C,L){
     const t1=20,b1=t1+(H-50)*0.56,t2=b1+34,b2=H-20,XA=44,XB=Math.round(W*0.36),XC=XB+46,XD=W-16;let h='';
     const lab=(x,y,s,c='#776d60',a='start')=>`<text x="${x}" y="${y}" font-size="10.5" fill="${c}" text-anchor="${a}">${s}</text>`;
     // top left: first 250 ms, linear
-    const mid=(t1+b1)/2;h+=`<rect x="${XA}" y="${t1}" width="${XB-XA}" height="${b1-t1}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${XA}" x2="${XB}" y1="${mid}" y2="${mid}" stroke="#e2d9c6"/>`;
+    const mid=(t1+b1)/2;h+=`<rect x="${XA}" y="${t1}" width="${XB-XA}" height="${b1-t1}" fill="#ffffff" stroke="#d2c6af"/><line x1="${XA}" x2="${XB}" y1="${mid}" y2="${mid}" stroke="#e2d9c6"/>`;
     h+=lab(XA+6,t1+13,T('最初の 250 ms（青＝初期反射、黒＝テール）','First 250 ms (blue = early reflections, dark = tail)'));
     if(R){const fs=R.fs,n=Math.round(fs*0.25),tx=i=>XA+i/n*(XB-XA),A=(b1-t1)/2-18,px=Math.max(1,Math.floor(n/(XB-XA)));
       let pk=1e-6;for(let i=1;i<n;i++)pk=Math.max(pk,Math.abs(R.all[i]));const sc=A/pk;
@@ -76,7 +76,7 @@ function mount(root,C,L){
       for(const t of [0,50,100,150,200,250])h+=`<text x="${tx(t/1000*fs)}" y="${b1+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${t}</text>`;}
     // top right: whole response, dB
     const tmax=R?R.all.length/R.fs:2,txx=t=>XC+t/tmax*(XD-XC),dy=d=>t1+(-Math.max(-72,Math.min(0,d)))/72*(b1-t1);
-    h+=`<rect x="${XC}" y="${t1}" width="${XD-XC}" height="${b1-t1}" fill="#fbf8f0" stroke="#d2c6af"/>`;
+    h+=`<rect x="${XC}" y="${t1}" width="${XD-XC}" height="${b1-t1}" fill="#ffffff" stroke="#d2c6af"/>`;
     for(const d of [0,-20,-40,-60])h+=`<line x1="${XC}" x2="${XD}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d===-60?'#a5472a':'#eee7d8'}" ${d===-60?'stroke-dasharray="4 3"':''}/><text x="${XC-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" ${mono}>${d}</text>`;
     h+=lab(XD-6,t1+13,T('全体（dB）。灰＝響きの大きさ、赤＝エネルギーの減り方。−60 dB に届く時間＝RT60','Whole response (dB). Grey = level, red = energy decay. Time to reach −60 dB = RT60'),'#776d60','end');
     if(R){const fs=R.fs,n=R.all.length,px=Math.max(1,Math.floor(n/(XD-XC)));let pk=1e-9;for(const v of R.all)pk=Math.max(pk,Math.abs(v));
@@ -93,7 +93,7 @@ function mount(root,C,L){
       h+=`<rect x="${x}" y="${ry(v)}" width="${w}" height="${b2-ry(v)}" fill="${hot?'#a5472a':'#2f5d8a'}" opacity="${hot?0.85:0.7}"/><text x="${x+w/2}" y="${ry(v)+14}" font-size="10" text-anchor="middle" fill="#fff" ${mono}>${v.toFixed(2)} s</text><text x="${x+w/2}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${fHz(b.f).replace(' ','')}</text>`;});
     // bottom right: signal flow
     const fx0=XE+40,fx1=XD,fw=fx1-fx0,fy=t2+4,fh=b2-fy,bh=Math.min(34,fh*0.28),on=ks=>ks.some(k=>S.hot.includes(k));
-    const box=(x,y,w,txt,ks,sub='')=>`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${on(ks)?'#f3dcc9':'#fbf8f0'}" stroke="${on(ks)?'#a5472a':'#c4ad82'}" stroke-width="${on(ks)?2:1}"/><text x="${x+w/2}" y="${y+bh/2+(sub?-2:4)}" font-size="11" text-anchor="middle" fill="#2b2722">${txt}</text>${sub?`<text x="${x+w/2}" y="${y+bh/2+11}" font-size="9" text-anchor="middle" fill="#776d60">${sub}</text>`:''}`;
+    const box=(x,y,w,txt,ks,sub='')=>`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${on(ks)?'#f3dcc9':'#ffffff'}" stroke="${on(ks)?'#a5472a':'#c4ad82'}" stroke-width="${on(ks)?2:1}"/><text x="${x+w/2}" y="${y+bh/2+(sub?-2:4)}" font-size="11" text-anchor="middle" fill="#2b2722">${txt}</text>${sub?`<text x="${x+w/2}" y="${y+bh/2+11}" font-size="9" text-anchor="middle" fill="#776d60">${sub}</text>`:''}`;
     const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a7f70" stroke-width="1.2" marker-end="url(#v-ar)"/>`;
     h+=`<defs><marker id="v-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8a7f70"/></marker></defs>`;
     h+=lab(fx0,t2-8,T('信号の流れ（いま触っている所に色）','Signal flow (the part you are touching is marked)'));

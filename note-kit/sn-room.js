@@ -107,7 +107,7 @@ function mount(root,C,L){
       h+=`<rect x="${XT+cols[3]}" y="${y-8}" width="${Math.min(1,here)*60}" height="7" fill="#2f5d8a" opacity=".7"/><rect x="${XT+cols[3]}" y="${y-8}" width="60" height="7" fill="none" stroke="#d2c6af"/>`;});
     // response
     const X0=44,X1=W-16,fx=f=>X0+Math.log(f/20)/Math.log(15)*(X1-X0),dy=d=>t2+(18-Math.max(-30,Math.min(18,d)))/48*(b2-t2);
-    h+=`<rect x="${X0}" y="${t2}" width="${X1-X0}" height="${b2-t2}" fill="#fbf8f0" stroke="#d2c6af"/>`;
+    h+=`<rect x="${X0}" y="${t2}" width="${X1-X0}" height="${b2-t2}" fill="#ffffff" stroke="#d2c6af"/>`;
     for(const d of [12,0,-12,-24])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#eee7d8':'#c9bda6'}"/><text x="${X0-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" ${mono}>${d>0?'+':''}${d}</text>`;
     for(const f of [20,30,40,50,60,80,100,150,200,300])h+=`<text x="${fx(f)}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${f}</text>`;
     if(M.fsch<300){const x=fx(Math.max(20,M.fsch));h+=`<rect x="${x}" y="${t2}" width="${X1-x}" height="${b2-t2}" fill="#e9e2d2" opacity=".5"/><line x1="${x}" x2="${x}" y1="${t2}" y2="${b2}" stroke="#776d60" stroke-dasharray="4 3"/>${lab(x>X1-330?x-5:x+5,t2+26,T(`シュレーダー周波数 ${Math.round(M.fsch)} Hz：ここから上は響きが平均化（リバーブの世界）`,`Schroeder frequency ${Math.round(M.fsch)} Hz: above it the room averages out (reverb)`),'#776d60',x>X1-330?'end':'start')}`;}

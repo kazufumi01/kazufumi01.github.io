@@ -82,7 +82,7 @@ function mount(root,C,L){
         h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${ly(g)}" y2="${mid}" stroke="${hasR?'#2c4a6e':'#a5472a'}" stroke-width="4" opacity="${dim*Math.max(.25,1-(i-1)*0.12)}"/>`;}}
     h+=`<text x="${X0+4}" y="14" font-size="10.5" fill="#776d60">${hasR&&hasD?T('青＝ディレイの返り、赤＝リバーブの響き。縦線は 92 BPM の拍（太線＝小節）','Blue = delay echoes, red = reverb. Vertical lines: beats at 92 BPM (bold = bar)'):hasR?T('響きの形：Pre-delay（青）のあと、Decay の時間で −60 dB まで減る。縦線は 92 BPM の拍','Reverb shape: after the pre-delay (blue) it falls to −60 dB over the Decay time. Vertical lines: beats at 92 BPM'):T('やまびこの並び：Time の間隔で返り、Feedback で回数が決まる。縦線は 92 BPM の拍（太線＝小節）','Echo taps: spaced by Time; Feedback sets how many. Vertical lines: beats at 92 BPM (bold = bar)')}</text>`;
     const lt=mid+12,lb=H-20,yy=d=>lt+(-Math.max(-60,Math.min(0,d)))/60*(lb-lt);
-    h+=`<rect x="${X0}" y="${lt}" width="${X1-X0}" height="${lb-lt}" fill="#f4eee0"/>`;
+    h+=`<rect x="${X0}" y="${lt}" width="${X1-X0}" height="${lb-lt}" fill="#ffffff"/>`;
     if(hist.length>1){const n=hist.length,dx=(X1-X0)/400;const path=j=>hist.map((v,i)=>(i?' L':'M')+(X1-(n-1-i)*dx).toFixed(1)+' '+yy(v[j]).toFixed(1)).join('');
       h+=`<path d="${path(0)}" fill="none" stroke="#9c9282" stroke-width="1.4"/><path d="${path(1)}" fill="none" stroke="#a5472a" stroke-width="1.8"/>`;}
     h+=`<text x="${X0+4}" y="${lt+12}" font-size="10" fill="#776d60">${T('灰＝元の音　赤＝響き（リターン）','grey = dry track, red = return')}</text>`;
@@ -91,7 +91,7 @@ function mount(root,C,L){
   // Pre-delay close-up: the first beat at 92 BPM, with note-value ticks. ① = end of the blue gap, ② = the ticks.
   function preZoom(pre,top,mid,X1){const ix0=X0+(X1-X0)*0.42,ix1=X1-6,iy0=top+22,iy1=mid-8,span=Q/4*1.06,zx=ms=>ix0+14+ms/span*(ix1-ix0-24),by=(iy0+iy1)/2;
     const TK=[[Q/16,T('1/64（41 ms）','1/64 (41 ms)')],[Q/8,T('1/32（82 ms）','1/32 (82 ms)')],[Q/4,T('1/16（163 ms）','1/16 (163 ms)')]];
-    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#fffdf7" stroke="#2c4a6e" stroke-width="1.5"/>`;
+    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#ffffff" stroke="#2c4a6e" stroke-width="1.5"/>`;
     h+=`<text x="${ix0+8}" y="${iy0-3}" font-size="11" font-weight="700" fill="#2c4a6e">${T('拡大：元の音から 16分音符1つ分（92 BPM）','Close-up: one 16th note after the dry hit (92 BPM)')}</text>`;
     let hit=null;for(const [t] of TK)if(Math.abs(pre-t)<=4)hit=t;
     for(const [t,lab] of TK){const x=zx(t),on=hit===t;h+=`<line x1="${x}" x2="${x}" y1="${iy0+6}" y2="${iy1}" stroke="${on?'#3c7a3c':'#c9bda6'}" stroke-width="${on?3:1}" stroke-dasharray="${on?'':'3 3'}"/><text x="${x}" y="${iy1+14}" font-size="10.5" text-anchor="${t===Q/4?'end':'middle'}" font-family="IBM Plex Mono,monospace" fill="${on?'#3c7a3c':'#776d60'}" font-weight="${on?700:400}">${lab}</text>`;}
