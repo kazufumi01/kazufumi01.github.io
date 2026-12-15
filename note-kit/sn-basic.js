@@ -4,7 +4,7 @@
 const C=window.SN,L=C.lang||document.documentElement.lang||'ja',T=(ja,en)=>L==='en'?en:ja;
 const course=SN_COURSE[C.course||'basic'],items=course.items,idx=items.findIndex(x=>x.slug===C.slug);
 const esc=s=>String(s);
-const link=(it,i,cls)=>{const name=it[L]||it.ja;const href=course.root+it.slug+'/'+(L==='en'?'en/':'');return it.ready?`<a href="${href}">${name}</a>`:`<span title="${T('準備中','Coming soon')}">${name}</span>`;};
+const link=(it,i,cls)=>{const name=(it[L]||it.ja).replace(/([のと・：×+])(?!$)/g,'$1<wbr>').replace(/([ァ-ヶー])([A-Za-z一-龥])/g,'$1<wbr>$2').replace(/([一-龥])([ァ-ヶー])/g,'$1<wbr>$2').replace(/(トゥルー|ノイズ|サンプル|リニア|トランジェント|マルチ|サイド)(?=[ァ-ヶー]{2})/g,'$1<wbr>').replace(/(ノーマライズ)(の)/g,'$1<wbr>$2');const href=course.root+it.slug+'/'+(L==='en'?'en/':'');return it.ready?`<a href="${href}">${name}</a>`:`<span title="${T('準備中','Coming soon')}">${name}</span>`;};
 const S0=course.start||0,seq=course.seq!==false;
 const prev=items[idx-1],next=items[idx+1];
 const lb=(it,i)=>`${i+S0} ${it[L]}`;
