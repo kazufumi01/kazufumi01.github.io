@@ -35,7 +35,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#ff4757" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#ffffff" stroke="#b9b0f0"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#1e1b3a" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#fbf8f0" stroke="#c9bda6"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function ui(){const b=B(),ids=['f'].concat(hasG(b.type)?['g']:[]).concat(b.type==='peaking'?['q']:[]).concat(['sgain']);
     $('#m-k').innerHTML=ids.map(id=>{const d=KD[id],v=d.get();return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
     root.querySelectorAll('.sn-knob svg').forEach(el=>{const d=KD[el.parentNode.dataset.k];el.setAttribute('aria-label',d.lab);el.setAttribute('aria-valuetext',d.fmt(d.get()));});
@@ -73,16 +73,16 @@ function mount(root,C,L){
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(240,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const X0=48,X1=W-16,top=24,bot=H-28,fx=f=>X0+Math.log(f/20)/Math.log(20000/20)*(X1-X0),dy=d=>top+(-Math.max(-100,Math.min(-10,d))-10)/90*(bot-top),ey=d=>top+(bot-top)*0.18-d/12*(bot-top)*0.16;
     let h='';
-    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#eeeafb"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#7a76a0" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
-    for(const d of [-20,-40,-60,-80,-100])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eeeafb"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#7a76a0" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#e7dfcf"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#776d60" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
+    for(const d of [-20,-40,-60,-80,-100])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#e7dfcf"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
     if(playing){aM.getFloatFrequencyData(fM);aS.getFloatFrequencyData(fS);const bw=ctx.sampleRate/8192,line=(fd)=>{let p='';for(let x=X0;x<=X1;x+=2){const f1=20*Math.pow(1000,(x-X0)/(X1-X0)),f2=20*Math.pow(1000,(x+2-X0)/(X1-X0));let m=-200;for(let j=Math.floor(f1/bw);j<=Math.max(Math.floor(f1/bw),Math.floor(f2/bw))&&j<fd.length;j++)if(fd[j]>m)m=fd[j];p+=(p?' L':'M')+x+' '+dy(m).toFixed(1);}return p;};
-      h+=`<path d="${line(fM)}" fill="none" stroke="#8f8bb3" stroke-width="1.6"/><path d="${line(fS)}" fill="none" stroke="#2f6bff" stroke-width="1.6"/>`;}
+      h+=`<path d="${line(fM)}" fill="none" stroke="#776d60" stroke-width="1.6"/><path d="${line(fS)}" fill="none" stroke="#2c4a6e" stroke-width="1.6"/>`;}
     // EQ curve, on its own scale at the top
     const N=240,fr=new Float32Array(N),mg=new Float32Array(N),ph=new Float32Array(N);for(let i=0;i<N;i++)fr[i]=20*Math.pow(1000,i/(N-1));
     pn.type=B().type;pn.frequency.value=B().f;pn.Q.value=B().type==='peaking'?B().q:(B().type==='highpass'||B().type==='lowpass')?-3.01:0.7071;pn.gain.value=B().g||0;pn.getFrequencyResponse(fr,mg,ph);
     let pe='';for(let i=0;i<N;i++)pe+=(i?' L':'M')+fx(fr[i]).toFixed(1)+' '+ey(S.byp?0:Math.max(-12,Math.min(12,20*Math.log10(mg[i]+1e-9)))).toFixed(1);
-    h+=`<line x1="${X0}" x2="${X1}" y1="${ey(0)}" y2="${ey(0)}" stroke="#c8c1ee" stroke-dasharray="2 4"/><path d="${pe}" fill="none" stroke="#ff4757" stroke-width="2.4"/>`;
-    h+=`<text x="${X0}" y="${top-8}" font-size="10.5" fill="#6b6889">${T('赤＝EQ カーブ（','Red = EQ curve (')}${TGT[S.tgt][L==='en'?1:0]}${T('）　灰＝ミッドのスペクトラム　青＝サイドのスペクトラム',')   grey = Mid spectrum   blue = Side spectrum')}</text>`;
+    h+=`<line x1="${X0}" x2="${X1}" y1="${ey(0)}" y2="${ey(0)}" stroke="#c9bda6" stroke-dasharray="2 4"/><path d="${pe}" fill="none" stroke="#a5472a" stroke-width="2.4"/>`;
+    h+=`<text x="${X0}" y="${top-8}" font-size="10.5" fill="#776d60">${T('赤＝EQ カーブ（','Red = EQ curve (')}${TGT[S.tgt][L==='en'?1:0]}${T('）　灰＝ミッドのスペクトラム　青＝サイドのスペクトラム',')   grey = Mid spectrum   blue = Side spectrum')}</text>`;
     svg.innerHTML=h;}
   function now(){const b=B();let t=`${TYPES[b.type][L==='en'?1:0]} <b>${fHz(b.f)}${hasG(b.type)?' '+KD.g.fmt(b.g):''}</b> → <b>${TGT[S.tgt][L==='en'?1:0]}</b>${S.sgain?'　Side '+KD.sgain.fmt(S.sgain):''}　${T('聴き方','Listening')} <b>${LIS[S.lis][L==='en'?1:0]}</b>${S.byp?T('　<b>Bypass 中</b>','  <b>Bypassed</b>'):''}`;
     if(ratio!=null){const r=ratio;t+=`<br>${T('ループ全体のサイドの大きさ（ミッドに対して）','Side level vs Mid, whole loop')} <b>${r.toFixed(1)} dB</b>　${T('（大きいほど広い）','(higher = wider)')}`;}
