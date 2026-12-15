@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"madv",slug:"4-clipper",panel:"strip",devices:["lim"
  steps:[
   {t:"Hard clip: cut the tops",hot:["clip","clthr"],
    touch:"Choose Hard and set Clip to −1 dB",val:"Clip −1 dB, Ceiling −1 dB (the limiter barely works)",
-   see:"The tops in the zoom are sliced flat; GR is nearly 0",hear:"Kick and snare attacks come forward. Too much and it gets gritty",
+   see:"In ① the close-up the top is cut flat. ② GR is almost 0",look:[{n:1,k:'scope'},{n:2,k:'limgr'}],hear:"Kick and snare attacks come forward. Too much and it gets gritty",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'hard',clthr:-1}})},
   {t:"The corners overshoot in true peak",hot:[],
    touch:"Read True peak on the right",val:"Peak −1.0 dBFS, true peak above −1",
-   see:"The corners at each end of the flat top shoot up between samples",hear:"A clipper at the very end breaks up more easily after encoding. Put a true-peak limiter after it",
+   see:"In ① the close-up the corners at each end of the flat top overshoot between samples",look:[{n:1,k:'scope'}],hear:"A clipper at the very end breaks up more easily after encoding. Put a true-peak limiter after it",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'hard',clthr:-1}})},
   {t:"Soft clip",hot:["clip"],
    touch:"Switch to Soft and compare",val:"Soft, Clip −1 dB",
-   see:"The tops round off early, with no corners",hear:"Softer than hard clipping and less obviously distorted, but with a little less punch",
+   see:"In ① the close-up the top rounds off early with no corners",look:[{n:1,k:'scope'}],hear:"Softer than hard clipping and less obviously distorted, but with a little less punch",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'soft',clthr:-1}})},
   {t:"Clipper into limiter",hot:["clip","clthr"],
    touch:"Set Hard with Clip at 0 dB and compare the limiter’s GR with clipping off",val:"Clip 0 dB → limiter Ceiling −1, True Peak on",
-   see:"The limiter’s GR drops from 3–4 dB to about 1 dB",hear:"The sharpest peaks go to the clipper and the rest to the limiter. Splitting the work keeps both pumping and distortion low",
+   see:"① the limiter GR falls from 3–4 dB to about 1 dB",look:[{n:1,k:'limgr'}],hear:"The sharpest peaks go to the clipper and the rest to the limiter. Splitting the work keeps both pumping and distortion low",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'hard',clthr:0,tpm:true}})}
  ]};
 </script>

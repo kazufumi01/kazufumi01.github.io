@@ -23,23 +23,23 @@ window.SN={lang:"en",course:"madv",slug:"10-src",panel:"bits",mode:"src",tool:"T
  steps:[
   {t:"Lowering the rate without a filter",hot:["rate","srcq"],
    touch:"Convert a 15 kHz tone to 22.05 kHz with linear interpolation and listen",val:"15 kHz → 22.05 kHz (new Nyquist 11 kHz)",
-   see:"Instead of 15 kHz, a peak appears at about 7 kHz (22.05 − 15)",hear:"A barely audible high tone becomes a clear whistle that was never in the source",
+   see:"Instead of 15 kHz, a peak appears at ① about 7 kHz (22.05 − 15)",look:[{n:1,k:'spec',x:7050}],hear:"A barely audible high tone becomes a clear whistle that was never in the source",
    state:{src:'tone',f:15000,vol:-6,gain:0,rate:22050,srcq:'lin'}},
   {t:"Hear it with a sweep",hot:["sweep"],
    touch:"Tick Sweep",val:"200 Hz → 20 kHz in 10 s",
-   see:"Past 11 kHz the peak turns around and comes back down",hear:"The sweep rises, yet halfway through you hear a falling tone",
+   see:"Past 11 kHz, ① the peak comes back toward the left",look:[{n:1,k:'spec',x:[2000,11025]}],hear:"The sweep rises, yet halfway through you hear a falling tone",
    state:{src:'tone',f:15000,vol:-6,gain:0,sweep:true,rate:22050,srcq:'lin'}},
   {t:"High quality (with low-pass)",hot:["srcq"],
    touch:"Keep the sweep and switch to High quality",val:"Low-pass at 90% of the new Nyquist (about 9.9 kHz)",
-   see:"Above 11 kHz the peak just disappears and never comes back",hear:"The folded tone is gone. SRC quality is mostly the steepness and depth of this low-pass",
+   see:"Above 11 kHz ① the peak disappears and does not come back",look:[{n:1,k:'spec'}],hear:"The folded tone is gone. SRC quality is mostly the steepness and depth of this low-pass",
    state:{src:'tone',f:15000,vol:-6,gain:0,sweep:true,rate:22050,srcq:'sinc'}},
   {t:"Converting to 44.1 kHz and the peaks",hot:["rate"],
    touch:"Switch to the 2-mix, convert to 44.1 kHz in high quality and read the after-Sample",val:"Gain +9, Ceiling −0.1: the after-sample crosses 0",
-   see:"The after-Sample rises close to the before-True peak",hear:"SRC recomputes the points in between, so hidden true peaks turn into real samples",
+   see:"① the converted Sample rises to near ② the original True peak",look:[{n:1,k:'sB'},{n:2,k:'tA'}],hear:"SRC recomputes the points in between, so hidden true peaks turn into real samples",
    state:{src:'in',gain:9,ceil:-0.1,rate:44100,srcq:'sinc'}},
   {t:"Order: SRC, then the final limiter",hot:["ceil"],
    touch:"Set Ceiling to −1.0 and read the after-peaks",val:"After: sample around −0.6",
-   see:"It stays under 0 dBFS but not under −1",hear:"If you must change rate, convert first and finish with a true-peak limiter — or work at the delivery rate from the start",
+   see:"① does not go over 0 dBFS, but does not stay within −1 either",look:[{n:1,k:'sB'}],hear:"If you must change rate, convert first and finish with a true-peak limiter — or work at the delivery rate from the start",
    state:{src:'in',gain:9,ceil:-1,rate:44100,srcq:'sinc'}}
  ]};
 </script>

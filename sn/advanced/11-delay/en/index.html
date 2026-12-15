@@ -25,23 +25,23 @@ window.SN={lang:'en',course:'advanced',slug:'11-delay',panel:'dly',tool:'Click /
  steps:[
   {t:'One echo',hot:['time'],
    touch:'Play the click and move Time from 300 to 500 ms',val:'Feedback 0%, Mix 50%',
-   see:'After the click at 0 ms there is one echo, at Time',hear:'One repeat, a little later',
+   see:'In ① the upper graph, one echo appears at the Time position after the click at 0 ms',look:[{n:1,k:'echo'}],hear:'One repeat, a little later',
    state:{src:'click',time:300,fb:0}},
   {t:'Feedback goes round',hot:['fb'],
    touch:'Raise Feedback from 0 to 50%',val:'Feedback 50%',
-   see:'Echoes line up every Time, each about 6 dB quieter',hear:'At 50% each repeat is half the last; above 90% they barely die',
+   see:'① the echoes line up every Time, each about 6 dB quieter',look:[{n:1,k:'echo'}],hear:'At 50% each repeat is half the last; above 90% they barely die',
    state:{src:'click',time:300,fb:0}},
   {t:'Colour inside the loop',hot:['hc','drive'],
    touch:'Lower High cut to 3 kHz and set Drive to +9 dB',val:'High cut 3 kHz, Drive +9 dB, Feedback 60%',
-   see:'Each pass rounds the wave and lowers it',hear:'Darker and grittier every time round: how analog and tape delays fade',
+   see:'① with every pass the echo gets duller and shorter',look:[{n:1,k:'echo'}],hear:'Darker and grittier every time round: how analog and tape delays fade',
    state:{src:'click',time:300,fb:0.6}},
   {t:'Short time = comb filter',hot:['time'],
    touch:'Pick the lead and shorten Time to 5 ms',val:'Time 5 ms, Feedback 50%',
-   see:'The lower plot shows peaks and notches every 200 Hz (a comb)',hear:'Not an echo any more but a metallic swoosh: what a flanger really is',
+   see:'① the lower graph shows peaks and notches every 200 Hz (a comb)',look:[{n:1,k:'freq'}],hear:'Not an echo any more but a metallic swoosh: what a flanger really is',
    state:{src:'lead',time:120,fb:0.5}},
   {t:'Tape: wobble and pitch',hot:['mode','time','wow'],
    touch:'Choose Tape-like, set Wow to 1.5 ms, and move Time a lot while playing',val:'Time 200 → 450 ms, Wow 1.5 ms',
-   see:'"Delay now" travels gradually to the target',hear:'Moving Time bends the echo pitch; Wow adds a slow sway. Digital switches without changing pitch',
+   see:'① the current delay moves step by step toward the target',look:[{n:1,sel:'#y-now'}],hear:'Moving Time bends the echo pitch; Wow adds a slow sway. Digital switches without changing pitch',
    state:{src:'lead',time:200,fb:0.45,mode:'digital',wow:0,hc:6000}}
  ]};
 </script>

@@ -85,6 +85,7 @@ function mount(root,C,L){
   const mono='font-family="IBM Plex Mono,monospace"';
   const modeName=m=>`(${m.i},${m.j},${m.k})`;
   const typeName=t=>[0,T('軸','axial'),T('接線','tangential'),T('斜め','oblique')][t];
+  const LC=SNLOC(svg);
   function draw(){if(!M)return;const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(260,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const t1=18,b1=t1+(H-40)*0.44,t2=b1+30,b2=H-22;let h='';const lab=(x,y,s,c='#776d60',a='start',fsz=10.5)=>`<text x="${x}" y="${y}" font-size="${fsz}" fill="${c}" text-anchor="${a}">${s}</text>`;
     // plan view with the pressure of the selected mode at ear height
@@ -92,21 +93,23 @@ function mount(root,C,L){
     h+=lab(XA,t1+8,T(`上から見た部屋（色＝${modeName(m)} ${fHz(m.f)} の音圧の強さ、白＝節）`,`Room from above (colour = pressure of ${modeName(m)} ${fHz(m.f)}, white = node)`));
     const nx=24,ny=Math.max(6,Math.round(24*S.W/S.L)),zf=Math.abs(Math.cos(m.k*Math.PI*ZZ/S.H));
     for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){const v=Math.abs(Math.cos(m.i*Math.PI*(a+0.5)/nx)*Math.cos(m.j*Math.PI*(b+0.5)/ny))*zf;h+=`<rect x="${(px+a*pw/nx).toFixed(1)}" y="${(py+b*ph/ny).toFixed(1)}" width="${(pw/nx+0.6).toFixed(1)}" height="${(ph/ny+0.6).toFixed(1)}" fill="#a5472a" fill-opacity="${(v*0.75).toFixed(2)}"/>`;}
-    h+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="none" stroke="#2b2722" stroke-width="2"/>`;
+    LC.clear(W);LC.set('plan',px,py,pw,ph);h+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="none" stroke="#2b2722" stroke-width="2"/>`;
     const spx=px+S.sx*pw,spy=py+SY*ph,lpx=px+S.lx*pw,lpy=py+LY*ph,on=k=>S.hot.includes(k);
     h+=`<rect x="${spx-7}" y="${spy-7}" width="14" height="14" fill="#2b2722" stroke="${on('sx')?'#f0b35a':'#fff'}" stroke-width="${on('sx')?3:1}"/><circle cx="${lpx}" cy="${lpy}" r="8" fill="#2f5d8a" stroke="${on('lx')?'#f0b35a':'#fff'}" stroke-width="${on('lx')?3:1.5}"/>`;
     h+=lab(spx+10,spy-8,T('スピーカー','Speaker'),'#2b2722','start',10)+lab(lpx+11,lpy+4,T('聴く位置','Listener'),'#2f5d8a','start',10);
     h+=`<text x="${px+pw/2}" y="${py+ph+14}" font-size="10" text-anchor="middle" fill="#8a7f70" ${mono}>${T('長さ','L')} ${S.L.toFixed(1)} m</text><text x="${px+pw+12}" y="${py+ph/2}" font-size="10" fill="#8a7f70" ${mono} transform="rotate(90 ${px+pw+12} ${py+ph/2})" text-anchor="middle">${T('幅','W')} ${S.W.toFixed(1)} m</text>`;
     // mode table
     const XT=Math.max(px+pw+40,W*0.47),list=M.modes.slice(0,12);h+=lab(XT,t1+8,T('低い順のモード（同じ周波数に重なると強く響く）','Lowest modes (modes that coincide ring hardest)'));
-    const rowH=Math.min(15,(b1-t1-24)/12),cols=[0,70,150,220,300];
+    const rowH=Math.min(15,(b1-t1-24)/12),cols=[0,70,150,220,300];LC.set('table',XT-4,t1,cols[4]+74,rowH*13+10);
     h+=[T('次数','Order'),T('周波数','Freq'),T('種類','Type'),T('この位置','Here')].map((s,i)=>`<text x="${XT+cols[i]}" y="${t1+24}" font-size="9.5" fill="#8a7f70">${s}</text>`).join('');
     list.forEach((q,n)=>{const y=t1+24+rowH*(n+1),co=M.modes.filter(o=>o!==q&&Math.abs(o.f-q.f)<1.5).length,sel=q===m;const here=Math.abs(q.w)*(q.type===1?2:q.type===2?4:8)/8;
+      if(sel)LC.set('row',XT-4,y-rowH+3,cols[4]+70,rowH);if(n===0)LC.set('row0',XT-4,y-rowH+3,cols[4]+70,rowH);
       if(sel)h+=`<rect x="${XT-4}" y="${y-rowH+3}" width="${cols[4]+70}" height="${rowH}" fill="#f3dcc9"/>`;
       h+=`<text x="${XT}" y="${y}" font-size="10.5" fill="#2b2722" ${mono}>${modeName(q)}</text><text x="${XT+cols[1]}" y="${y}" font-size="10.5" fill="#2b2722" ${mono}>${fHz(q.f)}</text><text x="${XT+cols[2]}" y="${y}" font-size="10" fill="${q.type===1?'#2b2722':'#776d60'}">${typeName(q.type)}${co?` <tspan fill="#a5472a">${T('重なり','coincide')}</tspan>`:''}</text>`;
       h+=`<rect x="${XT+cols[3]}" y="${y-8}" width="${Math.min(1,here)*60}" height="7" fill="#2f5d8a" opacity=".7"/><rect x="${XT+cols[3]}" y="${y-8}" width="60" height="7" fill="none" stroke="#d2c6af"/>`;});
     // response
     const X0=44,X1=W-16,fx=f=>X0+Math.log(f/20)/Math.log(15)*(X1-X0),dy=d=>t2+(18-Math.max(-30,Math.min(18,d)))/48*(b2-t2);
+    LC.set('resp',X0,t2,X1-X0,b2-t2,fx);LC.set('ticks',X0,b2-18,X1-X0,18,fx);LC.set('lpos',lpx-12,lpy-12,24,24);
     h+=`<rect x="${X0}" y="${t2}" width="${X1-X0}" height="${b2-t2}" fill="#ffffff" stroke="#d2c6af"/>`;
     for(const d of [12,0,-12,-24])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#eee7d8':'#c9bda6'}"/><text x="${X0-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" ${mono}>${d>0?'+':''}${d}</text>`;
     for(const f of [20,30,40,50,60,80,100,150,200,300])h+=`<text x="${fx(f)}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${f}</text>`;
@@ -114,6 +117,7 @@ function mount(root,C,L){
     for(const q of M.modes){if(q.f>300)break;const len=q.type===1?16:q.type===2?10:6;h+=`<line x1="${fx(q.f)}" x2="${fx(q.f)}" y1="${b2}" y2="${b2-len}" stroke="${q.type===1?'#2b2722':'#8a7f70'}" stroke-width="${q.type===1?2:1}"/>`;}
     const tx=fx(S.tone);h+=`<line x1="${tx}" x2="${tx}" y1="${t2}" y2="${b2}" stroke="#2f5d8a" stroke-width="${on('tone')?2:1}" opacity=".7"/>`;
     let p='';M.pts.forEach(([f,d],i)=>p+=`${i?'L':'M'}${fx(f).toFixed(1)} ${dy(d).toFixed(1)}`);h+=`<path d="${p}" fill="none" stroke="#a5472a" stroke-width="2"/>`;
+    LC.set('dot',tx-10,dy(M.tdb)-10,20,20);if(M.fsch<300){const x=fx(Math.max(20,M.fsch));LC.set('sch',x-8,t2,16,b2-t2);}
     h+=`<circle cx="${tx}" cy="${dy(M.tdb)}" r="4.5" fill="#2f5d8a"/>`+lab(tx+7,dy(M.tdb)-6,`${M.tdb>0?'+':''}${M.tdb.toFixed(1)} dB`,'#2f5d8a','start',10.5);
     h+=lab(X0+6,t2+13,T('聴く位置での低音の周波数特性（部屋の平均との差）。下の縦線＝モード（長い＝軸、短い＝接線・斜め）','Low-end response at the listener (vs the room average). Ticks = modes (long = axial, short = tangential / oblique)'));
     svg.innerHTML=h;}
@@ -136,7 +140,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>draw());
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__rm={get st(){return S},changed,get M(){return M},get ctx(){return ctx}};
-  return {apply,toggle};
+  return {apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.room={mount};
 })();

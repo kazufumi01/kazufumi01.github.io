@@ -25,23 +25,23 @@ window.SN={lang:'en',course:'advanced',slug:'2-phase',panel:'filt',mode:'ap',too
  steps:[
   {t:'Flat level, turning phase',hot:['type'],
    touch:'Play the lead and compare with Bypass',val:'All-pass 1 kHz, Q 0.7, Mix 100%',
-   see:'The red (level) line stays flat at 0 dB; only the blue (phase) line turns to −180° at 1 kHz',hear:'Hardly any difference: the ear barely notices phase rotation alone',
+   see:'① red (level) stays flat at 0 dB. Only ② blue (phase) turns to −180° at 1 kHz',look:[{n:1,k:'amp'},{n:2,k:'phase',x:[250,4000]}],hear:'Hardly any difference: the ear barely notices phase rotation alone',
    state:{src:'lead',mix:1,bands:[{type:'allpass',f:1000,q:0.7}]}},
   {t:'Mixed with the dry, it cancels',hot:['mix'],
    touch:'Lower Mix from 100% to 50%',val:'Mix 50%',
-   see:'A deep notch opens at 1 kHz: where the phase is 180° off, it cancels the dry sound',hear:'The mids drop out; thinner and further away',
+   see:'A deep notch appears in ① red at 1 kHz. Where the phase is 180° off, it cancels the dry sound',look:[{n:1,k:'amp',x:[400,2500]}],hear:'The mids drop out; thinner and further away',
    state:{src:'lead',mix:1,bands:[{type:'allpass',f:1000,q:0.7}]}},
   {t:'Q changes the turn',hot:['q'],
    touch:'Keep Mix at 50% and raise Q from 0.7 to 4',val:'Q 4',
-   see:'The blue line turns faster and the notch narrows',hear:'A narrower, pinpoint dip',
+   see:'① blue turns more steeply and ② the notch narrows',look:[{n:1,k:'phase',x:[400,2500]},{n:2,k:'amp',x:[400,2500]}],hear:'A narrower, pinpoint dip',
    state:{src:'lead',mix:0.5,bands:[{type:'allpass',f:1000,q:0.7}]}},
   {t:'Phase changes peak height',hot:['src'],
    touch:'Pick Bass, set Mix back to 100%, and compare with Bypass',val:'All-pass 60 Hz, Q 0.7: loop peak about −6.0 → −4.4 dBFS',
-   see:'The sound is nearly the same, yet the loop peak changes because the wave crests line up differently',hear:'Hard to hear, yet peaks can go up or down; broadcast and mastering use the same idea to lower peaks',
+   see:'The tone is nearly the same, yet ① the loop peak changes, because the waveform peaks line up differently',look:[{n:1,sel:'#e-now'}],hear:'Hard to hear, yet peaks can go up or down; broadcast and mastering use the same idea to lower peaks',
    state:{src:'bass',mix:1,bands:[{type:'allpass',f:60,q:0.7}]}},
   {t:'Sweep it: a phaser',hot:['lfo'],
    touch:'Back to the lead, Mix 50%, press Sweep Freq',val:'200 Hz – 3 kHz and back in 4 s',
-   see:'The notch travels left and right',hear:'The swooshing phaser sound; real phasers chain 4–12 all-pass stages for several notches',
+   see:'① the notch sweeps left and right',look:[{n:1,k:'amp'}],hear:'The swooshing phaser sound; real phasers chain 4–12 all-pass stages for several notches',
    state:{src:'lead',mix:0.5,bands:[{type:'allpass',f:1000,q:0.7}]}}
  ]};
 </script>

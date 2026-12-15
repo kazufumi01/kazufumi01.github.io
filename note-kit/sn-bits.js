@@ -83,10 +83,11 @@ function mount(root,C,L){
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#b-play').innerHTML='▶ '+T('再生','Play');$('#b-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}
   function loop(){draw();now();raf=requestAnimationFrame(loop);}
+  const LC=SNLOC(svg);
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(220,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const fs=ctx?ctx.sampleRate:48000,side=MODE==='dither'?0:190,X0=44,X1=W-14-side,top=28,bot=H-26,FL=MODE==='dither'?-180:-140,
       fx=f=>X0+Math.log(f/20)/Math.log((fs/2)/20)*(X1-X0),dy=d=>top+(-Math.max(FL,Math.min(0,d)))/(-FL)*(bot-top);
-    let h='';
+    let h='';LC.clear(W);LC.set('spec',X0,top,X1-X0,bot-top,fx);if(side){const sx=X1+28;LC.set('pkA',sx-4,top+6,side-32,60);LC.set('pkB',sx-4,top+76,side-32,60);LC.set('sA',sx-4,top+6,side-32,28);LC.set('tA',sx-4,top+36,side-32,28);LC.set('sB',sx-4,top+76,side-32,28);LC.set('tB',sx-4,top+106,side-32,28);}
     for(let d=0;d>=FL;d-=20)h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eee7d8"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
     for(const f of [50,100,200,500,1000,2000,5000,10000,20000])if(f<fs/2)h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#eee7d8"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
     const mk=(f,lab)=>{if(f>20&&f<fs/2)h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#a5472a" stroke-dasharray="3 3"/><text x="${fx(f)-4}" y="${top+12}" font-size="10" text-anchor="end" fill="#a5472a">${lab}</text>`;};
@@ -118,7 +119,7 @@ function mount(root,C,L){
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__bt={get S(){return S},changed,get hold(){return hold},get ctx(){return ctx}};
   addEventListener('resize',()=>{if(!playing)draw();});
-  return {apply,toggle};
+  return {apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.bits={mount};
 })();

@@ -25,23 +25,23 @@ window.SN={lang:'en',course:'advanced',slug:'13-room',panel:'room',tool:'Room mo
  steps:[
   {t:'Dimensions and the lowest mode',hot:['L'],
    touch:'Play the sweep and change the length from 4.2 m to 6 m',val:'Length 6 m',
-   see:'(1,0,0) in the table drops from 40.8 Hz to 28.6 Hz and the long tick (axial mode) moves left',hear:'The notes in the sweep that jump out or vanish move',
+   see:'In ① the table (1,0,0) drops from 40.8 Hz to 28.6 Hz and ② the bold ticks at the bottom (axial modes) move left',look:[{n:1,k:'table'},{n:2,k:'ticks'}],hear:'The notes in the sweep that jump out or vanish move',
    state:{src:'sweep'}},
   {t:'Where you sit changes the bass',hot:['lx','tone'],
    touch:'With the 82 Hz tone, move the listener from 50% to 25%',val:'Listener 25%',
-   see:'Top: you move from a dark band (antinode) of the 82 Hz second length mode into a white band (node). The blue dot drops a lot',hear:'At the same volume, a few steps make 82 Hz almost vanish. In the middle of the room, odd length modes cancel',
+   see:'In ① the plan, you move from a dark area (antinode) of 82 Hz (2nd length mode) to a white band (node). ② the blue dot drops a lot',look:[{n:1,k:'plan'},{n:2,k:'dot'}],hear:'At the same volume, a few steps make 82 Hz almost vanish. In the middle of the room, odd length modes cancel',
    state:{src:'tone',tone:82,lx:0.5}},
   {t:'Room ratios: stacked modes boom',hot:['L','W','H'],
    touch:'From a 3.5 m cube to length 4.0, width 3.3, height 2.6 m',val:'1 : 1.27 : 1.54',
-   see:'In the cube the table shows "coincide": three modes at the same frequency make one big peak. With better ratios the highest peak drops from about +8 dB to +3 dB',hear:'The cube booms around 49 Hz only. With better ratios, bass notes are more even',
+   see:'In a cube ① the table fills with overlaps: three modes share a frequency and make a big peak in ②. Changing the ratios lowers the biggest peak from about +8 dB to +3 dB',look:[{n:1,k:'table'},{n:2,k:'resp'}],hear:'The cube booms around 49 Hz only. With better ratios, bass notes are more even',
    state:{src:'bass',L:3.5,W:3.5,H:3.5,lx:0.38,tone:49}},
   {t:'Absorption, RT60 and the Schroeder frequency',hot:['a'],
    touch:'Raise absorption α from 0.10 to 0.40',val:'α 0.40',
-   see:'Peaks get lower and wider; RT60 (Sabine: 0.161 × volume ÷ absorption area) gets shorter and the Schroeder line moves left',hear:'Less low-end ring and mud. In a real room, absorbing bass needs thick bass traps',
+   see:'① the peaks get lower and wider and RT60 (Sabine: 0.161 × volume ÷ absorption) shortens. ② the Schroeder line moves left too',look:[{n:1,k:'resp'},{n:2,k:'sch',alt:{k:'resp',x:[150,300]}}],hear:'Less low-end ring and mud. In a real room, absorbing bass needs thick bass traps',
    state:{src:'bass',a:0.1,lx:0.38}},
   {t:'Speaker position',hot:['sx'],
    touch:'Move the speaker from 5% to 25% of the length from the wall',val:'Speaker 25%',
-   see:'The blue dot at 82 Hz (second length mode) drops and the unevenness nearly doubles: a speaker at a mode\'s node does not excite it',hear:'Bass notes around 82 Hz drop out. Avoid a quarter of the length; look for the spot, with the listener position, where the response is most even',
+   see:'At 82 Hz (2nd length mode) ① the blue dot drops a lot and the ripple range nearly doubles. A speaker sitting on a mode’s node does not excite that mode',look:[{n:1,k:'dot'}],hear:'Bass notes around 82 Hz drop out. Avoid a quarter of the length; look for the spot, with the listener position, where the response is most even',
    state:{src:'sweep',sx:0.05,lx:0.38}}
  ]};
 </script>

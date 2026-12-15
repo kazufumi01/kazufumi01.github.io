@@ -34,23 +34,23 @@ window.SN={lang:"en",course:"madv",slug:"1-lufs",panel:"strip",devices:["eq","li
  steps:[
   {t:"Three averaging times",hot:[],
    touch:"Play and compare Momentary, Short-term and Integrated on the right",val:"This 2-mix reads about −16 LUFS integrated",
-   see:"Momentary jumps with the beat, Short-term is smooth, Integrated slowly settles",hear:"Same sound, different numbers depending on the averaging time. Streaming services use Integrated",
+   see:"In ① the readout, Momentary jumps with each beat, Short-term is smooth, Integrated gradually settles",look:[{n:1,sel:'#q-now'}],hear:"Same sound, different numbers depending on the averaging time. Streaming services use Integrated",
    state:ST('eq')},
   {t:"K-weighting: lows count less",hot:["gain"],
    touch:"Set the 100 Hz low shelf to +6 dB and read how much Integrated rises",val:"100 Hz low shelf +6 dB → peaks up 3.5 dB, Integrated up about 1.5 dB",
-   see:"The peak meter jumps, but LUFS hardly moves",hear:"Lows sound less loud, so K-weighting counts them less. Pushing lows for loudness barely raises LUFS but eats peak headroom",
+   see:"① the meters (peak) move a lot while ② LUFS barely rises",look:[{n:1,sel:'.sn-meter'},{n:2,sel:'#q-now'}],hear:"Lows sound less loud, so K-weighting counts them less. Pushing lows for loudness barely raises LUFS but eats peak headroom",
    state:ST('eq',{eq:{ls:6}})},
   {t:"K-weighting: upper mids count more",hot:["gain"],
    touch:"Reset the low shelf and set the 3 kHz bell to +6 dB",val:"3 kHz bell +6 dB → Integrated up about 2 dB",
-   see:"This 2-mix has far more energy in the lows than at 3 kHz, yet LUFS rises more at 3 kHz",hear:"The more sensitive the ear, the more it counts. LUFS is closer to the ear than a peak or RMS meter",
+   see:"This 2MIX has far more energy below 3 kHz, yet ① LUFS rises more for the 3 kHz boost",look:[{n:1,sel:'#q-now'}],hear:"The more sensitive the ear, the more it counts. LUFS is closer to the ear than a peak or RMS meter",
    state:ST('eq',{eq:{bell:6}})},
   {t:"PLR: peak minus average",hot:["lgain"],
    touch:"Reset the EQ and set the limiter Gain to +8 dB",val:"PLR from 13.5 to about 9",
-   see:"True peak barely moves while Integrated rises, so PLR (true peak − integrated) shrinks",hear:"PLR shows how much the peaks were shaved. Below about 8, attacks start to soften noticeably",
+   see:"① True peak barely changes while ② Integrated rises, so ③ PLR (True peak − Integrated) shrinks",look:[{n:1,k:'tp'},{n:2,k:'int'},{n:3,k:'plr'}],hear:"PLR shows how much the peaks were shaved. Below about 8, attacks start to soften noticeably",
    state:ST('lim',{lim:{gain:8,ceil:-1}})},
   {t:"LRA: loudness range",hot:[],
    touch:"Read LRA on the right",val:"LRA is the spread of Short-term values from the 10th to 95th percentile (with a −20 LU relative gate)",
-   see:"This loop repeats the same four bars, so LRA is small, about 1 LU",hear:"LRA is the gap between quiet and loud sections. Limiting changes it little; compression and automation change it more",
+   see:"This loop repeats the same four bars, so ① LRA is small, about 1 LU",look:[{n:1,k:'lra'}],hear:"LRA is the gap between quiet and loud sections. Limiting changes it little; compression and automation change it more",
    state:ST('lim',{lim:{gain:8,ceil:-1}})}
  ]};
 </script>

@@ -25,23 +25,23 @@ window.SN={lang:'ja',course:'advanced',slug:'11-delay',panel:'dly',tool:'クリ�
  steps:[
   {t:'こだま1回',hot:['time'],
    touch:'クリックで再生し、Time を 300 ms から 500 ms まで動かします',val:'Feedback 0%・Mix 50%',
-   see:'上の図で、0 ms のクリックのあと、Time の位置にこだまが1つだけ出る',hear:'「パッ…パッ」と1回だけ遅れて聴こえる',
+   see:'①の上の図で、0 ms のクリックのあと、Time の位置にこだまが1つだけ出る',look:[{n:1,k:'echo'}],hear:'「パッ…パッ」と1回だけ遅れて聴こえる',
    state:{src:'click',time:300,fb:0}},
   {t:'フィードバックで回す',hot:['fb'],
    touch:'Feedback を 0 から 50% まで上げます',val:'Feedback 50%',
-   see:'こだまが Time ごとに並び、1回ごとに約 −6 dB ずつ小さくなる',hear:'50% なら半分ずつ減っていく。90% を超えるとなかなか消えない',
+   see:'①のこだまが Time ごとに並び、1回ごとに約 −6 dB ずつ小さくなる',look:[{n:1,k:'echo'}],hear:'50% なら半分ずつ減っていく。90% を超えるとなかなか消えない',
    state:{src:'click',time:300,fb:0}},
   {t:'ループの中で音色を変える',hot:['hc','drive'],
    touch:'High cut を 3 kHz に下げ、Drive も +9 dB にします',val:'High cut 3 kHz・Drive +9 dB・Feedback 60%',
-   see:'こだまが回るたびに波形がなまり、背が低くなる',hear:'回るたびに暗く、少しざらつく。アナログやテープのディレイの「消え方」',
+   see:'①のこだまが回るたびに波形がなまり、背が低くなる',look:[{n:1,k:'echo'}],hear:'回るたびに暗く、少しざらつく。アナログやテープのディレイの「消え方」',
    state:{src:'click',time:300,fb:0.6}},
   {t:'短くするとコムフィルター',hot:['time'],
    touch:'リードにして、Time を 5 ms まで短くします',val:'Time 5 ms・Feedback 50%',
-   see:'下の図に 200 Hz ごとの山と谷（くし形）が並ぶ',hear:'こだまではなく、金属的な「シュワッ」とした音色に変わる。フランジャーの正体',
+   see:'①の下の図に、200 Hz ごとの山と谷（くし形）が並ぶ',look:[{n:1,k:'freq'}],hear:'こだまではなく、金属的な「シュワッ」とした音色に変わる。フランジャーの正体',
    state:{src:'lead',time:120,fb:0.5}},
   {t:'テープ風：揺れとピッチ',hot:['mode','time','wow'],
    touch:'「テープ風」にして Wow を 1.5 ms にし、再生中に Time を大きく動かします',val:'Time 200 → 450 ms・Wow 1.5 ms',
-   see:'「いまの遅れ」が目標へ少しずつ動く',hear:'Time を動かすとこだまのピッチが上下する。Wow でゆったり揺れる。デジタルは音程を変えずに切り替わる',
+   see:'①の「いまの遅れ」が、目標へ少しずつ動く',look:[{n:1,sel:'#y-now'}],hear:'Time を動かすとこだまのピッチが上下する。Wow でゆったり揺れる。デジタルは音程を変えずに切り替わる',
    state:{src:'lead',time:200,fb:0.45,mode:'digital',wow:0,hc:6000}}
  ]};
 </script>

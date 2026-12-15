@@ -25,23 +25,23 @@ window.SN={lang:'en',course:'advanced',slug:'4-comp',panel:'dyn',mode:'comp',too
  steps:[
   {t:'The static curve',hot:['ratio'],
    touch:'Play the drums and raise Ratio from 1:1 to 4:1',val:'Threshold −20 dB, Ratio 4:1, Knee 0',
-   see:'The curve bends at −20 dB; when the red dot (level now) passes the bend, the red line (GR) on the left dips',hear:'Only the loud hits are held down',
+   see:'① the curve bends at −20 dB; when the red dot (current level) passes the bend, ② the red line (GR) dips',look:[{n:1,k:'curve'},{n:2,k:'lower'}],hear:'Only the loud hits are held down',
    state:{src:'drums',thr:-20,ratio:1,knee:0,att:10,rel:120}},
   {t:'Knee',hot:['knee'],
    touch:'Widen Knee from 0 to 12 dB',val:'Knee 12 dB',
-   see:'The bend rounds off and GR starts a little before the threshold',hear:'The onset is less obvious and more natural',
+   see:'① the bend rounds off and GR starts a little before the threshold',look:[{n:1,k:'curve'}],hear:'The onset is less obvious and more natural',
    state:{src:'drums',thr:-20,ratio:4,knee:0,att:10,rel:120}},
   {t:'Attack and release',hot:['att'],
    touch:'Compare Attack 0.1 ms and 30 ms',val:'Attack 0.1 → 30 ms, Release 120 ms',
-   see:'At 0.1 ms the red line drops at once and the tops of the black output are shaved; at 30 ms it drops late and the tops survive',hear:'Fast rounds the attack, slow keeps the punch. GR moves smoothly in dB',
+   see:'At 0.1 ms ① the red line drops instantly and ② the start of the black output is shaved off. At 30 ms it drops later and the start survives',look:[{n:1,k:'lower'},{n:2,k:'upper'}],hear:'Fast rounds the attack, slow keeps the punch. GR moves smoothly in dB',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:0.1,rel:120}},
   {t:'Peak and RMS',hot:['det'],
    touch:'Compare Peak and RMS detection and watch the red line',val:'Peak → RMS (20 ms window)',
-   see:'RMS measures average level rather than instant peaks, so the red dot and GR move more smoothly and peak fronts slip through',hear:'Peak stops peaks; RMS evens out the average level',
+   see:'RMS measures average level rather than instant peaks, so ① the red dot and ② GR move smoothly. Peak transients get through more easily',look:[{n:1,k:'curve'},{n:2,k:'lower'}],hear:'Peak stops peaks; RMS evens out the average level',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,det:'peak'}},
   {t:'Feed-forward and feedback',hot:['topo'],
    touch:'Switch between Feed-forward and Feedback',val:'Ratio 4:1, Attack 10 ms',
-   see:'Feedback judges the already reduced sound, so GR is shallower and smoother',hear:'Feedback sounds soft, like old optical or tube compressors',
+   see:'Feedback listens to the already-reduced sound, so ① GR is shallower and smoother',look:[{n:1,k:'lower'}],hear:'Feedback sounds soft, like old optical or tube compressors',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,topo:'ff'}}
  ]};
 </script>

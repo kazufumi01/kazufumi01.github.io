@@ -25,23 +25,23 @@ window.SN={lang:'en',course:'advanced',slug:'9-aliasing',panel:'alias',tool:'Tes
  steps:[
   {t:'Harmonics and Nyquist',hot:['shape'],
    touch:'Play with Clean, then choose Hard',val:'440 Hz, Drive +12 dB, 1x',
-   see:'Hard adds 3rd, 5th, 7th… harmonics (blue ticks) to the right. For a low note they almost all stay below Nyquist',hear:'A round tone turns buzzy. So far it is ordinary distortion',
+   see:'With hard clipping, ① the 3rd, 5th, 7th… harmonics (blue marks) line up to the right. The note is low, so most stay below Nyquist',look:[{n:1,k:'marks'}],hear:'A round tone turns buzzy. So far it is ordinary distortion',
    state:{f:440,shape:'none',drive:12,os:1}},
   {t:'A high note folds back',hot:['f'],
    touch:'Raise Freq from 440 Hz to 3.5 kHz',val:'3.5 kHz, Hard, Drive +12 dB, 1x',
-   see:'Only a few blue ticks (true harmonics) remain; between them, peaks rise at the red ticks: aliases folded back from Nyquist',hear:'Lower, unrelated tones muddy the sound',
+   see:'① only a few blue marks (real harmonics). Between them, peaks rise at ② the red marks = aliases folded back from Nyquist',look:[{n:1,k:'marks'},{n:2,k:'spec'}],hear:'Lower, unrelated tones muddy the sound',
    state:{f:440,shape:'hard',drive:12,os:1}},
   {t:'Hear it as a sweep',hot:['sweep'],
    touch:'Tick Sweep and listen to the rising tone',val:'200 Hz → 12 kHz in 8 s',
-   see:'True harmonics move right while the folded lines move left',hear:'The note rises, yet another whistle falls. That is aliasing at its clearest',
+   see:'In ① real harmonics move right while the folded lines move down to the left',look:[{n:1,k:'spec'}],hear:'The note rises, yet another whistle falls. That is aliasing at its clearest',
    state:{f:3500,shape:'hard',drive:12,os:1}},
   {t:'Oversampling',hot:['os'],
    touch:'Untick Sweep, switch 1x → 2x → 4x → 8x and read "Aliases now"',val:'About 1x −21 dB → 2x −38 → 4x −49 → 8x −63 dB',
-   see:'The higher the factor, the lower the peaks between the blue ticks',hear:'At 8x the muddiness is almost gone and only the buzz remains',
+   see:'The higher the oversampling, the lower the peaks between the blue marks in ①',look:[{n:1,k:'spec'}],hear:'At 8x the muddiness is almost gone and only the buzz remains',
    state:{f:3500,shape:'hard',drive:12,os:1}},
   {t:'The curve matters too',hot:['shape'],
    touch:'Go back to 1x and compare Hard with Soft (tanh)',val:'About Hard −21 dB → Soft −25 dB (1x)',
-   see:'With Soft the high harmonics fall away faster, so less folds back',hear:'Even at 1x Soft is a little less muddy. Sharper corners mean more high harmonics and more aliasing',
+   see:'Soft clipping makes ① the high harmonics fade sooner, so there are fewer aliases',look:[{n:1,k:'spec'}],hear:'Even at 1x Soft is a little less muddy. Sharper corners mean more high harmonics and more aliasing',
    state:{f:3500,shape:'hard',drive:12,os:1}}
  ]};
 </script>

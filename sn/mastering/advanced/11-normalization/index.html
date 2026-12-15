@@ -34,19 +34,19 @@ window.SN={lang:"ja",course:"madv",slug:"11-normalization",panel:"strip",devices
  steps:[
   {t:"大きいマスターは下げられる",hot:["norm"],
    touch:"Gain +9 のマスターで「配信で再生」を押し、再生ゲインを読みます",val:"Integrated 約 −9 LUFS → ゲイン −14 −(−9)＝ −5 dB 前後",
-   see:"再生ゲインがマイナスになり、Short-term が −14 付近に下がる",hear:"大きく仕上げた分は、そのまま下げられる",
+   see:"①の再生ゲインがマイナスになり、②の Short-term が −14 付近に下がる",look:[{n:1,k:'sgain'},{n:2,k:'st'}],hear:"大きく仕上げた分は、そのまま下げられる",
    state:ST('lim',{lim:{gain:9,ceil:-1},norm:true,svc:'spotify'})},
   {t:"小さいマスターはピークの分だけ上がる",hot:["norm"],
    touch:"リミッターを OFF にしたマスター（約 −16 LUFS）で同じように読みます",val:"必要 +1.6 dB → 実際は +1 dB（True peak −2 dBTP を −1 まで上げた所で止まる）",
-   see:"再生ゲインが「目標までの差」より小さい",hear:"ピークが高く平均が小さいマスターは、目標まで上がらず少し小さく再生される",
+   see:"①の再生ゲインが「目標までの差」より小さい",look:[{n:1,k:'sgain'}],hear:"ピークが高く平均が小さいマスターは、目標まで上がらず少し小さく再生される",
    state:ST('lim',{norm:true,svc:'spotify'})},
   {t:"YouTube は下げるだけ",hot:["svc"],
    touch:"同じマスターで、サービスを YouTube にします",val:"約 −16 LUFS → ゲイン 0 dB",
-   see:"再生ゲインは 0 のまま",hear:"小さい曲は小さいまま。下げるだけのサービスがあるので、極端に小さく仕上げるのも損",
+   see:"①の再生ゲインは 0 のまま",look:[{n:1,k:'sgain'}],hear:"小さい曲は小さいまま。下げるだけのサービスがあるので、極端に小さく仕上げるのも損",
    state:ST('lim',{norm:true,svc:'youtube'})},
   {t:"同じ音量で、PLR の差を聴く",hot:["lgain"],
    touch:"Spotify に戻し、Gain +9 と Gain +1.5 を「配信で再生」のまま切り替えます",val:"どちらも約 −14 LUFS で再生。PLR 約 8.5 と 約 13.5",
-   see:"Short-term はほぼ同じ。True peak は Gain +1.5 の方が高い",hear:"Gain +1.5 の方がキックとスネアが前に出て、大きく聴こえることさえある。ノーマライズのある配信では、PLR が「音の強さ」になる",
+   see:"①の Short-term はほぼ同じ。②の True peak は Gain +1.5 の方が高い",look:[{n:1,k:'st'},{n:2,k:'tp'}],hear:"Gain +1.5 の方がキックとスネアが前に出て、大きく聴こえることさえある。ノーマライズのある配信では、PLR が「音の強さ」になる",
    state:ST('lim',{lim:{gain:1.5,ceil:-1},norm:true,svc:'spotify'})}
  ]};
 </script>

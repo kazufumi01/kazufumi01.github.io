@@ -25,11 +25,11 @@ window.SN={lang:"ja",course:"madv",slug:"6-ms-inside",panel:"ms",tool:"2MIX＋M/
  steps:[
   {t:"M と S に分ける",hot:["lis"],
    touch:"再生し、「M だけ」「S だけ」「ステレオ」を切り替えます",val:"EQ なし（Bypass）",
-   see:"灰（M）は全帯域、青（S）は中高域が中心で、低域はほとんどない",hear:"M にはキック・ベース・リード、S にはキーやハットの広がりだけが残る",
+   see:"①の灰（M）は全帯域、青（S）は中高域が中心で、②の低域はほとんどない",look:[{n:1,k:'spec',at:'tr'},{n:2,f:[20,150],pad:0}],hear:"M にはキック・ベース・リード、S にはキーやハットの広がりだけが残る",
    state:{byp:true,lis:'st'}},
   {t:"S を上げると広がる",hot:["sgain"],
    touch:"Side を +3 dB にして、ステレオで比べます",val:"Side +3 dB（Width 約 141%）",
-   see:"青（S）だけが全帯域で 3 dB 上がる",hear:"左右に広がり、真ん中が少し遠くなる。Width の % は S と M の比（+3 dB ≒ 141%、+6 dB ≒ 200%）",
+   see:"①の青（S）だけが、全帯域で 3 dB 上がる",look:[{n:1,k:'spec'}],hear:"左右に広がり、真ん中が少し遠くなる。Width の % は S と M の比（+3 dB ≒ 141%、+6 dB ≒ 200%）",
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71},sgain:3,lis:'st'}},
   {t:"モノでは S が消える",hot:["lis"],
    touch:"Side +3 dB のまま「Mono」を押します",val:"L＋R で S は ＋S と −S が打ち消し合う",
@@ -37,11 +37,11 @@ window.SN={lang:"ja",course:"madv",slug:"6-ms-inside",panel:"ms",tool:"2MIX＋M/
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71},sgain:3,lis:'mono'}},
   {t:"M だけを EQ する",hot:["tgt","g"],
    touch:"Side を 0 に戻し、「ミッドだけ」にベル 2.5 kHz +3 dB をかけます",val:"ピーキング 2.5 kHz・+3 dB・Q 1 → ミッドだけ",
-   see:"灰（M）の 2.5 kHz だけが上がる。青（S）は変わらない",hear:"真ん中のリードとボーカルだけが前に出る。M を上げると相対的に S が減り、少し狭く聴こえる",
+   see:"①の 2.5 kHz で、灰（M）だけが上がる。青（S）は変わらない",look:[{n:1,f:2500}],hear:"真ん中のリードとボーカルだけが前に出る。M を上げると相対的に S が減り、少し狭く聴こえる",
    state:{tgt:'mid',band:{type:'peaking',f:2500,g:3,q:1},sgain:0,lis:'st'}},
   {t:"S の高域だけを上げる",hot:["g"],
    touch:"「サイドだけ」のハイシェルフ 6 kHz を +3 dB にします",val:"ハイシェルフ 6 kHz・+3 dB → サイドだけ",
-   see:"青（S）の 6 kHz より上だけが上がる",hear:"上の方だけ広がり、低域と真ん中は動かない。2MIX の広げ方で一番副作用が少ない方法の一つ",
+   see:"①の 6 kHz より上で、青（S）だけが上がる",look:[{n:1,f:[6000,20000]}],hear:"上の方だけ広がり、低域と真ん中は動かない。2MIX の広げ方で一番副作用が少ない方法の一つ",
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:3,q:0.71},sgain:0,lis:'st'}}
  ]};
 </script>

@@ -63,10 +63,11 @@ function mount(root,C,L){
   // Harmonic k of f lands at k·f; above Nyquist it folds: |((k·f + fs/2) mod fs) − fs/2|
   const fold=(x,fs)=>Math.abs(((x+fs/2)%fs+fs)%fs-fs/2);
   function lines(f,fs){const H=[],A=[],odd=S.shape!=='none';if(!odd)return {H:[f],A:[]};for(let k=1;k*f<fs*3&&k<400;k+=2){const x=k*f;if(x<fs/2)H.push(x);else A.push(fold(x,fs));}return {H,A};}
+  const LC=SNLOC(svg);
   function draw(){if(SAT)return drawSat();
     const r=svg.getBoundingClientRect(),W=Math.max(300,r.width),Hh=Math.max(200,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
     const fs=ctx?ctx.sampleRate:48000,X0=44,X1=W-14,top=30,bot=Hh-28,fx=f=>X0+Math.log(f/20)/Math.log((fs/2)/20)*(X1-X0),dy=d=>top+(-Math.max(-120,Math.min(0,d)))/120*(bot-top);
-    let h='';
+    let h='';LC.clear(W);LC.set('spec',X0,top,X1-X0,bot-top,fx);LC.set('marks',X0,top-6,X1-X0,22,fx);
     for(const d of [0,-20,-40,-60,-80,-100,-120])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#e7dfcf"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${S.sweep?'':d}</text>`;
     for(const f of [50,100,200,500,1000,2000,5000,10000,20000])if(f<fs/2)h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#eee7d8"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
     h+=`<line x1="${X1}" x2="${X1}" y1="${top}" y2="${bot}" stroke="#a5472a" stroke-dasharray="3 3"/><text x="${X1-4}" y="${top-6}" font-size="10" text-anchor="end" fill="#a5472a">${T('ナイキスト','Nyquist')} ${fHz(fs/2)}</text>`;
@@ -97,7 +98,7 @@ function mount(root,C,L){
   function drawSat(){
     const r=svg.getBoundingClientRect(),W=Math.max(300,r.width),Hh=Math.max(200,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);cv.style.display='none';
     const fs=ctx?ctx.sampleRate:48000,top=34,bot=Hh-30,sz=Math.min(bot-top,W*0.42),X0=40,cx=X0+sz/2,cy=top+sz/2,R=3,px=x=>cx+x/R*sz/2,py=y=>cy-y/R*sz/2;
-    let h=`<rect x="${X0}" y="${top}" width="${sz}" height="${sz}" fill="none" stroke="#d2c6af"/>`;
+    let h=`<rect x="${X0}" y="${top}" width="${sz}" height="${sz}" fill="none" stroke="#d2c6af"/>`;LC.clear(W);LC.set('curve',X0,top,sz,sz);LC.set('band',px(-Math.min(3,playing?pkIn:Math.pow(10,S.drive/20)*(S.src[0]==='t'?1:0.5))),top,2*Math.min(3,playing?pkIn:Math.pow(10,S.drive/20)*(S.src[0]==='t'?1:0.5))/3*sz/2,sz);
     for(const v of [-2,-1,1,2])h+=`<line x1="${px(v)}" x2="${px(v)}" y1="${top}" y2="${top+sz}" stroke="#eee7d8"/><line x1="${X0}" x2="${X0+sz}" y1="${py(v)}" y2="${py(v)}" stroke="#eee7d8"/>`;
     h+=`<line x1="${X0}" x2="${X0+sz}" y1="${cy}" y2="${cy}" stroke="#c9bda6"/><line x1="${cx}" x2="${cx}" y1="${top}" y2="${top+sz}" stroke="#c9bda6"/><line x1="${px(-R)}" y1="${py(-R)}" x2="${px(R)}" y2="${py(R)}" stroke="#c9bda6" stroke-dasharray="3 4"/>`;
     const a=Math.min(R,playing?pkIn:Math.pow(10,S.drive/20)*(S.src[0]==='t'?1:0.5));
@@ -108,7 +109,8 @@ function mount(root,C,L){
     // right: harmonics (tone) or spectrum (stems)
     const RX0=X0+sz+50,RX1=W-14,dy=d=>top+(-Math.max(-90,Math.min(0,d)))/90*(bot-top);
     for(const d of [0,-20,-40,-60,-80])h+=`<line x1="${RX0}" x2="${RX1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#e7dfcf"/><text x="${RX0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
-    meas=null;const tone=S.src[0]==='t',f0=S.src==='t440'?440:110;
+    meas=null;const tone=S.src[0]==='t',f0=S.src==='t440'?440:110;LC.set('right',RX0,top,RX1-RX0,bot-top);
+    if(tone){const K=12,bw=(RX1-RX0)/K;LC.set('right',RX0,top,RX1-RX0,bot-top,k=>RX0+(k-1+0.5)*bw);}else LC.set('right',RX0,top,RX1-RX0,bot-top,f=>RX0+Math.log(f/20)/Math.log((fs/2)/20)*(RX1-RX0));
     if(tone){const K=12,bw=(RX1-RX0)/K;h+=`<text x="${RX0}" y="${top-10}" font-size="10.5" fill="#776d60">${T('倍音の大きさ（基音＝0 dB）　赤＝奇数倍音　青＝偶数倍音','Harmonics (fundamental = 0 dB). Red = odd, blue = even')}</text>`;
       let H=[];if(an&&playing){an.getFloatFrequencyData(fd);const b=fs/an.fftSize,pw=x=>{const c=Math.round(x/b);let m=-200;for(let j=c-3;j<=c+3;j++)if(fd[j]>m)m=fd[j];return m;};const p1=pw(f0);for(let k=1;k<=K;k++)H.push(pw(k*f0)-p1);meas={h2:H[1],h3:H[2]};}
       for(let k=1;k<=K;k++){const x=RX0+(k-1)*bw+bw*0.2,v=H.length?H[k-1]:(k===1?0:-90);h+=`<rect x="${x}" y="${dy(v)}" width="${bw*0.6}" height="${Math.max(0,bot-dy(v))}" fill="${k===1?'#2b2722':k%2?'#a5472a':'#3d5a80'}" opacity="${k===1?0.8:0.85}"/><text x="${x+bw*0.3}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${k===1?T('基音','F'):k}</text>`;}}
@@ -127,7 +129,7 @@ function mount(root,C,L){
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__al={S,get st(){return S},changed,get meas(){return meas},get ctx(){return ctx}};
   addEventListener('resize',()=>{if(!playing)draw();});
-  return {apply,toggle};
+  return {apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.alias={mount};
 })();

@@ -25,23 +25,23 @@ window.SN={lang:'en',course:'advanced',slug:'8-sat',panel:'alias',mode:'sat',too
  steps:[
   {t:'Read the transfer curve',hot:['shape'],
    touch:'Play with Clean, then choose Tape-like',val:'Test tone 110 Hz, Drive +6 dB',
-   see:'The line leaves the dotted (clean) line and flattens at the ends; 3rd and 5th harmonics (red) appear on the right',hear:'A round bass gains a little grit',
+   see:'① the line leaves the dotted line (clean) and flattens at both ends. ② the 3rd and 5th harmonics (red) rise',look:[{n:1,k:'curve'},{n:2,k:'right',x:[3,5]}],hear:'A round bass gains a little grit',
    state:{src:'t110',shape:'none',drive:6}},
   {t:'Symmetric bend = odd harmonics',hot:['drive'],
    touch:'Raise Drive from +6 to +18 dB',val:'Tape-like, Drive +18 dB',
-   see:'The red band widens into the bent part. Only red (odd) bars grow; no blue (even)',hear:'A buzzy, open thickness; too much and it turns edgy',
+   see:'① the red band widens into the bent part. ② only the red bars (odd) grow; no blue (even)',look:[{n:1,k:'band'},{n:2,k:'right'}],hear:'A buzzy, open thickness; too much and it turns edgy',
    state:{src:'t110',shape:'soft',drive:6}},
   {t:'Asymmetric bend = even harmonics',hot:['shape','bias'],
    touch:'Switch to Tube-like and move Bias',val:'Tube-like, Drive +12 dB, Bias ±0.2',
-   see:'Top and bottom bend differently; a blue 2nd harmonic appears',hear:'An octave above is added: sweeter and thicker, gentler than odd harmonics',
+   see:'① the curve bends differently at top and bottom. ② the blue 2nd harmonic rises',look:[{n:1,k:'curve'},{n:2,k:'right',x:2}],hear:'An octave above is added: sweeter and thicker, gentler than odd harmonics',
    state:{src:'t110',shape:'soft',drive:12}},
   {t:'Sharp corners = high harmonics',hot:['shape'],
    touch:'Compare Tape-like and Hard clip at the same Drive',val:'Drive +12 dB',
-   see:'Hard has a broken corner, and the 7th, 9th and 11th stay high',hear:'Hard is brighter and harder; more high harmonics also mean more aliasing (Advanced 9)',
+   see:'Hard clipping puts ① a sharp corner in the curve, and ② the 7th, 9th and 11th harmonics stay strong',look:[{n:1,k:'curve'},{n:2,k:'right',x:[7,11]}],hear:'Hard is brighter and harder; more high harmonics also mean more aliasing (Advanced 9)',
    state:{src:'t110',shape:'soft',drive:12}},
   {t:'Real sound and parallel',hot:['src','mix'],
    touch:'Pick Bass, lower Mix from 100% to 40% and compare with Bypass',val:'Tube-like, Drive +12 dB, Mix 40%',
-   see:'Against Bypass, the spectrum gains peaks from 500 Hz to 2 kHz',hear:'The bass pitch reads even on small speakers; Mix keeps the original core',
+   see:'Compared with Bypass, ① the spectrum gains peaks between 500 Hz and 2 kHz',look:[{n:1,k:'right',x:[500,2000]}],hear:'The bass pitch reads even on small speakers; Mix keeps the original core',
    state:{src:'bass',shape:'tube',drive:12,mix:1}}
  ]};
 </script>

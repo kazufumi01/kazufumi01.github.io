@@ -34,6 +34,11 @@ document.body.innerHTML=`
 </main>
 <footer class="sn-foot">${T('ラボ・ノートは無料公開ですが、著作権などの権利は Johan Plus Kei にあります。','These labs and notes are free to use; all rights reserved by Johan Plus Kei.')} © Johan Plus Kei · Kazufumi</footer>`;
 document.title=`${C.title}｜Study Note`;
+// shared helper for panels: L.set(key,x,y,w,h,axis) while drawing; marks may add x:[lo,hi] (axis units) or x:v (±10 px)
+self.SNLOC=svg=>{const o={R:{},A:{},W:800,clear(W){o.R={};o.A={};o.W=W;},set(k,x,y,w,h,ax){o.R[k]=[x,y,w,h];if(ax)o.A[k]=ax;},
+  locate(m){let r=o.R[m.k];if(!r)return null;const ax=o.A[m.k];
+    if(m.x!=null&&ax){const a=[].concat(m.x);let lo,hi;if(a.length>1){lo=ax(a[0]);hi=ax(a[1]);}else{const c=ax(a[0]);lo=c-10;hi=c+10;}if(lo>hi)[lo,hi]=[hi,lo];lo=Math.max(r[0],lo);hi=Math.min(r[0]+r[2],hi);r=[lo,r[1],Math.max(6,hi-lo),r[3]];}
+    if(m.y)r=[r[0],r[1]+r[3]*m.y[0],r[2],r[3]*(m.y[1]-m.y[0])];return {svg,W:o.W,x:r[0],y:r[1],w:r[2],h:r[3]};}};return o;};
 const panel=SN_PANELS[C.panel].mount(document.getElementById('sn-panel'),C,L);
 const KEY='sn:'+(C.course||'basic')+':'+C.slug;
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}

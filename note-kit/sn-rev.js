@@ -63,10 +63,12 @@ function mount(root,C,L){
   function toggle(){playing?stop():start();}
   function loop(){now();raf=requestAnimationFrame(loop);}
   const mono='font-family="IBM Plex Mono,monospace"';
+  const LC=SNLOC(svg);
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(260,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const t1=20,b1=t1+(H-50)*0.56,t2=b1+34,b2=H-20,XA=44,XB=Math.round(W*0.36),XC=XB+46,XD=W-16;let h='';
     const lab=(x,y,s,c='#776d60',a='start')=>`<text x="${x}" y="${y}" font-size="10.5" fill="${c}" text-anchor="${a}">${s}</text>`;
     // top left: first 250 ms, linear
+    LC.clear(W);LC.set('early',XA,t1,XB-XA,b1-t1);LC.set('whole',XC,t1,XD-XC,b1-t1);
     const mid=(t1+b1)/2;h+=`<rect x="${XA}" y="${t1}" width="${XB-XA}" height="${b1-t1}" fill="#ffffff" stroke="#d2c6af"/><line x1="${XA}" x2="${XB}" y1="${mid}" y2="${mid}" stroke="#e2d9c6"/>`;
     h+=lab(XA+6,t1+13,T('最初の 250 ms（青＝初期反射、黒＝テール）','First 250 ms (blue = early reflections, dark = tail)'));
     if(R){const fs=R.fs,n=Math.round(fs*0.25),tx=i=>XA+i/n*(XB-XA),A=(b1-t1)/2-18,px=Math.max(1,Math.floor(n/(XB-XA)));
@@ -83,16 +85,16 @@ function mount(root,C,L){
       let p=`M${XC} ${dy(-80)}`;for(let i=0;i<n;i+=px){let m=0;for(let j=i;j<Math.min(n,i+px);j++)m=Math.max(m,Math.abs(R.all[j]));p+=`L${txx(i/fs).toFixed(1)} ${dy(20*Math.log10(m/pk+1e-9)).toFixed(1)}`;}
       h+=`<path d="${p}L${XD} ${dy(-80)}Z" fill="#cfc4b0" fill-opacity="0.55" stroke="none"/>`;
       let q='';for(let i=0;i<n;i+=px)q+=`${q?'L':'M'}${txx(i/fs).toFixed(1)} ${dy(R.d[i]).toFixed(1)}`;h+=`<path d="${q}" fill="none" stroke="#a5472a" stroke-width="2"/>`;
-      if(isFinite(R.rt)){const x=txx(S.pre/1000+R.rt);if(x<XD)h+=`<line x1="${x}" x2="${x}" y1="${t1+20}" y2="${b1}" stroke="#a5472a" stroke-dasharray="3 3"/>${lab(x+5,dy(-60)+15,'RT60 '+R.rt.toFixed(2)+' s','#a5472a')}`;}
+      if(isFinite(R.rt)){const x=txx(S.pre/1000+R.rt);if(x<XD)LC.set('rt',x-8,t1+20,16,b1-t1-20);if(x<XD)h+=`<line x1="${x}" x2="${x}" y1="${t1+20}" y2="${b1}" stroke="#a5472a" stroke-dasharray="3 3"/>${lab(x+5,dy(-60)+15,'RT60 '+R.rt.toFixed(2)+' s','#a5472a')}`;}
       const step=tmax>3?1:tmax>1.2?0.5:0.25;for(let t=0;t<=tmax+1e-6;t+=step)h+=`<text x="${txx(t)}" y="${b1+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${t.toFixed(step<1?2:0)} s</text>`;}
     // bottom left: RT60 per band
     const XE=Math.round(W*0.42),bx0=XA,bw=(XE-XA)/4;h+=lab(XA,t2-8,T('帯域ごとの RT60（点線＝Decay の設定）','RT60 per band (dotted = Decay setting)'));
-    const rmax=Math.max(1,S.decay*1.25),ry=v=>b2-Math.min(1,v/rmax)*(b2-t2-6);
+    LC.set('bands',XA,t2-20,XE-XA,b2-t2+34);const rmax=Math.max(1,S.decay*1.25),ry=v=>b2-Math.min(1,v/rmax)*(b2-t2-6);
     h+=`<line x1="${XA}" x2="${XE}" y1="${b2}" y2="${b2}" stroke="#c9bda6"/><line x1="${XA}" x2="${XE}" y1="${ry(S.decay)}" y2="${ry(S.decay)}" stroke="#2b2722" stroke-dasharray="3 3"/>`;
     if(R)R.bands.forEach((b,k)=>{const x=bx0+k*bw+bw*0.22,w=bw*0.56,v=isFinite(b.rt)?b.rt:0,hot=S.hot.includes('damp')&&b.f>=2000;
       h+=`<rect x="${x}" y="${ry(v)}" width="${w}" height="${b2-ry(v)}" fill="${hot?'#a5472a':'#2f5d8a'}" opacity="${hot?0.85:0.7}"/><text x="${x+w/2}" y="${ry(v)+14}" font-size="10" text-anchor="middle" fill="#fff" ${mono}>${v.toFixed(2)} s</text><text x="${x+w/2}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${fHz(b.f).replace(' ','')}</text>`;});
     // bottom right: signal flow
-    const fx0=XE+40,fx1=XD,fw=fx1-fx0,fy=t2+4,fh=b2-fy,bh=Math.min(34,fh*0.28),on=ks=>ks.some(k=>S.hot.includes(k));
+    LC.set('flow',XE+36,t2-20,XD-XE-36,b2-t2+22);const fx0=XE+40,fx1=XD,fw=fx1-fx0,fy=t2+4,fh=b2-fy,bh=Math.min(34,fh*0.28),on=ks=>ks.some(k=>S.hot.includes(k));
     const box=(x,y,w,txt,ks,sub='')=>`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${on(ks)?'#f3dcc9':'#ffffff'}" stroke="${on(ks)?'#a5472a':'#c4ad82'}" stroke-width="${on(ks)?2:1}"/><text x="${x+w/2}" y="${y+bh/2+(sub?-2:4)}" font-size="11" text-anchor="middle" fill="#2b2722">${txt}</text>${sub?`<text x="${x+w/2}" y="${y+bh/2+11}" font-size="9" text-anchor="middle" fill="#776d60">${sub}</text>`:''}`;
     const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a7f70" stroke-width="1.2" marker-end="url(#v-ar)"/>`;
     h+=`<defs><marker id="v-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8a7f70"/></marker></defs>`;
@@ -133,7 +135,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>draw());
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__rv={get st(){return S},changed,get R(){return R},get wet(){return wet}};
-  return {apply,toggle};
+  return {apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.rev={mount};
 })();

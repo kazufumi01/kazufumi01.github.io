@@ -109,12 +109,13 @@ function mount(root,C,L){
     else{b0=1-al;b1=-2*cs;b2=1+al;a0=1+al;a1=-2*cs;a2=1-al;}
     return {b0:b0/a0,b1:b1/a0,b2:b2/a0,a1:a1/a0,a2:a2/a0};}
   let pkTxt=null;
+  const LC=SNLOC(svg);
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(260,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const fs=(ctx&&ctx.sampleRate)||48000,X0=48,X1=W-16,fx=f=>X0+Math.log(f/20)/Math.log(20000/20)*(X1-X0);
     const h1=(H-74)*0.42,h2=(H-74)*0.28,h3=(H-74)*0.30,y1=16,y2=y1+h1+16,y3=y2+h2+24;
     const N=300,fr=new Float32Array(N);for(let i=0;i<N;i++)fr[i]=20*Math.pow(1000,i/(N-1));const R=resp(fr);
     const gR=24,dy=d=>y1+h1/2-Math.max(-gR,Math.min(gR,d))/gR*(h1/2),py=p=>y2+h2/2-p/180*(h2/2);
-    let h='';
+    let h='';LC.clear(W);LC.set('amp',X0,y1,X1-X0,h1,fx);LC.set('phase',X0,y2,X1-X0,h2,fx);
     for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${y1}" y2="${y2+h2}" stroke="#eee7d8"/><text x="${fx(f)}" y="${y2+h2+10}" font-size="9.5" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
     for(const d of [-24,-12,0,12,24])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#eee7d8':'#c9bda6'}"/><text x="${X0-6}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d>0?'+':''}${d}</text>`;
     for(const p of [-180,-90,0,90,180])h+=`<line x1="${X0}" x2="${X1}" y1="${py(p)}" y2="${py(p)}" stroke="${p?'#eee7d8':'#c9bda6'}"/><text x="${X0-6}" y="${py(p)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${p}°</text>`;
@@ -123,7 +124,7 @@ function mount(root,C,L){
     h+=`<text x="${X0+6}" y="${y1+12}" font-size="10.5" fill="#a5472a">${T('振幅（dB）','Level (dB)')}</text><text x="${X0+6}" y="${y2+12}" font-size="10.5" fill="#2f5d8a">${T('位相（度）','Phase (degrees)')}${S.lin?T('　リニアフェイズ：全帯域が同じだけ遅れる（'+(NF/2/fs*1000).toFixed(0)+' ms）ので、ずれは 0','  Linear phase: every band is delayed the same ('+(NF/2/fs*1000).toFixed(0)+' ms), so no shift'):''}</text>`;
     // impulse
     const tx0=X0,tx1=X1,tMin=-0.01,tMax=0.05,tx=t=>tx0+(t-tMin)/(tMax-tMin)*(tx1-tx0),iy=v=>y3+h3/2-Math.max(-1.2,Math.min(1.2,v))*(h3/2-8);
-    h+=`<rect x="${tx0}" y="${y3}" width="${tx1-tx0}" height="${h3}" fill="#ffffff" stroke="#d2c6af"/><line x1="${tx0}" x2="${tx1}" y1="${iy(0)}" y2="${iy(0)}" stroke="#c9bda6"/><line x1="${tx(0)}" x2="${tx(0)}" y1="${y3}" y2="${y3+h3}" stroke="#c9bda6" stroke-dasharray="3 3"/>`;
+    LC.set('imp',tx0,y3,tx1-tx0,h3,t=>tx(t/1000));h+=`<rect x="${tx0}" y="${y3}" width="${tx1-tx0}" height="${h3}" fill="#ffffff" stroke="#d2c6af"/><line x1="${tx0}" x2="${tx1}" y1="${iy(0)}" y2="${iy(0)}" stroke="#c9bda6"/><line x1="${tx(0)}" x2="${tx(0)}" y1="${y3}" y2="${y3+h3}" stroke="#c9bda6" stroke-dasharray="3 3"/>`;
     for(const t of [0,0.01,0.02,0.03,0.04])h+=`<text x="${tx(t)}" y="${y3+h3+11}" font-size="9.5" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${t*1000} ms</text>`;
     if(ir){const d=ir.d,fs2=ir.fs;let mx=1e-9;for(const v of d)mx=Math.max(mx,Math.abs(v));const sc=1/Math.max(1,mx);let p='';const n0=Math.round((ir.t0+tMin)*fs2),n1=Math.min(d.length,Math.round((ir.t0+tMax)*fs2)),st=Math.max(1,Math.floor((n1-n0)/(tx1-tx0)/1.5));
       for(let i=Math.max(0,n0);i<n1;i+=st){let a=d[i];for(let j=1;j<st&&i+j<n1;j++)if(Math.abs(d[i+j])>Math.abs(a))a=d[i+j];const v=a*sc;p+=(p?' L':'M')+tx(i/fs2-ir.t0).toFixed(1)+' '+iy(Math.sign(v)*Math.pow(Math.abs(v),0.35)).toFixed(1);}
@@ -154,7 +155,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S=JSON.parse(JSON.stringify({...DEF,...(st.state||{}),hot:st.hot||[]}));S.sel=Math.min(S.sel||0,S.bands.length-1);changed();}
   self.__fl={get lp(){return lp},get st(){return S},changed,get ir(){return ir},get pk(){return pk},resp:f=>resp(new Float32Array(f))};
-  return {apply,toggle};
+  return {apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.filt={mount};
 })();

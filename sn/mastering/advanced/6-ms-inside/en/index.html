@@ -25,11 +25,11 @@ window.SN={lang:"en",course:"madv",slug:"6-ms-inside",panel:"ms",tool:"2-mix + M
  steps:[
   {t:"Splitting into M and S",hot:["lis"],
    touch:"Play and switch between M only, S only and Stereo",val:"No EQ (Bypass)",
-   see:"Grey (M) covers everything; blue (S) is mostly mids and highs with almost no lows",hear:"M holds kick, bass and lead; S holds only the width of the keys and hats",
+   see:"In ① grey (M) covers everything, blue (S) sits mostly in the mids and highs, with ② almost nothing in the lows",look:[{n:1,k:'spec',at:'tr'},{n:2,f:[20,150],pad:0}],hear:"M holds kick, bass and lead; S holds only the width of the keys and hats",
    state:{byp:true,lis:'st'}},
   {t:"More S, more width",hot:["sgain"],
    touch:"Set Side to +3 dB and compare in stereo",val:"Side +3 dB (about 141% width)",
-   see:"Only blue (S) rises by 3 dB across the band",hear:"It widens and the centre recedes a little. Width % is the S-to-M ratio (+3 dB ≈ 141%, +6 dB ≈ 200%)",
+   see:"Only ① blue (S) rises by 3 dB across the board",look:[{n:1,k:'spec'}],hear:"It widens and the centre recedes a little. Width % is the S-to-M ratio (+3 dB ≈ 141%, +6 dB ≈ 200%)",
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71},sgain:3,lis:'st'}},
   {t:"S disappears in mono",hot:["lis"],
    touch:"Keep Side at +3 dB and press Mono",val:"In L + R, +S and −S cancel",
@@ -37,11 +37,11 @@ window.SN={lang:"en",course:"madv",slug:"6-ms-inside",panel:"ms",tool:"2-mix + M
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71},sgain:3,lis:'mono'}},
   {t:"EQ on M only",hot:["tgt","g"],
    touch:"Reset Side, then apply a +3 dB bell at 2.5 kHz to Mid only",val:"Peak 2.5 kHz, +3 dB, Q 1 → mid only",
-   see:"Only grey (M) rises at 2.5 kHz; blue (S) is unchanged",hear:"Only the centred lead comes forward. Raising M lowers S relatively, so it sounds a little narrower",
+   see:"At ① 2.5 kHz only grey (M) rises. Blue (S) stays",look:[{n:1,f:2500}],hear:"Only the centred lead comes forward. Raising M lowers S relatively, so it sounds a little narrower",
    state:{tgt:'mid',band:{type:'peaking',f:2500,g:3,q:1},sgain:0,lis:'st'}},
   {t:"Boosting only the S highs",hot:["g"],
    touch:"Set a +3 dB high shelf at 6 kHz on Side only",val:"High shelf 6 kHz, +3 dB → side only",
-   see:"Only blue (S) above 6 kHz rises",hear:"Only the top widens while the lows and centre stay put — one of the safest ways to widen a 2-mix",
+   see:"Above ① 6 kHz only blue (S) rises",look:[{n:1,f:[6000,20000]}],hear:"Only the top widens while the lows and centre stay put — one of the safest ways to widen a 2-mix",
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:3,q:0.71},sgain:0,lis:'st'}}
  ]};
 </script>

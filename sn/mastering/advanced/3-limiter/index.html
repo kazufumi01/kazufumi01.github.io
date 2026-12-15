@@ -34,23 +34,23 @@ window.SN={lang:"ja",course:"madv",slug:"3-limiter",panel:"strip",devices:["lim"
  steps:[
   {t:"ルックアヘッドなし",hot:["la"],
    touch:"Lookahead 0 ms で再生し、拡大図の波形を見ます",val:"Gain +6・Ceiling −1・Lookahead 0 ms",
-   see:"ピークの所で波形が急に曲げられ、角ができる",hear:"「バリッ」とした細かいひずみ。角は高い倍音になる",
+   see:"①の拡大図で、ピークの所で波形が急に曲げられ、角ができる",look:[{n:1,k:'scope'}],hear:"「バリッ」とした細かいひずみ。角は高い倍音になる",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
   {t:"ルックアヘッド 1.5 ms",hot:["la"],
    touch:"Lookahead を 1.5 ms にして比べます",val:"1.5 ms（Live の Limiter の最小値）",
-   see:"ピークの手前からなめらかに下がり、角がなくなる",hear:"ひずみが消える。代わりに出力が 1.5 ms 遅れる（DAW が自動で補正）",
+   see:"①の拡大図で、ピークの手前からなめらかに下がり、角がなくなる",look:[{n:1,k:'scope'}],hear:"ひずみが消える。代わりに出力が 1.5 ms 遅れる（DAW が自動で補正）",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5}})},
   {t:"リリースが短いと",hot:["lrel"],
    touch:"Release を 80 → 5 ms に下げます",val:"Release 5 ms",
-   see:"GR が波形の1周ごとに上下し、ベースの波形がゆがむ",hear:"低音が「ブツブツ」とひずむ。GR が低音の周期（50 Hz なら 20 ms）より速く戻るため",
+   see:"①の GR が波形の1周ごとに上下し、ベースの波形がゆがむ",look:[{n:1,k:'gr'}],hear:"低音が「ブツブツ」とひずむ。GR が低音の周期（50 Hz なら 20 ms）より速く戻るため",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,rel:5}})},
   {t:"リリースが長いと",hot:["lrel"],
    touch:"Release を 500 ms にします",val:"Release 500 ms",
-   see:"キックのたびに GR が深く入り、戻りきる前に次のキックが来る",hear:"キックのたびに全体が沈む（ポンピング）。50〜150 ms が出発点",
+   see:"キックのたびに ①の GR が深く入り、戻りきる前に次のキックが来る",look:[{n:1,k:'gr'}],hear:"キックのたびに全体が沈む（ポンピング）。50〜150 ms が出発点",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,rel:500}})},
   {t:"Gain を上げても LUFS は同じだけ上がらない",hot:["lgain"],
    touch:"Release を 80 ms に戻し、Gain を +6 → +10 dB にして Integrated を読みます",val:"Gain +4 dB に対して Integrated は +2 dB 前後",
-   see:"GR が増えた分だけ、上げた量より LUFS の伸びが小さい",hear:"ここから先は「GR を増やして少しだけ大きくする」領域。PLR と音の詰まり方を見て止める",
+   see:"①の GR が増えた分だけ、上げた量より ②の LUFS の伸びが小さい",look:[{n:1,k:'gr'},{n:2,k:'st'}],hear:"ここから先は「GR を増やして少しだけ大きくする」領域。PLR と音の詰まり方を見て止める",
    state:ST('lim',{lim:{gain:10,ceil:-1,la:1.5}})}
  ]};
 </script>
