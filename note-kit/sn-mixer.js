@@ -4,7 +4,7 @@
 // measured level of each stem as built (whole loop): [RMS, peak] dBFS — used to show levels while stopped
 const NAT={drums:[-19.4,-5.2],hats:[-26.6,-8],bass:[-16.2,-6],keys:[-18.2,-6.9],lead:[-19.1,-6]};
 const NM={drums:['ドラム','Drums'],hats:['ハット','Hats'],bass:['ベース','Bass'],keys:['キー','Keys'],lead:['リード','Lead'],drbus:['DRUMS','DRUMS'],inbus:['INST','INST']};
-const COL=['#b7ab97','#a5472a','#2c4a6e','#5d7a4a','#b8922c'];
+const COL=['#b7ab97','#ff4757','#2f6bff','#12b886','#ff9f1c'];
 const RAW=['keys','drums','lead','hats','bass'],GOOD=['drums','hats','bass','keys','lead'],ROUTE={drums:'drbus',hats:'drbus',bass:'inbus',keys:'inbus'};
 const FP=[[0,-60],[0.25,-30],[0.5,-12],[0.75,0],[1,6]]; // fader taper (position -> dB)
 const f2d=r=>{r=Math.max(0,Math.min(1,r));for(let i=1;i<FP.length;i++)if(r<=FP[i][0]){const a=FP[i-1],b=FP[i];return a[1]+(r-a[0])/(b[0]-a[0])*(b[1]-a[1]);}return 6;};
@@ -43,45 +43,45 @@ function mount(root,C,L){
   const label=n=>{if(before&&C.beforeKind==='tidy'||!M.named)return 'Audio '+(RAW.indexOf(n)+1);return nm(n);};
   const color=n=>before&&C.beforeKind==='tidy'?COL[0]:COL[M.color[n]||0];
   function bridge(){let h='';const top=16,bot=H-44,X1=W-86,yy=d=>top+(6-Math.max(-60,Math.min(6,d)))/66*(bot-top);
-    for(const d of [6,0,-6,-12,-18,-24,-36,-48,-60])h+=`<line x1="34" x2="${W-8}" y1="${yy(d)}" y2="${yy(d)}" stroke="${d===0?'#a5472a':'#efe7d6'}" ${d===0?'stroke-dasharray="4 3"':''}/><text x="4" y="${yy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;
-    if(C.zone){h+=`<rect x="34" y="${yy(C.zone[1])}" width="${X1-34}" height="${yy(C.zone[0])-yy(C.zone[1])}" fill="#5d7a4a" opacity=".12"/><text x="${X1-4}" y="${yy(C.zone[1])-3}" font-size="10.5" fill="#5d7a4a" text-anchor="end">${C.zone[2][L==='en'?1:0]}</text>`;}
+    for(const d of [6,0,-6,-12,-18,-24,-36,-48,-60])h+=`<line x1="34" x2="${W-8}" y1="${yy(d)}" y2="${yy(d)}" stroke="${d===0?'#ff4757':'#eeeafb'}" ${d===0?'stroke-dasharray="4 3"':''}/><text x="4" y="${yy(d)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;
+    if(C.zone){h+=`<rect x="34" y="${yy(C.zone[1])}" width="${X1-34}" height="${yy(C.zone[0])-yy(C.zone[1])}" fill="#12b886" opacity=".12"/><text x="${X1-4}" y="${yy(C.zone[1])-3}" font-size="10.5" fill="#12b886" text-anchor="end">${C.zone[2][L==='en'?1:0]}</text>`;}
     const ord=order(),cw=(X1-40)/ord.length;
     const bar=(x,w,n,lab,col)=>{const v=lev(n);let s='';
-      s+=`<rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="#ece4d3"/>`;
+      s+=`<rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="#eeeafb"/>`;
       if(v.rms>-60)s+=`<rect x="${x}" y="${yy(v.rms)}" width="${w}" height="${bot-yy(v.rms)}" fill="${col}" opacity="${v.est?.35:.8}"/>`;
-      if(v.peak>-60)s+=`<line x1="${x-3}" x2="${x+w+3}" y1="${yy(v.hold)}" y2="${yy(v.hold)}" stroke="${v.hold>0?'#a5472a':'#2b2722'}" stroke-width="2" ${v.est?'stroke-dasharray="3 2"':''}/>`;
-      s+=`<text x="${x+w/2}" y="${bot+14}" font-size="11" text-anchor="middle" fill="#2b2722" font-weight="700">${lab}</text>`;
-      s+=`<text x="${x+w/2}" y="${bot+28}" font-size="${cw<70?9:10}" text-anchor="middle" fill="${v.hold>0?'#a5472a':'#776d60'}" font-family="IBM Plex Mono,monospace">${v.peak>-60?(cw<70?'':'Pk ')+(v.hold>0?'+':'')+v.hold.toFixed(1):'—'}</text>`;
-      if(v.hold>0)s+=`<text x="${x+w/2}" y="${top-3}" font-size="10" text-anchor="middle" fill="#a5472a" font-weight="700">CLIP</text>`;return s;};
-    ord.forEach((n,i)=>{const w=Math.min(40,cw*0.45);h+=bar(40+i*cw+(cw-w)/2,w,n,label(n),color(n)==COL[0]?'#2c4a6e':color(n));});
-    h+=bar(X1+22,40,'master','MASTER','#2b2722');
-    h+=`<text x="40" y="11" font-size="10.5" fill="#776d60">${T('帯＝平均（RMS）　横線＝ピーク','bar = average (RMS), line = peak')}${E.playing?'':T('　（停止中は目安）','  (estimates while stopped)')}</text>`;
+      if(v.peak>-60)s+=`<line x1="${x-3}" x2="${x+w+3}" y1="${yy(v.hold)}" y2="${yy(v.hold)}" stroke="${v.hold>0?'#ff4757':'#1e1b3a'}" stroke-width="2" ${v.est?'stroke-dasharray="3 2"':''}/>`;
+      s+=`<text x="${x+w/2}" y="${bot+14}" font-size="11" text-anchor="middle" fill="#1e1b3a" font-weight="700">${lab}</text>`;
+      s+=`<text x="${x+w/2}" y="${bot+28}" font-size="${cw<70?9:10}" text-anchor="middle" fill="${v.hold>0?'#ff4757':'#6b6889'}" font-family="IBM Plex Mono,monospace">${v.peak>-60?(cw<70?'':'Pk ')+(v.hold>0?'+':'')+v.hold.toFixed(1):'—'}</text>`;
+      if(v.hold>0)s+=`<text x="${x+w/2}" y="${top-3}" font-size="10" text-anchor="middle" fill="#ff4757" font-weight="700">CLIP</text>`;return s;};
+    ord.forEach((n,i)=>{const w=Math.min(40,cw*0.45);h+=bar(40+i*cw+(cw-w)/2,w,n,label(n),color(n)==COL[0]?'#2f6bff':color(n));});
+    h+=bar(X1+22,40,'master','MASTER','#1e1b3a');
+    h+=`<text x="40" y="11" font-size="10.5" fill="#6b6889">${T('帯＝平均（RMS）　横線＝ピーク','bar = average (RMS), line = peak')}${E.playing?'':T('　（停止中は目安）','  (estimates while stopped)')}</text>`;
     return h;}
   function stage(){let h='';const top=22,bot=H-26,X0=40,X1=W-96,yy=d=>top+(-6-Math.max(-42,Math.min(-6,d)))/36*(bot-top),xx=p=>X0+(p+1)/2*(X1-X0);
-    for(const d of [-6,-12,-18,-24,-30,-36,-42])h+=`<line x1="${X0}" x2="${X1}" y1="${yy(d)}" y2="${yy(d)}" stroke="#efe7d6"/><text x="4" y="${yy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
-    for(const p of [-1,-0.5,0,0.5,1])h+=`<line x1="${xx(p)}" x2="${xx(p)}" y1="${top}" y2="${bot}" stroke="${p?'#efe7d6':'#d2c6af'}"/><text x="${xx(p)}" y="${bot+14}" font-size="10" fill="#776d60" text-anchor="middle" font-family="IBM Plex Mono,monospace">${p?pfmt(p):'C'}</text>`;
-    h+=`<text x="${X0}" y="13" font-size="10.5" fill="#776d60">${T('ステージ図：左右＝パン、上下＝平均レベル（上ほど大きく前に聴こえる）','Stage: left-right = pan, up-down = average level (higher = louder, closer)')}${E.playing?'':T('　停止中は目安','  (estimates while stopped)')}</text>`;
+    for(const d of [-6,-12,-18,-24,-30,-36,-42])h+=`<line x1="${X0}" x2="${X1}" y1="${yy(d)}" y2="${yy(d)}" stroke="#eeeafb"/><text x="4" y="${yy(d)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(const p of [-1,-0.5,0,0.5,1])h+=`<line x1="${xx(p)}" x2="${xx(p)}" y1="${top}" y2="${bot}" stroke="${p?'#eeeafb':'#d9d3f5'}"/><text x="${xx(p)}" y="${bot+14}" font-size="10" fill="#6b6889" text-anchor="middle" font-family="IBM Plex Mono,monospace">${p?pfmt(p):'C'}</text>`;
+    h+=`<text x="${X0}" y="13" font-size="10.5" fill="#6b6889">${T('ステージ図：左右＝パン、上下＝平均レベル（上ほど大きく前に聴こえる）','Stage: left-right = pan, up-down = average level (higher = louder, closer)')}${E.playing?'':T('　停止中は目安','  (estimates while stopped)')}</text>`;
     const pts=NAMES.map(n=>({n,v:lev(n)})).filter(o=>o.v.rms>-60).sort((a,b)=>a.v.rms-b.v.rms);
-    for(const o of pts){const x=xx(M.pan[o.n]||0),y=yy(o.v.rms),r=8+Math.max(0,o.v.rms+42)*0.45,c=COL[M.color[o.n]||0]===COL[0]?'#2c4a6e':COL[M.color[o.n]];
-      h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o.v.est?.35:.75}" stroke="#fbf8f0" stroke-width="2"/><text x="${x+r+4}" y="${y+4}" font-size="11.5" font-weight="700" fill="#2b2722">${nm(o.n)}</text>`;}
+    for(const o of pts){const x=xx(M.pan[o.n]||0),y=yy(o.v.rms),r=8+Math.max(0,o.v.rms+42)*0.45,c=COL[M.color[o.n]||0]===COL[0]?'#2f6bff':COL[M.color[o.n]];
+      h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o.v.est?.35:.75}" stroke="#ffffff" stroke-width="2"/><text x="${x+r+4}" y="${y+4}" font-size="11.5" font-weight="700" fill="#1e1b3a">${nm(o.n)}</text>`;}
     const mv=lev('master'),mx=W-60,yt=d=>top+(6-Math.max(-60,Math.min(6,d)))/66*(bot-top);
-    h+=`<rect x="${mx}" y="${top}" width="22" height="${bot-top}" fill="#ece4d3"/>`;
-    if(mv.rms>-60)h+=`<rect x="${mx}" y="${yt(mv.rms)}" width="22" height="${bot-yt(mv.rms)}" fill="#2b2722" opacity="${mv.est?.35:.8}"/>`;
-    if(mv.peak>-60)h+=`<line x1="${mx-3}" x2="${mx+25}" y1="${yt(mv.hold)}" y2="${yt(mv.hold)}" stroke="${mv.hold>0?'#a5472a':'#2b2722'}" stroke-width="2"/>`;
-    for(const d of [0,-10,-20])h+=`<text x="${mx-4}" y="${yt(d)+3}" font-size="9.5" fill="${d?'#776d60':'#a5472a'}" text-anchor="end" font-family="IBM Plex Mono,monospace">${d}</text>`;
-    h+=`<text x="${mx+11}" y="${bot+14}" font-size="10" text-anchor="middle" font-weight="700">MASTER</text><text x="${mx+11}" y="${top-6}" font-size="10" text-anchor="middle" fill="#776d60" font-family="IBM Plex Mono,monospace">Pk ${mv.peak>-60?mv.hold.toFixed(1):'—'}</text>`;
+    h+=`<rect x="${mx}" y="${top}" width="22" height="${bot-top}" fill="#eeeafb"/>`;
+    if(mv.rms>-60)h+=`<rect x="${mx}" y="${yt(mv.rms)}" width="22" height="${bot-yt(mv.rms)}" fill="#1e1b3a" opacity="${mv.est?.35:.8}"/>`;
+    if(mv.peak>-60)h+=`<line x1="${mx-3}" x2="${mx+25}" y1="${yt(mv.hold)}" y2="${yt(mv.hold)}" stroke="${mv.hold>0?'#ff4757':'#1e1b3a'}" stroke-width="2"/>`;
+    for(const d of [0,-10,-20])h+=`<text x="${mx-4}" y="${yt(d)+3}" font-size="9.5" fill="${d?'#6b6889':'#ff4757'}" text-anchor="end" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    h+=`<text x="${mx+11}" y="${bot+14}" font-size="10" text-anchor="middle" font-weight="700">MASTER</text><text x="${mx+11}" y="${top-6}" font-size="10" text-anchor="middle" fill="#6b6889" font-family="IBM Plex Mono,monospace">Pk ${mv.peak>-60?mv.hold.toFixed(1):'—'}</text>`;
     return h;}
   function draw(){W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||300);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=view==='bridge'?bridge():stage();}
   // ---------- channel strips ----------
   const knob=(r)=>{const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=17,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 40 40" tabindex="0" role="slider"><path d="M${20+R*Math.cos(a0)} ${20+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${20+R*Math.cos(a)} ${20+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="2.6" opacity=".7"/><circle class="face" cx="20" cy="20" r="12" fill="#efe8d8" stroke="#c4ad82"/><line x1="20" y1="20" x2="${20+10*Math.cos(a)}" y2="${20+10*Math.sin(a)}" stroke="#2b2722" stroke-width="2.2" stroke-linecap="round"/></svg>`;};
+    return `<svg viewBox="0 0 40 40" tabindex="0" role="slider"><path d="M${20+R*Math.cos(a0)} ${20+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${20+R*Math.cos(a)} ${20+R*Math.sin(a)}" fill="none" stroke="#ff4757" stroke-width="2.6" opacity=".7"/><circle class="face" cx="20" cy="20" r="12" fill="#ffffff" stroke="#b9b0f0"/><line x1="20" y1="20" x2="${20+10*Math.cos(a)}" y2="${20+10*Math.sin(a)}" stroke="#1e1b3a" stroke-width="2.2" stroke-linecap="round"/></svg>`;};
   const KD={gain:{lab:'Gain',min:-24,max:24,get:n=>M.trim[n]||0,set:(n,v)=>M.trim[n]=Math.round(v*2)/2,fmt:sdB},
     pan:{lab:'Pan',min:-1,max:1,get:n=>M.pan[n]||0,set:(n,v)=>M.pan[n]=Math.abs(v)<0.03?0:Math.round(v*100)/100,fmt:pfmt},
     vol:{lab:'Vol',fader:1,get:n=>M.vol[n]==null?0:M.vol[n],set:(n,v)=>M.vol[n]=v<=-59.5?-60:Math.round(v*2)/2,fmt:sdB}};
   const nr=(k,v)=>KD[k].fader?d2f(v):(v-KD[k].min)/(KD[k].max-KD[k].min),dn=(k,r)=>KD[k].fader?f2d(r):KD[k].min+Math.max(0,Math.min(1,r))*(KD[k].max-KD[k].min);
   function chans(){const ord=order(),bus=CTL.includes('route')&&busOn()&&!(before&&C.beforeKind==='tidy');
     const ch=n=>{const isB=n==='drbus'||n==='inbus',hot=k=>M.hot.includes(k)&&(!M.hotOn||M.hotOn.includes(n))?'hot':'';let s=`<div class="sn-ch ${isB?'bus':''} ${M.solos.includes(n)?'sol':''}" data-ch="${n}">`;
-      s+=CTL.includes('color')&&!isB?`<button type="button" class="sn-sw ${hot('color')}" data-col="${n}" style="background:${color(n)}" title="${T('クリックで色を変える','Click to change colour')}"></button>`:`<i class="sn-sw" style="background:${isB?'#2b2722':color(n)}"></i>`;
+      s+=CTL.includes('color')&&!isB?`<button type="button" class="sn-sw ${hot('color')}" data-col="${n}" style="background:${color(n)}" title="${T('クリックで色を変える','Click to change colour')}"></button>`:`<i class="sn-sw" style="background:${isB?'#1e1b3a':color(n)}"></i>`;
       if(CTL.includes('name')&&!M.named&&!isB&&!before){const v=M.names[n]||'';s+=`<select data-nm="${n}" class="${v?(v===n?'ok':'ng'):''} ${hot('name')}" aria-label="Audio ${RAW.indexOf(n)+1}"><option value="">Audio ${RAW.indexOf(n)+1}</option>${GOOD.map(k=>`<option value="${k}" ${v===k?'selected':''}>${nm(k)}</option>`).join('')}</select>`;}
       else s+=`<b class="sn-chn">${isB?nm(n):label(n)}</b>`;
       if(CTL.includes('gain')&&!isB)s+=kn('gain',n,hot('gain'));

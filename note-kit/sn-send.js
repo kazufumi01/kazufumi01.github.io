@@ -45,7 +45,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.steps?Math.max(0,d.steps.findIndex(s=>Math.abs(s-v)<1))/(d.steps.length-1):d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.steps?d.steps[Math.round(r*(d.steps.length-1))]:d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#ff4757" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#ffffff" stroke="#b9b0f0"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#1e1b3a" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const kd_=id=>KD[sp(id).k];
   const hotq=id=>S.hot.includes(id)||(DEVS.length===1&&S.hot.includes(sp(id).k));
   const kn=id=>{const d=kd_(id),v=get(id);return `<div class="sn-knob ${hotq(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;};
@@ -66,41 +66,41 @@ function mount(root,C,L){
     const top=22,mid=Math.round(H*0.6),X1=W-12,rv=S.fx.rev,dy=S.fx.dly,hasR=DEVS.includes('rev'),hasD=DEVS.includes('dly');
     const span=Math.max(2.6,hasR?(rv.pre/1000+rv.decay)*1.15:0,hasD?dy.time/1000*5.5:0),tx=t=>X0+t/span*(X1-X0),ly=d=>top+(-Math.max(-60,Math.min(0,d)))/60*(mid-top);
     let h='';
-    for(let b=0;b*Q/1000<=span;b++){const x=tx(b*Q/1000);h+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${H-16}" stroke="${b%4?'#efe7d6':'#d2c6af'}"/>`+(b<=16?`<text x="${x+2}" y="${H-4}" font-size="9.5" fill="#776d60" font-family="IBM Plex Mono,monospace">${b%4?'♩'+(b%4+1):'|'+(b/4+1)}</text>`:'');}
-    for(const d of [0,-20,-40,-60])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="#efe7d6"/><text x="4" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
-    h+=`<line x1="${tx(0)}" x2="${tx(0)}" y1="${ly(0)}" y2="${mid}" stroke="#2b2722" stroke-width="4"/><text x="${tx(0)+6}" y="${mid-6}" font-size="10.5">${T('元の音','dry')}</text>`;
+    for(let b=0;b*Q/1000<=span;b++){const x=tx(b*Q/1000);h+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${H-16}" stroke="${b%4?'#eeeafb':'#d9d3f5'}"/>`+(b<=16?`<text x="${x+2}" y="${H-4}" font-size="9.5" fill="#6b6889" font-family="IBM Plex Mono,monospace">${b%4?'♩'+(b%4+1):'|'+(b/4+1)}</text>`:'');}
+    for(const d of [0,-20,-40,-60])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="#eeeafb"/><text x="4" y="${ly(d)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    h+=`<line x1="${tx(0)}" x2="${tx(0)}" y1="${ly(0)}" y2="${mid}" stroke="#1e1b3a" stroke-width="4"/><text x="${tx(0)+6}" y="${mid-6}" font-size="10.5">${T('元の音','dry')}</text>`;
     if(hasR){const dim=E.byp.rev?.35:1;
       // reverb fed by the track, and (if set) by the delay echoes
-      const env=(t0,lv)=>{const x0=tx(t0+rv.pre/1000),x1=tx(t0+rv.pre/1000+rv.decay);return `<path d="M${x0} ${mid} L${x0} ${ly(lv-6)} L${x1} ${ly(lv-66)} L${x1} ${mid} Z" fill="#a5472a" opacity="${.16*dim}"/><path d="M${x0} ${ly(lv-6)} L${x1} ${ly(lv-66)}" stroke="#a5472a" stroke-width="2" opacity="${dim}"/>`;};
+      const env=(t0,lv)=>{const x0=tx(t0+rv.pre/1000),x1=tx(t0+rv.pre/1000+rv.decay);return `<path d="M${x0} ${mid} L${x0} ${ly(lv-6)} L${x1} ${ly(lv-66)} L${x1} ${mid} Z" fill="#ff4757" opacity="${.16*dim}"/><path d="M${x0} ${ly(lv-6)} L${x1} ${ly(lv-66)}" stroke="#ff4757" stroke-width="2" opacity="${dim}"/>`;};
       h+=env(0,0);
       const x0=tx(rv.pre/1000),x1=tx(rv.pre/1000+rv.decay);
-      h+=`<path d="M${tx(0)} ${ly(-3)} L${x0} ${ly(-3)}" stroke="#2c4a6e" stroke-width="1.5"/><text x="${x0+6}" y="${ly(-3)+4}" font-size="10.5" fill="#2c4a6e">Pre-delay ${rv.pre} ms</text>`;
-      h+=`<line x1="${x1}" x2="${x1}" y1="${top}" y2="${mid}" stroke="#a5472a" stroke-dasharray="4 3"/><text x="${x1+4}" y="${top+12}" font-size="10.5" fill="#a5472a">Decay ${rv.decay.toFixed(1)} s</text>`;
+      h+=`<path d="M${tx(0)} ${ly(-3)} L${x0} ${ly(-3)}" stroke="#2f6bff" stroke-width="1.5"/><text x="${x0+6}" y="${ly(-3)+4}" font-size="10.5" fill="#2f6bff">Pre-delay ${rv.pre} ms</text>`;
+      h+=`<line x1="${x1}" x2="${x1}" y1="${top}" y2="${mid}" stroke="#ff4757" stroke-dasharray="4 3"/><text x="${x1+4}" y="${top+12}" font-size="10.5" fill="#ff4757">Decay ${rv.decay.toFixed(1)} s</text>`;
       if(S.hot.includes('pre'))h+=preZoom(rv.pre,top,mid,X1);}
     if(hasD){const dim=E.byp.dly?.35:1,k=Math.ceil(span/(dy.time/1000));
       for(let i=1;i<=k;i++){const t=i*dy.time/1000;if(t>span)break;const g=20*Math.log10(Math.pow(dy.fb,i-1)+1e-9)-6*Math.max(0,Math.log2(8000/dy.hc))*(i-1)*0.3;if(g<-60)break;
-        h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${ly(g)}" y2="${mid}" stroke="${hasR?'#2c4a6e':'#a5472a'}" stroke-width="4" opacity="${dim*Math.max(.25,1-(i-1)*0.12)}"/>`;}}
-    h+=`<text x="${X0+4}" y="14" font-size="10.5" fill="#776d60">${hasR&&hasD?T('青＝ディレイの返り、赤＝リバーブの響き。縦線は 92 BPM の拍（太線＝小節）','Blue = delay echoes, red = reverb. Vertical lines: beats at 92 BPM (bold = bar)'):hasR?T('響きの形：Pre-delay（青）のあと、Decay の時間で −60 dB まで減る。縦線は 92 BPM の拍','Reverb shape: after the pre-delay (blue) it falls to −60 dB over the Decay time. Vertical lines: beats at 92 BPM'):T('やまびこの並び：Time の間隔で返り、Feedback で回数が決まる。縦線は 92 BPM の拍（太線＝小節）','Echo taps: spaced by Time; Feedback sets how many. Vertical lines: beats at 92 BPM (bold = bar)')}</text>`;
+        h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${ly(g)}" y2="${mid}" stroke="${hasR?'#2f6bff':'#ff4757'}" stroke-width="4" opacity="${dim*Math.max(.25,1-(i-1)*0.12)}"/>`;}}
+    h+=`<text x="${X0+4}" y="14" font-size="10.5" fill="#6b6889">${hasR&&hasD?T('青＝ディレイの返り、赤＝リバーブの響き。縦線は 92 BPM の拍（太線＝小節）','Blue = delay echoes, red = reverb. Vertical lines: beats at 92 BPM (bold = bar)'):hasR?T('響きの形：Pre-delay（青）のあと、Decay の時間で −60 dB まで減る。縦線は 92 BPM の拍','Reverb shape: after the pre-delay (blue) it falls to −60 dB over the Decay time. Vertical lines: beats at 92 BPM'):T('やまびこの並び：Time の間隔で返り、Feedback で回数が決まる。縦線は 92 BPM の拍（太線＝小節）','Echo taps: spaced by Time; Feedback sets how many. Vertical lines: beats at 92 BPM (bold = bar)')}</text>`;
     const lt=mid+12,lb=H-20,yy=d=>lt+(-Math.max(-60,Math.min(0,d)))/60*(lb-lt);
-    h+=`<rect x="${X0}" y="${lt}" width="${X1-X0}" height="${lb-lt}" fill="#f4eee0"/>`;
+    h+=`<rect x="${X0}" y="${lt}" width="${X1-X0}" height="${lb-lt}" fill="#f6f4ff"/>`;
     if(hist.length>1){const n=hist.length,dx=(X1-X0)/400;const path=j=>hist.map((v,i)=>(i?' L':'M')+(X1-(n-1-i)*dx).toFixed(1)+' '+yy(v[j]).toFixed(1)).join('');
-      h+=`<path d="${path(0)}" fill="none" stroke="#9c9282" stroke-width="1.4"/><path d="${path(1)}" fill="none" stroke="#a5472a" stroke-width="1.8"/>`;}
-    h+=`<text x="${X0+4}" y="${lt+12}" font-size="10" fill="#776d60">${T('灰＝元の音　赤＝響き（リターン）','grey = dry track, red = return')}</text>`;
+      h+=`<path d="${path(0)}" fill="none" stroke="#9b97c0" stroke-width="1.4"/><path d="${path(1)}" fill="none" stroke="#ff4757" stroke-width="1.8"/>`;}
+    h+=`<text x="${X0+4}" y="${lt+12}" font-size="10" fill="#6b6889">${T('灰＝元の音　赤＝響き（リターン）','grey = dry track, red = return')}</text>`;
     svg.innerHTML=h;}
 
   // Pre-delay close-up: the first beat at 92 BPM, with note-value ticks. ① = end of the blue gap, ② = the ticks.
   function preZoom(pre,top,mid,X1){const ix0=X0+(X1-X0)*0.42,ix1=X1-6,iy0=top+22,iy1=mid-8,span=Q/4*1.06,zx=ms=>ix0+14+ms/span*(ix1-ix0-24),by=(iy0+iy1)/2;
     const TK=[[Q/16,T('1/64（41 ms）','1/64 (41 ms)')],[Q/8,T('1/32（82 ms）','1/32 (82 ms)')],[Q/4,T('1/16（163 ms）','1/16 (163 ms)')]];
-    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#fffdf7" stroke="#2c4a6e" stroke-width="1.5"/>`;
-    h+=`<text x="${ix0+8}" y="${iy0-3}" font-size="11" font-weight="700" fill="#2c4a6e">${T('拡大：元の音から 16分音符1つ分（92 BPM）','Close-up: one 16th note after the dry hit (92 BPM)')}</text>`;
+    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#ffffff" stroke="#2f6bff" stroke-width="1.5"/>`;
+    h+=`<text x="${ix0+8}" y="${iy0-3}" font-size="11" font-weight="700" fill="#2f6bff">${T('拡大：元の音から 16分音符1つ分（92 BPM）','Close-up: one 16th note after the dry hit (92 BPM)')}</text>`;
     let hit=null;for(const [t] of TK)if(Math.abs(pre-t)<=4)hit=t;
-    for(const [t,lab] of TK){const x=zx(t),on=hit===t;h+=`<line x1="${x}" x2="${x}" y1="${iy0+6}" y2="${iy1}" stroke="${on?'#3c7a3c':'#c9bda6'}" stroke-width="${on?3:1}" stroke-dasharray="${on?'':'3 3'}"/><text x="${x}" y="${iy1+14}" font-size="10.5" text-anchor="${t===Q/4?'end':'middle'}" font-family="IBM Plex Mono,monospace" fill="${on?'#3c7a3c':'#776d60'}" font-weight="${on?700:400}">${lab}</text>`;}
-    h+=`<line x1="${zx(0)}" x2="${zx(0)}" y1="${iy0+6}" y2="${iy1}" stroke="#2b2722" stroke-width="4"/><text x="${zx(0)+5}" y="${iy0+16}" font-size="10">${T('元の音','dry')}</text>`;
-    if(pre>0){h+=`<rect x="${zx(0)+2}" y="${by-7}" width="${Math.max(0,zx(pre)-zx(0)-2)}" height="14" fill="#2c4a6e" opacity=".85"/>`;}
-    h+=`<path d="M${zx(pre)} ${iy0+10} L${zx(pre)} ${iy1} L${Math.min(ix1-4,zx(pre)+120)} ${iy1} Z" fill="#a5472a" opacity=".18"/><line x1="${zx(pre)}" x2="${zx(pre)}" y1="${iy0+10}" y2="${iy1}" stroke="#a5472a" stroke-width="2"/>`;
-    const c=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" fill="#a5472a"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>`;
+    for(const [t,lab] of TK){const x=zx(t),on=hit===t;h+=`<line x1="${x}" x2="${x}" y1="${iy0+6}" y2="${iy1}" stroke="${on?'#12b886':'#c8c1ee'}" stroke-width="${on?3:1}" stroke-dasharray="${on?'':'3 3'}"/><text x="${x}" y="${iy1+14}" font-size="10.5" text-anchor="${t===Q/4?'end':'middle'}" font-family="IBM Plex Mono,monospace" fill="${on?'#12b886':'#6b6889'}" font-weight="${on?700:400}">${lab}</text>`;}
+    h+=`<line x1="${zx(0)}" x2="${zx(0)}" y1="${iy0+6}" y2="${iy1}" stroke="#1e1b3a" stroke-width="4"/><text x="${zx(0)+5}" y="${iy0+16}" font-size="10">${T('元の音','dry')}</text>`;
+    if(pre>0){h+=`<rect x="${zx(0)+2}" y="${by-7}" width="${Math.max(0,zx(pre)-zx(0)-2)}" height="14" fill="#2f6bff" opacity=".85"/>`;}
+    h+=`<path d="M${zx(pre)} ${iy0+10} L${zx(pre)} ${iy1} L${Math.min(ix1-4,zx(pre)+120)} ${iy1} Z" fill="#ff4757" opacity=".18"/><line x1="${zx(pre)}" x2="${zx(pre)}" y1="${iy0+10}" y2="${iy1}" stroke="#ff4757" stroke-width="2"/>`;
+    const c=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" fill="#ff4757"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>`;
     h+=c(zx(pre)+10,by-14,'1')+c(ix0+8,iy1+10,'2');
-    h+=`<text x="${ix1-6}" y="${by-12}" font-size="11" text-anchor="end" font-weight="700" fill="${hit?'#3c7a3c':'#776d60'}">${hit?T('✓ ①が ②の '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]+' に一致','✓ ① lands on ② '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]):T('①の右端を ②の線に合わせる','Line ① up with a ② tick')}</text>`;
+    h+=`<text x="${ix1-6}" y="${by-12}" font-size="11" text-anchor="end" font-weight="700" fill="${hit?'#12b886':'#6b6889'}">${hit?T('✓ ①が ②の '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]+' に一致','✓ ① lands on ② '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]):T('①の右端を ②の線に合わせる','Line ① up with a ② tick')}</text>`;
     return h;}
   // ---------- readout ----------
   function now(){const rv=S.fx.rev,dy=S.fx.dly;let t=`${TRACK[S.target][L==='en'?1:0]}`,none=true;

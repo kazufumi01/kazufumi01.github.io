@@ -85,7 +85,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.steps?d.steps.indexOf(v)/(d.steps.length-1):d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.steps?d.steps[Math.round(r*(d.steps.length-1))]:d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#ff4757" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#ffffff" stroke="#b9b0f0"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#1e1b3a" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function knobs(){
     root.querySelectorAll('.q-eq').forEach(e=>e.style.display=S.dev==='eq'?'':'none');root.querySelectorAll('.q-nq').forEach(e=>e.style.display=S.dev==='eq'?'none':'');
     $('#q-grw').style.display=S.dev==='comp'||S.dev==='lim'?'':'none';$('#q-dev').textContent=DEVN[S.dev][L==='en'?1:0];
@@ -168,94 +168,94 @@ function mount(root,C,L){
       const fa=f0/1.12,fb=f1*1.12;let a=Math.max(1,Math.floor(fa*n/sr)),b=Math.max(a+1,Math.ceil(fb*n/sr)),pw=0,c=0;for(let k=a;k<b&&k<d.length;k++){pw+=Math.pow(10,d[k]/10);c++;}const m=10*Math.log10(pw/Math.max(1,c)+1e-14)+6;
       const tilt=4.5*Math.log2(f0/1000); // pink-ish tilt so a balanced track looks flat
       specS[i]=specS[i]*0.6+(m+tilt)*0.4;const y=H-PADB-Math.max(0,(specS[i]+90)/70)*(H-PADB-10);p+=` L${fx(Math.sqrt(f0*f1)).toFixed(1)} ${Math.max(4,y).toFixed(1)}`;}
-    return `<path d="${p} L${W-8} ${H-PADB} Z" fill="#2c4a6e" opacity=".14"/>`;}
+    return `<path d="${p} L${W-8} ${H-PADB} Z" fill="#2f6bff" opacity=".14"/>`;}
   // ---------- comp / sat displays ----------
   const LMIN=-48,ly=db=>8+(Math.min(0,Math.max(LMIN,db))/LMIN)*(H-PADB-8);
   function drawComp(){const o=strip().comp;let h='';const X1=W-8,n=Math.max(2,Math.floor((X1-X0)/2)),hs=hist.slice(-n),x0=X1-hs.length*2;
-    for(const d of [0,-6,-12,-18,-24,-30,-36,-42])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="${d?'#efe7d6':'#c4ad82'}"/><text x="3" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(const d of [0,-6,-12,-18,-24,-30,-36,-42])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="${d?'#eeeafb':'#b9b0f0'}"/><text x="3" y="${ly(d)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${d}</text>`;
     if(hs.length){let pi=`M${x0} ${H-PADB}`,po='';hs.forEach((v,i)=>{const x=x0+i*2;pi+=` L${x} ${ly(v[0]).toFixed(1)}`;po+=(i?' L':'M')+x+' '+ly(v[1]).toFixed(1);});
-      h+=`<path d="${pi} L${x0+(hs.length-1)*2} ${H-PADB} Z" fill="#aea493" opacity=".35"/><path d="${po}" fill="none" stroke="#2b2722" stroke-width="1.4"/>`;
-      let pg='';hs.forEach((v,i)=>{pg+=(i?' L':'M')+(x0+i*2)+' '+(8+(-v[2])/24*(H-PADB-8)*0.5).toFixed(1);});h+=`<path d="${pg}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
-    if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.thr)}" y2="${ly(o.thr)}" stroke="#a5472a" stroke-dasharray="5 4"/><text x="${X0+4}" y="${ly(o.thr)-4}" font-size="10.5" fill="#a5472a">Threshold ${KD.cthr.fmt(o.thr)}</text>`;
-    h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('灰＝入力　黒＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, black = output, red = gain reduction (from the top)')}</text>`;
+      h+=`<path d="${pi} L${x0+(hs.length-1)*2} ${H-PADB} Z" fill="#b3acd9" opacity=".35"/><path d="${po}" fill="none" stroke="#1e1b3a" stroke-width="1.4"/>`;
+      let pg='';hs.forEach((v,i)=>{pg+=(i?' L':'M')+(x0+i*2)+' '+(8+(-v[2])/24*(H-PADB-8)*0.5).toFixed(1);});h+=`<path d="${pg}" fill="none" stroke="#ff4757" stroke-width="2"/>`;}
+    if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.thr)}" y2="${ly(o.thr)}" stroke="#ff4757" stroke-dasharray="5 4"/><text x="${X0+4}" y="${ly(o.thr)-4}" font-size="10.5" fill="#ff4757">Threshold ${KD.cthr.fmt(o.thr)}</text>`;
+    h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#6b6889" text-anchor="end">${T('灰＝入力　黒＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, black = output, red = gain reduction (from the top)')}</text>`;
     h+=transfer(W-Math.min(130,W*0.3)-20,14,Math.min(130,W*0.3),(x)=>{if(!o.on)return x;const ov=x-o.thr,K=o.knee;let g=0;if(2*ov<-K)g=0;else if(2*Math.abs(ov)<=K)g=(1/o.ratio-1)*Math.pow(ov+K/2,2)/(2*Math.max(K,1e-6));else g=(1/o.ratio-1)*ov;return x+g+o.makeup;},lvNow[0],T('入出力カーブ','In → out'));
     return h;}
-  function transfer(x,y,sz,fn,cur,lab){const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
+  function transfer(x,y,sz,fn,cur,lab){const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d9d3f5"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e8e4fb"/>`;
     let p='';for(let i=0;i<=48;i++){const xi=LMIN+i*(-LMIN)/48,yo=Math.max(LMIN,Math.min(0,fn(xi)));p+=(i?' L':'M')+(x+m(xi)).toFixed(1)+' '+(y+sz-m(yo)).toFixed(1);}
-    h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.8"/>`;
-    if(E.playing&&cur>LMIN){const yo=Math.max(LMIN,Math.min(0,fn(cur)));h+=`<circle cx="${x+m(cur)}" cy="${y+sz-m(yo)}" r="4" fill="#a5472a"/>`;}
-    return h+`<text x="${x+4}" y="${y+12}" font-size="10" fill="#776d60">${lab}</text>`;}
+    h+=`<path d="${p}" fill="none" stroke="#1e1b3a" stroke-width="1.8"/>`;
+    if(E.playing&&cur>LMIN){const yo=Math.max(LMIN,Math.min(0,fn(cur)));h+=`<circle cx="${x+m(cur)}" cy="${y+sz-m(yo)}" r="4" fill="#ff4757"/>`;}
+    return h+`<text x="${x+4}" y="${y+12}" font-size="10" fill="#6b6889">${lab}</text>`;}
   function drawSat(){const o=strip().sat;let h='';
-    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#ebe2cf"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
+    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#eeeafb"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
     if(E.playing)h+=spectrum();
     const G=Math.pow(10,o.drive/20),k=o.type==='tube'?1/(1-Math.pow(Math.tanh(0.35),2)):1,sh=v=>o.type==='tube'?Math.tanh(v+0.35)-Math.tanh(0.35):Math.tanh(v);
     const sz=Math.min(170,H-60,W*0.32),x=W-sz-20,y=14;let p='',q='';
-    h+=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
+    h+=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d9d3f5"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e8e4fb"/>`;
     for(let i=0;i<=60;i++){const xi=-1+2*i/60;let yo=o.on?xi+(sh(xi*G)*k/G-xi)*o.mix:xi;yo=Math.max(-1,Math.min(1,yo));p+=(i?' L':'M')+(x+(xi+1)/2*sz).toFixed(1)+' '+(y+sz-(yo+1)/2*sz).toFixed(1);}
-    h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.8"/><text x="${x+4}" y="${y+12}" font-size="10" fill="#776d60">${T('波形の入出力','Wave in → out')}</text>`;
-    h+=`<text x="${X0}" y="14" font-size="10.5" fill="#776d60">${T('スペクトル（Drive を上げると、元の音の上に倍音が増える）','Spectrum (more Drive adds harmonics above the notes)')}</text>`;
+    h+=`<path d="${p}" fill="none" stroke="#1e1b3a" stroke-width="1.8"/><text x="${x+4}" y="${y+12}" font-size="10" fill="#6b6889">${T('波形の入出力','Wave in → out')}</text>`;
+    h+=`<text x="${X0}" y="14" font-size="10.5" fill="#6b6889">${T('スペクトル（Drive を上げると、元の音の上に倍音が増える）','Spectrum (more Drive adds harmonics above the notes)')}</text>`;
     return h;}
   function drawMod(){const o=strip().mod,fl=o.type==='flanger';let h='';const top=20,bot=H-PADB,X1=W-8,span=4;
     const base=fl?Math.max(0.3,o.delay*0.15):o.delay,dep=fl?o.depth*0.5:o.depth,mx=Math.max(4,base+dep)*1.15,yy=ms=>bot-(ms/mx)*(bot-top),tx=t=>X0+t/span*(X1-X0);
-    for(let t=0;t<=span;t++)h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${top}" y2="${bot}" stroke="#ebe2cf"/><text x="${tx(t)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${t} s</text>`;
-    for(const ms of [0,Math.round(mx/2),Math.round(mx)])h+=`<text x="4" y="${yy(ms)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${ms}</text>`;
+    for(let t=0;t<=span;t++)h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${top}" y2="${bot}" stroke="#eeeafb"/><text x="${tx(t)+3}" y="${H-6}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${t} s</text>`;
+    for(const ms of [0,Math.round(mx/2),Math.round(mx)])h+=`<text x="4" y="${yy(ms)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${ms}</text>`;
     const path=off=>{let p='';for(let i=0;i<=200;i++){const t=i/200*span,d=base+dep*(1+Math.sin(2*Math.PI*o.rate*t+off))*0.5;p+=(i?' L':'M')+tx(t).toFixed(1)+' '+yy(d).toFixed(1);}return p;};
     const dim=o.on&&!E.byp.mod?1:.3;
-    h+=`<path d="${path(0)}" fill="none" stroke="#a5472a" stroke-width="2" opacity="${dim}"/><path d="${path(Math.PI/2)}" fill="none" stroke="#2c4a6e" stroke-width="2" opacity="${dim}" stroke-dasharray="5 3"/>`;
-    h+=`<text x="${X0}" y="14" font-size="10.5" fill="#776d60">${T('遅れ時間（ms）の揺れ：赤＝L、青＝R（90° ずらし）。Rate＝速さ、Depth＝揺れ幅、Delay＝中心','Delay time (ms) over time: red = L, blue = R (90° apart). Rate = speed, Depth = swing, Delay = centre')}</text>`;
-    if(fl&&o.on){const f0=1000/base;h+=`<text x="${X1-4}" y="${top+14}" font-size="10.5" fill="#a5472a" text-anchor="end">${T('くし形の谷','comb notches')}：${Math.round(f0/2)} Hz, ${Math.round(f0*1.5)} Hz, ${Math.round(f0*2.5)} Hz …</text>`;}
+    h+=`<path d="${path(0)}" fill="none" stroke="#ff4757" stroke-width="2" opacity="${dim}"/><path d="${path(Math.PI/2)}" fill="none" stroke="#2f6bff" stroke-width="2" opacity="${dim}" stroke-dasharray="5 3"/>`;
+    h+=`<text x="${X0}" y="14" font-size="10.5" fill="#6b6889">${T('遅れ時間（ms）の揺れ：赤＝L、青＝R（90° ずらし）。Rate＝速さ、Depth＝揺れ幅、Delay＝中心','Delay time (ms) over time: red = L, blue = R (90° apart). Rate = speed, Depth = swing, Delay = centre')}</text>`;
+    if(fl&&o.on){const f0=1000/base;h+=`<text x="${X1-4}" y="${top+14}" font-size="10.5" fill="#ff4757" text-anchor="end">${T('くし形の谷','comb notches')}：${Math.round(f0/2)} Hz, ${Math.round(f0*1.5)} Hz, ${Math.round(f0*2.5)} Hz …</text>`;}
     return h;}
   function drawImg(){const o=strip().img;let h='';const sz=Math.min(H-PADB-30,W*0.45),cx=X0+20+sz/2,cy=14+sz/2+10;
-    h+=`<rect x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${cx}" y1="${cy-sz/2}" x2="${cx}" y2="${cy+sz/2}" stroke="#e5dbc8"/><line x1="${cx-sz/2}" y1="${cy}" x2="${cx+sz/2}" y2="${cy}" stroke="#e5dbc8"/>`;
-    h+=`<text x="${cx}" y="${cy-sz/2-3}" font-size="10" text-anchor="middle" fill="#776d60">M（${T('中央','centre')}）</text><text x="${cx-sz/2+3}" y="${cy-3}" font-size="10" fill="#776d60">L</text><text x="${cx+sz/2-10}" y="${cy-3}" font-size="10" fill="#776d60">R</text>`;
+    h+=`<rect x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d9d3f5"/><line x1="${cx}" y1="${cy-sz/2}" x2="${cx}" y2="${cy+sz/2}" stroke="#e8e4fb"/><line x1="${cx-sz/2}" y1="${cy}" x2="${cx+sz/2}" y2="${cy}" stroke="#e8e4fb"/>`;
+    h+=`<text x="${cx}" y="${cy-sz/2-3}" font-size="10" text-anchor="middle" fill="#6b6889">M（${T('中央','centre')}）</text><text x="${cx-sz/2+3}" y="${cy-3}" font-size="10" fill="#6b6889">L</text><text x="${cx+sz/2-10}" y="${cy-3}" font-size="10" fill="#6b6889">R</text>`;
     if(E.playing&&xyBuf.length){let pk=1e-6;for(const v of xyBuf)pk=Math.max(pk,Math.abs(v));const k=sz*0.45/Math.max(pk,0.05);let p='';
       for(let i=0;i+1<xyBuf.length;i+=2){const l=xyBuf[i],r=xyBuf[i+1],x=cx+(r-l)*0.7071*k,y=cy-(l+r)*0.7071*k;p+=`M${x.toFixed(1)} ${y.toFixed(1)}h1`;}
-      h+=`<path d="${p}" stroke="#2c4a6e" stroke-width="1.6" opacity=".55"/>`;}
+      h+=`<path d="${p}" stroke="#2f6bff" stroke-width="1.6" opacity=".55"/>`;}
     const c=E.playing&&lastD.corr!=null?lastD.corr:null;cs=c==null?cs:cs*0.85+c*0.15;const bx=cx+sz/2+40,bw=Math.max(120,W-bx-30),by=cy;
-    h+=`<text x="${bx}" y="${by-34}" font-size="11" font-weight="700">${T('相関メーター','Correlation')}</text><rect x="${bx}" y="${by-12}" width="${bw}" height="24" fill="#ece4d3"/><line x1="${bx+bw/2}" x2="${bx+bw/2}" y1="${by-16}" y2="${by+16}" stroke="#776d60"/>`;
-    h+=`<text x="${bx}" y="${by+30}" font-size="10" fill="#a5472a">−1</text><text x="${bx+bw/2}" y="${by+30}" font-size="10" fill="#776d60" text-anchor="middle">0</text><text x="${bx+bw}" y="${by+30}" font-size="10" fill="#2c4a6e" text-anchor="end">+1</text>`;
-    if(c!=null){const x=bx+(cs+1)/2*bw;h+=`<rect x="${Math.min(x,bx+bw/2)}" y="${by-12}" width="${Math.abs(x-bx-bw/2)}" height="24" fill="${cs<0?'#a5472a':'#2c4a6e'}" opacity=".75"/><text x="${bx+bw/2}" y="${by+48}" font-size="12" text-anchor="middle" font-family="IBM Plex Mono,monospace" fill="${cs<0?'#a5472a':'#2b2722'}">${cs.toFixed(2)}</text>`;}
-    h+=`<text x="${bx}" y="${by+74}" font-size="10.5" fill="#776d60">${T('+1＝モノラルと同じ、0＝左右が無関係、マイナス＝モノラルで消える音がある','+1 = same as mono, 0 = unrelated L/R, below 0 = parts cancel in mono')}</text>`;
-    h+=`<text x="${X0}" y="12" font-size="10.5" fill="#776d60">${T('ベクトルスコープ：縦に細い＝中央、横に広がる＝左右に広い','Vectorscope: tall and thin = centre, wide = spread')}</text>`;
+    h+=`<text x="${bx}" y="${by-34}" font-size="11" font-weight="700">${T('相関メーター','Correlation')}</text><rect x="${bx}" y="${by-12}" width="${bw}" height="24" fill="#eeeafb"/><line x1="${bx+bw/2}" x2="${bx+bw/2}" y1="${by-16}" y2="${by+16}" stroke="#6b6889"/>`;
+    h+=`<text x="${bx}" y="${by+30}" font-size="10" fill="#ff4757">−1</text><text x="${bx+bw/2}" y="${by+30}" font-size="10" fill="#6b6889" text-anchor="middle">0</text><text x="${bx+bw}" y="${by+30}" font-size="10" fill="#2f6bff" text-anchor="end">+1</text>`;
+    if(c!=null){const x=bx+(cs+1)/2*bw;h+=`<rect x="${Math.min(x,bx+bw/2)}" y="${by-12}" width="${Math.abs(x-bx-bw/2)}" height="24" fill="${cs<0?'#ff4757':'#2f6bff'}" opacity=".75"/><text x="${bx+bw/2}" y="${by+48}" font-size="12" text-anchor="middle" font-family="IBM Plex Mono,monospace" fill="${cs<0?'#ff4757':'#1e1b3a'}">${cs.toFixed(2)}</text>`;}
+    h+=`<text x="${bx}" y="${by+74}" font-size="10.5" fill="#6b6889">${T('+1＝モノラルと同じ、0＝左右が無関係、マイナス＝モノラルで消える音がある','+1 = same as mono, 0 = unrelated L/R, below 0 = parts cancel in mono')}</text>`;
+    h+=`<text x="${X0}" y="12" font-size="10.5" fill="#6b6889">${T('ベクトルスコープ：縦に細い＝中央、横に広がる＝左右に広い','Vectorscope: tall and thin = centre, wide = spread')}</text>`;
     return h;}
   let cs=1;
   function drawLim(){const o=strip().lim;let h='';const top=16,bot=H-PADB,X1=W-(C.loud?280:140),ly=d=>top+(-Math.max(-30,Math.min(0,d)))/30*(bot-top);
-    for(const d of [0,-6,-10,-14,-18,-24,-30])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="${d===-14?'#5d7a4a':'#efe7d6'}" ${d===-14?'stroke-dasharray="5 4"':''}/><text x="3" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
-    h+=`<text x="${X0+4}" y="${ly(-14)-4}" font-size="10.5" fill="#5d7a4a">${T('配信の目安 −14 LUFS','streaming target −14 LUFS')}</text>`;
-    if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.ceil)}" y2="${ly(o.ceil)}" stroke="#a5472a" stroke-dasharray="5 4"/><text x="${X1-4}" y="${ly(o.ceil)+12}" font-size="10.5" fill="#a5472a" text-anchor="end">Ceiling ${KD.ceil.fmt(o.ceil)}</text>`;
+    for(const d of [0,-6,-10,-14,-18,-24,-30])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="${d===-14?'#12b886':'#eeeafb'}" ${d===-14?'stroke-dasharray="5 4"':''}/><text x="3" y="${ly(d)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    h+=`<text x="${X0+4}" y="${ly(-14)-4}" font-size="10.5" fill="#12b886">${T('配信の目安 −14 LUFS','streaming target −14 LUFS')}</text>`;
+    if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.ceil)}" y2="${ly(o.ceil)}" stroke="#ff4757" stroke-dasharray="5 4"/><text x="${X1-4}" y="${ly(o.ceil)+12}" font-size="10.5" fill="#ff4757" text-anchor="end">Ceiling ${KD.ceil.fmt(o.ceil)}</text>`;
     const n=Math.max(2,Math.floor((X1-X0)/2)),hs=lh.slice(-n),x0=X1-hs.length*2;
     if(hs.length){const P=j=>hs.map((v,i)=>(i?' L':'M')+(x0+i*2)+' '+ly(v[j]).toFixed(1)).join('');
-      h+=`<path d="${P(2)}" fill="none" stroke="#aea493" stroke-width="1"/><path d="${P(0)}" fill="none" stroke="#2c4a6e" stroke-width="1.2" opacity=".6"/><path d="${P(1)}" fill="none" stroke="#2b2722" stroke-width="2.2"/>`;
-      h+=`<path d="${hs.map((v,i)=>(i?' L':'M')+(x0+i*2)+' '+(top+(-v[3])/12*(bot-top)*0.4).toFixed(1)).join('')}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
+      h+=`<path d="${P(2)}" fill="none" stroke="#b3acd9" stroke-width="1"/><path d="${P(0)}" fill="none" stroke="#2f6bff" stroke-width="1.2" opacity=".6"/><path d="${P(1)}" fill="none" stroke="#1e1b3a" stroke-width="2.2"/>`;
+      h+=`<path d="${hs.map((v,i)=>(i?' L':'M')+(x0+i*2)+' '+(top+(-v[3])/12*(bot-top)*0.4).toFixed(1)).join('')}" fill="none" stroke="#ff4757" stroke-width="2"/>`;}
     const m=E.mStat||{},st=m.lufs?m.lufs[1]:null,pk=m.lv?m.lv[1]:null;
-    h+=`<text x="${W-130}" y="${top+20}" font-size="11" fill="#776d60">Short-term</text><text x="${W-130}" y="${top+46}" font-size="24" font-family="IBM Plex Mono,monospace" fill="#2b2722">${E.playing&&st!=null&&st>-70?st.toFixed(1):'—'}</text><text x="${W-130}" y="${top+62}" font-size="10" fill="#776d60">LUFS（3 s）</text>`;
-    h+=`<text x="${W-130}" y="${top+92}" font-size="11" fill="#776d60">Peak</text><text x="${W-130}" y="${top+114}" font-size="18" font-family="IBM Plex Mono,monospace" fill="${pk!=null&&pk>-0.05?'#a5472a':'#2b2722'}">${E.playing&&pk!=null?pk.toFixed(1):'—'}</text><text x="${W-130}" y="${top+130}" font-size="10" fill="#776d60">dBFS</text>`;
-    h+=`<text x="${W-130}" y="${top+150}" font-size="11" fill="#776d60">True peak</text><text x="${W-130}" y="${top+170}" font-size="16" font-family="IBM Plex Mono,monospace" fill="${tpH>-1?'#a5472a':'#2b2722'}">${E.playing&&tpH>-80?(tpH>0?'+':'')+tpH.toFixed(1):'—'}</text><text x="${W-130}" y="${top+184}" font-size="10" fill="#776d60">dBTP</text>`;
+    h+=`<text x="${W-130}" y="${top+20}" font-size="11" fill="#6b6889">Short-term</text><text x="${W-130}" y="${top+46}" font-size="24" font-family="IBM Plex Mono,monospace" fill="#1e1b3a">${E.playing&&st!=null&&st>-70?st.toFixed(1):'—'}</text><text x="${W-130}" y="${top+62}" font-size="10" fill="#6b6889">LUFS（3 s）</text>`;
+    h+=`<text x="${W-130}" y="${top+92}" font-size="11" fill="#6b6889">Peak</text><text x="${W-130}" y="${top+114}" font-size="18" font-family="IBM Plex Mono,monospace" fill="${pk!=null&&pk>-0.05?'#ff4757':'#1e1b3a'}">${E.playing&&pk!=null?pk.toFixed(1):'—'}</text><text x="${W-130}" y="${top+130}" font-size="10" fill="#6b6889">dBFS</text>`;
+    h+=`<text x="${W-130}" y="${top+150}" font-size="11" fill="#6b6889">True peak</text><text x="${W-130}" y="${top+170}" font-size="16" font-family="IBM Plex Mono,monospace" fill="${tpH>-1?'#ff4757':'#1e1b3a'}">${E.playing&&tpH>-80?(tpH>0?'+':'')+tpH.toFixed(1):'—'}</text><text x="${W-130}" y="${top+184}" font-size="10" fill="#6b6889">dBTP</text>`;
     if(C.scope&&scope){const sx=X0+10,sw=Math.min(420,(X1-X0)*0.5),sh=150,sy=bot-sh-22,sk=1/Math.max(1.05,...scope.a.map(Math.abs),...scope.b.map(Math.abs)),yy=v=>sy+sh/2-v*sk*(sh/2-14),P=a=>a.map((v,i)=>(i?' L':'M')+(sx+i/(a.length-1)*sw).toFixed(1)+' '+yy(v).toFixed(1)).join('');
-      h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#a5472a" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#776d60" stroke-dasharray="1 3"/>`;
-      h+=`<path d="${P(scope.a)}" fill="none" stroke="#b9ad98" stroke-width="3"/><path d="${P(scope.b)}" fill="none" stroke="#2b2722" stroke-width="1.3"/><text x="${sx+4}" y="${sy+12}" font-size="10" fill="#776d60">${T('一番大きいピークの拡大（約 4 ms）：灰＝処理前　黒＝処理後','Loudest peak, zoomed (about 4 ms): grey = before, black = after')}</text>`;}
+      h+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#ffffff" stroke="#d9d3f5"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(Math.pow(10,o.ceil/20))}" y2="${yy(Math.pow(10,o.ceil/20))}" stroke="#ff4757" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx+sw}" y1="${yy(1)}" y2="${yy(1)}" stroke="#6b6889" stroke-dasharray="1 3"/>`;
+      h+=`<path d="${P(scope.a)}" fill="none" stroke="#b9ad98" stroke-width="3"/><path d="${P(scope.b)}" fill="none" stroke="#1e1b3a" stroke-width="1.3"/><text x="${sx+4}" y="${sy+12}" font-size="10" fill="#6b6889">${T('一番大きいピークの拡大（約 4 ms）：灰＝処理前　黒＝処理後','Loudest peak, zoomed (about 4 ms): grey = before, black = after')}</text>`;}
     if(C.loud){const c=loudCalc(),cx=W-270,I=E.playing?c.I:null,tpm=LM.tpMax>-80?LM.tpMax:null,mono='font-family="IBM Plex Mono,monospace"';
-      h+=`<text x="${cx}" y="${top+20}" font-size="11" fill="#776d60">Integrated</text><text x="${cx}" y="${top+46}" font-size="24" ${mono} fill="#2b2722">${I!=null?I.toFixed(1):'—'}</text><text x="${cx}" y="${top+62}" font-size="10" fill="#776d60">LUFS（${T('再生開始から','since play')}）</text>`;
-      h+=`<text x="${cx}" y="${top+92}" font-size="11" fill="#776d60">LRA</text><text x="${cx}" y="${top+114}" font-size="18" ${mono} fill="#2b2722">${E.playing&&c.R!=null?c.R.toFixed(1):'—'}</text><text x="${cx}" y="${top+130}" font-size="10" fill="#776d60">LU（${T('変動幅','range')}）</text>`;
-      h+=`<text x="${cx}" y="${top+150}" font-size="11" fill="#776d60">PLR</text><text x="${cx}" y="${top+170}" font-size="16" ${mono} fill="#2b2722">${E.playing&&I!=null&&tpm!=null?(tpm-I).toFixed(1):'—'}</text><text x="${cx}" y="${top+184}" font-size="10" fill="#776d60">dB（${T('ピーク − 大きさ','peak − loudness')}）</text>`;
-      if(LM.norm||LM.match){const g=E.outTrim;h+=`<text x="${cx}" y="${top+214}" font-size="11" fill="#5d7a4a">${LM.norm?T('配信の再生ゲイン','Streaming gain')+(C.services?'（'+SVC[LM.svc][2][L==='en'?1:0].replace(/（.*$| \(.*$/,'')+'）':''):T('そろえ用ゲイン','Match gain')}</text><text x="${cx}" y="${top+234}" font-size="16" ${mono} fill="#5d7a4a">${(g>0?'+':'')+g.toFixed(1)} dB</text>`;}}
-    h+=`<text x="${W-130}" y="${top+214}" font-size="11" fill="#776d60">${T('リミッター GR','Limiter GR')}</text><text x="${W-130}" y="${top+234}" font-size="16" font-family="IBM Plex Mono,monospace" fill="#a5472a">${E.playing&&m.lim<-0.05?m.lim.toFixed(1):'0.0'}</text>`;
-    h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('黒＝ラウドネス（3秒）　青＝瞬間（0.4秒）　灰＝ピーク　赤＝リミッターGR','black = loudness (3 s), blue = momentary (0.4 s), grey = peak, red = limiter GR')}</text>`;
+      h+=`<text x="${cx}" y="${top+20}" font-size="11" fill="#6b6889">Integrated</text><text x="${cx}" y="${top+46}" font-size="24" ${mono} fill="#1e1b3a">${I!=null?I.toFixed(1):'—'}</text><text x="${cx}" y="${top+62}" font-size="10" fill="#6b6889">LUFS（${T('再生開始から','since play')}）</text>`;
+      h+=`<text x="${cx}" y="${top+92}" font-size="11" fill="#6b6889">LRA</text><text x="${cx}" y="${top+114}" font-size="18" ${mono} fill="#1e1b3a">${E.playing&&c.R!=null?c.R.toFixed(1):'—'}</text><text x="${cx}" y="${top+130}" font-size="10" fill="#6b6889">LU（${T('変動幅','range')}）</text>`;
+      h+=`<text x="${cx}" y="${top+150}" font-size="11" fill="#6b6889">PLR</text><text x="${cx}" y="${top+170}" font-size="16" ${mono} fill="#1e1b3a">${E.playing&&I!=null&&tpm!=null?(tpm-I).toFixed(1):'—'}</text><text x="${cx}" y="${top+184}" font-size="10" fill="#6b6889">dB（${T('ピーク − 大きさ','peak − loudness')}）</text>`;
+      if(LM.norm||LM.match){const g=E.outTrim;h+=`<text x="${cx}" y="${top+214}" font-size="11" fill="#12b886">${LM.norm?T('配信の再生ゲイン','Streaming gain')+(C.services?'（'+SVC[LM.svc][2][L==='en'?1:0].replace(/（.*$| \(.*$/,'')+'）':''):T('そろえ用ゲイン','Match gain')}</text><text x="${cx}" y="${top+234}" font-size="16" ${mono} fill="#12b886">${(g>0?'+':'')+g.toFixed(1)} dB</text>`;}}
+    h+=`<text x="${W-130}" y="${top+214}" font-size="11" fill="#6b6889">${T('リミッター GR','Limiter GR')}</text><text x="${W-130}" y="${top+234}" font-size="16" font-family="IBM Plex Mono,monospace" fill="#ff4757">${E.playing&&m.lim<-0.05?m.lim.toFixed(1):'0.0'}</text>`;
+    h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#6b6889" text-anchor="end">${T('黒＝ラウドネス（3秒）　青＝瞬間（0.4秒）　灰＝ピーク　赤＝リミッターGR','black = loudness (3 s), blue = momentary (0.4 s), grey = peak, red = limiter GR')}</text>`;
     return h;}
   function draw(){
     W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||320);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     if(S.dev!=='eq'){svg.innerHTML=S.dev==='comp'?drawComp():S.dev==='mod'?drawMod():S.dev==='img'?drawImg():S.dev==='lim'?drawLim():drawSat();return;}
     let h='';
-    for(const z of S.zones)h+=`<rect x="${fx(z[0])}" y="0" width="${fx(z[1])-fx(z[0])}" height="${H-PADB}" fill="#a5472a" opacity=".06"/><text x="${fx(z[0])+4}" y="13" font-size="10.5" fill="#a5472a">${z[L==='en'?3:2]}</text>`;
-    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#ebe2cf"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
-    for(const d of [12,6,0,-6,-12])h+=`<line x1="${X0}" x2="${W-8}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#efe7d6':'#c4ad82'}"/><text x="3" y="${dy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;
+    for(const z of S.zones)h+=`<rect x="${fx(z[0])}" y="0" width="${fx(z[1])-fx(z[0])}" height="${H-PADB}" fill="#ff4757" opacity=".06"/><text x="${fx(z[0])+4}" y="13" font-size="10.5" fill="#ff4757">${z[L==='en'?3:2]}</text>`;
+    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#eeeafb"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
+    for(const d of [12,6,0,-6,-12])h+=`<line x1="${X0}" x2="${W-8}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#eeeafb':'#b9b0f0'}"/><text x="3" y="${dy(d)+3}" font-size="10" fill="#6b6889" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;
     if(E.playing)h+=spectrum();
     const hasDyn=S.bands.some(b=>b.dyn&&b.type==='bell');
-    if(hasDyn)h+=`<path d="${pathOf(model(false))}" fill="none" stroke="#a5472a" stroke-dasharray="4 3" opacity=".6"/>`;
+    if(hasDyn)h+=`<path d="${pathOf(model(false))}" fill="none" stroke="#ff4757" stroke-dasharray="4 3" opacity=".6"/>`;
     const live=model(true);
-    h+=`<path d="${pathOf(live)}" fill="none" stroke="${E.byp.eq?'#aea493':'#2b2722'}" stroke-width="2.2"/>`;
+    h+=`<path d="${pathOf(live)}" fill="none" stroke="${E.byp.eq?'#b3acd9':'#1e1b3a'}" stroke-width="2.2"/>`;
     S.bands.forEach((b,i)=>{if(b.on===false)return;const y=cut(b.type)?dy(live[Math.round(Math.log(b.f/FMIN)/Math.log(FMAX/FMIN)*360)]):dy(b.dyn&&amt&&amt[i]!=null?b.g*amt[i]:b.g);
-      h+=`<g data-n="${i}" style="cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#a5472a':'#2c4a6e'}" stroke="#fbf8f0" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
+      h+=`<g data-n="${i}" style="cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#ff4757':'#2f6bff'}" stroke="#ffffff" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
     svg.innerHTML=h;
   }
   svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-n]');if(!g)return;S.sel=+g.dataset.n;dragging=S.sel;svg.setPointerCapture(e.pointerId);bandsUI();knobs();e.preventDefault();});

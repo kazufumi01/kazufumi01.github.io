@@ -40,7 +40,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#ff4757" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#ffffff" stroke="#b9b0f0"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#1e1b3a" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const kn=id=>{const d=KD[id],v=S[id];return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;};
   function ui(){$('#r-k1').innerHTML=G1.map(kn).join('');$('#r-k2').innerHTML=G2.map(kn).join('');
     root.querySelectorAll('.sn-knob svg').forEach(el=>{const id=el.parentNode.dataset.k;el.setAttribute('aria-label',KD[id].lab);el.setAttribute('aria-valuetext',KD[id].fmt(S[id]));});
@@ -86,35 +86,35 @@ function mount(root,C,L){
   const modeName=m=>`(${m.i},${m.j},${m.k})`;
   const typeName=t=>[0,T('軸','axial'),T('接線','tangential'),T('斜め','oblique')][t];
   function draw(){if(!M)return;const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(260,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    const t1=18,b1=t1+(H-40)*0.44,t2=b1+30,b2=H-22;let h='';const lab=(x,y,s,c='#776d60',a='start',fsz=10.5)=>`<text x="${x}" y="${y}" font-size="${fsz}" fill="${c}" text-anchor="${a}">${s}</text>`;
+    const t1=18,b1=t1+(H-40)*0.44,t2=b1+30,b2=H-22;let h='';const lab=(x,y,s,c='#6b6889',a='start',fsz=10.5)=>`<text x="${x}" y="${y}" font-size="${fsz}" fill="${c}" text-anchor="${a}">${s}</text>`;
     // plan view with the pressure of the selected mode at ear height
     const XA=44,availW=W*0.4,availH=b1-t1-26,sc=Math.min(availW/S.L,availH/S.W),pw=S.L*sc,ph=S.W*sc,px=XA,py=t1+18;const m=M.sel;
     h+=lab(XA,t1+8,T(`上から見た部屋（色＝${modeName(m)} ${fHz(m.f)} の音圧の強さ、白＝節）`,`Room from above (colour = pressure of ${modeName(m)} ${fHz(m.f)}, white = node)`));
     const nx=24,ny=Math.max(6,Math.round(24*S.W/S.L)),zf=Math.abs(Math.cos(m.k*Math.PI*ZZ/S.H));
-    for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){const v=Math.abs(Math.cos(m.i*Math.PI*(a+0.5)/nx)*Math.cos(m.j*Math.PI*(b+0.5)/ny))*zf;h+=`<rect x="${(px+a*pw/nx).toFixed(1)}" y="${(py+b*ph/ny).toFixed(1)}" width="${(pw/nx+0.6).toFixed(1)}" height="${(ph/ny+0.6).toFixed(1)}" fill="#a5472a" fill-opacity="${(v*0.75).toFixed(2)}"/>`;}
-    h+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="none" stroke="#2b2722" stroke-width="2"/>`;
+    for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){const v=Math.abs(Math.cos(m.i*Math.PI*(a+0.5)/nx)*Math.cos(m.j*Math.PI*(b+0.5)/ny))*zf;h+=`<rect x="${(px+a*pw/nx).toFixed(1)}" y="${(py+b*ph/ny).toFixed(1)}" width="${(pw/nx+0.6).toFixed(1)}" height="${(ph/ny+0.6).toFixed(1)}" fill="#ff4757" fill-opacity="${(v*0.75).toFixed(2)}"/>`;}
+    h+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="none" stroke="#1e1b3a" stroke-width="2"/>`;
     const spx=px+S.sx*pw,spy=py+SY*ph,lpx=px+S.lx*pw,lpy=py+LY*ph,on=k=>S.hot.includes(k);
-    h+=`<rect x="${spx-7}" y="${spy-7}" width="14" height="14" fill="#2b2722" stroke="${on('sx')?'#f0b35a':'#fff'}" stroke-width="${on('sx')?3:1}"/><circle cx="${lpx}" cy="${lpy}" r="8" fill="#2f5d8a" stroke="${on('lx')?'#f0b35a':'#fff'}" stroke-width="${on('lx')?3:1.5}"/>`;
-    h+=lab(spx+10,spy-8,T('スピーカー','Speaker'),'#2b2722','start',10)+lab(lpx+11,lpy+4,T('聴く位置','Listener'),'#2f5d8a','start',10);
-    h+=`<text x="${px+pw/2}" y="${py+ph+14}" font-size="10" text-anchor="middle" fill="#8a7f70" ${mono}>${T('長さ','L')} ${S.L.toFixed(1)} m</text><text x="${px+pw+12}" y="${py+ph/2}" font-size="10" fill="#8a7f70" ${mono} transform="rotate(90 ${px+pw+12} ${py+ph/2})" text-anchor="middle">${T('幅','W')} ${S.W.toFixed(1)} m</text>`;
+    h+=`<rect x="${spx-7}" y="${spy-7}" width="14" height="14" fill="#1e1b3a" stroke="${on('sx')?'#ffc857':'#fff'}" stroke-width="${on('sx')?3:1}"/><circle cx="${lpx}" cy="${lpy}" r="8" fill="#2f6bff" stroke="${on('lx')?'#ffc857':'#fff'}" stroke-width="${on('lx')?3:1.5}"/>`;
+    h+=lab(spx+10,spy-8,T('スピーカー','Speaker'),'#1e1b3a','start',10)+lab(lpx+11,lpy+4,T('聴く位置','Listener'),'#2f6bff','start',10);
+    h+=`<text x="${px+pw/2}" y="${py+ph+14}" font-size="10" text-anchor="middle" fill="#7a76a0" ${mono}>${T('長さ','L')} ${S.L.toFixed(1)} m</text><text x="${px+pw+12}" y="${py+ph/2}" font-size="10" fill="#7a76a0" ${mono} transform="rotate(90 ${px+pw+12} ${py+ph/2})" text-anchor="middle">${T('幅','W')} ${S.W.toFixed(1)} m</text>`;
     // mode table
     const XT=Math.max(px+pw+40,W*0.47),list=M.modes.slice(0,12);h+=lab(XT,t1+8,T('低い順のモード（同じ周波数に重なると強く響く）','Lowest modes (modes that coincide ring hardest)'));
     const rowH=Math.min(15,(b1-t1-24)/12),cols=[0,70,150,220,300];
-    h+=[T('次数','Order'),T('周波数','Freq'),T('種類','Type'),T('この位置','Here')].map((s,i)=>`<text x="${XT+cols[i]}" y="${t1+24}" font-size="9.5" fill="#8a7f70">${s}</text>`).join('');
+    h+=[T('次数','Order'),T('周波数','Freq'),T('種類','Type'),T('この位置','Here')].map((s,i)=>`<text x="${XT+cols[i]}" y="${t1+24}" font-size="9.5" fill="#7a76a0">${s}</text>`).join('');
     list.forEach((q,n)=>{const y=t1+24+rowH*(n+1),co=M.modes.filter(o=>o!==q&&Math.abs(o.f-q.f)<1.5).length,sel=q===m;const here=Math.abs(q.w)*(q.type===1?2:q.type===2?4:8)/8;
-      if(sel)h+=`<rect x="${XT-4}" y="${y-rowH+3}" width="${cols[4]+70}" height="${rowH}" fill="#f3dcc9"/>`;
-      h+=`<text x="${XT}" y="${y}" font-size="10.5" fill="#2b2722" ${mono}>${modeName(q)}</text><text x="${XT+cols[1]}" y="${y}" font-size="10.5" fill="#2b2722" ${mono}>${fHz(q.f)}</text><text x="${XT+cols[2]}" y="${y}" font-size="10" fill="${q.type===1?'#2b2722':'#776d60'}">${typeName(q.type)}${co?` <tspan fill="#a5472a">${T('重なり','coincide')}</tspan>`:''}</text>`;
-      h+=`<rect x="${XT+cols[3]}" y="${y-8}" width="${Math.min(1,here)*60}" height="7" fill="#2f5d8a" opacity=".7"/><rect x="${XT+cols[3]}" y="${y-8}" width="60" height="7" fill="none" stroke="#d2c6af"/>`;});
+      if(sel)h+=`<rect x="${XT-4}" y="${y-rowH+3}" width="${cols[4]+70}" height="${rowH}" fill="#ffe1ec"/>`;
+      h+=`<text x="${XT}" y="${y}" font-size="10.5" fill="#1e1b3a" ${mono}>${modeName(q)}</text><text x="${XT+cols[1]}" y="${y}" font-size="10.5" fill="#1e1b3a" ${mono}>${fHz(q.f)}</text><text x="${XT+cols[2]}" y="${y}" font-size="10" fill="${q.type===1?'#1e1b3a':'#6b6889'}">${typeName(q.type)}${co?` <tspan fill="#ff4757">${T('重なり','coincide')}</tspan>`:''}</text>`;
+      h+=`<rect x="${XT+cols[3]}" y="${y-8}" width="${Math.min(1,here)*60}" height="7" fill="#2f6bff" opacity=".7"/><rect x="${XT+cols[3]}" y="${y-8}" width="60" height="7" fill="none" stroke="#d9d3f5"/>`;});
     // response
     const X0=44,X1=W-16,fx=f=>X0+Math.log(f/20)/Math.log(15)*(X1-X0),dy=d=>t2+(18-Math.max(-30,Math.min(18,d)))/48*(b2-t2);
-    h+=`<rect x="${X0}" y="${t2}" width="${X1-X0}" height="${b2-t2}" fill="#fbf8f0" stroke="#d2c6af"/>`;
-    for(const d of [12,0,-12,-24])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#eee7d8':'#c9bda6'}"/><text x="${X0-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" ${mono}>${d>0?'+':''}${d}</text>`;
-    for(const f of [20,30,40,50,60,80,100,150,200,300])h+=`<text x="${fx(f)}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${f}</text>`;
-    if(M.fsch<300){const x=fx(Math.max(20,M.fsch));h+=`<rect x="${x}" y="${t2}" width="${X1-x}" height="${b2-t2}" fill="#e9e2d2" opacity=".5"/><line x1="${x}" x2="${x}" y1="${t2}" y2="${b2}" stroke="#776d60" stroke-dasharray="4 3"/>${lab(x>X1-330?x-5:x+5,t2+26,T(`シュレーダー周波数 ${Math.round(M.fsch)} Hz：ここから上は響きが平均化（リバーブの世界）`,`Schroeder frequency ${Math.round(M.fsch)} Hz: above it the room averages out (reverb)`),'#776d60',x>X1-330?'end':'start')}`;}
-    for(const q of M.modes){if(q.f>300)break;const len=q.type===1?16:q.type===2?10:6;h+=`<line x1="${fx(q.f)}" x2="${fx(q.f)}" y1="${b2}" y2="${b2-len}" stroke="${q.type===1?'#2b2722':'#8a7f70'}" stroke-width="${q.type===1?2:1}"/>`;}
-    const tx=fx(S.tone);h+=`<line x1="${tx}" x2="${tx}" y1="${t2}" y2="${b2}" stroke="#2f5d8a" stroke-width="${on('tone')?2:1}" opacity=".7"/>`;
-    let p='';M.pts.forEach(([f,d],i)=>p+=`${i?'L':'M'}${fx(f).toFixed(1)} ${dy(d).toFixed(1)}`);h+=`<path d="${p}" fill="none" stroke="#a5472a" stroke-width="2"/>`;
-    h+=`<circle cx="${tx}" cy="${dy(M.tdb)}" r="4.5" fill="#2f5d8a"/>`+lab(tx+7,dy(M.tdb)-6,`${M.tdb>0?'+':''}${M.tdb.toFixed(1)} dB`,'#2f5d8a','start',10.5);
+    h+=`<rect x="${X0}" y="${t2}" width="${X1-X0}" height="${b2-t2}" fill="#ffffff" stroke="#d9d3f5"/>`;
+    for(const d of [12,0,-12,-24])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#eeeafb':'#c8c1ee'}"/><text x="${X0-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#7a76a0" ${mono}>${d>0?'+':''}${d}</text>`;
+    for(const f of [20,30,40,50,60,80,100,150,200,300])h+=`<text x="${fx(f)}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#7a76a0" ${mono}>${f}</text>`;
+    if(M.fsch<300){const x=fx(Math.max(20,M.fsch));h+=`<rect x="${x}" y="${t2}" width="${X1-x}" height="${b2-t2}" fill="#e9e2d2" opacity=".5"/><line x1="${x}" x2="${x}" y1="${t2}" y2="${b2}" stroke="#6b6889" stroke-dasharray="4 3"/>${lab(x>X1-330?x-5:x+5,t2+26,T(`シュレーダー周波数 ${Math.round(M.fsch)} Hz：ここから上は響きが平均化（リバーブの世界）`,`Schroeder frequency ${Math.round(M.fsch)} Hz: above it the room averages out (reverb)`),'#6b6889',x>X1-330?'end':'start')}`;}
+    for(const q of M.modes){if(q.f>300)break;const len=q.type===1?16:q.type===2?10:6;h+=`<line x1="${fx(q.f)}" x2="${fx(q.f)}" y1="${b2}" y2="${b2-len}" stroke="${q.type===1?'#1e1b3a':'#7a76a0'}" stroke-width="${q.type===1?2:1}"/>`;}
+    const tx=fx(S.tone);h+=`<line x1="${tx}" x2="${tx}" y1="${t2}" y2="${b2}" stroke="#2f6bff" stroke-width="${on('tone')?2:1}" opacity=".7"/>`;
+    let p='';M.pts.forEach(([f,d],i)=>p+=`${i?'L':'M'}${fx(f).toFixed(1)} ${dy(d).toFixed(1)}`);h+=`<path d="${p}" fill="none" stroke="#ff4757" stroke-width="2"/>`;
+    h+=`<circle cx="${tx}" cy="${dy(M.tdb)}" r="4.5" fill="#2f6bff"/>`+lab(tx+7,dy(M.tdb)-6,`${M.tdb>0?'+':''}${M.tdb.toFixed(1)} dB`,'#2f6bff','start',10.5);
     h+=lab(X0+6,t2+13,T('聴く位置での低音の周波数特性（部屋の平均との差）。下の縦線＝モード（長い＝軸、短い＝接線・斜め）','Low-end response at the listener (vs the room average). Ticks = modes (long = axial, short = tangential / oblique)'));
     svg.innerHTML=h;}
   function now(){if(!M)return;const f1=C0/(2*Math.max(S.L,S.W,S.H));let t=`${T('1次モード','Lowest mode')} <b>${fHz(f1)}</b>（343 ÷ (2×${Math.max(S.L,S.W,S.H).toFixed(1)} m)） / RT60 <b>${M.rt.toFixed(2)} s</b>`;
