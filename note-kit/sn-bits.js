@@ -41,7 +41,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.set(d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min));};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#fbf8f0" stroke="#c9bda6"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const tone=()=>S.src==='tone';
   function ui(){
     $('#b-k').innerHTML=KN.map(id=>{const d=KD[id],dim=(id==='vol'||id==='f')&&!tone()||id==='f'&&S.sweep;return `<div class="sn-knob ${S.hot.includes(id)?'hot':''} ${dim?'dim':''}" data-k="${id}">${knobSVG(norm(d,S[id]))}<label>${d.lab}</label><span class="val">${d.fmt(S[id])}</span></div>`;}).join('');
@@ -87,8 +87,8 @@ function mount(root,C,L){
     const fs=ctx?ctx.sampleRate:48000,side=MODE==='dither'?0:190,X0=44,X1=W-14-side,top=28,bot=H-26,FL=MODE==='dither'?-180:-140,
       fx=f=>X0+Math.log(f/20)/Math.log((fs/2)/20)*(X1-X0),dy=d=>top+(-Math.max(FL,Math.min(0,d)))/(-FL)*(bot-top);
     let h='';
-    for(let d=0;d>=FL;d-=20)h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#e7dfcf"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
-    for(const f of [50,100,200,500,1000,2000,5000,10000,20000])if(f<fs/2)h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#e7dfcf"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#776d60" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
+    for(let d=0;d>=FL;d-=20)h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eee7d8"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(const f of [50,100,200,500,1000,2000,5000,10000,20000])if(f<fs/2)h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#eee7d8"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
     const mk=(f,lab)=>{if(f>20&&f<fs/2)h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#a5472a" stroke-dasharray="3 3"/><text x="${fx(f)-4}" y="${top+12}" font-size="10" text-anchor="end" fill="#a5472a">${lab}</text>`;};
     if(MODE==='codec'&&S.lp&&!S.byp)mk(S.lp,T('帯域の上限','Band limit')+' '+fHz(S.lp));
     if(MODE==='src'&&!S.byp)mk(S.rate/2,T('変換後のナイキスト','New Nyquist')+' '+fHz(S.rate/2));
@@ -98,7 +98,7 @@ function mount(root,C,L){
       h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="1.2"/>`;}
     h+=`<text x="${X0}" y="${top-10}" font-size="10.5" fill="#776d60">${MODE==='dither'?T('出力のスペクトラム（モニターの持ち上げ分を引いた dBFS）','Output spectrum (dBFS, monitor gain removed)'):T('出力のスペクトラム','Output spectrum')}</text>`;
     if(side){const sx=X1+28,bw2=side-40,m=hold,row=(y,lab,v,warn)=>{const vv=v==null?null:v;const w=vv==null?0:Math.max(0,Math.min(1,(vv+12)/14));
-        return `<text x="${sx}" y="${y}" font-size="10.5" fill="#776d60">${lab}</text><rect x="${sx}" y="${y+5}" width="${bw2}" height="10" fill="#e7dfcf" stroke="#e7dfcf"/><rect x="${sx}" y="${y+5}" width="${bw2*w}" height="10" fill="${warn?'#a5472a':'#6f6658'}"/><line x1="${sx+bw2*(12/14)}" x2="${sx+bw2*(12/14)}" y1="${y+2}" y2="${y+18}" stroke="#a5472a"/><text x="${sx+bw2}" y="${y}" font-size="11" text-anchor="end" font-family="IBM Plex Mono,monospace" fill="#2b2722">${vv==null?'—':(vv>0?'+':'')+vv.toFixed(1)}</text>`;};
+        return `<text x="${sx}" y="${y}" font-size="10.5" fill="#776d60">${lab}</text><rect x="${sx}" y="${y+5}" width="${bw2}" height="10" fill="#f1ebdd" stroke="#e2d8c4"/><rect x="${sx}" y="${y+5}" width="${bw2*w}" height="10" fill="${warn?'#a5472a':'#6f6658'}"/><line x1="${sx+bw2*(12/14)}" x2="${sx+bw2*(12/14)}" y1="${y+2}" y2="${y+18}" stroke="#a5472a"/><text x="${sx+bw2}" y="${y}" font-size="11" text-anchor="end" font-family="IBM Plex Mono,monospace" fill="#2b2722">${vv==null?'—':(vv>0?'+':'')+vv.toFixed(1)}</text>`;};
       const A=MODE==='codec'?T('変換前','Before'):T('変換前','Before'),B=MODE==='codec'?T('変換後（デコード）','After (decoded)'):T('変換後','After');
       h+=`<text x="${sx}" y="${top}" font-size="11" fill="#2b2722" font-weight="700">${T('ピーク（dBFS / dBTP）','Peaks (dBFS / dBTP)')}</text>`;
       h+=row(top+22,A+' Sample',m&&m.pkA,m&&m.pkA>-0.05)+row(top+52,A+' True',m&&m.tpA,m&&m.tpA>0)+row(top+92,B+' Sample',S.byp?null:m&&m.pkB,m&&m.pkB>0)+row(top+122,B+' True',S.byp?null:m&&m.tpB,m&&m.tpB>0);

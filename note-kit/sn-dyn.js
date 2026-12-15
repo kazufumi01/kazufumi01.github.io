@@ -5,7 +5,7 @@
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
 const sdB=v=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v*10)/10)+' dB';
 const SRC={drums:['ドラム','Drums'],bass:['ベース','Bass'],lead:['リード','Lead'],keys:['キーボード','Keys'],mix:['4トラックのミックス','4-track mix']};
-const BANDC=['#b8922c','#2c4a6e','#5d7a4a'];
+const BANDC=['#8a5a2b','#2f5d8a','#6b8a3a'];
 function mount(root,C,L){
   const T=(ja,en)=>L==='en'?en:ja,MODE=C.mode||'comp';
   const DEF={src:MODE==='sc'?'bass':MODE==='mb'?'mix':'drums',thr:-20,ratio:4,knee:0,att:10,rel:120,det:'peak',rmsw:20,topo:'ff',makeup:0,schpf:0,key:MODE==='sc',listen:'out',keyvol:0,
@@ -45,7 +45,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#fbf8f0" stroke="#c9bda6"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const bt=(m,k,on,lab,hot)=>`<button type="button" class="sn-btn ${hot?'hot':''}" data-${m}="${k}" aria-pressed="${on}">${lab}</button>`;
   function ui(){$('#d-k').innerHTML=KN.map(id=>{const d=KD[id],v=d.get();return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
     root.querySelectorAll('.sn-knob svg').forEach(el=>{const d=KD[el.parentNode.dataset.k];el.setAttribute('aria-label',d.lab);el.setAttribute('aria-valuetext',d.fmt(d.get()));});
@@ -69,15 +69,15 @@ function mount(root,C,L){
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(240,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const side=Math.min(H-60,W*0.3),X0=44,X1=W-side-60,top=26,bot=H-26,mid=top+(bot-top)*0.64,g0=mid+18,dy=d=>top+(-Math.max(-48,Math.min(0,d)))/48*(mid-top),gy=g=>g0+(-Math.max(-24,Math.min(0,g)))/24*(bot-g0),ty=v=>g0+(bot-g0)/2-Math.max(-12,Math.min(12,v))/12*(bot-g0)/2;
     let h='';
-    for(const d of [0,-12,-24,-36,-48])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#e7dfcf"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(const d of [0,-12,-24,-36,-48])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eee7d8"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
     const tx=i=>X1-(hist.length-1-i)*(X1-X0)/(HN-1);
     if(hist.length>1){let pin='',pout='',pk='',pg='';const gs=[[],[],[]];
       hist.forEach((a,i)=>{const x=tx(i).toFixed(1);pin+=`${i?'L':'M'}${x} ${dy(a.inMx).toFixed(1)} `;pout+=`${i?'L':'M'}${x} ${dy(a.outMx).toFixed(1)} `;if(MODE==='sc'&&S.key)pk+=`${i?'L':'M'}${x} ${dy(a.keyMx).toFixed(1)} `;
         if(MODE==='mb')a.g.forEach((g,b)=>gs[b].push(`${i?'L':'M'}${x} ${gy(g).toFixed(1)}`));else if(MODE==='ts')pg+=`${i?'L':'M'}${x} ${ty(a.ts).toFixed(1)} `;else pg+=`${i?'L':'M'}${x} ${gy(a.grMn).toFixed(1)} `;});
-      h+=`<path d="${pin}" fill="none" stroke="#9c9282" stroke-width="1.4"/>`;if(pk)h+=`<path d="${pk}" fill="none" stroke="#2c4a6e" stroke-width="1.2" opacity=".8"/>`;h+=`<path d="${pout}" fill="none" stroke="#2b2722" stroke-width="1.4"/>`;
+      h+=`<path d="${pin}" fill="none" stroke="#c2b8a6" stroke-width="1.4"/>`;if(pk)h+=`<path d="${pk}" fill="none" stroke="#2f5d8a" stroke-width="1.2" opacity=".8"/>`;h+=`<path d="${pout}" fill="none" stroke="#2b2722" stroke-width="1.4"/>`;
       if(MODE==='mb')gs.forEach((g,b)=>h+=`<path d="${g.join(' ')}" fill="none" stroke="${BANDC[b]}" stroke-width="2"/>`);else if(pg)h+=`<path d="${pg}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
     if(MODE==='comp'||MODE==='sc')h+=`<line x1="${X0}" x2="${X1}" y1="${dy(S.thr)}" y2="${dy(S.thr)}" stroke="#a5472a" stroke-dasharray="4 4"/><text x="${X0+4}" y="${dy(S.thr)-4}" font-size="10" fill="#a5472a">Threshold ${sdB(S.thr)}</text>`;
-    h+=`<rect x="${X0}" y="${g0}" width="${X1-X0}" height="${bot-g0}" fill="none" stroke="#e7dfcf"/>`;
+    h+=`<rect x="${X0}" y="${g0}" width="${X1-X0}" height="${bot-g0}" fill="none" stroke="#e2d8c4"/>`;
     if(MODE==='ts'){h+=`<line x1="${X0}" x2="${X1}" y1="${ty(0)}" y2="${ty(0)}" stroke="#a5472a" stroke-dasharray="2 4"/>`;for(const v of [12,0,-12])h+=`<text x="${X0-6}" y="${ty(v)+3}" font-size="10" text-anchor="end" fill="#a5472a" font-family="IBM Plex Mono,monospace">${v>0?'+':''}${v}</text>`;h+=`<text x="${X0+4}" y="${g0-4}" font-size="10" fill="#a5472a">${T('ゲイン（dB）','Gain (dB)')}</text>`;}
     else{for(const v of [0,-12,-24])h+=`<text x="${X0-6}" y="${gy(v)+3}" font-size="10" text-anchor="end" fill="#a5472a" font-family="IBM Plex Mono,monospace">${v}</text>`;h+=`<text x="${X0+4}" y="${g0-4}" font-size="10" fill="#a5472a">${T('ゲインリダクション（dB）','Gain reduction (dB)')}</text>`;}
     const leg={comp:T('灰＝入力のピーク　黒＝出力　赤＝ゲインリダクション（下の段）','Grey = input peak   black = output   red = gain reduction (lower lane)'),sc:T('灰＝ベースの入力　青＝キック（検出に使う音）　黒＝出力　赤＝ゲインリダクション（下の段）','Grey = bass input   blue = kick (key)   black = output   red = gain reduction (lower lane)'),mb:T('灰＝入力　黒＝出力　茶・青・緑＝Low／Mid／High のゲインリダクション（下の段）','Grey = input   black = output   brown/blue/green = Low/Mid/High gain reduction (lower lane)'),ts:T('灰＝入力　黒＝出力　赤＝かけているゲイン（下の段。点線より上＝持ち上げ、下＝下げ）','Grey = input   black = output   red = applied gain (lower lane; above dotted = boost, below = cut)')}[MODE];
@@ -85,17 +85,17 @@ function mount(root,C,L){
     // right panel
     const RX=W-side-24,RY=top+10;
     if(MODE==='comp'||MODE==='sc'){const px=v=>RX+(v+60)/60*side,py=v=>RY+side-(v+60)/60*side;
-      h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${side}" fill="#fbf8f0" stroke="#c9bda6"/><line x1="${px(-60)}" y1="${py(-60)}" x2="${px(0)}" y2="${py(0)}" stroke="#c9bda6" stroke-dasharray="3 4"/>`;
+      h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${side}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${px(-60)}" y1="${py(-60)}" x2="${px(0)}" y2="${py(0)}" stroke="#c9bda6" stroke-dasharray="3 4"/>`;
       let p='';for(let v=-60;v<=0;v+=0.5)p+=`${v===-60?'M':'L'}${px(v).toFixed(1)} ${py(curve(v)).toFixed(1)} `;h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="2"/>`;
       if(S.knee>0)h+=`<rect x="${px(S.thr-S.knee/2)}" y="${RY}" width="${px(S.thr+S.knee/2)-px(S.thr-S.knee/2)}" height="${side}" fill="#a5472a" opacity=".07"/>`;
       if(playing&&last&&last.detMx>-60){const v=Math.min(0,last.detMx);h+=`<circle cx="${px(v)}" cy="${py(curve(v))}" r="5" fill="#a5472a"/>`;}
-      h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('検出レベル（横）→ 出力（縦）','Detector level → output')}</text><text x="${RX+side}" y="${RY+side+14}" font-size="10" text-anchor="end" fill="#776d60">${S.det==='rms'?'RMS':'Peak'}${S.topo==='fb'?' · Feedback':''}</text>`;}
+      h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('検出レベル（横）→ 出力（縦）','Detector level → output')}</text><text x="${RX+side}" y="${RY+side+14}" font-size="10" text-anchor="end" fill="#8a7f70">${S.det==='rms'?'RMS':'Peak'}${S.topo==='fb'?' · Feedback':''}</text>`;}
     else if(MODE==='mb'){const fx=f=>RX+Math.log(f/20)/Math.log(1000)*side,bh=side*0.6;h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('帯域の分け方とそれぞれの GR','Bands and their GR')}</text>`;
       const ed=[20,S.x1,S.x2,20000];for(let b=0;b<3;b++){const g=hist.length?Math.min(...hist.slice(-40).map(a=>a.g[b])):0;const x0=fx(ed[b]),x1=fx(ed[b+1]);
         h+=`<rect x="${x0}" y="${RY}" width="${x1-x0}" height="${bh}" fill="${BANDC[b]}" opacity="${S.solo<0||S.solo===b?0.14:0.04}"/><rect x="${x0+4}" y="${RY}" width="${x1-x0-8}" height="${Math.min(bh,-g/24*bh)}" fill="${BANDC[b]}" opacity=".7"/>`+
           `<text x="${(x0+x1)/2}" y="${RY+bh+16}" font-size="11" text-anchor="middle" fill="${BANDC[b]}">${['Low','Mid','High'][b]} ${g<-0.05?g.toFixed(1):'0'} dB</text>`;}
-      h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${bh}" fill="none" stroke="#c9bda6"/>`;for(const f of [100,1000,10000])h+=`<text x="${fx(f)}" y="${RY+bh+32}" font-size="9.5" text-anchor="middle" fill="#776d60" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;}
-    else{const cy=RY+side/2,v=playing?tsHold:0;h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('いまかけているゲイン','Gain applied now')}</text><rect x="${RX+side*0.35}" y="${RY}" width="${side*0.3}" height="${side}" fill="#fbf8f0" stroke="#c9bda6"/><line x1="${RX+side*0.3}" x2="${RX+side*0.7}" y1="${cy}" y2="${cy}" stroke="#776d60"/>`+
+      h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${bh}" fill="none" stroke="#d2c6af"/>`;for(const f of [100,1000,10000])h+=`<text x="${fx(f)}" y="${RY+bh+32}" font-size="9.5" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;}
+    else{const cy=RY+side/2,v=playing?tsHold:0;h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('いまかけているゲイン','Gain applied now')}</text><rect x="${RX+side*0.35}" y="${RY}" width="${side*0.3}" height="${side}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${RX+side*0.3}" x2="${RX+side*0.7}" y1="${cy}" y2="${cy}" stroke="#776d60"/>`+
       `<rect x="${RX+side*0.38}" y="${v>0?cy-v/12*side/2:cy}" width="${side*0.24}" height="${Math.abs(v)/12*side/2}" fill="#a5472a"/><text x="${RX+side/2}" y="${RY+side+16}" font-size="12" text-anchor="middle" fill="#a5472a">${sdB(v)}</text>`;}
     svg.innerHTML=h;}
   function now(){let t='';const k=id=>`${KD[id].lab} <b>${KD[id].fmt(KD[id].get())}</b>`;

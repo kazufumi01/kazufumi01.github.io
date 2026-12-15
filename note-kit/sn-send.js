@@ -45,7 +45,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.steps?Math.max(0,d.steps.findIndex(s=>Math.abs(s-v)<1))/(d.steps.length-1):d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.steps?d.steps[Math.round(r*(d.steps.length-1))]:d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#fbf8f0" stroke="#c9bda6"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const kd_=id=>KD[sp(id).k];
   const hotq=id=>S.hot.includes(id)||(DEVS.length===1&&S.hot.includes(sp(id).k));
   const kn=id=>{const d=kd_(id),v=get(id);return `<div class="sn-knob ${hotq(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;};
@@ -66,8 +66,8 @@ function mount(root,C,L){
     const top=22,mid=Math.round(H*0.6),X1=W-12,rv=S.fx.rev,dy=S.fx.dly,hasR=DEVS.includes('rev'),hasD=DEVS.includes('dly');
     const span=Math.max(2.6,hasR?(rv.pre/1000+rv.decay)*1.15:0,hasD?dy.time/1000*5.5:0),tx=t=>X0+t/span*(X1-X0),ly=d=>top+(-Math.max(-60,Math.min(0,d)))/60*(mid-top);
     let h='';
-    for(let b=0;b*Q/1000<=span;b++){const x=tx(b*Q/1000);h+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${H-16}" stroke="${b%4?'#e7dfcf':'#c9bda6'}"/>`+(b<=16?`<text x="${x+2}" y="${H-4}" font-size="9.5" fill="#776d60" font-family="IBM Plex Mono,monospace">${b%4?'♩'+(b%4+1):'|'+(b/4+1)}</text>`:'');}
-    for(const d of [0,-20,-40,-60])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="#e7dfcf"/><text x="4" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(let b=0;b*Q/1000<=span;b++){const x=tx(b*Q/1000);h+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${H-16}" stroke="${b%4?'#efe7d6':'#d2c6af'}"/>`+(b<=16?`<text x="${x+2}" y="${H-4}" font-size="9.5" fill="#776d60" font-family="IBM Plex Mono,monospace">${b%4?'♩'+(b%4+1):'|'+(b/4+1)}</text>`:'');}
+    for(const d of [0,-20,-40,-60])h+=`<line x1="${X0}" x2="${X1}" y1="${ly(d)}" y2="${ly(d)}" stroke="#efe7d6"/><text x="4" y="${ly(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
     h+=`<line x1="${tx(0)}" x2="${tx(0)}" y1="${ly(0)}" y2="${mid}" stroke="#2b2722" stroke-width="4"/><text x="${tx(0)+6}" y="${mid-6}" font-size="10.5">${T('元の音','dry')}</text>`;
     if(hasR){const dim=E.byp.rev?.35:1;
       // reverb fed by the track, and (if set) by the delay echoes
@@ -91,16 +91,16 @@ function mount(root,C,L){
   // Pre-delay close-up: the first beat at 92 BPM, with note-value ticks. ① = end of the blue gap, ② = the ticks.
   function preZoom(pre,top,mid,X1){const ix0=X0+(X1-X0)*0.42,ix1=X1-6,iy0=top+22,iy1=mid-8,span=Q/4*1.06,zx=ms=>ix0+14+ms/span*(ix1-ix0-24),by=(iy0+iy1)/2;
     const TK=[[Q/16,T('1/64（41 ms）','1/64 (41 ms)')],[Q/8,T('1/32（82 ms）','1/32 (82 ms)')],[Q/4,T('1/16（163 ms）','1/16 (163 ms)')]];
-    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#fbf8f0" stroke="#2c4a6e" stroke-width="1.5"/>`;
+    let h=`<rect x="${ix0}" y="${iy0-16}" width="${ix1-ix0}" height="${iy1-iy0+34}" rx="6" fill="#fffdf7" stroke="#2c4a6e" stroke-width="1.5"/>`;
     h+=`<text x="${ix0+8}" y="${iy0-3}" font-size="11" font-weight="700" fill="#2c4a6e">${T('拡大：元の音から 16分音符1つ分（92 BPM）','Close-up: one 16th note after the dry hit (92 BPM)')}</text>`;
     let hit=null;for(const [t] of TK)if(Math.abs(pre-t)<=4)hit=t;
-    for(const [t,lab] of TK){const x=zx(t),on=hit===t;h+=`<line x1="${x}" x2="${x}" y1="${iy0+6}" y2="${iy1}" stroke="${on?'#5d7a4a':'#c9bda6'}" stroke-width="${on?3:1}" stroke-dasharray="${on?'':'3 3'}"/><text x="${x}" y="${iy1+14}" font-size="10.5" text-anchor="${t===Q/4?'end':'middle'}" font-family="IBM Plex Mono,monospace" fill="${on?'#5d7a4a':'#776d60'}" font-weight="${on?700:400}">${lab}</text>`;}
+    for(const [t,lab] of TK){const x=zx(t),on=hit===t;h+=`<line x1="${x}" x2="${x}" y1="${iy0+6}" y2="${iy1}" stroke="${on?'#3c7a3c':'#c9bda6'}" stroke-width="${on?3:1}" stroke-dasharray="${on?'':'3 3'}"/><text x="${x}" y="${iy1+14}" font-size="10.5" text-anchor="${t===Q/4?'end':'middle'}" font-family="IBM Plex Mono,monospace" fill="${on?'#3c7a3c':'#776d60'}" font-weight="${on?700:400}">${lab}</text>`;}
     h+=`<line x1="${zx(0)}" x2="${zx(0)}" y1="${iy0+6}" y2="${iy1}" stroke="#2b2722" stroke-width="4"/><text x="${zx(0)+5}" y="${iy0+16}" font-size="10">${T('元の音','dry')}</text>`;
     if(pre>0){h+=`<rect x="${zx(0)+2}" y="${by-7}" width="${Math.max(0,zx(pre)-zx(0)-2)}" height="14" fill="#2c4a6e" opacity=".85"/>`;}
     h+=`<path d="M${zx(pre)} ${iy0+10} L${zx(pre)} ${iy1} L${Math.min(ix1-4,zx(pre)+120)} ${iy1} Z" fill="#a5472a" opacity=".18"/><line x1="${zx(pre)}" x2="${zx(pre)}" y1="${iy0+10}" y2="${iy1}" stroke="#a5472a" stroke-width="2"/>`;
     const c=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" fill="#a5472a"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>`;
     h+=c(zx(pre)+10,by-14,'1')+c(ix0+8,iy1+10,'2');
-    h+=`<text x="${ix1-6}" y="${by-12}" font-size="11" text-anchor="end" font-weight="700" fill="${hit?'#5d7a4a':'#776d60'}">${hit?T('✓ ①が ②の '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]+' に一致','✓ ① lands on ② '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]):T('①の右端を ②の線に合わせる','Line ① up with a ② tick')}</text>`;
+    h+=`<text x="${ix1-6}" y="${by-12}" font-size="11" text-anchor="end" font-weight="700" fill="${hit?'#3c7a3c':'#776d60'}">${hit?T('✓ ①が ②の '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]+' に一致','✓ ① lands on ② '+TK.find(k=>k[0]===hit)[1].split(/[（ ]/)[0]):T('①の右端を ②の線に合わせる','Line ① up with a ② tick')}</text>`;
     return h;}
   // ---------- readout ----------
   function now(){const rv=S.fx.rev,dy=S.fx.dly;let t=`${TRACK[S.target][L==='en'?1:0]}`,none=true;

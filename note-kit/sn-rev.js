@@ -41,7 +41,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,Rr=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+Rr*Math.cos(a0)} ${26+Rr*Math.sin(a0)} A${Rr} ${Rr} 0 ${l} 1 ${26+Rr*Math.cos(a)} ${26+Rr*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#fbf8f0" stroke="#c9bda6"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+Rr*Math.cos(a0)} ${26+Rr*Math.sin(a0)} A${Rr} ${Rr} 0 ${l} 1 ${26+Rr*Math.cos(a)} ${26+Rr*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function ui(){$('#v-k').innerHTML=IDS.map(id=>{const d=KD[id],v=S[id];return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
     root.querySelectorAll('.sn-knob svg').forEach(el=>{const id=el.parentNode.dataset.k;el.setAttribute('aria-label',KD[id].lab);el.setAttribute('aria-valuetext',KD[id].fmt(S[id]));});
     $('#v-src').value=S.src;$('#v-src').classList.toggle('hot',S.hot.includes('src'));$('#v-byp').setAttribute('aria-pressed',S.byp);}
@@ -67,35 +67,35 @@ function mount(root,C,L){
     const t1=20,b1=t1+(H-50)*0.56,t2=b1+34,b2=H-20,XA=44,XB=Math.round(W*0.36),XC=XB+46,XD=W-16;let h='';
     const lab=(x,y,s,c='#776d60',a='start')=>`<text x="${x}" y="${y}" font-size="10.5" fill="${c}" text-anchor="${a}">${s}</text>`;
     // top left: first 250 ms, linear
-    const mid=(t1+b1)/2;h+=`<rect x="${XA}" y="${t1}" width="${XB-XA}" height="${b1-t1}" fill="#fbf8f0" stroke="#c9bda6"/><line x1="${XA}" x2="${XB}" y1="${mid}" y2="${mid}" stroke="#e2d9c6"/>`;
+    const mid=(t1+b1)/2;h+=`<rect x="${XA}" y="${t1}" width="${XB-XA}" height="${b1-t1}" fill="#fbf8f0" stroke="#d2c6af"/><line x1="${XA}" x2="${XB}" y1="${mid}" y2="${mid}" stroke="#e2d9c6"/>`;
     h+=lab(XA+6,t1+13,T('最初の 250 ms（青＝初期反射、黒＝テール）','First 250 ms (blue = early reflections, dark = tail)'));
     if(R){const fs=R.fs,n=Math.round(fs*0.25),tx=i=>XA+i/n*(XB-XA),A=(b1-t1)/2-18,px=Math.max(1,Math.floor(n/(XB-XA)));
       let pk=1e-6;for(let i=1;i<n;i++)pk=Math.max(pk,Math.abs(R.all[i]));const sc=A/pk;
-      for(const [arr,col,w] of [[R.all,'#2b2722',1],[R.erOnly,'#2c4a6e',1.4]]){let p='';for(let i=0;i<n;i+=px){let mx=0,mn=0;for(let j=i;j<Math.min(n,i+px);j++){const v=arr[j]||0;if(v>mx)mx=v;if(v<mn)mn=v;}const x=tx(i).toFixed(1);p+=`M${x} ${(mid-mx*sc).toFixed(1)}L${x} ${(mid-mn*sc+0.01).toFixed(1)}`;}h+=`<path d="${p}" stroke="${col}" stroke-width="${w}" fill="none"/>`;}
+      for(const [arr,col,w] of [[R.all,'#2b2722',1],[R.erOnly,'#2f5d8a',1.4]]){let p='';for(let i=0;i<n;i+=px){let mx=0,mn=0;for(let j=i;j<Math.min(n,i+px);j++){const v=arr[j]||0;if(v>mx)mx=v;if(v<mn)mn=v;}const x=tx(i).toFixed(1);p+=`M${x} ${(mid-mx*sc).toFixed(1)}L${x} ${(mid-mn*sc+0.01).toFixed(1)}`;}h+=`<path d="${p}" stroke="${col}" stroke-width="${w}" fill="none"/>`;}
       const xp=tx(S.pre/1000*fs);h+=`<line x1="${XA}" x2="${xp}" y1="${b1-10}" y2="${b1-10}" stroke="#a5472a" stroke-width="2"/>${lab(XA+4,b1-14,'Pre '+Math.round(S.pre)+' ms','#a5472a')}`;
-      for(const t of [0,50,100,150,200,250])h+=`<text x="${tx(t/1000*fs)}" y="${b1+12}" font-size="9.5" text-anchor="middle" fill="#776d60" ${mono}>${t}</text>`;}
+      for(const t of [0,50,100,150,200,250])h+=`<text x="${tx(t/1000*fs)}" y="${b1+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${t}</text>`;}
     // top right: whole response, dB
     const tmax=R?R.all.length/R.fs:2,txx=t=>XC+t/tmax*(XD-XC),dy=d=>t1+(-Math.max(-72,Math.min(0,d)))/72*(b1-t1);
-    h+=`<rect x="${XC}" y="${t1}" width="${XD-XC}" height="${b1-t1}" fill="#fbf8f0" stroke="#c9bda6"/>`;
-    for(const d of [0,-20,-40,-60])h+=`<line x1="${XC}" x2="${XD}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d===-60?'#a5472a':'#e7dfcf'}" ${d===-60?'stroke-dasharray="4 3"':''}/><text x="${XC-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#776d60" ${mono}>${d}</text>`;
+    h+=`<rect x="${XC}" y="${t1}" width="${XD-XC}" height="${b1-t1}" fill="#fbf8f0" stroke="#d2c6af"/>`;
+    for(const d of [0,-20,-40,-60])h+=`<line x1="${XC}" x2="${XD}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d===-60?'#a5472a':'#eee7d8'}" ${d===-60?'stroke-dasharray="4 3"':''}/><text x="${XC-5}" y="${dy(d)+3}" font-size="9.5" text-anchor="end" fill="#8a7f70" ${mono}>${d}</text>`;
     h+=lab(XD-6,t1+13,T('全体（dB）。灰＝響きの大きさ、赤＝エネルギーの減り方。−60 dB に届く時間＝RT60','Whole response (dB). Grey = level, red = energy decay. Time to reach −60 dB = RT60'),'#776d60','end');
     if(R){const fs=R.fs,n=R.all.length,px=Math.max(1,Math.floor(n/(XD-XC)));let pk=1e-9;for(const v of R.all)pk=Math.max(pk,Math.abs(v));
       let p=`M${XC} ${dy(-80)}`;for(let i=0;i<n;i+=px){let m=0;for(let j=i;j<Math.min(n,i+px);j++)m=Math.max(m,Math.abs(R.all[j]));p+=`L${txx(i/fs).toFixed(1)} ${dy(20*Math.log10(m/pk+1e-9)).toFixed(1)}`;}
       h+=`<path d="${p}L${XD} ${dy(-80)}Z" fill="#cfc4b0" fill-opacity="0.55" stroke="none"/>`;
       let q='';for(let i=0;i<n;i+=px)q+=`${q?'L':'M'}${txx(i/fs).toFixed(1)} ${dy(R.d[i]).toFixed(1)}`;h+=`<path d="${q}" fill="none" stroke="#a5472a" stroke-width="2"/>`;
       if(isFinite(R.rt)){const x=txx(S.pre/1000+R.rt);if(x<XD)h+=`<line x1="${x}" x2="${x}" y1="${t1+20}" y2="${b1}" stroke="#a5472a" stroke-dasharray="3 3"/>${lab(x+5,dy(-60)+15,'RT60 '+R.rt.toFixed(2)+' s','#a5472a')}`;}
-      const step=tmax>3?1:tmax>1.2?0.5:0.25;for(let t=0;t<=tmax+1e-6;t+=step)h+=`<text x="${txx(t)}" y="${b1+12}" font-size="9.5" text-anchor="middle" fill="#776d60" ${mono}>${t.toFixed(step<1?2:0)} s</text>`;}
+      const step=tmax>3?1:tmax>1.2?0.5:0.25;for(let t=0;t<=tmax+1e-6;t+=step)h+=`<text x="${txx(t)}" y="${b1+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${t.toFixed(step<1?2:0)} s</text>`;}
     // bottom left: RT60 per band
     const XE=Math.round(W*0.42),bx0=XA,bw=(XE-XA)/4;h+=lab(XA,t2-8,T('帯域ごとの RT60（点線＝Decay の設定）','RT60 per band (dotted = Decay setting)'));
     const rmax=Math.max(1,S.decay*1.25),ry=v=>b2-Math.min(1,v/rmax)*(b2-t2-6);
     h+=`<line x1="${XA}" x2="${XE}" y1="${b2}" y2="${b2}" stroke="#c9bda6"/><line x1="${XA}" x2="${XE}" y1="${ry(S.decay)}" y2="${ry(S.decay)}" stroke="#2b2722" stroke-dasharray="3 3"/>`;
     if(R)R.bands.forEach((b,k)=>{const x=bx0+k*bw+bw*0.22,w=bw*0.56,v=isFinite(b.rt)?b.rt:0,hot=S.hot.includes('damp')&&b.f>=2000;
-      h+=`<rect x="${x}" y="${ry(v)}" width="${w}" height="${b2-ry(v)}" fill="${hot?'#a5472a':'#2c4a6e'}" opacity="${hot?0.85:0.7}"/><text x="${x+w/2}" y="${ry(v)+14}" font-size="10" text-anchor="middle" fill="#fff" ${mono}>${v.toFixed(2)} s</text><text x="${x+w/2}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#776d60" ${mono}>${fHz(b.f).replace(' ','')}</text>`;});
+      h+=`<rect x="${x}" y="${ry(v)}" width="${w}" height="${b2-ry(v)}" fill="${hot?'#a5472a':'#2f5d8a'}" opacity="${hot?0.85:0.7}"/><text x="${x+w/2}" y="${ry(v)+14}" font-size="10" text-anchor="middle" fill="#fff" ${mono}>${v.toFixed(2)} s</text><text x="${x+w/2}" y="${b2+12}" font-size="9.5" text-anchor="middle" fill="#8a7f70" ${mono}>${fHz(b.f).replace(' ','')}</text>`;});
     // bottom right: signal flow
     const fx0=XE+40,fx1=XD,fw=fx1-fx0,fy=t2+4,fh=b2-fy,bh=Math.min(34,fh*0.28),on=ks=>ks.some(k=>S.hot.includes(k));
-    const box=(x,y,w,txt,ks,sub='')=>`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${on(ks)?'#f3dcc9':'#fbf8f0'}" stroke="${on(ks)?'#a5472a':'#c9bda6'}" stroke-width="${on(ks)?2:1}"/><text x="${x+w/2}" y="${y+bh/2+(sub?-2:4)}" font-size="11" text-anchor="middle" fill="#2b2722">${txt}</text>${sub?`<text x="${x+w/2}" y="${y+bh/2+11}" font-size="9" text-anchor="middle" fill="#776d60">${sub}</text>`:''}`;
-    const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#776d60" stroke-width="1.2" marker-end="url(#v-ar)"/>`;
-    h+=`<defs><marker id="v-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#776d60"/></marker></defs>`;
+    const box=(x,y,w,txt,ks,sub='')=>`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${on(ks)?'#f3dcc9':'#fbf8f0'}" stroke="${on(ks)?'#a5472a':'#c4ad82'}" stroke-width="${on(ks)?2:1}"/><text x="${x+w/2}" y="${y+bh/2+(sub?-2:4)}" font-size="11" text-anchor="middle" fill="#2b2722">${txt}</text>${sub?`<text x="${x+w/2}" y="${y+bh/2+11}" font-size="9" text-anchor="middle" fill="#776d60">${sub}</text>`:''}`;
+    const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a7f70" stroke-width="1.2" marker-end="url(#v-ar)"/>`;
+    h+=`<defs><marker id="v-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8a7f70"/></marker></defs>`;
     h+=lab(fx0,t2-8,T('信号の流れ（いま触っている所に色）','Signal flow (the part you are touching is marked)'));
     const yA=fy+4,yB=fy+fh-bh-6,u=fw/100,cy=y=>y+bh/2;
     h+=box(fx0,(yA+yB)/2,u*12,T('入力','In'),['src']);

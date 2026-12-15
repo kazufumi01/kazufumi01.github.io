@@ -67,6 +67,24 @@ body{{background:radial-gradient(circle at 8% 0%,{bg1} 0,transparent 32%),radial
 .sn-foot{{color:var(--muted)}}
 '''
 
+LITE = """
+/* ===== POP lite: 元のデザイン＋少しメリハリ ===== */
+.sn-head{border-bottom:2px solid var(--ink)}
+.sn-flow li.cur::before{transform:translateX(-50%) scale(1.15)}
+.sn-flow li.done::before{background:#5d7a4a;border-color:#5d7a4a;color:#fff}
+.sn-card{border:1.5px solid #b9ab8f;border-radius:8px}
+.sn-card h1{font-size:23px;letter-spacing:.02em}
+.sn-goal{border-left-width:5px;border-radius:0 6px 6px 0}
+.sn-goal strong{font-size:13px}
+.sn-goal b{background:linear-gradient(transparent 60%,#e8c66a 60%)}
+.sn-step .no{border-width:1.5px}
+.sn-step.on .no{transform:scale(1.12)}
+.sn-step.ok .no{background:#5d7a4a;border-color:#5d7a4a;color:#fff}
+.sn-btn{border-color:#a89a80;border-radius:4px;font-weight:600}
+.sn-btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.sn-row .v{border-radius:3px;font-weight:600}
+"""
+
 def mapping(t):
     m = {}
     for role, olds in ROLES.items():
@@ -74,6 +92,16 @@ def mapping(t):
     return m
 
 def build(key, src, dst):
+    if key.startswith('lite'):  # 元の sn.css ＋ LITE（lite-font は新書体も入れる）
+        if os.path.abspath(src) != os.path.abspath(dst):
+            shutil.rmtree(dst, ignore_errors=True); shutil.copytree(src, dst)
+        css = os.path.join(dst, 'sn.css'); s = open(css).read().split('\n/* ===== POP')[0]
+        if s.startswith('@import'): s = s.split('\n', 1)[1]
+        font = ''
+        if key == 'lite-font':
+            s = FONTS + s
+            font = ':root{--serif:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;--ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--mono:"M PLUS 1 Code","IBM Plex Mono",ui-monospace,Menlo,monospace}\nbody{font-weight:500}\n'
+        open(css, 'w').write(s + LITE + font); return
     flat = key.endswith('-flat'); key = key.replace('-flat', '')
     t = THEMES[key]; m = mapping(t)
     rc = lambda s: re.sub(r'#[0-9a-fA-F]{6}\b', lambda x: m.get(x.group(0).lower(), x.group(0)), s)

@@ -35,7 +35,7 @@ function mount(root,C,L){
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
-    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#fbf8f0" stroke="#c9bda6"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+    return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function ui(){const b=B(),ids=['f'].concat(hasG(b.type)?['g']:[]).concat(b.type==='peaking'?['q']:[]).concat(['sgain']);
     $('#m-k').innerHTML=ids.map(id=>{const d=KD[id],v=d.get();return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
     root.querySelectorAll('.sn-knob svg').forEach(el=>{const d=KD[el.parentNode.dataset.k];el.setAttribute('aria-label',d.lab);el.setAttribute('aria-valuetext',d.fmt(d.get()));});
@@ -73,10 +73,10 @@ function mount(root,C,L){
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(240,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const X0=48,X1=W-16,top=24,bot=H-28,fx=f=>X0+Math.log(f/20)/Math.log(20000/20)*(X1-X0),dy=d=>top+(-Math.max(-100,Math.min(-10,d))-10)/90*(bot-top),ey=d=>top+(bot-top)*0.18-d/12*(bot-top)*0.16;
     let h='';
-    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#e7dfcf"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#776d60" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
-    for(const d of [-20,-40,-60,-80,-100])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#e7dfcf"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
+    for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top}" y2="${bot}" stroke="#eee7d8"/><text x="${fx(f)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;
+    for(const d of [-20,-40,-60,-80,-100])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eee7d8"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
     if(playing){aM.getFloatFrequencyData(fM);aS.getFloatFrequencyData(fS);const bw=ctx.sampleRate/8192,line=(fd)=>{let p='';for(let x=X0;x<=X1;x+=2){const f1=20*Math.pow(1000,(x-X0)/(X1-X0)),f2=20*Math.pow(1000,(x+2-X0)/(X1-X0));let m=-200;for(let j=Math.floor(f1/bw);j<=Math.max(Math.floor(f1/bw),Math.floor(f2/bw))&&j<fd.length;j++)if(fd[j]>m)m=fd[j];p+=(p?' L':'M')+x+' '+dy(m).toFixed(1);}return p;};
-      h+=`<path d="${line(fM)}" fill="none" stroke="#776d60" stroke-width="1.6"/><path d="${line(fS)}" fill="none" stroke="#2c4a6e" stroke-width="1.6"/>`;}
+      h+=`<path d="${line(fM)}" fill="none" stroke="#8a8073" stroke-width="1.6"/><path d="${line(fS)}" fill="none" stroke="#2f5d8a" stroke-width="1.6"/>`;}
     // EQ curve, on its own scale at the top
     const N=240,fr=new Float32Array(N),mg=new Float32Array(N),ph=new Float32Array(N);for(let i=0;i<N;i++)fr[i]=20*Math.pow(1000,i/(N-1));
     pn.type=B().type;pn.frequency.value=B().f;pn.Q.value=B().type==='peaking'?B().q:(B().type==='highpass'||B().type==='lowpass')?-3.01:0.7071;pn.gain.value=B().g||0;pn.getFrequencyResponse(fr,mg,ph);
