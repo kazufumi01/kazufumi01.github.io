@@ -33,15 +33,15 @@ window.SN={lang:'en',course:'intermediate',slug:'6-reverb',panel:'send',fx:'rev'
    state:ST({rev:{pre:0}},{lead:{rev:-12}})},
   {t:'Damping: tail brightness',hot:['damp'],
    touch:'Lower Damping from 16 kHz to 4 kHz',val:'5–7 kHz',
-   see:'The red line in the lower lane drops a little (the highs fade sooner)',hear:'Bright tails sound metallic and showy; damped ones sound like a natural room',
+   see:'(the reverb highs die away sooner) the red in ① the lower lane sits a little lower',look:[{n:1,k:'lower'}],hear:'Bright tails sound metallic and showy; damped ones sound like a natural room',
    state:ST({rev:{pre:41,damp:16000,hc:16000}},{lead:{rev:-12}})},
   {t:'Set Decay by bars',hot:['decay'],
    touch:'Compare Decay 0.8 → 1.3 → 2.6 s',val:'1.3 s (half a bar); 2.6 s (one bar) for ballads',
-   see:'The end of the red slope lands on a beat line (half bar, bar)',hear:'When the tail ends in time, even a long reverb stays clean',
+   see:'① the end of the red slope lines up with ② a beat line (half bar, bar)',look:[{n:1,k:'decay'},{n:2,k:'beats'}],hear:'When the tail ends in time, even a long reverb stays clean',
    state:ST({rev:{pre:41,damp:6000,decay:0.8}},{lead:{rev:-12}})},
   {t:'Depth by send amount',hot:['send'],
    touch:'Switch to “Keys” and send more than the lead',val:'Keys −8 dB, Lead −16 dB',
-   see:'The keys’ red tail is longer and bigger',hear:'More reverb pushes the keys back; less keeps the lead in front. One reverb, two distances',
+   see:'In ① the lower lane, the keys’ red tail is long and big',look:[{n:1,k:'lower'}],hear:'More reverb pushes the keys back; less keeps the lead in front. One reverb, two distances',
    state:ST({rev:{pre:41,damp:6000,decay:1.3}},{lead:{rev:-16},keys:{rev:-20}},{target:'keys'})}
  ]};
 </script>

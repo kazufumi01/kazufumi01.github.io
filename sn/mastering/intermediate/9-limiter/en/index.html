@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"mint",slug:"9-limiter",panel:"strip",devices:["comp
  steps:[
   {t:"Release: fast distorts, slow sinks",hot:["lrel"],
    touch:"With Gain +6 dB, compare Release 10 ms with 300 ms",val:"Start at 50 to 100 ms (or Auto)",
-   see:"At 10 ms GR recovers instantly; at 300 ms it stays down for longer",hear:"Fast tends to distort the lows; slow makes everything dip after each drum hit",
+   see:"At 10 ms ① GR recovers at once; at 300 ms it stays down for a long time",look:[{n:1,k:'gr'}],hear:"Fast tends to distort the lows; slow makes everything dip after each drum hit",
    state:ST('lim',{lim:{gain:6,ceil:-1,rel:10}})},
   {t:"Lookahead reduces distortion",hot:["la"],
    touch:"Change Lookahead from 0 to 1.5 ms and compare the black line in the zoom",val:"1.5 ms or more",
-   see:"At 0 ms the wave bends abruptly at the peak; at 1.5 ms it eases down beforehand",hear:"With lookahead, the same GR distorts less",
+   see:"In ① the close-up, 0 ms bends sharply at the peak; 1.5 ms eases down before it",look:[{n:1,k:'scope'}],hear:"With lookahead, the same GR distorts less",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
   {t:"Share the work with a compressor",hot:["lgain"],
    touch:"Add the compressor (GR 1 to 2 dB) and lower the limiter Gain from 6 to 4.5 dB. Watch both GRs",val:"Compressor 1 to 2 dB plus limiter within 3 dB",
-   see:"The limiter GR gets shallower",hear:"At the same loudness it sounds more natural than one device working hard",
+   see:"① the limiter GR (red line) gets shallower",look:[{n:1,k:'gr'}],hear:"At the same loudness it sounds more natural than one device working hard",
    state:ST('lim',{comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:4.5,ceil:-1,la:1.5}})},
   {t:"Louder masters: −2 dBTP",hot:["ceil","tpm"],
    touch:"Set Ceiling to −2 dB with True Peak ON",val:"Louder than −14 LUFS: −2 dBTP or lower (Spotify’s recommendation)",
-   see:"True peak stays at −2 or lower",hear:"The louder the source, the more conversion (AAC, Ogg) tends to add to the peaks",
+   see:"① True peak stays at −2 or below",look:[{n:1,k:'tp'}],hear:"The louder the source, the more conversion (AAC, Ogg) tends to add to the peaks",
    state:ST('lim',{comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:4.5,ceil:-2,la:1.5,tpm:true}})}
  ]};
 </script>

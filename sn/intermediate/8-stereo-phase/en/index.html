@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'intermediate',slug:'8-stereo-phase',panel:'strip',d
  steps:[
   {t:'Width: more or less side',hot:['width'],
    touch:'Set the keys’ Width to 100% → 150% → 50%',val:'Widen up to about 120%',
-   see:'The vectorscope spreads sideways / gets thin; correlation falls / rises',hear:'150% is wide but hollow; 50% pulls to the centre and collides with the rest',
+   see:'① the vectorscope widens / narrows. ② the correlation meter falls / rises',look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:'150% is wide but hollow; 50% pulls to the centre and collides with the rest',
    state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
   {t:'Haas: delay one side a little',hot:['haas'],
    touch:'Raise the keys’ Haas from 0 to 15 ms, then listen with Mono',val:'If you use it, 10 ms or less, and always check mono',
-   see:'The vectorscope blurs into a round cloud; correlation drops towards 0',hear:'Very wide in stereo. In mono the tone turns hollow and phasey (comb filtering)',
+   see:'① the vectorscope blurs into a round cloud. ② correlation falls to about 0',look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:'Very wide in stereo. In mono the tone turns hollow and phasey (comb filtering)',
    state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
   {t:'Polarity (Ø): flip one side',hot:['pol'],
    touch:'Press “Flip R polarity” on the keys and listen with Mono. Then switch it back',val:'Correlation always above 0',
-   see:'The vectorscope lies on its side; correlation swings negative',hear:'Odd, outside-your-head width in stereo; in mono the keys almost disappear',
+   see:'① the vectorscope lies on its side and ② correlation swings below 0',look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:'Odd, outside-your-head width in stereo; in mono the keys almost disappear',
    state:{target:'keys',dev:'img',tracks:TR,strips:ST({keys:IM({})})}},
   {t:'Check the whole mix in mono',hot:[],
    touch:'Switch to “Master” and toggle Mono on and off',val:'In mono, lead, bass and kick keep their level',
-   see:'Master correlation +0.5 or higher',hear:'Panned keys and hats drop a little; the lead and the foundation stay. That is mono compatibility',
+   see:'① correlation (master) stays at +0.5 or above',look:[{n:1,k:'corr'}],hear:'Panned keys and hats drop a little; the lead and the foundation stay. That is mono compatibility',
    state:{target:'master',dev:'img',tracks:TR,strips:ST({master:IM({})})}}
  ]};
 </script>

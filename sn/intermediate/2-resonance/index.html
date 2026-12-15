@@ -29,19 +29,19 @@ window.SN={lang:'ja',course:'intermediate',slug:'2-resonance',panel:'strip',devi
  steps:[
   {t:'ブーストして共振を探す',hot:['freq'],
    touch:'リード（Solo）で、+10 dB・Q 12 の細い山を 2 kHz から右へ動かします',val:'3〜4 kHz のどこか（この素材では 3.5 kHz 付近）',
-   see:'スペクトルの尖りと山が重なる所',hear:'ある1点で「キーン」と耳が痛くなる。そこが共振',
+   see:'①の中で、スペクトルの尖りと山が重なる所',look:[{n:1,k:'selband'}],hear:'ある1点で「キーン」と耳が痛くなる。そこが共振',
    state:{target:'lead',solo:true,sel:1,tracks:L({})}},
   {t:'細く削る',hot:['gain','q'],
    touch:'見つけた所で Gain をマイナスに、Q は 8〜15 のまま',val:'−4 dB・Q 10',
-   see:'細い谷。両隣の帯域はほとんど変わらない',hear:'痛さだけが消えて、明るさは残る',
+   see:'①に細い谷。両隣の帯域はほとんど変わらない',look:[{n:1,k:'selband'}],hear:'痛さだけが消えて、明るさは残る',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:10,q:12})}},
   {t:'広く削った場合と比べる',hot:['q'],
    touch:'同じ −4 dB のまま、Q を 1 まで広げてから 10 に戻します',val:'Q 10 に戻す',
-   see:'Q 1 では中高域全体がへこむ',hear:'Q 1 だと痛さは消えるが、歌がこもって遠くなる',
+   see:'Q 1 では、①の中高域全体がへこむ',look:[{n:1,f:[2000,6000]}],hear:'Q 1 だと痛さは消えるが、歌がこもって遠くなる',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:-4,q:10})}},
   {t:'強い音だけ削る（ダイナミック）',hot:['thr'],
    touch:'Dynamic を ON にし、Threshold を上げて強い音のときだけ効かせます',val:'−6 dB・Q 10・Threshold −25 dB 前後',
-   see:'赤い点線（最大）まで下がるのは強い音のときだけ',hear:'静かな所は元のまま、強く歌った所だけ痛さが消える。Solo を外して全体で確認',
+   see:'①の赤い点線（最大）まで下がるのは、強い音のときだけ',look:[{n:1,k:'selband'}],hear:'静かな所は元のまま、強く歌った所だけ痛さが消える。Solo を外して全体で確認',
    state:{target:'lead',solo:false,sel:1,tracks:L({f:3500,g:-6,q:10,dyn:true,thr:-45})}}
  ]};
 </script>

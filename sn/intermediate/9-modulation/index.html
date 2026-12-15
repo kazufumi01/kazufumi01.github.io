@@ -29,19 +29,19 @@ window.SN={lang:'ja',course:'intermediate',slug:'9-modulation',panel:'strip',dev
  steps:[
   {t:'コーラス：Mix で混ぜる',hot:['mmix'],
    touch:'キーの Mix を 0% から上げます',val:'30〜50%',
-   see:'赤（L）と青（R）の揺れがずれている＝左右で違う揺れ',hear:'1台のキーが、何台かで弾いているように広がる',
+   see:'①の赤（L）と青（R）の揺れがずれている＝左右で違う揺れ',look:[{n:1,k:'mod'}],hear:'1台のキーが、何台かで弾いているように広がる',
    state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({})})}},
   {t:'Rate と Depth',hot:['mrate','mdepth'],
    touch:'Rate 3 Hz・Depth 8 ms にしてから、0.6 Hz・2.5 ms に戻します',val:'Rate 0.3〜1 Hz・Depth 2〜4 ms',
-   see:'速く深いと、線の波が細かく大きくなる',hear:'速く深いと音程が揺れて酔う。ゆっくり浅いと自然な広がり',
+   see:'速く深いと、①の線の波が細かく大きくなる',look:[{n:1,k:'mod'}],hear:'速く深いと音程が揺れて酔う。ゆっくり浅いと自然な広がり',
    state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({mix:0.4,rate:3,depth:8})})}},
   {t:'フランジャー：ジェット音',hot:['mfb'],
    touch:'トラックを「ハット」にし、Feedback を 0 → 60% に上げます',val:'Rate 0.15 Hz・Feedback 50〜70%',
-   see:'遅れ時間が 1 ms 前後で揺れる。くし形の谷の周波数が表示される',hear:'「シュワーン」と上下に動く音。Feedback で癖が強くなる',
+   see:'①の遅れ時間が 1 ms 前後で揺れる。②にくし形の谷の周波数が出る',look:[{n:1,k:'mod'},{n:2,k:'comb',at:'tr'}],hear:'「シュワーン」と上下に動く音。Feedback で癖が強くなる',
    state:{target:'hats',dev:'mod',tracks:TR,strips:ST({hats:MD({type:'flanger',rate:0.15,depth:4,delay:6,fb:0,mix:0.5})})}},
   {t:'リードに薄く：ダブリング風',hot:['mmix'],
    touch:'リードに、遅れ 20 ms・ゆっくりのコーラスを薄く混ぜます',val:'Mix 15〜20%',
-   see:'揺れはゆっくり小さい',hear:'2回歌って重ねたような厚み。Bypass で外すと少し細く感じる程度',
+   see:'①の揺れは、ゆっくり小さい',look:[{n:1,k:'mod'}],hear:'2回歌って重ねたような厚み。Bypass で外すと少し細く感じる程度',
    state:{target:'lead',dev:'mod',tracks:TR,strips:ST({lead:{...STR.lead,...MD({rate:0.4,depth:2,delay:20,mix:0})}})}}
  ]};
 </script>

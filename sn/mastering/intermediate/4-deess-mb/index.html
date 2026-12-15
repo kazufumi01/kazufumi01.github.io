@@ -25,19 +25,19 @@ window.SN={lang:"ja",course:"mint",slug:"4-deess-mb",panel:"dyn",mode:"mb",tool:
  steps:[
   {t:"帯域を聴き分ける",hot:["solo"],
    touch:"Low・Mid・High の Solo を順に押して、どの音がどの帯域にいるかを聴きます",val:"分け目 200 Hz と 2.5 kHz",
-   see:"Low はキックとベース、Mid はリードとキー、High はハットと子音",hear:"どの帯域が暴れているかを、先に聴いて決める",
+   see:"①の Low はキックとベース、②の Mid はリードとキー、③の High はハットと子音",look:[{n:1,k:'band0'},{n:2,k:'band1'},{n:3,k:'band2'}],hear:"どの帯域が暴れているかを、先に聴いて決める",
    state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],solo:0}},
   {t:"低域だけ抑える",hot:["b0"],
    touch:"Low の Threshold を下げ、低域の GR が 2〜3 dB になる所で止めます",val:"Low Thr −26 dB 前後・3:1",
-   see:"Low の帯域だけが、キックとベースのたびに下がる",hear:"低域のふくらみが落ち着き、ほかの帯域はそのまま",
+   see:"①の下の段で、Low の線だけがキックとベースのたびに下がる（②の Low の棒も伸びる）",look:[{n:1,k:'lower'},{n:2,k:'band0'}],hear:"低域のふくらみが落ち着き、ほかの帯域はそのまま",
    state:{src:'mix',bands:[{thr:-26,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}]}},
   {t:"高域だけ抑える（ディエッサー）",hot:["b2","x2"],
    touch:"Mid/High の分け目を 5 kHz にして、High の Threshold を下げます",val:"分け目 5 kHz・High Thr −30 dB 前後",
-   see:"ハットや子音が強い所だけ、High が下がる",hear:"刺さりだけが減り、ふだんの明るさは残る",
+   see:"ハットや子音が強い所だけ、①の下の段で High の線が下がる（②の High の棒も伸びる）",look:[{n:1,k:'lower'},{n:2,k:'band2'}],hear:"刺さりだけが減り、ふだんの明るさは残る",
    state:{src:'mix',x2:5000,bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:-30,ratio:3}]}},
   {t:"全帯域を強く（かけすぎ）",hot:["b0","b1","b2"],
    touch:"3 つの帯域の Threshold を −30 dB まで下げて、Bypass と比べます",val:"マスターでは使わない設定",
-   see:"3 つの帯域が別々に動き、バランスが場面ごとに変わる",hear:"音色そのものが変わる。マルチバンドは「部分修正」の道具",
+   see:"①の下の段で 3 本の線が別々に動き、バランスが場面ごとに変わる",look:[{n:1,k:'lower'}],hear:"音色そのものが変わる。マルチバンドは「部分修正」の道具",
    state:{src:'mix',bands:[{thr:-30,ratio:3},{thr:-30,ratio:3},{thr:-30,ratio:3}]}}
  ]};
 </script>

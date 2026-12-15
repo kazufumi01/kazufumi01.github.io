@@ -28,19 +28,19 @@ window.SN={lang:'en',course:'intermediate',slug:'7-delay-reverb',panel:'send',fx
  steps:[
   {t:'Side by side',hot:['dly:send','rev:send'],
    touch:'Send the lead to both the delay and the reverb',val:'Delay −15 dB, Reverb −14 dB',
-   see:'Blue echoes and red reverb both appear',hear:'Depth, but the space around the vocal gets busy',
+   see:'① shows both blue (echoes) and red (reverb)',look:[{n:1,k:'upper'}],hear:'Depth, but the space around the vocal gets busy',
    state:ST({},{lead:{dly:-60,rev:-60}})},
   {t:'Send the echoes into the reverb',hot:['dly:toRev'],
    touch:'Raise the delay’s “→ Reverb” from −∞',val:'−6 dB',
-   see:'Red reverb now follows each echo too',hear:'The echoes sink back, as if bouncing off a far wall',
+   see:'Red reverb follows ① the echoes too',look:[{n:1,k:'echo'}],hear:'The echoes sink back, as if bouncing off a far wall',
    state:ST({},{lead:{dly:-15,rev:-14}})},
   {t:'Less reverb on the vocal itself',hot:['rev:send'],
    touch:'Lower the lead’s send to the reverb',val:'−24 dB or less (or none)',
-   see:'Red right after the dry hit shrinks; red after the echoes stays',hear:'Dry vocal in front, space behind. The words stay clear while the mix opens up',
+   see:'① the red right after the dry hit shrinks, while ② the red after the echoes stays',look:[{n:1,k:'tail'},{n:2,k:'echo'}],hear:'Dry vocal in front, space behind. The words stay clear while the mix opens up',
    state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-14}})},
   {t:'Compare with Bypass',hot:[],
    touch:'Press Bypass to hear both effects off',val:'Delay −15, Reverb −24, → Reverb −6',
-   see:'The red in the lower lane disappears while bypassed',hear:'Off, the vocal feels naked. On, it stays where it was and the space opens behind it',
+   see:'With Bypass on, the red in ① the lower lane disappears',look:[{n:1,k:'lower'}],hear:'Off, the vocal feels naked. On, it stays where it was and the space opens behind it',
    state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-24}})}
  ]};
 </script>

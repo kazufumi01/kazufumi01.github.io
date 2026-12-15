@@ -34,19 +34,19 @@ window.SN={lang:"ja",course:"mint",slug:"2-services",panel:"strip",devices:["lim
  steps:[
   {t:"Spotify：大きい曲は下げる",hot:["lgain"],
    touch:"サービスを Spotify にして「配信で再生」を聴きます（Gain +7 で大きく作った 2MIX）",val:"−14 LUFS より大きい分だけ下げる",
-   see:"再生ゲインが −4 dB 前後になる",hear:"大きく作った分は、そのまま下げられる",
+   see:"①の再生ゲインが −4 dB 前後になる",look:[{n:1,k:'sgain'}],hear:"大きく作った分は、そのまま下げられる",
    state:ST('lim',{lim:{gain:7,ceil:-1},norm:true,svc:'spotify'})},
   {t:"YouTube：上げない",hot:["svc"],
    touch:"サービスを YouTube にして、リミッター OFF の 2MIX を聴きます",val:"約 −14 LUFS・下げるだけ（外部報告）",
-   see:"−16 LUFS 前後の 2MIX でも、再生ゲインは 0 dB のまま",hear:"小さく作ると、そのまま小さく聴こえる",
+   see:"−16 LUFS 前後の 2MIX でも、①の再生ゲインは 0 dB のまま",look:[{n:1,k:'sgain'}],hear:"小さく作ると、そのまま小さく聴こえる",
    state:ST('lim',{norm:true,svc:'youtube'})},
   {t:"Apple Music：基準が少し低い",hot:["svc"],
    touch:"サービスを Apple Music にして聴きます",val:"約 −16 LUFS（外部報告。Apple の文書に数値はない）",
-   see:"−16 LUFS 前後の 2MIX は、ほぼ 0 dB で再生される",hear:"同じマスターでも、サービスによって数 dB 違う大きさで鳴る",
+   see:"−16 LUFS 前後の 2MIX は、①の再生ゲインがほぼ 0 dB",look:[{n:1,k:'sgain'}],hear:"同じマスターでも、サービスによって数 dB 違う大きさで鳴る",
    state:ST('lim',{norm:true,svc:'apple'})},
   {t:"正規化オフの人もいる",hot:[],
    touch:"「配信で再生」を外して、マスターそのままの大きさで聴きます",val:"1 本のマスター：−14 LUFS 前後・−1 dBTP 以下",
-   see:"Gain +1.5 で −14 前後。どのサービスでも大きく外れない",hear:"サービス別にマスターを作り分ける必要はない",
+   see:"Gain +1.5 で ①が −14 前後。どのサービスでも大きく外れない",look:[{n:1,k:'int',alt:{k:'st'}}],hear:"サービス別にマスターを作り分ける必要はない",
    state:ST('lim',{lim:{gain:1.5,ceil:-1}})}
  ]};
 </script>

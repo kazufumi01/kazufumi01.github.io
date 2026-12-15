@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"mint",slug:"2-services",panel:"strip",devices:["lim
  steps:[
   {t:"Spotify: loud tracks go down",hot:["lgain"],
    touch:"Choose Spotify and listen with “Play as streamed” (a 2-mix pushed up with Gain +7)",val:"Turned down by however much it exceeds −14 LUFS",
-   see:"The playback gain lands around −4 dB",hear:"Whatever extra loudness you added is simply taken away",
+   see:"① the playback gain is about −4 dB",look:[{n:1,k:'sgain'}],hear:"Whatever extra loudness you added is simply taken away",
    state:ST('lim',{lim:{gain:7,ceil:-1},norm:true,svc:'spotify'})},
   {t:"YouTube: never turns up",hot:["svc"],
    touch:"Choose YouTube and listen to the 2-mix with the limiter off",val:"About −14 LUFS, down only (outside reports)",
-   see:"Even at about −16 LUFS, the playback gain stays at 0 dB",hear:"A quiet master simply plays quietly",
+   see:"Even a 2MIX around −16 LUFS keeps ① the playback gain at 0 dB",look:[{n:1,k:'sgain'}],hear:"A quiet master simply plays quietly",
    state:ST('lim',{norm:true,svc:'youtube'})},
   {t:"Apple Music: a slightly lower target",hot:["svc"],
    touch:"Choose Apple Music and listen",val:"About −16 LUFS (outside reports; Apple’s documents give no figure)",
-   see:"A 2-mix around −16 LUFS plays at about 0 dB",hear:"The same master plays a few dB louder or quieter depending on the service",
+   see:"A 2MIX around −16 LUFS plays back at ① almost 0 dB",look:[{n:1,k:'sgain'}],hear:"The same master plays a few dB louder or quieter depending on the service",
    state:ST('lim',{norm:true,svc:'apple'})},
   {t:"Some listeners turn it off",hot:[],
    touch:"Turn “Play as streamed” off and hear the master at its own level",val:"One master: about −14 LUFS, −1 dBTP or lower",
-   see:"Gain +1.5 lands near −14, close to every service",hear:"No need for a separate master per service",
+   see:"At Gain +1.5, ① reads about −14. No service is far off",look:[{n:1,k:'int',alt:{k:'st'}}],hear:"No need for a separate master per service",
    state:ST('lim',{lim:{gain:1.5,ceil:-1}})}
  ]};
 </script>

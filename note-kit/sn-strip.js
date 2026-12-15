@@ -201,7 +201,7 @@ function mount(root,C,L){
     for(let t=0;t<=span;t++)h+=`<line x1="${tx(t)}" x2="${tx(t)}" y1="${top}" y2="${bot}" stroke="#ebe2cf"/><text x="${tx(t)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${t} s</text>`;
     for(const ms of [0,Math.round(mx/2),Math.round(mx)])h+=`<text x="4" y="${yy(ms)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${ms}</text>`;
     const path=off=>{let p='';for(let i=0;i<=200;i++){const t=i/200*span,d=base+dep*(1+Math.sin(2*Math.PI*o.rate*t+off))*0.5;p+=(i?' L':'M')+tx(t).toFixed(1)+' '+yy(d).toFixed(1);}return p;};
-    const dim=o.on&&!E.byp.mod?1:.3;
+    const dim=o.on&&!E.byp.mod?1:.3;LOC.mod=[X0,top+26,X1-X0,bot-top-26];LOC.comb=[X1-330,top,330,20];
     h+=`<path d="${path(0)}" fill="none" stroke="#a5472a" stroke-width="2" opacity="${dim}"/><path d="${path(Math.PI/2)}" fill="none" stroke="#2c4a6e" stroke-width="2" opacity="${dim}" stroke-dasharray="5 3"/>`;
     h+=`<text x="${X0}" y="14" font-size="10.5" fill="#776d60">${T('遅れ時間（ms）の揺れ：赤＝L、青＝R（90° ずらし）。Rate＝速さ、Depth＝揺れ幅、Delay＝中心','Delay time (ms) over time: red = L, blue = R (90° apart). Rate = speed, Depth = swing, Delay = centre')}</text>`;
     if(fl&&o.on){const f0=1000/base;h+=`<text x="${X1-4}" y="${top+14}" font-size="10.5" fill="#a5472a" text-anchor="end">${T('くし形の谷','comb notches')}：${Math.round(f0/2)} Hz, ${Math.round(f0*1.5)} Hz, ${Math.round(f0*2.5)} Hz …</text>`;}
@@ -212,8 +212,8 @@ function mount(root,C,L){
     if(E.playing&&xyBuf.length){let pk=1e-6;for(const v of xyBuf)pk=Math.max(pk,Math.abs(v));const k=sz*0.45/Math.max(pk,0.05);let p='';
       for(let i=0;i+1<xyBuf.length;i+=2){const l=xyBuf[i],r=xyBuf[i+1],x=cx+(r-l)*0.7071*k,y=cy-(l+r)*0.7071*k;p+=`M${x.toFixed(1)} ${y.toFixed(1)}h1`;}
       h+=`<path d="${p}" stroke="#2c4a6e" stroke-width="1.6" opacity=".55"/>`;}
-    const c=E.playing&&lastD.corr!=null?lastD.corr:null;cs=c==null?cs:cs*0.85+c*0.15;const bx=cx+sz/2+40,bw=Math.max(120,W-bx-30),by=cy;
-    h+=`<text x="${bx}" y="${by-34}" font-size="11" font-weight="700">${T('相関メーター','Correlation')}</text><rect x="${bx}" y="${by-12}" width="${bw}" height="24" fill="#ece4d3"/><line x1="${bx+bw/2}" x2="${bx+bw/2}" y1="${by-16}" y2="${by+16}" stroke="#776d60"/>`;
+    LOC.scope=[cx-sz/2,cy-sz/2,sz,sz];const c=E.playing&&lastD.corr!=null?lastD.corr:null;cs=c==null?cs:cs*0.85+c*0.15;const bx=cx+sz/2+40,bw=Math.max(120,W-bx-30),by=cy;
+    LOC.corr=[bx,by-46,bw,100];h+=`<text x="${bx}" y="${by-34}" font-size="11" font-weight="700">${T('相関メーター','Correlation')}</text><rect x="${bx}" y="${by-12}" width="${bw}" height="24" fill="#ece4d3"/><line x1="${bx+bw/2}" x2="${bx+bw/2}" y1="${by-16}" y2="${by+16}" stroke="#776d60"/>`;
     h+=`<text x="${bx}" y="${by+30}" font-size="10" fill="#a5472a">−1</text><text x="${bx+bw/2}" y="${by+30}" font-size="10" fill="#776d60" text-anchor="middle">0</text><text x="${bx+bw}" y="${by+30}" font-size="10" fill="#2c4a6e" text-anchor="end">+1</text>`;
     if(c!=null){const x=bx+(cs+1)/2*bw;h+=`<rect x="${Math.min(x,bx+bw/2)}" y="${by-12}" width="${Math.abs(x-bx-bw/2)}" height="24" fill="${cs<0?'#a5472a':'#2c4a6e'}" opacity=".75"/><text x="${bx+bw/2}" y="${by+48}" font-size="12" text-anchor="middle" font-family="IBM Plex Mono,monospace" fill="${cs<0?'#a5472a':'#2b2722'}">${cs.toFixed(2)}</text>`;}
     h+=`<text x="${bx}" y="${by+74}" font-size="10.5" fill="#776d60">${T('+1＝モノラルと同じ、0＝左右が無関係、マイナス＝モノラルで消える音がある','+1 = same as mono, 0 = unrelated L/R, below 0 = parts cancel in mono')}</text>`;
@@ -230,7 +230,7 @@ function mount(root,C,L){
       h+=`<path d="${P(2)}" fill="none" stroke="#aea493" stroke-width="1"/><path d="${P(0)}" fill="none" stroke="#2c4a6e" stroke-width="1.2" opacity=".6"/><path d="${P(1)}" fill="none" stroke="#2b2722" stroke-width="2.2"/>`;
       h+=`<path d="${hs.map((v,i)=>(i?' L':'M')+(x0+i*2)+' '+(top+(-v[3])/12*(bot-top)*0.4).toFixed(1)).join('')}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
     const m=E.mStat||{},st=m.lufs?m.lufs[1]:null,pk=m.lv?m.lv[1]:null;
-    if(hs.length){const v=hs[hs.length-1][1],x=Math.max(X0,X1-160);LOC.loud=[x,ly(v)-14,X1-x,28];const p=hs[hs.length-1][2];LOC.pkline=[x,ly(p)-12,X1-x,24];}
+    if(hs.length){const v=hs[hs.length-1][1],x=Math.max(X0,X1-160);LOC.loud=[x,ly(v)-14,X1-x,28];const p=hs[hs.length-1][2];LOC.pkline=[x,ly(p)-12,X1-x,24];const mo=hs[hs.length-1][0];LOC.mom=[x,ly(mo)-14,X1-x,28];}
     LOC.st=[W-134,top+6,116,60];LOC.peak=[W-134,top+80,116,54];LOC.tp=[W-134,top+138,116,52];LOC.limgr=[W-134,top+202,116,38];
     h+=`<text x="${W-130}" y="${top+20}" font-size="11" fill="#776d60">Short-term</text><text x="${W-130}" y="${top+46}" font-size="24" font-family="IBM Plex Mono,monospace" fill="#2b2722">${E.playing&&st!=null&&st>-70?st.toFixed(1):'—'}</text><text x="${W-130}" y="${top+62}" font-size="10" fill="#776d60">LUFS（3 s）</text>`;
     h+=`<text x="${W-130}" y="${top+92}" font-size="11" fill="#776d60">Peak</text><text x="${W-130}" y="${top+114}" font-size="18" font-family="IBM Plex Mono,monospace" fill="${pk!=null&&pk>-0.05?'#a5472a':'#2b2722'}">${E.playing&&pk!=null?pk.toFixed(1):'—'}</text><text x="${W-130}" y="${top+130}" font-size="10" fill="#776d60">dBFS</text>`;
@@ -250,6 +250,7 @@ function mount(root,C,L){
     W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||320);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);LOC={dev:S.dev};
     if(S.dev!=='eq'){svg.innerHTML=S.dev==='comp'?drawComp():S.dev==='mod'?drawMod():S.dev==='img'?drawImg():S.dev==='lim'?drawLim():drawSat();return;}
     let h='';LOC.plot=LOC.spec=[X0,0,W-8-X0,H-PADB];
+    S.zones.forEach((z,i)=>LOC['zone'+i]=[fx(z[0]),0,fx(z[1])-fx(z[0]),H-PADB]);{const b=S.bands[S.sel];if(b&&b.on!==false){const lo=fx(Math.max(FMIN,b.f/2.2)),hi=fx(Math.min(FMAX,b.f*2.2));LOC.selband=[lo,0,hi-lo,H-PADB];}}
     for(const z of S.zones)h+=`<rect x="${fx(z[0])}" y="0" width="${fx(z[1])-fx(z[0])}" height="${H-PADB}" fill="#a5472a" opacity=".06"/><text x="${fx(z[0])+4}" y="13" font-size="10.5" fill="#a5472a">${z[L==='en'?3:2]}</text>`;
     for(const f of [50,100,200,500,1000,2000,5000,10000])h+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="0" y2="${H-PADB}" stroke="#ebe2cf"/><text x="${fx(f)+3}" y="${H-6}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${f>=1000?f/1000+'k':f}</text>`;
     for(const d of [12,6,0,-6,-12])h+=`<line x1="${X0}" x2="${W-8}" y1="${dy(d)}" y2="${dy(d)}" stroke="${d?'#efe7d6':'#c4ad82'}"/><text x="3" y="${dy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d>0?'+'+d:d}</text>`;

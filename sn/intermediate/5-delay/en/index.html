@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'intermediate',slug:'5-delay',panel:'send',fx:'dly',
  steps:[
   {t:'Slapback: 80–120 ms',hot:['ms'],
    touch:'With Feedback at 0%, bring Time down from 300 ms to between 60 and 140 ms',val:'About 100 ms',
-   see:'One echo right behind the dry hit',hear:'Not an echo any more: the voice sounds thicker and closer. A rock and rockabilly classic',
+   see:'① a single echo right behind the dry hit',look:[{n:1,k:'echo1'}],hear:'Not an echo any more: the voice sounds thicker and closer. A rock and rockabilly classic',
    state:ST({dly:{time:300,fb:0,hc:6000}},{lead:{dly:-12}})},
   {t:'Nudge it off the beat',hot:['ms'],
    touch:'From the dotted eighth (489 ms), compare 470 ms and 510 ms',val:'−10 to −20 ms pushes ahead; + lays back',
-   see:'The echoes land just before / after the beat lines',hear:'Shorter rolls forward; longer drags and relaxes',
+   see:'① the echo lands just before / after ② the beat line',look:[{n:1,k:'echo1'},{n:2,k:'beats'}],hear:'Shorter rolls forward; longer drags and relaxes',
    state:ST({},{lead:{dly:-15}})},
   {t:'Tape-echo feel: Feedback and High cut',hot:['fb','hc'],
    touch:'Raise Feedback to 50% and lower High cut from 12 kHz to 2 kHz',val:'Feedback 35–50%, High cut 2–3 kHz',
-   see:'Each echo line gets fainter',hear:'Every repeat gets darker and fades into the distance. Bright repeats clash with the vocal',
+   see:'① the echo lines fade one after another',look:[{n:1,k:'echo'}],hear:'Every repeat gets darker and fades into the distance. Bright repeats clash with the vocal',
    state:ST({dly:{fb:0.5,hc:12000}},{lead:{dly:-15}})},
   {t:'Longer notes, longer times',hot:['ms','send'],
    touch:'Switch to “Keys”, set Time to 1/4 (652 ms) and send a little',val:'Send −20 dB, 652 ms',
-   see:'The keys’ echoes land on the bar lines',hear:'Sustained parts suit long times; short times muddy the chords',
+   see:'The keys’ ① echoes line up with ② the start of the bar',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'Sustained parts suit long times; short times muddy the chords',
    state:ST({},{lead:{dly:-15}},{target:'keys'})}
  ]};
 </script>

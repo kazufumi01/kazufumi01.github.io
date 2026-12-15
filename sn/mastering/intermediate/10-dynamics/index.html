@@ -34,11 +34,11 @@ window.SN={lang:"ja",course:"mint",slug:"10-dynamics",panel:"strip",devices:["li
  steps:[
   {t:"−14 LUFS 前後の仕上げ",hot:[],
    touch:"1 周以上再生して、Integrated と PLR を読みます",val:"Gain +1.5・Integrated −14 前後・PLR 12 dB 前後",
-   see:"ピークの余裕が残っている",hear:"ドラムの頭がはっきり聴こえる",
+   see:"①のピーク（Peak）に余裕が残っている",look:[{n:1,k:'peak'}],hear:"ドラムの頭がはっきり聴こえる",
    state:ST('lim',{lim:{gain:1.5,ceil:-1,la:1.5}})},
   {t:"潰して大きくする",hot:["lgain"],
    touch:"Gain を +9 dB にして、Integrated と PLR を読みます",val:"Integrated −9 前後・PLR が小さくなる",
-   see:"ラウドネスは上がるが、ピークは天井で止まる",hear:"このままだと大きく迫力があるように聴こえる",
+   see:"①のラウドネスは上がるが、②のピークは天井で止まる",look:[{n:1,k:'st'},{n:2,k:'peak'}],hear:"このままだと大きく迫力があるように聴こえる",
    state:ST('lim',{lim:{gain:9,ceil:-1,la:1.5}})},
   {t:"配信で比べる",hot:[],
    touch:"Gain +9 のまま「配信で再生」を押し、ステップ 1 の音と比べます",val:"再生ゲイン −5 dB 前後",

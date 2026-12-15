@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'intermediate',slug:'9-modulation',panel:'strip',dev
  steps:[
   {t:'Chorus: blend with Mix',hot:['mmix'],
    touch:'Raise the keys’ Mix from 0%',val:'30–50%',
-   see:'Red (L) and blue (R) wobble out of step = different movement each side',hear:'One keyboard spreads into what sounds like several',
+   see:'In ① red (L) and blue (R) are out of step = different movement left and right',look:[{n:1,k:'mod'}],hear:'One keyboard spreads into what sounds like several',
    state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({})})}},
   {t:'Rate and Depth',hot:['mrate','mdepth'],
    touch:'Set Rate 3 Hz, Depth 8 ms, then go back to 0.6 Hz, 2.5 ms',val:'Rate 0.3–1 Hz, Depth 2–4 ms',
-   see:'Fast and deep makes the waves tight and tall',hear:'Fast and deep wobbles the pitch; slow and shallow just widens',
+   see:'Fast and deep makes ① the wave tighter and taller',look:[{n:1,k:'mod'}],hear:'Fast and deep wobbles the pitch; slow and shallow just widens',
    state:{target:'keys',dev:'mod',tracks:TR,strips:ST({keys:MD({mix:0.4,rate:3,depth:8})})}},
   {t:'Flanger: the jet sound',hot:['mfb'],
    touch:'Switch to “Hats” and raise Feedback from 0 to 60%',val:'Rate 0.15 Hz, Feedback 50–70%',
-   see:'The delay swings around 1 ms; the comb-notch frequencies are listed',hear:'A sweeping “whoosh”. Feedback makes it more pronounced',
+   see:'① the delay time swings around 1 ms. ② shows the comb-notch frequencies',look:[{n:1,k:'mod'},{n:2,k:'comb',at:'tr'}],hear:'A sweeping “whoosh”. Feedback makes it more pronounced',
    state:{target:'hats',dev:'mod',tracks:TR,strips:ST({hats:MD({type:'flanger',rate:0.15,depth:4,delay:6,fb:0,mix:0.5})})}},
   {t:'A light touch on the lead: doubling',hot:['mmix'],
    touch:'Blend a slow chorus with a 20 ms delay into the lead',val:'Mix 15–20%',
-   see:'Slow, small movement',hear:'Thicker, as if sung twice. Bypassed, it feels only slightly thinner',
+   see:'① the movement is slow and small',look:[{n:1,k:'mod'}],hear:'Thicker, as if sung twice. Bypassed, it feels only slightly thinner',
    state:{target:'lead',dev:'mod',tracks:TR,strips:ST({lead:{...STR.lead,...MD({rate:0.4,depth:2,delay:20,mix:0})}})}}
  ]};
 </script>

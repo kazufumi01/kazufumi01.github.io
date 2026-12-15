@@ -66,9 +66,10 @@ function mount(root,C,L){
   function loop(){const t=performance.now();if(last){if(MODE==='mb'){}else if(MODE==='ts'){if(Math.abs(last.ts)>Math.abs(tsHold)||t-tHold>1500){tsHold=last.ts;tHold=t;}}else if(last.grMn<grHold||t-tHold>1500){grHold=last.grMn;tHold=t;}}draw();now();raf=requestAnimationFrame(loop);}
   // static curve (comp / sidechain)
   const curve=L0=>{const T0=S.thr,R=S.ratio>=19.5?1e9:S.ratio,K=S.knee;if(K>0&&Math.abs(L0-T0)<=K/2)return L0+(1/R-1)*Math.pow(L0-T0+K/2,2)/(2*K);return L0>T0?T0+(L0-T0)/R:L0;};
+  let LOC={},LW=800;function locate(m){const r=LOC[m.k];return r?{svg,W:LW,x:r[0],y:r[1],w:r[2],h:r[3]}:null;}
   function draw(){const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(240,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const side=Math.min(H-60,W*0.3),X0=44,X1=W-side-60,top=26,bot=H-26,mid=top+(bot-top)*0.64,g0=mid+18,dy=d=>top+(-Math.max(-48,Math.min(0,d)))/48*(mid-top),gy=g=>g0+(-Math.max(-24,Math.min(0,g)))/24*(bot-g0),ty=v=>g0+(bot-g0)/2-Math.max(-12,Math.min(12,v))/12*(bot-g0)/2;
-    let h='';
+    let h='';LW=W;LOC={upper:[X0,top,X1-X0,mid-top],lower:[X0,g0,X1-X0,bot-g0],thr:[X0,dy(S.thr)-16,X1-X0,22]};
     for(const d of [0,-12,-24,-36,-48])h+=`<line x1="${X0}" x2="${X1}" y1="${dy(d)}" y2="${dy(d)}" stroke="#eee7d8"/><text x="${X0-6}" y="${dy(d)+3}" font-size="10" text-anchor="end" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${d}</text>`;
     const tx=i=>X1-(hist.length-1-i)*(X1-X0)/(HN-1);
     if(hist.length>1){let pin='',pout='',pk='',pg='';const gs=[[],[],[]];
@@ -84,14 +85,14 @@ function mount(root,C,L){
     h+=`<text x="${X0}" y="${top-10}" font-size="10.5" fill="#776d60">${leg}　${T('（約 4 秒）','(about 4 s)')}</text>`;
     // right panel
     const RX=W-side-24,RY=top+10;
-    if(MODE==='comp'||MODE==='sc'){const px=v=>RX+(v+60)/60*side,py=v=>RY+side-(v+60)/60*side;
+    LOC.right=[RX,RY,side,side];if(MODE==='comp'||MODE==='sc'){LOC.curve=[RX,RY,side,side];const px=v=>RX+(v+60)/60*side,py=v=>RY+side-(v+60)/60*side;
       h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${side}" fill="#ffffff" stroke="#d2c6af"/><line x1="${px(-60)}" y1="${py(-60)}" x2="${px(0)}" y2="${py(0)}" stroke="#c9bda6" stroke-dasharray="3 4"/>`;
       let p='';for(let v=-60;v<=0;v+=0.5)p+=`${v===-60?'M':'L'}${px(v).toFixed(1)} ${py(curve(v)).toFixed(1)} `;h+=`<path d="${p}" fill="none" stroke="#2b2722" stroke-width="2"/>`;
       if(S.knee>0)h+=`<rect x="${px(S.thr-S.knee/2)}" y="${RY}" width="${px(S.thr+S.knee/2)-px(S.thr-S.knee/2)}" height="${side}" fill="#a5472a" opacity=".07"/>`;
       if(playing&&last&&last.detMx>-60){const v=Math.min(0,last.detMx);h+=`<circle cx="${px(v)}" cy="${py(curve(v))}" r="5" fill="#a5472a"/>`;}
       h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('検出レベル（横）→ 出力（縦）','Detector level → output')}</text><text x="${RX+side}" y="${RY+side+14}" font-size="10" text-anchor="end" fill="#8a7f70">${S.det==='rms'?'RMS':'Peak'}${S.topo==='fb'?' · Feedback':''}</text>`;}
     else if(MODE==='mb'){const fx=f=>RX+Math.log(f/20)/Math.log(1000)*side,bh=side*0.6;h+=`<text x="${RX}" y="${RY-4}" font-size="10" fill="#776d60">${T('帯域の分け方とそれぞれの GR','Bands and their GR')}</text>`;
-      const ed=[20,S.x1,S.x2,20000];for(let b=0;b<3;b++){const g=hist.length?Math.min(...hist.slice(-40).map(a=>a.g[b])):0;const x0=fx(ed[b]),x1=fx(ed[b+1]);
+      const ed=[20,S.x1,S.x2,20000];for(let b=0;b<3;b++){const g=hist.length?Math.min(...hist.slice(-40).map(a=>a.g[b])):0;const x0=fx(ed[b]),x1=fx(ed[b+1]);LOC['band'+b]=[x0,RY,x1-x0,bh+22];
         h+=`<rect x="${x0}" y="${RY}" width="${x1-x0}" height="${bh}" fill="${BANDC[b]}" opacity="${S.solo<0||S.solo===b?0.14:0.04}"/><rect x="${x0+4}" y="${RY}" width="${x1-x0-8}" height="${Math.min(bh,-g/24*bh)}" fill="${BANDC[b]}" opacity=".7"/>`+
           `<text x="${(x0+x1)/2}" y="${RY+bh+16}" font-size="11" text-anchor="middle" fill="${BANDC[b]}">${['Low','Mid','High'][b]} ${g<-0.05?g.toFixed(1):'0'} dB</text>`;}
       h+=`<rect x="${RX}" y="${RY}" width="${side}" height="${bh}" fill="none" stroke="#d2c6af"/>`;for(const f of [100,1000,10000])h+=`<text x="${fx(f)}" y="${RY+bh+32}" font-size="9.5" text-anchor="middle" fill="#8a7f70" font-family="IBM Plex Mono,monospace">${fHz(f).replace(' ','')}</text>`;}
@@ -121,7 +122,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S=JSON.parse(JSON.stringify({...DEF,...(st.state||{}),hot:st.hot||[]}));if(st.state&&st.state.bands)S.bands=JSON.parse(JSON.stringify(st.state.bands));changed();}
   self.__dy={get st(){return S},changed,get hist(){return hist},get gr(){return grHold},get ts(){return tsHold}};
-  return {apply,toggle};
+  return {apply,toggle,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.dyn={mount};
 })();

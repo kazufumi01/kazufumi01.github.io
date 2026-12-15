@@ -34,19 +34,19 @@ window.SN={lang:"en",course:"mint",slug:"7-width",panel:"strip",devices:["img","
  steps:[
   {t:"Width: the one safe on a 2-mix",hot:["width"],
    touch:"Set the master Width from 100% to 120% and compare with Mono",val:"On a 2-mix, up to 110 to 120%",
-   see:"The vectorscope widens a little and the correlation dips a little",hear:"In mono it simply falls back to the original; the tone does not change",
+   see:"① the vectorscope widens a little and ② the correlation meter drops a little",look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:"In mono it simply falls back to the original; the tone does not change",
    state:ST('img',{img:{width:1.2}})},
   {t:"No Haas on a 2-mix",hot:["haas"],
    touch:"Set the master Haas to 10 ms and press Mono",val:"If at all, on individual parts at 10 ms or less",
-   see:"The correlation drops close to 0",hear:"In mono it turns hollow and phasey (comb filtering)",
+   see:"① correlation drops to about 0",look:[{n:1,k:'corr'}],hear:"In mono it turns hollow and phasey (comb filtering)",
    state:ST('img',{img:{haas:10}})},
   {t:"No chorus on a 2-mix",hot:["mmix"],
    touch:"Turn on master modulation (chorus) at 20% Mix",val:"Not for a 2-mix (here only to hear it)",
-   see:"The delay-time sweep (red and blue) moves slowly",hear:"It widens, but bass and lead start to wobble in pitch",
+   see:"① the delay-time swing (red and blue) moves slowly",look:[{n:1,k:'mod'}],hear:"It widens, but bass and lead start to wobble in pitch",
    state:ST('mod',{mod:{mix:0.2}})},
   {t:"Widen individual parts",hot:["width"],
    touch:"Switch the track to Keys and set Width to 150%",val:"120 to 150% on the parts you want wide",
-   see:"Only the keys widen; the centre of the master stays put",hear:"Lead and bass stay centred and only the decoration widens, so mono holds up",
+   see:"In ① only the keys spread; the centre (vertical line) stays",look:[{n:1,k:'scope'}],hear:"Lead and bass stay centred and only the decoration widens, so mono holds up",
    state:ST('img',{target:'keys',tr:{keys:{img:{on:true,width:1.5,haas:0,pol:false}}}})}
  ]};
 </script>

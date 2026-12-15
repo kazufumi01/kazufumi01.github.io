@@ -25,19 +25,19 @@ window.SN={lang:"en",course:"mint",slug:"4-deess-mb",panel:"dyn",mode:"mb",tool:
  steps:[
   {t:"Hear the bands",hot:["solo"],
    touch:"Press Solo on Low, Mid and High in turn and hear which sounds live in which band",val:"Splits at 200 Hz and 2.5 kHz",
-   see:"Low holds kick and bass, Mid the lead and keys, High the hats and consonants",hear:"Decide which band misbehaves by listening first",
+   see:"① Low is kick and bass, ② Mid is lead and keys, ③ High is hats and consonants",look:[{n:1,k:'band0'},{n:2,k:'band1'},{n:3,k:'band2'}],hear:"Decide which band misbehaves by listening first",
    state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],solo:0}},
   {t:"Control only the lows",hot:["b0"],
    touch:"Lower the Low threshold and stop where its GR is 2 to 3 dB",val:"Low Thr about −26 dB, 3:1",
-   see:"Only the Low band dips with each kick and bass note",hear:"The low end settles while the other bands stay as they were",
+   see:"In ① the lower lane only the Low line dips on kick and bass (② the Low bar grows too)",look:[{n:1,k:'lower'},{n:2,k:'band0'}],hear:"The low end settles while the other bands stay as they were",
    state:{src:'mix',bands:[{thr:-26,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}]}},
   {t:"Control only the highs (de-essing)",hot:["b2","x2"],
    touch:"Set the Mid/High split to 5 kHz and lower the High threshold",val:"Split at 5 kHz, High Thr about −30 dB",
-   see:"High dips only where hats and consonants are strong",hear:"The harshness goes, the everyday brightness stays",
+   see:"Only where hats and consonants are strong, the High line in ① the lower lane dips (② the High bar grows too)",look:[{n:1,k:'lower'},{n:2,k:'band2'}],hear:"The harshness goes, the everyday brightness stays",
    state:{src:'mix',x2:5000,bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:-30,ratio:3}]}},
   {t:"Every band, hard (too much)",hot:["b0","b1","b2"],
    touch:"Lower all three thresholds to −30 dB and compare with Bypass",val:"A setting not to use on a master",
-   see:"The three bands move independently and the balance shifts from moment to moment",hear:"The tone itself changes. Multiband is a tool for local fixes",
+   see:"In ① the lower lane the three lines move independently, so the balance changes moment to moment",look:[{n:1,k:'lower'}],hear:"The tone itself changes. Multiband is a tool for local fixes",
    state:{src:'mix',bands:[{thr:-30,ratio:3},{thr:-30,ratio:3},{thr:-30,ratio:3}]}}
  ]};
 </script>

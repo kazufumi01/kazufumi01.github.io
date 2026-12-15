@@ -27,19 +27,19 @@ window.SN={lang:'ja',course:'intermediate',slug:'4-sat',panel:'strip',devices:['
  steps:[
   {t:'Drive を段階で聴く',hot:['drive'],
    touch:'ベースで Drive を 0 → 6 → 12 → 18 dB と上げます',val:'6〜9 dB（小さいスピーカーで音程が分かる所）',
-   see:'スペクトルで、元の音の上（倍音）が増える。右上の線の端が丸くなる',hear:'6 dB でスマホでも聴こえるベースに、18 dB では歪んで音程がぼやける',
+   see:'①のスペクトルで、元の音の上（倍音）が増える。②の線の端が丸くなる',look:[{n:1,k:'spec'},{n:2,k:'curve'}],hear:'6 dB でスマホでも聴こえるベースに、18 dB では歪んで音程がぼやける',
    state:{target:'bass',tracks:TR,strips:{bass:SAT({drive:0})}}},
   {t:'テープとチューブ',hot:[],
    touch:'キーで、同じ Drive 12 dB のままテープとチューブを切り替えます',val:'甘さを足すならチューブ、締めるならテープ',
-   see:'チューブは右上の線が上下で非対称になる（偶数次の倍音）',hear:'チューブは太く甘く、テープは角が取れてまとまる',
+   see:'チューブでは、①の線が上下で非対称になる（偶数次の倍音）',look:[{n:1,k:'curve'}],hear:'チューブは太く甘く、テープは角が取れてまとまる',
    state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:12,type:'tape'})}}},
   {t:'Mix でパラレルにする',hot:['mix'],
    touch:'キーのチューブ Drive 18 dB のまま、Mix を 100% から下げます',val:'25〜40%',
-   see:'右上の線が、まっすぐと曲がりの中間になる',hear:'強く歪ませた音を少し混ぜると、元の輪郭を残したまま厚みだけ足せる',
+   see:'①の線が、まっすぐと曲がりの中間になる',look:[{n:1,k:'curve'}],hear:'強く歪ませた音を少し混ぜると、元の輪郭を残したまま厚みだけ足せる',
    state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:18,type:'tube',mix:1})}}},
   {t:'バスに薄くかける',hot:['drive'],
    touch:'トラックを「ドラムバス」に替え、テープを薄くかけます',val:'Drive 3〜6 dB',
-   see:'倍音はわずか。右上の線はほとんど直線',hear:'キットが少しまとまって前に出る。Bypass で「無いと物足りない」程度が適量',
+   see:'倍音はわずか。①の線はほとんど直線',look:[{n:1,k:'curve'}],hear:'キットが少しまとまって前に出る。Bypass で「無いと物足りない」程度が適量',
    state:{target:'drbus',tracks:TR,strips:{drbus:SAT({drive:0})}}}
  ]};
 </script>

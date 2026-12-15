@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'intermediate',slug:'2-resonance',panel:'strip',devi
  steps:[
   {t:'Boost to find the resonance',hot:['freq'],
    touch:'On the lead (Solo), move the +10 dB, Q 12 spike to the right from 2 kHz',val:'Somewhere at 3–4 kHz (about 3.5 kHz on this track)',
-   see:'Where the spike lines up with the sharp peak in the spectrum',hear:'At one spot it suddenly rings and hurts. That is the resonance',
+   see:'In ① where a spike in the spectrum meets the bump',look:[{n:1,k:'selband'}],hear:'At one spot it suddenly rings and hurts. That is the resonance',
    state:{target:'lead',solo:true,sel:1,tracks:L({})}},
   {t:'Cut it narrow',hot:['gain','q'],
    touch:'At that spot, turn Gain negative and keep Q at 8–15',val:'−4 dB, Q 10',
-   see:'A narrow notch; the neighbours barely change',hear:'The pain goes, the brightness stays',
+   see:'A narrow dip in ①; the bands on either side barely change',look:[{n:1,k:'selband'}],hear:'The pain goes, the brightness stays',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:10,q:12})}},
   {t:'Compare with a wide cut',hot:['q'],
    touch:'Keep −4 dB, widen Q to 1, then go back to 10',val:'Back to Q 10',
-   see:'At Q 1 the whole upper-mid range sinks',hear:'At Q 1 the pain goes too, but the vocal gets dull and distant',
+   see:'At Q 1 the whole upper-mid range in ① sinks',look:[{n:1,f:[2000,6000]}],hear:'At Q 1 the pain goes too, but the vocal gets dull and distant',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:-4,q:10})}},
   {t:'Cut only the loud notes (dynamic)',hot:['thr'],
    touch:'Turn Dynamic ON and raise the Threshold so it acts only on loud notes',val:'−6 dB, Q 10, Threshold about −25 dB',
-   see:'It reaches the dashed red line only on loud notes',hear:'Quiet passages stay untouched; only the pushed notes lose their sting. Un-solo and check in the mix',
+   see:'① only reaches the red dotted line (deepest) on loud notes',look:[{n:1,k:'selband'}],hear:'Quiet passages stay untouched; only the pushed notes lose their sting. Un-solo and check in the mix',
    state:{target:'lead',solo:false,sel:1,tracks:L({f:3500,g:-6,q:10,dyn:true,thr:-45})}}
  ]};
 </script>

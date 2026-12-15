@@ -34,19 +34,19 @@ window.SN={lang:"ja",course:"mint",slug:"7-width",panel:"strip",devices:["img","
  steps:[
   {t:"Width：2MIX に使える唯一の方法",hot:["width"],
    touch:"マスターの Width を 100% → 120% にして、Mono と聴き比べます",val:"2MIX では 110〜120% まで",
-   see:"ベクトルスコープが少し横に広がり、相関メーターが少し下がる",hear:"Mono では元の音に戻るだけ。音色は変わらない",
+   see:"①のベクトルスコープが少し横に広がり、②の相関メーターが少し下がる",look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:"Mono では元の音に戻るだけ。音色は変わらない",
    state:ST('img',{img:{width:1.2}})},
   {t:"Haas は 2MIX に使わない",hot:["haas"],
    touch:"マスターの Haas を 10 ms にして、Mono を押します",val:"使うならパート単位で 10 ms 以下",
-   see:"相関が 0 付近まで下がる",hear:"Mono ではこもった「シュワッ」とした音に変わる（くし形フィルター）",
+   see:"①の相関が 0 付近まで下がる",look:[{n:1,k:'corr'}],hear:"Mono ではこもった「シュワッ」とした音に変わる（くし形フィルター）",
    state:ST('img',{img:{haas:10}})},
   {t:"コーラスも 2MIX には使わない",hot:["mmix"],
    touch:"マスターのモジュレーション（コーラス）を Mix 20% で ON にします",val:"2MIX には使わない（確認のためだけ）",
-   see:"遅れ時間の揺れ（赤と青）がゆっくり動く",hear:"広がるが、ベースやリードの音程まで揺れる",
+   see:"①の遅れ時間の揺れ（赤と青）が、ゆっくり動く",look:[{n:1,k:'mod'}],hear:"広がるが、ベースやリードの音程まで揺れる",
    state:ST('mod',{mod:{mix:0.2}})},
   {t:"広げるならパート単位",hot:["width"],
    touch:"トラックを「キーボード」にして、Width を 150% にします",val:"広げたいパートだけ 120〜150%",
-   see:"キーだけが広がり、マスターの真ん中は動かない",hear:"主役とベースは真ん中、飾りの楽器だけを広げると、モノでも崩れにくい",
+   see:"①でキーだけが広がり、真ん中（縦の線）は動かない",look:[{n:1,k:'scope'}],hear:"主役とベースは真ん中、飾りの楽器だけを広げると、モノでも崩れにくい",
    state:ST('img',{target:'keys',tr:{keys:{img:{on:true,width:1.5,haas:0,pol:false}}}})}
  ]};
 </script>

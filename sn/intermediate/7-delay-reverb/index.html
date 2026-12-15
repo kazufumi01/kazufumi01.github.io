@@ -28,19 +28,19 @@ window.SN={lang:'ja',course:'intermediate',slug:'7-delay-reverb',panel:'send',fx
  steps:[
   {t:'並べて使う',hot:['dly:send','rev:send'],
    touch:'リードから、ディレイとリバーブの両方に送ります',val:'ディレイ −15 dB、リバーブ −14 dB',
-   see:'青（返り）と赤（響き）が両方出る',hear:'奥行きは出るが、歌の周りが少しにぎやか',
+   see:'①に、青（返り）と赤（響き）が両方出る',look:[{n:1,k:'upper'}],hear:'奥行きは出るが、歌の周りが少しにぎやか',
    state:ST({},{lead:{dly:-60,rev:-60}})},
   {t:'返りをリバーブに送る',hot:['dly:toRev'],
    touch:'ディレイの「→ Reverb」を −∞ から上げます',val:'−6 dB',
-   see:'返りのあとにも赤い響きが付く',hear:'やまびこが遠くの壁から返ってくるように、奥へ下がる',
+   see:'①の返りのあとにも、赤い響きが付く',look:[{n:1,k:'echo'}],hear:'やまびこが遠くの壁から返ってくるように、奥へ下がる',
    state:ST({},{lead:{dly:-15,rev:-14}})},
   {t:'歌そのものはリバーブを減らす',hot:['rev:send'],
    touch:'リードからリバーブへの Send を下げます',val:'−24 dB 以下（なくてもよい）',
-   see:'元の音の直後の赤が小さくなり、返りのあとの赤は残る',hear:'歌は乾いて前に、空間は後ろに。言葉がはっきりしたまま広がる',
+   see:'①の元の音の直後の赤が小さくなり、②の返りのあとの赤は残る',look:[{n:1,k:'tail'},{n:2,k:'echo'}],hear:'歌は乾いて前に、空間は後ろに。言葉がはっきりしたまま広がる',
    state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-14}})},
   {t:'Bypass で前後を比べる',hot:[],
    touch:'Bypass で、両方を外した音と比べます',val:'ディレイ −15・リバーブ −24・→ Reverb −6',
-   see:'Bypass 中は下の段の赤が消える',hear:'外すと歌が裸で寂しい。戻すと歌の位置は同じまま後ろに空間が広がる',
+   see:'Bypass 中は、①の下の段の赤が消える',look:[{n:1,k:'lower'}],hear:'外すと歌が裸で寂しい。戻すと歌の位置は同じまま後ろに空間が広がる',
    state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-24}})}
  ]};
 </script>

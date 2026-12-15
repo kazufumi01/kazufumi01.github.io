@@ -25,19 +25,19 @@ window.SN={lang:"en",course:"mint",slug:"8-low-mono",panel:"ms",tool:"2-mix + M/
  steps:[
   {t:"80 Hz: the minimum",hot:["f"],
    touch:"Apply an 80 Hz high-pass to “Side only” and compare with Bypass",val:"High-pass 80 Hz, side only",
-   see:"Blue (S) below 80 Hz disappears",hear:"Hardly audible; only the sub-bass goes to the centre",
+   see:"Below ① 80 Hz blue (S) disappears",look:[{n:1,f:[20,80]}],hear:"Hardly audible; only the sub-bass goes to the centre",
    state:{tgt:'side',band:{type:'highpass',f:80,g:0,q:0.71}}},
   {t:"150 Hz: the usual spot",hot:["f"],
    touch:"Move the high-pass to 150 Hz and compare with Bypass",val:"High-pass 100 to 150 Hz, side only",
-   see:"The side vanishes in the kick and bass range",hear:"The lows tighten in the centre; the stereo picture barely changes",
+   see:"In ① (the kick and bass range) the side disappears",look:[{n:1,f:[20,150]}],hear:"The lows tighten in the centre; the stereo picture barely changes",
    state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71}}},
   {t:"300 Hz: too far",hot:["f"],
    touch:"Move the high-pass to 300 Hz and listen to the width of the keys",val:"Even the low-mid width disappears",
-   see:"Blue (S) below 300 Hz disappears",hear:"The full-bodied width of the keys thins. Don’t go higher than needed",
+   see:"Below ① 300 Hz blue (S) disappears",look:[{n:1,f:[20,300]}],hear:"The full-bodied width of the keys thins. Don’t go higher than needed",
    state:{tgt:'side',band:{type:'highpass',f:300,g:0,q:0.71}}},
   {t:"Check mono compatibility",hot:["lis"],
    touch:"Keep the 150 Hz high-pass and switch between “Mono” and “Stereo”",val:"The amount of low end stays the same in mono",
-   see:"Mono removes S, but there is no S left in the lows",hear:"If the lows don’t change in mono, they hold up on phones and in clubs",
+   see:"In mono S disappears, but ① the lows had no S to begin with",look:[{n:1,f:[20,150]}],hear:"If the lows don’t change in mono, they hold up on phones and in clubs",
    state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71},lis:'mono'}}
  ]};
 </script>

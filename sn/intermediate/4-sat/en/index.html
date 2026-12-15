@@ -27,19 +27,19 @@ window.SN={lang:'en',course:'intermediate',slug:'4-sat',panel:'strip',devices:['
  steps:[
   {t:'Hear Drive in steps',hot:['drive'],
    touch:'On the bass, raise Drive 0 → 6 → 12 → 18 dB',val:'6–9 dB (the pitch is clear on small speakers)',
-   see:'Harmonics appear above the notes in the spectrum; the curve’s ends round off',hear:'At 6 dB the bass reads on a phone; at 18 dB it distorts and the pitch blurs',
+   see:'In ① the spectrum, more appears above the notes (harmonics). ② the line rounds off at the ends',look:[{n:1,k:'spec'},{n:2,k:'curve'}],hear:'At 6 dB the bass reads on a phone; at 18 dB it distorts and the pitch blurs',
    state:{target:'bass',tracks:TR,strips:{bass:SAT({drive:0})}}},
   {t:'Tape or tube',hot:[],
    touch:'On the keys, keep Drive at 12 dB and switch between tape and tube',val:'Tube for warmth, tape to tighten',
-   see:'Tube makes the curve lopsided (even harmonics)',hear:'Tube sounds thick and sweet; tape smooths the edges and glues',
+   see:'With tube, ① the line is lopsided top to bottom (even harmonics)',look:[{n:1,k:'curve'}],hear:'Tube sounds thick and sweet; tape smooths the edges and glues',
    state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:12,type:'tape'})}}},
   {t:'Go parallel with Mix',hot:['mix'],
    touch:'Keep the keys on tube at 18 dB Drive and lower Mix from 100%',val:'25–40%',
-   see:'The curve sits between straight and bent',hear:'Blending in a heavily driven copy adds body while the original outline stays',
+   see:'① the line sits between straight and bent',look:[{n:1,k:'curve'}],hear:'Blending in a heavily driven copy adds body while the original outline stays',
    state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:18,type:'tube',mix:1})}}},
   {t:'A light touch on a bus',hot:['drive'],
    touch:'Switch to “Drum bus” and add a little tape',val:'Drive 3–6 dB',
-   see:'Very few harmonics; the curve is almost straight',hear:'The kit glues and steps forward a little. Right amount: you miss it when bypassed',
+   see:'Very few harmonics; ① the line is almost straight',look:[{n:1,k:'curve'}],hear:'The kit glues and steps forward a little. Right amount: you miss it when bypassed',
    state:{target:'drbus',tracks:TR,strips:{drbus:SAT({drive:0})}}}
  ]};
 </script>
