@@ -215,11 +215,104 @@ a.app:hover::after{border-color:var(--line)}
     <span class="orn" aria-hidden="true">❦</span>
   </section>
 
-  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>VST3 / AU（無料配布中）— リバーブ・EQ・ダイナミクス・ディレイ・ミックス</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</small></a></li><li><a href="./classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>旧 第二章・第三章（これまでのラボ）</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>VST3 / AU（無料配布中）— Mix Study Note・リバーブ・EQ・ダイナミクス・ディレイ</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</small></a></li><li><a href="./classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>旧 第二章・第三章（これまでのラボ）</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
 
   <header class="chap" id="plugins"><span class="n">第一章</span><h2>プラグイン＆ユーティリティ</h2><p class="sub">DAW 用 VST3 / AU プラグインとブラウザーユーティリティ</p></header>
   <p class="note">DAW用プラグインと、音を探究するブラウザーユーティリティを公開しています。macOS 11 以降（Apple Silicon / Intel）は Ableton Live で動作確認済み。Windows 版は自動ビルドのみで、実機では未検証です。</p>
-  <ul class="jump" aria-label="プラグインの種類"><li><a href="#p-reverb">リバーブ＆空間</a></li><li><a href="#p-eq">EQ</a></li><li><a href="#p-dyn">ダイナミクス</a></li><li><a href="#p-delay">ディレイ</a></li><li><a href="#p-mix">Mix Study Note</a></li></ul>
+  <ul class="jump" aria-label="プラグインの種類"><li><a href="#p-mix">Mix Study Note</a></li><li><a href="#p-reverb">リバーブ＆空間</a></li><li><a href="#p-eq">EQ</a></li><li><a href="#p-dyn">ダイナミクス</a></li><li><a href="#p-delay">ディレイ</a></li></ul>
+  <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）</small></div>
+  <section class="msnmap" aria-labelledby="mm-h"><div class="msnmap-head"><h4 id="mm-h"></h4>
+<div class="msnmap-tabs" role="tablist"><button role="tab" id="t-sig" aria-selected="true"></button><button role="tab" id="t-work" aria-selected="false"></button></div></div>
+<p class="msnmap-lead" id="lead"></p><div id="view"></div><p class="msnmap-foot" id="foot"></p></section>
+  <script>(function(){
+var P={
+ "010":{img:"msn010",ja:["ゲイン＆メーター","メーターの読み方とゲイン調整"],en:["Gain & Meter","Meter reading and gain staging"],note:"1-gain"},
+ "020":{img:"msn020",ja:["Cleanup","フィルター・EQでの掃除を判定つきで"],en:["Cleanup","Filters, EQ and notches, with judging"],note:"2-prep"},
+ "025":{img:"msn025",ja:["Dynamic Cleanup","ダイナミックEQ・ゲート・共鳴抑制"],en:["Dynamic Cleanup","Dynamic EQ, gate, resonance suppressor"],note:"2-resonance",course:"intermediate"},
+ "040":{plan:1,ja:["Dynamics","コンプレッサー"],en:["Dynamics","Compressor"],note:"5-comp",blurb:{ja:"コンプの働きを聴いて確かめる",en:"Hear what a compressor does"}},
+ "060":{img:"msn060",ja:["Balance","8トラックのジャンル別バランス"],en:["Balance","Genre balances for 8 tracks"],note:"3-balance"},
+ "065":{img:"msn065",ja:["Pan & Width","パン・広がり・モノ互換"],en:["Pan & Width","Pan, width, Haas, mono compatibility"],note:"3-balance"}
+};
+var SIGNAL=["010","020","025","040","060","065"];
+var STAGES=[
+ {ja:["準備","音を触る前に"],en:["Prepare","Before touching the sound"],plugs:[["010","1-gain"],["020","2-prep"]]},
+ {ja:["土台","フェーダーとパン"],en:["Foundation","Faders and pan"],plugs:[["060","3-balance"],["065","3-balance"]]},
+ {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"]]},
+ {ja:["空間","センドで響きを足す"],en:["Space","Effects on sends"],plugs:[]},
+ {ja:["まとめ","質感とバス"],en:["Finish","Colour and buses"],plugs:[]}];
+var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",sig:"信号順",work:"作業順",
+ leadS:"卓の信号が流れる順に並べた全体像です。番号が小さいほど信号の上流（入口側）です。",leadW:"初級コースの作業の流れに合わせた並びです。同じプラグインが複数の段階に出ることがあります。",
+ get:"入手する",rel:"公開中",plan:"予定",inter:"中級ノート",none:"この段階のプラグインはまだありません。ノートで学べます。",tbd:"準備中",
+ skip:"030（EQ）・050（色付け）以降の枠は、番号だけ先に確保した案です。",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
+ en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",sig:"Signal order",work:"Work order",
+ leadS:"All plug-ins laid out in the order the signal flows through a console. Lower numbers sit closer to the input.",leadW:"Laid out along the Basic Course workflow. A plug-in can appear in more than one stage.",
+ get:"Get it",rel:"Released",plan:"Planned",inter:"Intermediate note",none:"No plug-in for this stage yet. The note covers it.",tbd:"Coming",
+ skip:"Slots from 030 (EQ) and 050 (Colour) on are numbers reserved in advance, not announced plug-ins.",foot:"Tens digit = role slot; a trailing 5 = a variation of the same role. Released numbers are never renumbered. The learning order is shown by the plug-in cards under each note."}};
+var L="ja",mode="sig";
+var REL={"010":"MeterBridgeLab","020":"CleanupLab","025":"CleanupLab","060":"MixBalanceLab","065":"PanWidthLab"};
+function href(id){return P[id].plan?"#":"https://github.com/kazufumi01/"+REL[id]+"/releases/latest"}
+function node(id,t){var p=P[id],n=p[L],ph=p.plan?'<div class="mm-ph">'+t.tbd+'</div>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
+ var d=p.plan?p.blurb[L]:n[1];
+ return '<a class="mm-node'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'><span class="mm-no">MSN'+id+'</span>'+ph+'<b>'+n[0]+'</b>'+(p.plan?'<span class="mm-sub">'+(L=="ja"?"副題 ":"")+p[L][1]+'</span>':'')+'<p>'+d+'</p><span class="mm-tag'+(p.plan?' mm-plan':'')+'">'+(p.plan?t.plan:t.rel)+'</span></a>'}
+function chip(id,note,t){var p=P[id],n=p[L],thumb=p.plan?'<span class="mm-ph"></span>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
+ var nl=note==="intermediate"?t.inter:"";
+ return '<a class="mm-chip'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'>'+thumb+'<span class="mm-no">MSN'+id+(p.plan?' · '+t.plan:'')+(nl?' · '+nl:'')+'</span><b>'+n[0]+(p.plan?' ／ '+n[1]:'')+'</b><small>'+(p.plan?p.blurb[L]:n[1])+'</small></a>'}
+function render(){var t=T[L];
+ document.getElementById("mm-h").textContent=t.h;
+ var ts=document.getElementById("t-sig"),tw=document.getElementById("t-work");ts.textContent=t.sig;tw.textContent=t.work;
+ ts.setAttribute("aria-selected",mode=="sig");tw.setAttribute("aria-selected",mode=="work");
+ document.getElementById("lead").textContent=mode=="sig"?t.leadS:t.leadW;
+ var h;
+ if(mode=="sig")h='<ol class="mm-chain">'+SIGNAL.map(function(id){return '<li style="display:contents">'+node(id,t)+'</li>'}).join("")+'<li class="mm-skip" style="list-style:none">'+t.skip+'</li></ol>';
+ else h='<div class="mm-stages">'+STAGES.map(function(s,i){var x=s[L];return '<div class="mm-stage"><div><div class="mm-tg">STEP '+(i+1)+'</div><h5>'+x[0]+'</h5><div class="mm-st">'+x[1]+'</div></div><div>'+
+  (s.plugs.length?'<div class="mm-chips">'+s.plugs.map(function(q){return chip(q[0],q[1],t)}).join("")+'</div>':'<div class="mm-none">'+t.none+'</div>')+'</div></div>'}).join("")+'</div>';
+ document.getElementById("view").innerHTML=h;document.getElementById("foot").textContent=t.foot}
+document.getElementById("t-sig").onclick=function(){mode="sig";render()};
+document.getElementById("t-work").onclick=function(){mode="work";render()};
+render();
+})();</script>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/MeterBridgeLab">
+      <img src="https://kazufumi01.github.io/assets/msn010-main.png" alt="MSN010 Gain & Meter" loading="lazy">
+      <div class="body">
+        <h3>MSN010 Gain &amp; Meter</h3>
+        <p>メーターの読み方とゲイン調整を練習。自分の曲でも使える（旧 Meter Bridge Lab）。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/CleanupLab">
+      <img src="https://kazufumi01.github.io/assets/msn020-main.png" alt="MSN020 Cleanup" loading="lazy">
+      <div class="body">
+        <h3>MSN020 Cleanup</h3>
+        <p>フィルター・EQ・ノッチでクリーニングを判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/CleanupLab">
+      <img src="https://kazufumi01.github.io/assets/msn025-main.png" alt="MSN025 Dynamic Cleanup" loading="lazy">
+      <div class="body">
+        <h3>MSN025 Dynamic Cleanup</h3>
+        <p>ダイナミックEQ・ゲート・共鳴抑制のクリーニング練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
+      <img src="https://kazufumi01.github.io/assets/msn060-main.png" alt="MSN060 Balance" loading="lazy">
+      <div class="body">
+        <h3>MSN060 Balance</h3>
+        <p>8トラックのジャンル別バランスをフェーダーで練習（旧 Mix Balance Lab）。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/PanWidthLab">
+      <img src="https://kazufumi01.github.io/assets/msn065-main.png" alt="MSN065 Pan & Width" loading="lazy">
+      <div class="body">
+        <h3>MSN065 Pan &amp; Width</h3>
+        <p>パン・広がり・Haas・極性・モノ互換を判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
   <div class="grp" id="p-reverb"><h3>リバーブ＆空間</h3><small>IR Fit Reverb で鳴らし、リバーブを分解して学ぶ</small></div>
   <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
@@ -316,99 +409,6 @@ a.app:hover::after{border-color:var(--line)}
       <div class="body">
         <h3>Delay Basics Lab</h3>
         <p>ディレイ定番7用途のタイムラインと解説をDAWで。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-  </div>
-  <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）</small></div>
-  <section class="msnmap" aria-labelledby="mm-h"><div class="msnmap-head"><h4 id="mm-h"></h4>
-<div class="msnmap-tabs" role="tablist"><button role="tab" id="t-sig" aria-selected="true"></button><button role="tab" id="t-work" aria-selected="false"></button></div></div>
-<p class="msnmap-lead" id="lead"></p><div id="view"></div><p class="msnmap-foot" id="foot"></p></section>
-  <script>(function(){
-var P={
- "010":{img:"msn010",ja:["ゲイン＆メーター","メーターの読み方とゲイン調整"],en:["Gain & Meter","Meter reading and gain staging"],note:"1-gain"},
- "020":{img:"msn020",ja:["Cleanup","フィルター・EQでの掃除を判定つきで"],en:["Cleanup","Filters, EQ and notches, with judging"],note:"2-prep"},
- "025":{img:"msn025",ja:["Dynamic Cleanup","ダイナミックEQ・ゲート・共鳴抑制"],en:["Dynamic Cleanup","Dynamic EQ, gate, resonance suppressor"],note:"2-resonance",course:"intermediate"},
- "040":{plan:1,ja:["Dynamics","コンプレッサー"],en:["Dynamics","Compressor"],note:"5-comp",blurb:{ja:"コンプの働きを聴いて確かめる",en:"Hear what a compressor does"}},
- "060":{img:"msn060",ja:["Balance","8トラックのジャンル別バランス"],en:["Balance","Genre balances for 8 tracks"],note:"3-balance"},
- "065":{img:"msn065",ja:["Pan & Width","パン・広がり・モノ互換"],en:["Pan & Width","Pan, width, Haas, mono compatibility"],note:"3-balance"}
-};
-var SIGNAL=["010","020","025","040","060","065"];
-var STAGES=[
- {ja:["準備","音を触る前に"],en:["Prepare","Before touching the sound"],plugs:[["010","1-gain"],["020","2-prep"]]},
- {ja:["土台","フェーダーとパン"],en:["Foundation","Faders and pan"],plugs:[["060","3-balance"],["065","3-balance"]]},
- {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"]]},
- {ja:["空間","センドで響きを足す"],en:["Space","Effects on sends"],plugs:[]},
- {ja:["まとめ","質感とバス"],en:["Finish","Colour and buses"],plugs:[]}];
-var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",sig:"信号順",work:"作業順",
- leadS:"卓の信号が流れる順に並べた全体像です。番号が小さいほど信号の上流（入口側）です。",leadW:"初級コースの作業の流れに合わせた並びです。同じプラグインが複数の段階に出ることがあります。",
- get:"入手する",rel:"公開中",plan:"予定",inter:"中級ノート",none:"この段階のプラグインはまだありません。ノートで学べます。",tbd:"準備中",
- skip:"030（EQ）・050（色付け）以降の枠は、番号だけ先に確保した案です。",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
- en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",sig:"Signal order",work:"Work order",
- leadS:"All plug-ins laid out in the order the signal flows through a console. Lower numbers sit closer to the input.",leadW:"Laid out along the Basic Course workflow. A plug-in can appear in more than one stage.",
- get:"Get it",rel:"Released",plan:"Planned",inter:"Intermediate note",none:"No plug-in for this stage yet. The note covers it.",tbd:"Coming",
- skip:"Slots from 030 (EQ) and 050 (Colour) on are numbers reserved in advance, not announced plug-ins.",foot:"Tens digit = role slot; a trailing 5 = a variation of the same role. Released numbers are never renumbered. The learning order is shown by the plug-in cards under each note."}};
-var L="ja",mode="sig";
-var REL={"010":"MeterBridgeLab","020":"CleanupLab","025":"CleanupLab","060":"MixBalanceLab","065":"PanWidthLab"};
-function href(id){return P[id].plan?"#":"https://github.com/kazufumi01/"+REL[id]+"/releases/latest"}
-function node(id,t){var p=P[id],n=p[L],ph=p.plan?'<div class="mm-ph">'+t.tbd+'</div>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
- var d=p.plan?p.blurb[L]:n[1];
- return '<a class="mm-node'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'><span class="mm-no">MSN'+id+'</span>'+ph+'<b>'+n[0]+'</b>'+(p.plan?'<span class="mm-sub">'+(L=="ja"?"副題 ":"")+p[L][1]+'</span>':'')+'<p>'+d+'</p><span class="mm-tag'+(p.plan?' mm-plan':'')+'">'+(p.plan?t.plan:t.rel)+'</span></a>'}
-function chip(id,note,t){var p=P[id],n=p[L],thumb=p.plan?'<span class="mm-ph"></span>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
- var nl=note==="intermediate"?t.inter:"";
- return '<a class="mm-chip'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'>'+thumb+'<span class="mm-no">MSN'+id+(p.plan?' · '+t.plan:'')+(nl?' · '+nl:'')+'</span><b>'+n[0]+(p.plan?' ／ '+n[1]:'')+'</b><small>'+(p.plan?p.blurb[L]:n[1])+'</small></a>'}
-function render(){var t=T[L];
- document.getElementById("mm-h").textContent=t.h;
- var ts=document.getElementById("t-sig"),tw=document.getElementById("t-work");ts.textContent=t.sig;tw.textContent=t.work;
- ts.setAttribute("aria-selected",mode=="sig");tw.setAttribute("aria-selected",mode=="work");
- document.getElementById("lead").textContent=mode=="sig"?t.leadS:t.leadW;
- var h;
- if(mode=="sig")h='<ol class="mm-chain">'+SIGNAL.map(function(id){return '<li style="display:contents">'+node(id,t)+'</li>'}).join("")+'<li class="mm-skip" style="list-style:none">'+t.skip+'</li></ol>';
- else h='<div class="mm-stages">'+STAGES.map(function(s,i){var x=s[L];return '<div class="mm-stage"><div><div class="mm-tg">STEP '+(i+1)+'</div><h5>'+x[0]+'</h5><div class="mm-st">'+x[1]+'</div></div><div>'+
-  (s.plugs.length?'<div class="mm-chips">'+s.plugs.map(function(q){return chip(q[0],q[1],t)}).join("")+'</div>':'<div class="mm-none">'+t.none+'</div>')+'</div></div>'}).join("")+'</div>';
- document.getElementById("view").innerHTML=h;document.getElementById("foot").textContent=t.foot}
-document.getElementById("t-sig").onclick=function(){mode="sig";render()};
-document.getElementById("t-work").onclick=function(){mode="work";render()};
-render();
-})();</script>
-  <div class="apps plugs">
-    <a class="app" href="https://github.com/kazufumi01/MeterBridgeLab">
-      <img src="https://kazufumi01.github.io/assets/msn010-main.png" alt="MSN010 Gain & Meter" loading="lazy">
-      <div class="body">
-        <h3>MSN010 Gain &amp; Meter</h3>
-        <p>メーターの読み方とゲイン調整を練習。自分の曲でも使える（旧 Meter Bridge Lab）。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-    <a class="app" href="https://github.com/kazufumi01/CleanupLab">
-      <img src="https://kazufumi01.github.io/assets/msn020-main.png" alt="MSN020 Cleanup" loading="lazy">
-      <div class="body">
-        <h3>MSN020 Cleanup</h3>
-        <p>フィルター・EQ・ノッチでクリーニングを判定つきで練習。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-    <a class="app" href="https://github.com/kazufumi01/CleanupLab">
-      <img src="https://kazufumi01.github.io/assets/msn025-main.png" alt="MSN025 Dynamic Cleanup" loading="lazy">
-      <div class="body">
-        <h3>MSN025 Dynamic Cleanup</h3>
-        <p>ダイナミックEQ・ゲート・共鳴抑制のクリーニング練習。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-    <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
-      <img src="https://kazufumi01.github.io/assets/msn060-main.png" alt="MSN060 Balance" loading="lazy">
-      <div class="body">
-        <h3>MSN060 Balance</h3>
-        <p>8トラックのジャンル別バランスをフェーダーで練習（旧 Mix Balance Lab）。</p>
-        <span class="go">入手する →</span>
-      </div>
-    </a>
-    <a class="app" href="https://github.com/kazufumi01/PanWidthLab">
-      <img src="https://kazufumi01.github.io/assets/msn065-main.png" alt="MSN065 Pan & Width" loading="lazy">
-      <div class="body">
-        <h3>MSN065 Pan &amp; Width</h3>
-        <p>パン・広がり・Haas・極性・モノ互換を判定つきで練習。</p>
         <span class="go">入手する →</span>
       </div>
     </a>
