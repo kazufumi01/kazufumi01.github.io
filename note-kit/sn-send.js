@@ -21,7 +21,8 @@ function mount(root,C,L){
     <span class="sn-sp"></span>
     <button class="sn-btn" id="f-reset" type="button">${T('このステップの設定に戻す','Reset to this step')}</button>
   </div>
-  <div class="sn-disp mx"><svg id="f-g" aria-label="${T('エフェクトの形','Effect shape')}"></svg><div class="sn-hint" id="f-hint">${T('▶ 再生（スペースキー）で、下の段に元の音（灰）と響き（赤）が流れます。','Press ▶ Play (space): the lower lane shows the dry track (grey) and the effect (red).')}</div></div>
+  <div class="sn-hint" id="f-hint">${T('▶ 再生（スペースキー）で、下の段に元の音（灰）と響き（赤）が流れます。','Press ▶ Play (space): the lower lane shows the dry track (grey) and the effect (red).')}</div>
+  <div class="sn-disp mx"><svg id="f-g" aria-label="${T('エフェクトの形','Effect shape')}"></svg></div>
   <div class="sn-strip">
     ${DEVS.map(d=>`<div class="sn-grp"><small>${d==='rev'?'Reverb':'Delay'}</small><div class="sn-knobs" id="f-k-${d}"></div></div>`).join('')}
     <div class="sn-now" id="f-now"></div>
@@ -113,7 +114,7 @@ function mount(root,C,L){
     $('#f-now').innerHTML=`<small>${T('いまの音の変化','What you hear now')}</small>${t}`;}
   function changed(){E.setFx(S.fx,S.sends);knobs();if(!E.playing)draw();now();}
   let fr=0;function loop(){fr++;hist.push([E.meter(S.target).rms,10*Math.log10(DEVS.reduce((a,d)=>a+Math.pow(10,E.fxMeter(d)/10),0)+1e-12)]);if(hist.length>400)hist.shift();draw();if(fr%8===0)now();raf=requestAnimationFrame(loop);}
-  E.onState=p=>{$('#f-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#f-hint').style.display=p?'none':'';cancelAnimationFrame(raf);if(p)loop();else{draw();now();}};
+  E.onState=p=>{$('#f-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#f-hint').style.visibility=p?'hidden':'';cancelAnimationFrame(raf);if(p)loop();else{draw();now();}};
   $('#f-play').addEventListener('click',()=>E.toggle());
   $('#f-byp').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);DEVS.forEach(d=>E.setBypass(v,d));draw();now();});
   $('#f-solo').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setSolo(v);now();});

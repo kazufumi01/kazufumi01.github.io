@@ -24,7 +24,8 @@ function mount(root,C,L){
     <span class="sn-sp"></span>
     <button class="sn-btn" id="m-reset" type="button">${T('このステップの設定に戻す','Reset to this step')}</button>
   </div>
-  <div class="sn-disp mx"><svg id="m-g" aria-label="${T('レベル表示','Level display')}"></svg><div class="sn-hint" id="m-hint">${T('▶ 再生（スペースキー）で、実際のレベルが動きます。止めている間は目安の位置です。','Press ▶ Play (space) to see live levels. While stopped, the display shows estimates.')}</div></div>
+  <div class="sn-hint"><span class="sn-lg">${T('帯＝平均（RMS）　横線＝ピーク','bar = average (RMS), line = peak')}</span><span id="m-hint">${T('▶ 再生（スペースキー）で、実際のレベルが動きます。止めている間は目安の位置です。','Press ▶ Play (space) to see live levels. While stopped, the display shows estimates.')}</span></div>
+  <div class="sn-disp mx"><svg id="m-g" aria-label="${T('レベル表示','Level display')}"></svg></div>
   <div class="sn-mix" id="m-ch"></div>
   <div class="sn-strip"><div class="sn-now" id="m-now"></div></div>`;
   const $=s=>root.querySelector(s),svg=$('#m-g');
@@ -56,7 +57,6 @@ function mount(root,C,L){
       if(v.hold>0)s+=`<text x="${x+w/2}" y="${top-3}" font-size="10" text-anchor="middle" fill="#a5472a" font-weight="700">CLIP</text>`;return s;};
     ord.forEach((n,i)=>{const w=Math.min(40,cw*0.45);h+=bar(40+i*cw+(cw-w)/2,w,n,label(n),color(n)==COL[0]?'#2c4a6e':color(n));});
     h+=bar(X1+22,40,'master','MASTER','#2b2722');
-    h+=`<text x="40" y="11" font-size="10.5" fill="#776d60">${T('帯＝平均（RMS）　横線＝ピーク','bar = average (RMS), line = peak')}${E.playing?'':T('　（停止中は目安）','  (estimates while stopped)')}</text>`;
     return h;}
   function stage(){let h='';const top=22,bot=H-26,X0=40,X1=W-96,yy=d=>top+(-6-Math.max(-42,Math.min(-6,d)))/36*(bot-top),xx=p=>X0+(p+1)/2*(X1-X0);
     for(const d of [-6,-12,-18,-24,-30,-36,-42])h+=`<line x1="${X0}" x2="${X1}" y1="${yy(d)}" y2="${yy(d)}" stroke="#efe7d6"/><text x="4" y="${yy(d)+3}" font-size="10" fill="#776d60" font-family="IBM Plex Mono,monospace">${d}</text>`;
@@ -129,7 +129,7 @@ function mount(root,C,L){
     $('#m-now').innerHTML=`<small>${T('いまの状態','Where you are')}</small>${t}`;}
   function changed(){E.setMix({vol:M.vol,pan:M.pan,trim:Object.fromEntries(NAMES.map(n=>[n,trimOf(n)])),mute:M.mute,route:M.route,solos:M.solos});chans();now();if(!E.playing)draw();}
   // ---------- transport ----------
-  E.onState=p=>{$('#m-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#m-hint').style.display=p?'none':'';cancelAnimationFrame(raf);for(const k in live)delete live[k];if(p)loop();else{draw();now();}};
+  E.onState=p=>{$('#m-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#m-hint').style.visibility=p?'hidden':'';cancelAnimationFrame(raf);for(const k in live)delete live[k];if(p)loop();else{draw();now();}};
   let fr=0;function loop(){fr++;sample();draw();if(fr%10===0)now();raf=requestAnimationFrame(loop);}
   $('#m-play').addEventListener('click',()=>E.toggle());
   if(C.before)$('#m-byp').addEventListener('click',e=>{before=!before;e.currentTarget.setAttribute('aria-pressed',before);changed();});

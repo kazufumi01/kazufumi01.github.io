@@ -19,7 +19,8 @@ function mount(root,C,L){
     <span class="sn-sp"></span>
     <button class="sn-btn" id="b-reset" type="button">${T('このステップの設定に戻す','Reset to this step')}</button>
   </div>
-  <div class="sn-disp mx"><svg id="b-g" aria-label="${T('スペクトラム','Spectrum')}"></svg><div class="sn-hint" id="b-hint">${T('▶ 再生（スペースキー）で音を出します。音量に注意してください。','Press ▶ Play (space). Mind your volume.')}</div></div>
+  <div class="sn-hint" id="b-hint">${T('▶ 再生（スペースキー）で音を出します。音量に注意してください。','Press ▶ Play (space). Mind your volume.')}</div>
+  <div class="sn-disp mx"><svg id="b-g" aria-label="${T('スペクトラム','Spectrum')}"></svg></div>
   <div class="sn-strip">
     <div class="sn-grp"><small>${MODE==='dither'?'Source / Monitor':'Master'}</small><div class="sn-knobs" id="b-k"></div><div id="b-chk"></div></div>
     <div class="sn-grp"><small>${{dither:'Bit depth',codec:T('帯域（目安）','Band limit (rough)'),src:T('変換先','Convert to')}[MODE]}</small><div class="sn-bands" id="b-o1"></div></div>
@@ -79,7 +80,7 @@ function mount(root,C,L){
       node=new AudioWorkletNode(ctx,'sn-bits',{numberOfInputs:1,outputChannelCount:[2]});an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0.7;an.minDecibels=-200;an.maxDecibels=0;fd=new Float32Array(an.frequencyBinCount);
       node.connect(an);an.connect(ctx.destination);node.port.onmessage=e=>{last=e.data;const t=performance.now();
         if(!hold||t-holdT>3000){hold={...e.data};holdT=t;}else for(const k of ['pkA','tpA','pkB','tpB','ov'])hold[k]=Math.max(hold[k],e.data[k]);hold.noise=e.data.noise;hold.sig=e.data.sig;};}
-    post();await ctx.resume();playing=true;$('#b-play').innerHTML='■ '+T('停止','Stop');$('#b-play').classList.add('on');$('#b-hint').style.display='none';loop();}
+    post();await ctx.resume();playing=true;$('#b-play').innerHTML='■ '+T('停止','Stop');$('#b-play').classList.add('on');$('#b-hint').style.visibility='hidden';loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#b-play').innerHTML='▶ '+T('再生','Play');$('#b-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}
   function loop(){draw();now();raf=requestAnimationFrame(loop);}

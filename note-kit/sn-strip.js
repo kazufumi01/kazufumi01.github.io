@@ -41,7 +41,8 @@ function mount(root,C,L){
     <span class="sn-sp"></span>
     <button class="sn-btn" id="q-reset" type="button">${T('このステップの設定に戻す','Reset to this step')}</button>
   </div>
-  <div class="sn-disp"><svg id="q-g" aria-label="EQ curve"></svg><div class="sn-hint" id="q-hint">${T('▶ 再生（スペースキー）で、音の動きがグラフに出ます。','Press ▶ Play (space) to see the sound move on the graph.')}</div>
+  <div class="sn-hint" id="q-hint">${T('▶ 再生（スペースキー）で、音の動きがグラフに出ます。','Press ▶ Play (space) to see the sound move on the graph.')}</div>
+  <div class="sn-disp"><svg id="q-g" aria-label="EQ curve"></svg>
     <div class="sn-meter" title="${T('このトラックの EQ 前 / 後','This track before / after EQ')}"><div><i id="q-min"></i><span>IN</span></div><div class="gr" id="q-grw"><i id="q-gr"></i><span>GR</span></div><div><i id="q-mout"></i><span>OUT</span></div></div></div>
   <div class="sn-strip">
     <div class="sn-grp q-eq"><small>Band</small><div class="sn-bands" id="q-bands"></div></div>
@@ -147,7 +148,7 @@ function mount(root,C,L){
       if(m.lufs[0]>-70){const k=E.byp.all?'t':'f',e=LM.ew[k],q=pw(m.lufs[0]);if(!e)LM.ew[k]={p:q,t:now};else{const a=1-Math.exp(-(now-e.t)/2500);e.p+=(q-e.p)*a;e.t=now;}}}
     if(m&&m.lufs){lh.push([m.lufs[0],m.lufs[1],m.lv[1],m.lim||0]);if(lh.length>1200)lh.splice(0,lh.length-1200);}};
   // ---------- transport ----------
-  E.onState=p=>{if(p)loudReset();$('#q-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#q-hint').style.display=p?'none':'';cancelAnimationFrame(raf);if(p)loop();else{amt=null;draw();meters(true);}};
+  E.onState=p=>{if(p)loudReset();$('#q-play').textContent=p?T('■ 停止','■ Stop'):T('▶ 再生','▶ Play');$('#q-hint').style.visibility=p?'hidden':'';cancelAnimationFrame(raf);if(p)loop();else{amt=null;draw();meters(true);}};
   $('#q-play').addEventListener('click',()=>E.toggle());
   $('#q-byp').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setBypass(v,C.bypAll?'all':S.dev);now();});
   $('#q-solo').addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);E.setSolo(v);now();});

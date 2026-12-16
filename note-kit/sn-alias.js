@@ -15,7 +15,8 @@ function mount(root,C,L){
     <span class="sn-sp"></span>
     <button class="sn-btn" id="a-reset" type="button">${T('このステップの設定に戻す','Reset to this step')}</button>
   </div>
-  <div class="sn-disp mx"><svg id="a-g" aria-label="${T('スペクトラム','Spectrum')}"></svg><canvas id="a-c" style="position:absolute;display:none;pointer-events:none"></canvas><div class="sn-hint" id="a-hint">${T('▶ 再生（スペースキー）でテスト音を出します。音量に注意してください。','Press ▶ Play (space) for the test tone. Mind your volume.')}</div></div>
+  <div class="sn-hint" id="a-hint">${T('▶ 再生（スペースキー）でテスト音を出します。音量に注意してください。','Press ▶ Play (space) for the test tone. Mind your volume.')}</div>
+  <div class="sn-disp mx"><svg id="a-g" aria-label="${T('スペクトラム','Spectrum')}"></svg><canvas id="a-c" style="position:absolute;display:none;pointer-events:none"></canvas></div>
   <div class="sn-strip">
     <div class="sn-grp"><small>${SAT?'Saturator':'Tone'}</small><div class="sn-knobs" id="a-k1"></div>${SAT?'':`<label class="sn-dyn"><input type="checkbox" id="a-sw"> ${T('スイープ（200 Hz→12 kHz）','Sweep (200 Hz→12 kHz)')}</label>`}</div>
     <div class="sn-grp"><small>${SAT?'Curve':'Clipper'}</small><div class="sn-bands" id="a-shape"></div></div>
@@ -56,7 +57,7 @@ function mount(root,C,L){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.audioWorklet.addModule('/note-kit/engines/alias-worklet.js');
       if(SAT)stems=SNStems.make(ctx);node=new AudioWorkletNode(ctx,'sn-alias',{numberOfInputs:SAT?1:0,outputChannelCount:[2]});an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0.6;an.minDecibels=-140;an.maxDecibels=0;
       fd=new Float32Array(an.frequencyBinCount);node.connect(an);an.connect(ctx.destination);node.port.onmessage=e=>{sweepF=e.data.f;pkIn=pkIn*0.85+e.data.pk*0.15;};}
-    post();await ctx.resume();playing=true;$('#a-play').innerHTML='■ '+T('停止','Stop');$('#a-play').classList.add('on');$('#a-hint').style.display='none';loop();}
+    post();await ctx.resume();playing=true;$('#a-play').innerHTML='■ '+T('停止','Stop');$('#a-play').classList.add('on');$('#a-hint').style.visibility='hidden';loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#a-play').innerHTML='▶ '+T('再生','Play');$('#a-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}
   function loop(){draw();now();raf=requestAnimationFrame(loop);}
