@@ -162,6 +162,43 @@ a.app:hover::after{border-color:var(--line)}
 .jump a{display:block;padding:3px 12px;border:1px solid var(--ink);border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--ink)}
 .jump a:hover{background:var(--ink);color:var(--paper,#fff)}
 @media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
+/* MSN map */
+.msnmap{background:var(--page);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px;padding:18px 20px 16px;margin:14px 0}
+.msnmap-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:6px}
+.msnmap-head h4{font-family:var(--serif);font-size:18px;margin:0;letter-spacing:.08em}
+.msnmap-tabs{display:flex;border:1px solid var(--ink)}
+.msnmap-tabs button{font:inherit;font-size:13px;font-weight:700;padding:3px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.msnmap-tabs button[aria-selected=true]{background:var(--ink);color:var(--on)}
+.msnmap-lead{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 14px}
+/* signal order */
+.mm-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 26px}
+.mm-node{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px;background:#f8f1e2;border:1px solid var(--line);text-decoration:none;color:inherit;min-height:100%}
+.mm-node:hover{border-color:var(--ink)}
+.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{content:"→";position:absolute;right:-22px;top:42px;color:var(--red);font-family:var(--serif);font-size:18px}
+.mm-node .mm-no{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.08em}
+.mm-node img{width:100%;height:auto;border:1px solid var(--line);display:block;aspect-ratio:8/5;object-fit:cover}
+.mm-node b{font-family:var(--serif);font-size:16.5px;line-height:1.25}
+.mm-node .mm-sub{font-size:12px;color:var(--muted);margin-top:-4px}
+.mm-node p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.mm-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;padding:0 7px;border:1px solid var(--blue);color:var(--blue)}
+.mm-node.mm-plan{border-style:dashed;background:transparent}.mm-node.mm-plan .mm-ph{width:100%;aspect-ratio:8/5;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.mm-tag.mm-plan{border-color:var(--muted);color:var(--muted)}
+.mm-skip{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--muted)}
+/* work order */
+.mm-stages{display:grid;gap:10px}
+.mm-stage{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--rule)}
+.mm-stage:first-child{border-top:0}
+.mm-stage .mm-tg{font-family:var(--serif);color:var(--red);font-size:12.5px;letter-spacing:.2em}
+.mm-stage h5{font-family:var(--serif);font-size:16px;margin:0}.mm-stage .mm-st{font-size:12px;color:var(--muted)}
+.mm-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.mm-chip{display:grid;grid-template-columns:64px 1fr;gap:2px 10px;align-items:center;padding:8px 10px;background:#f8f1e2;border:1px solid var(--line);text-decoration:none;color:inherit;min-width:230px;flex:1 1 230px;max-width:340px}
+.mm-chip:hover{border-color:var(--ink)}
+.mm-chip img{grid-row:1/4;width:64px;border:1px solid var(--line);display:block}
+.mm-chip .mm-no{font-family:var(--mono);font-size:11.5px;color:var(--red)}.mm-chip b{font-size:13.5px;line-height:1.3}.mm-chip small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.mm-chip.mm-plan{border-style:dashed;background:transparent}.mm-chip.mm-plan .mm-ph{grid-row:1/4;width:64px;aspect-ratio:8/5;border:1px dashed var(--line)}
+.mm-none{font-size:12.5px;color:var(--muted);padding:6px 0}
+.msnmap-foot{margin:12px 0 0;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+@media(max-width:640px){.mm-stage{grid-template-columns:1fr}.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{display:none}.mm-chain{grid-template-columns:repeat(2,1fr);gap:12px}}
 </style>
 </head>
 <body>
@@ -284,6 +321,56 @@ a.app:hover::after{border-color:var(--line)}
     </a>
   </div>
   <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）</small></div>
+  <section class="msnmap" aria-labelledby="mm-h"><div class="msnmap-head"><h4 id="mm-h"></h4>
+<div class="msnmap-tabs" role="tablist"><button role="tab" id="t-sig" aria-selected="true"></button><button role="tab" id="t-work" aria-selected="false"></button></div></div>
+<p class="msnmap-lead" id="lead"></p><div id="view"></div><p class="msnmap-foot" id="foot"></p></section>
+  <script>(function(){
+var P={
+ "010":{img:"msn010",ja:["ゲイン＆メーター","メーターの読み方とゲイン調整"],en:["Gain & Meter","Meter reading and gain staging"],note:"1-gain"},
+ "020":{img:"msn020",ja:["Cleanup","フィルター・EQでの掃除を判定つきで"],en:["Cleanup","Filters, EQ and notches, with judging"],note:"2-prep"},
+ "025":{img:"msn025",ja:["Dynamic Cleanup","ダイナミックEQ・ゲート・共鳴抑制"],en:["Dynamic Cleanup","Dynamic EQ, gate, resonance suppressor"],note:"2-resonance",course:"intermediate"},
+ "040":{plan:1,ja:["Dynamics","コンプレッサー"],en:["Dynamics","Compressor"],note:"5-comp",blurb:{ja:"コンプの働きを聴いて確かめる",en:"Hear what a compressor does"}},
+ "060":{img:"msn060",ja:["Balance","8トラックのジャンル別バランス"],en:["Balance","Genre balances for 8 tracks"],note:"3-balance"},
+ "065":{img:"msn065",ja:["Pan & Width","パン・広がり・モノ互換"],en:["Pan & Width","Pan, width, Haas, mono compatibility"],note:"3-balance"}
+};
+var SIGNAL=["010","020","025","040","060","065"];
+var STAGES=[
+ {ja:["準備","音を触る前に"],en:["Prepare","Before touching the sound"],plugs:[["010","1-gain"],["020","2-prep"]]},
+ {ja:["土台","フェーダーとパン"],en:["Foundation","Faders and pan"],plugs:[["060","3-balance"],["065","3-balance"]]},
+ {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"]]},
+ {ja:["空間","センドで響きを足す"],en:["Space","Effects on sends"],plugs:[]},
+ {ja:["まとめ","質感とバス"],en:["Finish","Colour and buses"],plugs:[]}];
+var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",sig:"信号順",work:"作業順",
+ leadS:"卓の信号が流れる順に並べた全体像です。番号が小さいほど信号の上流（入口側）です。",leadW:"初級コースの作業の流れに合わせた並びです。同じプラグインが複数の段階に出ることがあります。",
+ get:"入手する",rel:"公開中",plan:"予定",inter:"中級ノート",none:"この段階のプラグインはまだありません。ノートで学べます。",tbd:"準備中",
+ skip:"030（EQ）・050（色付け）以降の枠は、番号だけ先に確保した案です。",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
+ en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",sig:"Signal order",work:"Work order",
+ leadS:"All plug-ins laid out in the order the signal flows through a console. Lower numbers sit closer to the input.",leadW:"Laid out along the Basic Course workflow. A plug-in can appear in more than one stage.",
+ get:"Get it",rel:"Released",plan:"Planned",inter:"Intermediate note",none:"No plug-in for this stage yet. The note covers it.",tbd:"Coming",
+ skip:"Slots from 030 (EQ) and 050 (Colour) on are numbers reserved in advance, not announced plug-ins.",foot:"Tens digit = role slot; a trailing 5 = a variation of the same role. Released numbers are never renumbered. The learning order is shown by the plug-in cards under each note."}};
+var L="ja",mode="sig";
+var REL={"010":"MeterBridgeLab","020":"CleanupLab","025":"CleanupLab","060":"MixBalanceLab","065":"PanWidthLab"};
+function href(id){return P[id].plan?"#":"https://github.com/kazufumi01/"+REL[id]+"/releases/latest"}
+function node(id,t){var p=P[id],n=p[L],ph=p.plan?'<div class="mm-ph">'+t.tbd+'</div>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
+ var d=p.plan?p.blurb[L]:n[1];
+ return '<a class="mm-node'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'><span class="mm-no">MSN'+id+'</span>'+ph+'<b>'+n[0]+'</b>'+(p.plan?'<span class="mm-sub">'+(L=="ja"?"副題 ":"")+p[L][1]+'</span>':'')+'<p>'+d+'</p><span class="mm-tag'+(p.plan?' mm-plan':'')+'">'+(p.plan?t.plan:t.rel)+'</span></a>'}
+function chip(id,note,t){var p=P[id],n=p[L],thumb=p.plan?'<span class="mm-ph"></span>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
+ var nl=note==="intermediate"?t.inter:"";
+ return '<a class="mm-chip'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'>'+thumb+'<span class="mm-no">MSN'+id+(p.plan?' · '+t.plan:'')+(nl?' · '+nl:'')+'</span><b>'+n[0]+(p.plan?' ／ '+n[1]:'')+'</b><small>'+(p.plan?p.blurb[L]:n[1])+'</small></a>'}
+function render(){var t=T[L];
+ document.getElementById("mm-h").textContent=t.h;
+ var ts=document.getElementById("t-sig"),tw=document.getElementById("t-work");ts.textContent=t.sig;tw.textContent=t.work;
+ ts.setAttribute("aria-selected",mode=="sig");tw.setAttribute("aria-selected",mode=="work");
+ document.getElementById("lead").textContent=mode=="sig"?t.leadS:t.leadW;
+ var h;
+ if(mode=="sig")h='<ol class="mm-chain">'+SIGNAL.map(function(id){return '<li style="display:contents">'+node(id,t)+'</li>'}).join("")+'<li class="mm-skip" style="list-style:none">'+t.skip+'</li></ol>';
+ else h='<div class="mm-stages">'+STAGES.map(function(s,i){var x=s[L];return '<div class="mm-stage"><div><div class="mm-tg">STEP '+(i+1)+'</div><h5>'+x[0]+'</h5><div class="mm-st">'+x[1]+'</div></div><div>'+
+  (s.plugs.length?'<div class="mm-chips">'+s.plugs.map(function(q){return chip(q[0],q[1],t)}).join("")+'</div>':'<div class="mm-none">'+t.none+'</div>')+'</div></div>'}).join("")+'</div>';
+ document.getElementById("view").innerHTML=h;document.getElementById("foot").textContent=t.foot}
+document.getElementById("t-sig").onclick=function(){mode="sig";render()};
+document.getElementById("t-work").onclick=function(){mode="work";render()};
+render();
+})();</script>
   <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/MeterBridgeLab">
       <img src="https://kazufumi01.github.io/assets/msn010-main.png" alt="MSN010 Gain & Meter" loading="lazy">
