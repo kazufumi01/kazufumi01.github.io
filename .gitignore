@@ -1,0 +1,5 @@
+.DS_Store
+*.tar
+__pycache__/
+_draft/mastering/
+_draft/patch_strip.py
