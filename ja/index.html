@@ -539,11 +539,11 @@ a.app:hover::after{border-color:var(--line)}
     // Split notes (/sn/<course>/): one card per note, grouped in rows. Progress comes from each note's "Done" boxes.
     // Mix Study Note plug-ins shown under the matching note (series order = console signal flow)
     var SN_PLUG = {
-      "basic:2-prep": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU：判定つきミッションでクリーニングを練習"]],
-      "basic:4-cleaning": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU：判定つきミッションでクリーニングを練習"]],
-      "basic:3-balance": [["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU：判定つきミッションでパンと広がりを練習"]],
-      "intermediate:2-resonance": [["MSN025 Dynamic Cleanup", "msn025", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU：ダイナミックEQ・ゲート・共鳴抑制を練習"]],
-      "intermediate:8-stereo-phase": [["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU：判定つきミッションでパンと広がりを練習"]]
+      "basic:2-prep": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでクリーニングを練習"]],
+      "basic:4-cleaning": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでクリーニングを練習"]],
+      "basic:3-balance": [["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでパンと広がりを練習"]],
+      "intermediate:2-resonance": [["MSN025 Dynamic Cleanup", "msn025", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：ダイナミックEQ・ゲート・共鳴抑制を練習"]],
+      "intermediate:8-stereo-phase": [["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでパンと広がりを練習"]]
     };
     function plugLinks(course, id){
       var L = SN_PLUG[course + ":" + id]; if (!L) return "";
