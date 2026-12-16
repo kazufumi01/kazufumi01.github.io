@@ -48,6 +48,11 @@ a{color:var(--blue)}
 .sn-check{display:inline-flex;gap:4px;align-items:center;margin-top:6px;font-size:12px;color:var(--blue);cursor:pointer}
 .sn-check input{accent-color:var(--red)}
 .sn-next{margin-top:12px;font-size:12px;color:var(--muted)}
+.sn-msn{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-top:12px;padding:10px 12px;border:1px solid var(--kline);background:var(--kraft);color:var(--ink);text-decoration:none}
+.sn-msn img{width:96px;height:60px;object-fit:cover;display:block}
+.sn-msn span{display:grid;gap:3px;min-width:0}
+.sn-msn small{font-size:12px;color:var(--muted);line-height:1.45}
+.sn-msn i{font-style:normal;font-size:12px;color:var(--blue)}
 /* plugin panel: display on top, controls below */
 .sn-plug{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .sn-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
