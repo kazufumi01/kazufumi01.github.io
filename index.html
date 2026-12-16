@@ -127,9 +127,10 @@ a.app:hover::after{border-color:var(--line)}
 .step-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;position:relative;z-index:1}
 .sitem{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#fffaf0;border:1px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit}
 .sitem:hover{border-color:var(--ink)}
-.sitem-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}.sitem-wrap>.sitem{flex:1}
-.sitem-plug{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px dashed var(--line);background:#f8f1e2;text-decoration:none;color:inherit;font-size:13px}
-.sitem-plug:hover{border-color:var(--ink)}.sitem-plug{padding:5px 10px;font-size:12px;line-height:1.4}.sitem-plug>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}.sitem-plug img{width:72px;height:auto;flex:none;border:1px solid var(--line);display:block}.sitem-plug .tag{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--blue);color:var(--blue);background:#eaf0f6;flex:none}.sitem-plug b{font-weight:600}.sitem-plug .tag{display:none}
+.sitem-cell{grid-row:1;display:flex;min-width:0}.sitem-cell>.sitem{flex:1}
+.sitem-plugcell{grid-row:2;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sitem-plug{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:2px 10px;padding:10px 12px;border:1px dashed var(--line);background:#f8f1e2;text-decoration:none;color:inherit;font-size:12px;line-height:1.45;min-width:0;flex:1}
+.sitem-plug:hover{border-color:var(--ink)}.sitem-plug img{grid-row:1/3;width:72px;height:auto;border:1px solid var(--line);display:block}.sitem-plug b{font-weight:600;font-size:12.5px;align-self:end}.sitem-plug small{font-size:11.5px;color:var(--muted);align-self:start}
 .blog-ja{font-size:13.5px;margin:6px 0 14px}
 .sitem-ill{width:76px;height:56px;background:var(--page);border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sitem-ill svg{width:76px;height:56px;display:block}
@@ -572,12 +573,12 @@ a.app:hover::after{border-color:var(--line)}
     };
     function plugLinks(course, id){
       var L = SN_PLUG[course + ":" + id]; if (!L) return "";
-      return L.map(function(p){ return '<a class="sitem-plug" href="' + p[2] + '" target="_blank" rel="noopener"><img src="' + BASE + 'assets/' + p[1] + '-main.png" alt="' + p[0] + ' screenshot" loading="lazy" width="112"><span class="tag">Plug-in</span><span><b>' + p[0] + '</b> — ' + p[3] + ' ↗</span></a>'; }).join("");
+      return '<div class="sitem-plugs">' + L.map(function(p){ return '<a class="sitem-plug" href="' + p[2] + '" target="_blank" rel="noopener"><img src="' + BASE + 'assets/' + p[1] + '-main.png" alt="' + p[0] + ' screenshot" loading="lazy" width="72"><b>' + p[0] + ' ↗</b><small>' + p[3] + '</small></a>'; }).join("") + '</div>';
     }
     function renderSN(D){
       var en = true;
       return D.rows.map(function(r){
-        var cards = r[3].map(function(i){
+        var cards = r[3].map(function(i,k){
           var it = D.items[i], n = 0, no = parseInt(it[0], 10);
           try { n = JSON.parse(localStorage.getItem("sn:" + D.course + ":" + it[0]) || "[]").length; } catch(e){}
           var full = n >= D.steps[i], pill = full ? D.done : (n ? n + " / " + D.steps[i] : D.pill);
@@ -586,9 +587,9 @@ a.app:hover::after{border-color:var(--line)}
             '<div class="sitem-main"><div class="sitem-head"><b>' + (D.course === "basic" || D.course === "mbasic" ? "" : "No.") + no + ' ' + it[1] + '</b><span class="pill">' + pill + '</span></div>' +
             '<p>' + it[2] + '</p><span class="go">' + D.go + '</span></div></a>';
           var pl = plugLinks(D.course, it[0]);
-          return pl ? '<div class="sitem-wrap">' + card + pl + '</div>' : card;
+          return '<div class="sitem-cell" style="grid-column:' + (k+1) + '">' + card + '</div>' + (pl ? '<div class="sitem-plugcell" style="grid-column:' + (k+1) + '">' + pl + '</div>' : '');
         }).join("");
-        return '<section class="step-row"><div class="step-meta"><div class="step-tag">' + r[0] + '</div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div><div class="step-items">' + cards + '</div></section>';
+        return '<section class="step-row"><div class="step-meta"><div class="step-tag">' + r[0] + '</div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div><div class="step-items" style="grid-template-columns:repeat(' + r[3].length + ',minmax(0,1fr));row-gap:6px">' + cards + '</div></section>';
       }).join("");
     }
     function render(course) {
