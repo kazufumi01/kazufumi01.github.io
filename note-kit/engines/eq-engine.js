@@ -23,7 +23,7 @@ function create(opt){
       await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([txt.join('\n')],{type:'application/javascript'})));
       if(!stems)stems=SNStems.make(offline);
       mix=ctx.createGain();master=ctx.createGain();master.gain.value=0;anM=ctx.createAnalyser();anM.fftSize=2048;
-      master.connect(ctx.destination);master.connect(anM);
+      master.connect(SNMon.out(ctx,SNMon.pageTrim()));master.connect(anM);
       const W=name=>new AudioWorkletNode(ctx,name,{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'});
       for(const n of ALLCH){
         const inG=ctx.createGain(),w=W('eqlab-proc'),st=W('sn-strip'),vol=ctx.createGain(),pan=ctx.createStereoPanner(),mg=ctx.createGain();

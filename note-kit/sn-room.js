@@ -77,7 +77,7 @@ function mount(root,C,L){
       if(key==='tone'){toneOsc=ctx.createOscillator();toneOsc.frequency.value=S.tone;osc=ctx.createGain();osc.gain.value=0.3;toneOsc.connect(osc);toneOsc.start();}
       else{src=ctx.createBufferSource();src.buffer=key==='sweep'?sweepBuf():stems[key];src.loop=true;src.start();}}
     wire();}
-  async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();stems=SNStems.make(ctx);outG=ctx.createGain();outG.gain.value=0.35;outG.connect(ctx.destination);dryG=ctx.createGain();dryG.gain.value=0.35;dryG.connect(ctx.destination);calc();setSrc();}
+  async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();stems=SNStems.make(ctx);outG=ctx.createGain();outG.gain.value=0.35;outG.connect(SNMon.out(ctx,SNMon.pageTrim()));dryG=ctx.createGain();dryG.gain.value=0.35;dryG.connect(SNMon.out(ctx,SNMon.pageTrim()));calc();setSrc();}
     await ctx.resume();playing=true;$('#r-play').innerHTML='■ '+T('停止','Stop');$('#r-play').classList.add('on');}
   function stop(){if(ctx)ctx.suspend();playing=false;$('#r-play').innerHTML='▶ '+T('再生','Play');$('#r-play').classList.remove('on');}
   function toggle(){playing?stop():start();}

@@ -59,7 +59,7 @@ function mount(root,C,L){
     if(src){try{src.stop();}catch(e){}src.disconnect();}src=ctx.createBufferSource();src.buffer=want==='mix'?mixBuf():stems[want];src.loop=true;src.connect(node,0,0);
     if(MODE==='sc'){if(key){try{key.stop();}catch(e){}key.disconnect();}key=ctx.createBufferSource();key.buffer=stems.drums;key.loop=true;key.connect(node,0,1);key.start(t);}src.start(t);}
   async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.audioWorklet.addModule('/note-kit/engines/dyn-worklet.js');stems=SNStems.make(ctx);
-      node=new AudioWorkletNode(ctx,'sn-dyn',{numberOfInputs:2,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>{last=e.data;hist.push(e.data);if(hist.length>HN)hist.shift();};post();setSrc();}
+      node=new AudioWorkletNode(ctx,'sn-dyn',{numberOfInputs:2,outputChannelCount:[2]});node.connect(SNMon.out(ctx,SNMon.pageTrim()));node.port.onmessage=e=>{last=e.data;hist.push(e.data);if(hist.length>HN)hist.shift();};post();setSrc();}
     await ctx.resume();playing=true;$('#d-play').innerHTML='■ '+T('停止','Stop');$('#d-play').classList.add('on');loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#d-play').innerHTML='▶ '+T('再生','Play');$('#d-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}

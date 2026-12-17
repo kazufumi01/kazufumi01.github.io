@@ -57,7 +57,7 @@ function mount(root,C,L){
   function post(){if(node)node.port.postMessage({...coreP(),mix:S.mix,byp:S.byp});}
   function setSrc(){if(!ctx||curSrc===S.src)return;curSrc=S.src;if(src){try{src.stop();}catch(e){}src.disconnect();}src=ctx.createBufferSource();src.buffer=S.src==='click'?clickBuf():stems[S.src];src.loop=true;src.connect(node);src.start();}
   async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.audioWorklet.addModule('/note-kit/engines/rev-core.js');await ctx.audioWorklet.addModule('/note-kit/engines/rev-worklet.js');stems=SNStems.make(ctx);
-      node=new AudioWorkletNode(ctx,'sn-rev',{numberOfInputs:1,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>{wet=e.data.wet;};post();setSrc();}
+      node=new AudioWorkletNode(ctx,'sn-rev',{numberOfInputs:1,outputChannelCount:[2]});node.connect(SNMon.out(ctx,SNMon.pageTrim()));node.port.onmessage=e=>{wet=e.data.wet;};post();setSrc();}
     await ctx.resume();playing=true;$('#v-play').innerHTML='■ '+T('停止','Stop');$('#v-play').classList.add('on');loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#v-play').innerHTML='▶ '+T('再生','Play');$('#v-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}
