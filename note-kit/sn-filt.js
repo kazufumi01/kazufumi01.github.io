@@ -68,7 +68,7 @@ function mount(root,C,L){
   function setSrc(){if(!ctx)return;if(srcN){try{srcN.stop();}catch(e){}srcN.disconnect();}srcN=ctx.createBufferSource();srcN.buffer=S.src==='click'?clickBuf():stems[S.src];srcN.loop=true;srcN.connect(inN);srcN.start();G.src=S.src;}
   async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();stems=SNStems.make(ctx);{const b=ctx.createBuffer(2,stems.len,stems.sr);for(let c=0;c<2;c++){const o=b.getChannelData(c);for(const [k,g] of [['drums',0.6],['bass',0.4],['keys',0.3],['lead',0.4]]){const d=stems[k].getChannelData(c);for(let i=0;i<stems.len;i++)o[i]+=d[i]*g;}}stems.mix=b;}
       inN=ctx.createGain();dryG=ctx.createGain();wetG=ctx.createGain();dly=ctx.createDelay(1);conv=ctx.createConvolver();conv.normalize=false;outN=ctx.createGain();an=ctx.createAnalyser();an.fftSize=2048;
-      dryG.connect(dly);dly.connect(outN);conv.connect(wetG);wetG.connect(outN);outN.connect(an);an.connect(ctx.destination);build();setSrc();calcIR();calcPeak();}
+      dryG.connect(dly);dly.connect(outN);conv.connect(wetG);wetG.connect(outN);outN.connect(an);an.connect(SNMon.out(ctx,SNMon.pageTrim()));build();setSrc();calcIR();calcPeak();}
     else if(G.src!==S.src)setSrc();
     await ctx.resume();playing=true;$('#e-play').innerHTML='■ '+T('停止','Stop');$('#e-play').classList.add('on');loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#e-play').innerHTML='▶ '+T('再生','Play');$('#e-play').classList.remove('on');draw();now();}

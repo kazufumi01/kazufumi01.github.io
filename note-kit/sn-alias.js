@@ -56,7 +56,7 @@ function mount(root,C,L){
   async function start(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.audioWorklet.addModule('/note-kit/engines/alias-worklet.js');
       if(SAT)stems=SNStems.make(ctx);node=new AudioWorkletNode(ctx,'sn-alias',{numberOfInputs:SAT?1:0,outputChannelCount:[2]});an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0.6;an.minDecibels=-140;an.maxDecibels=0;
-      fd=new Float32Array(an.frequencyBinCount);node.connect(an);an.connect(ctx.destination);node.port.onmessage=e=>{sweepF=e.data.f;pkIn=pkIn*0.85+e.data.pk*0.15;};}
+      fd=new Float32Array(an.frequencyBinCount);node.connect(an);an.connect(SNMon.out(ctx,SNMon.pageTrim()));node.port.onmessage=e=>{sweepF=e.data.f;pkIn=pkIn*0.85+e.data.pk*0.15;};}
     post();await ctx.resume();playing=true;$('#a-play').innerHTML='■ '+T('停止','Stop');$('#a-play').classList.add('on');$('#a-hint').style.visibility='hidden';loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#a-play').innerHTML='▶ '+T('再生','Play');$('#a-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}

@@ -62,7 +62,7 @@ function mount(root,C,L){
     // decode, with listen options
     const lis=S.lis,mL=g(lis==='side'?0:1),mR=g(lis==='side'?0:1),sL=g(lis==='mid'||lis==='mono'?0:1),sR=g(lis==='mid'||lis==='mono'?0:lis==='side'?1:-1);
     mOut.connect(mL);mOut.connect(mR);sOut.connect(sL);sOut.connect(sR);mL.connect(mg,0,0);sL.connect(mg,0,0);mR.connect(mg,0,1);sR.connect(mg,0,1);
-    src.connect(sp);mg.connect(ctx.destination);nd={sp,mg,M,Sd,sg,l2m,r2m,l2s,r2s,mL,mR,sL,sR,mOut,sOut};}
+    src.connect(sp);mg.connect(SNMon.out(ctx,SNMon.pageTrim()));nd={sp,mg,M,Sd,sg,l2m,r2m,l2s,r2s,mL,mR,sL,sR,mOut,sOut};}
   async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();src=ctx.createBufferSource();src.buffer=mixBuf();src.loop=true;
       aM=ctx.createAnalyser();aS=ctx.createAnalyser();aM.fftSize=aS.fftSize=8192;aM.smoothingTimeConstant=aS.smoothingTimeConstant=0.8;fM=new Float32Array(4096);fS=new Float32Array(4096);build();src.start();calcRatio();}
     await ctx.resume();playing=true;$('#m-play').innerHTML='■ '+T('停止','Stop');$('#m-play').classList.add('on');loop();}

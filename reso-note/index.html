@@ -926,7 +926,7 @@ async function ensureEngine() {
 let ctx = null, master = null, bufDry = null, session = null;
 let monitor = 'wet', pos = 0, region = null;
 function getCtx() {
-  if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination); }
+  if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); } // master 0.9 -> 0.7 (-2.2 dB): demo peak <= -6 dBFS
   return ctx;
 }
 const dur = () => (X ? X.length / SR : 0);

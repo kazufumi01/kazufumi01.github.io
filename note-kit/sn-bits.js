@@ -78,7 +78,7 @@ function mount(root,C,L){
   async function start(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.audioWorklet.addModule('/note-kit/engines/bits-worklet.js');stems=SNStems.make(ctx);
       node=new AudioWorkletNode(ctx,'sn-bits',{numberOfInputs:1,outputChannelCount:[2]});an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0.7;an.minDecibels=-200;an.maxDecibels=0;fd=new Float32Array(an.frequencyBinCount);
-      node.connect(an);an.connect(ctx.destination);node.port.onmessage=e=>{last=e.data;const t=performance.now();
+      node.connect(an);an.connect(SNMon.out(ctx,SNMon.pageTrim()));node.port.onmessage=e=>{last=e.data;const t=performance.now();
         if(!hold||t-holdT>3000){hold={...e.data};holdT=t;}else for(const k of ['pkA','tpA','pkB','tpB','ov'])hold[k]=Math.max(hold[k],e.data[k]);hold.noise=e.data.noise;hold.sig=e.data.sig;};}
     post();await ctx.resume();playing=true;$('#b-play').innerHTML='■ '+T('停止','Stop');$('#b-play').classList.add('on');$('#b-hint').style.visibility='hidden';loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#b-play').innerHTML='▶ '+T('再生','Play');$('#b-play').classList.remove('on');draw();now();}

@@ -771,7 +771,7 @@ const status = (t) => { $('#status').textContent = t || ''; };
 async function ensureCtx() {
   if (ctx) return;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const out = ctx.createGain(); out.gain.value = 0.9; out.connect(ctx.destination);
+  const out = ctx.createGain(); out.gain.value = 0.48; out.connect(ctx.destination); // 0.9 -> 0.48 (-5.5 dB): demo peak <= -6 dBFS
   try {
     const code = CompCore.toString() + '\n' + $('#worklet-wrapper').textContent;
     const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));

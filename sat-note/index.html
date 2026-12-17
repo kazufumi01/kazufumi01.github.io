@@ -804,7 +804,7 @@ async function ensureCtx(){
     status('この環境ではAudioWorkletが使えないため、互換モードで処理しています。');
   }
   an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.6;
-  node.connect(an);an.connect(ctx.destination);
+  node.connect(an);const mo=ctx.createGain();mo.gain.value=0.84;an.connect(mo);mo.connect(ctx.destination); // monitor -1.5 dB: demo peak <= -6 dBFS
   live={ctx,an,buf:new Float32Array(an.frequencyBinCount),on:false};
   engineSet();
 }

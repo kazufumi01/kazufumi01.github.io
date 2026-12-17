@@ -48,7 +48,7 @@ function mount(root,C,L){
   function post(){if(node)node.port.postMessage({time:S.time,fb:S.fb,lc:S.lc,hc:S.hc,drive:S.drive,mode:S.mode,wow:S.wow,rate:S.rate,mix:S.mix,pp:S.pp,byp:S.byp});}
   function setSrc(){if(!ctx||curSrc===S.src)return;curSrc=S.src;if(src){try{src.stop();}catch(e){}src.disconnect();}src=ctx.createBufferSource();src.buffer=S.src==='click'?clickBuf():stems[S.src];src.loop=true;src.connect(node);src.start();}
   async function start(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.audioWorklet.addModule('/note-kit/engines/delay-core.js');await ctx.audioWorklet.addModule('/note-kit/engines/delay-worklet.js');stems=SNStems.make(ctx);
-      node=new AudioWorkletNode(ctx,'sn-delay',{numberOfInputs:1,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>{wet=e.data.wet;cur=e.data.cur;};post();setSrc();}
+      node=new AudioWorkletNode(ctx,'sn-delay',{numberOfInputs:1,outputChannelCount:[2]});node.connect(SNMon.out(ctx,SNMon.pageTrim()));node.port.onmessage=e=>{wet=e.data.wet;cur=e.data.cur;};post();setSrc();}
     await ctx.resume();playing=true;$('#y-play').innerHTML='■ '+T('停止','Stop');$('#y-play').classList.add('on');loop();}
   function stop(){if(ctx)ctx.suspend();playing=false;cancelAnimationFrame(raf);$('#y-play').innerHTML='▶ '+T('再生','Play');$('#y-play').classList.remove('on');draw();now();}
   function toggle(){playing?stop():start();}

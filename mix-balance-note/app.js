@@ -384,7 +384,7 @@
     }
     var compGain = 1.0;
     if (state.loudnessMatch && activeN > 0 && sumE > 1e-9) compGain = Math.min(2.5, Math.max(0.25, Math.sqrt(activeN / sumE)));
-    nodes.masterGain.gain.setTargetAtTime(0.45 * compGain, now, 0.02);
+    nodes.masterGain.gain.setTargetAtTime(0.28 * compGain, now, 0.02);
   }
 
   function startPlayback() {
