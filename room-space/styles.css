@@ -72,3 +72,16 @@ html,body{height:100%;min-height:0;overflow:hidden}
 .transport-controls{gap:7px}.loop-toggle{height:27px;display:flex;align-items:center;gap:4px;padding:0 5px;border:1px solid #34414a;border-radius:4px;color:#899b98;font:8px var(--mono);cursor:pointer}.loop-toggle input{margin:0;accent-color:var(--mint)}.loop-toggle:has(input:checked){border-color:#5c8b77;color:#b7e3d2;background:#17241f}.space-hint kbd{margin:0;font-size:7px}
 @media(max-width:1200px){.app-body{grid-template-columns:190px minmax(300px,1fr) 215px 185px}.sidebar{padding-left:12px;padding-right:12px}.inspector{padding-left:11px;padding-right:11px}.help-panel{padding-left:10px;padding-right:10px}.workspace{padding-left:12px;padding-right:12px}.bottom-bar{margin-left:-12px;margin-right:-12px;padding-left:10px;padding-right:10px}.sample-select{max-width:145px}}
 @media(max-width:1100px){.app-body{grid-template-columns:178px minmax(280px,1fr) 202px 174px}.inspector{display:flex;grid-column:auto;grid-template-columns:none;border-left:1px solid var(--line);border-top:0}.help-panel{padding:12px 8px}.help-card{padding:9px 8px}.bottom-bar{grid-template-columns:100px minmax(0,1fr) 38px;gap:5px}.audio-readout{gap:5px}.audio-pulse{width:20px;height:20px;flex:none}.audio-readout-info{display:flex;min-width:74px;width:74px}.audio-readout-info>b,.audio-readout-info>small{display:none}.direct-control{width:74px}.direct-control>span{font-size:6px}.transport-controls{min-width:0;gap:3px}.sample-select{width:95px;min-width:0;padding:0 4px;font-size:8px}.space-hint{display:none}.simulate-button{min-width:34px;width:34px;padding:0;font-size:0}.simulate-button .spark{font-size:15px;margin:0}}
+
+/* Phone layout: stack the four panels and let the page scroll */
+@media(max-width:760px){
+  html,body{min-width:0;height:auto;overflow:visible}
+  .app-shell{height:auto;min-height:100dvh}
+  .topbar{height:auto;grid-template-columns:1fr;gap:8px;padding:10px 12px}
+  .topbar-center{display:none}
+  .top-actions{flex-wrap:wrap;gap:6px}
+  .app-body{display:flex;flex-direction:column;height:auto;overflow:visible}
+  .sidebar,.workspace,.inspector,.help-panel{width:100%;min-width:0;max-height:none;overflow:visible;border-left:0;border-right:0;border-top:1px solid var(--line)}
+  .workspace{min-height:70vh;overflow:hidden}
+  .bottom-bar{height:auto;min-height:74px;grid-template-columns:1fr;gap:8px;padding:10px 12px;margin-left:-12px;margin-right:-12px}
+}
