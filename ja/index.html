@@ -199,6 +199,7 @@ a.app:hover::after{border-color:var(--line)}
 .mm-none{font-size:12.5px;color:var(--muted);padding:6px 0}
 .msnmap-foot{margin:12px 0 0;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
 @media(max-width:640px){.mm-stage{grid-template-columns:1fr}.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{display:none}.mm-chain{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media (max-width:760px){.step-items{grid-template-columns:minmax(0,1fr)!important}.step-items>.sitem-cell,.step-items>.sitem-plugcell{grid-column:1!important;grid-row:auto!important}.sitem{grid-template-columns:64px minmax(0,1fr);padding:12px}.sitem-ill,.sitem-ill svg{width:64px}.sitem-head{flex-wrap:wrap}.sitem-head b{min-width:0;overflow-wrap:anywhere}.mm-chip{min-width:0;flex-basis:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -765,7 +766,7 @@ render();
 
   <footer class="foot">
     <p class="colophon">Audio Anatomy Labs</p>
-    <p>制作：Kazufumi（Johan Plus Kei）。日本のプロデューサー、ミックスエンジニア、音楽テクノロジー講師です。内容と解説は自分で書き、制作には AI コーディングツール（Claude）を使っています。</p>
+    <p>制作：Kazufumi Nishida（Johan Plus Kei）。日本のプロデューサー、ミックスエンジニア、音楽テクノロジー講師です。内容と解説は自分で書き、制作には AI コーディングツール（Claude）を使っています。</p>
     <p>ラボの DSP は学習用の実装で、特定の機材やプラグインを再現するものではありません。製品名は各社の商標です。</p>
     <p class="copy">© 2026 Johan Plus Kei. All rights reserved.<br>ラボ・スタディノート・プラグイン・作曲アプリ・解説文・画像・楽曲は無料で公開していますが、著作権その他の権利は Johan Plus Kei に帰属します。個人の学習や授業での利用、リンクの共有は歓迎します。無断での転載・再配布・販売はご遠慮ください。各プラグインの利用条件は同梱の使用許諾をご覧ください。</p>
   </footer>
