@@ -162,3 +162,9 @@ button.sn-sw{height:10px;cursor:pointer}
 /* flow labels wrap onto 2–3 lines instead of overlapping */
 .sn-flow li{white-space:normal;line-height:1.2;padding:18px 0 0;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-size:10px}
 .sn-flow li.cur{flex:1.5}
+
+/* language switch (JA | EN) at the head of every Study Note */
+.sn-langsw{display:inline-flex;margin-left:auto;border:1.5px solid #2b2722;border-radius:999px;overflow:hidden;font:700 12px var(--ui)}
+.sn-langsw a,.sn-langsw b{padding:5px 12px;text-decoration:none;color:#2b2722;background:#fffdf7;white-space:nowrap}
+.sn-langsw b{background:#2b2722;color:#fffdf7}
+.sn-langsw a:hover{background:var(--hl)}

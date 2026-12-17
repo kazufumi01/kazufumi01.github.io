@@ -11,13 +11,13 @@ const lb=(it,i)=>`${i+S0} ${it[L]}`;
 document.body.innerHTML=`
 <header class="sn-head">
   <a class="sn-back" href="${L==='en'?'/#notes':'/ja/#notes'}">← ${T('スタディノート目次','Study Notes index')}</a>
+  <span class="sn-langsw" role="group" aria-label="Language">${L==='en'?'<a href="../" hreflang="ja" lang="ja">日本語</a><b aria-current="true">English</b>':'<b aria-current="true">日本語</b><a href="en/" hreflang="en" lang="en">English</a>'}</span>
   <a class="sn-course" href="${C.home||(L==='en'?'/':'/ja/')}">Study Note · ${course.label[L]}<b>${course.title[L]}</b></a>
   <ol class="sn-flow ${items.length>11?'many':''}">${items.map((it,i)=>`<li data-n="${i+S0}" title="${it[L]||it.ja}" class="${i<idx&&seq?'done':i===idx?'cur':''} ${it.ready?'':'soon'}">${link(it,i)}</li>`).join('')}</ol>
   <nav class="sn-links">
     ${prev?(prev.ready?`<a href="${course.root+prev.slug}/${L==='en'?'en/':''}">← ${lb(prev,idx-1)}</a>`:`<span>← ${lb(prev,idx-1)}</span>`):''}
     ${next?(next.ready?`<a href="${course.root+next.slug}/${L==='en'?'en/':''}">${lb(next,idx+1)} →</a>`:`<span>${lb(next,idx+1)} →</span>`):''}
     ${C.deeper?`<a href="${C.deeper.href}">${C.deeper.label}</a>`:''}
-    <a class="sn-lang" href="${L==='en'?'../':'en/'}">${L==='en'?'日本語':'English'}</a>
   </nav>
 </header>
 <main class="sn-main">

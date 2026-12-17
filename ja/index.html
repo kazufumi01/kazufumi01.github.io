@@ -200,6 +200,7 @@ a.app:hover::after{border-color:var(--line)}
 .msnmap-foot{margin:12px 0 0;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
 @media(max-width:640px){.mm-stage{grid-template-columns:1fr}.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{display:none}.mm-chain{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media (max-width:760px){.step-items{grid-template-columns:minmax(0,1fr)!important}.step-items>.sitem-cell,.step-items>.sitem-plugcell{grid-column:1!important;grid-row:auto!important}.sitem{grid-template-columns:64px minmax(0,1fr);padding:12px}.sitem-ill,.sitem-ill svg{width:64px}.sitem-head{flex-wrap:wrap}.sitem-head b{min-width:0;overflow-wrap:anywhere}.mm-chip{min-width:0;flex-basis:100%;max-width:none}}
+.chap{position:relative}.chap-lang{position:absolute;right:0;top:0;font-size:12px;padding:1px 10px;background:var(--page)}@media (max-width:560px){.chap-lang{position:static;display:inline-block;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -218,7 +219,7 @@ a.app:hover::after{border-color:var(--line)}
 
   <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#plugins"><span class="n">第一章</span><b>プラグイン</b><span class="dots"></span><small>VST3 / AU（無料配布中）— Mix Study Note・リバーブ・EQ・ダイナミクス・ディレイ</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 総合で学ぶ</small></a></li><li><a href="./classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>旧 第二章・第三章（これまでのラボ）</small></a></li><li><a href="#tools"><span class="n">付録</span><b>ユーティリティ</b><span class="dots"></span><small>作曲シリーズ Songcraft Lab</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
 
-  <header class="chap" id="plugins"><span class="n">第一章</span><h2>プラグイン＆ユーティリティ</h2><p class="sub">DAW 用 VST3 / AU プラグインとブラウザーユーティリティ</p></header>
+  <header class="chap" id="plugins"><span class="n">第一章</span><h2>プラグイン＆ユーティリティ</h2><p class="sub">DAW 用 VST3 / AU プラグインとブラウザーユーティリティ</p><a class="lang chap-lang" href="https://kazufumi01.github.io/#plugins" hreflang="en" lang="en">English</a></header>
   <p class="note">DAW用プラグインと、音を探究するブラウザーユーティリティを公開しています。macOS 11 以降（Apple Silicon / Intel）は Ableton Live で動作確認済み。Windows 版は自動ビルドのみで、実機では未検証です。</p>
   <ul class="jump" aria-label="プラグインの種類"><li><a href="#p-mix">Mix Study Note</a></li><li><a href="#p-reverb">リバーブ＆空間</a></li><li><a href="#p-eq">EQ</a></li><li><a href="#p-dyn">ダイナミクス</a></li><li><a href="#p-delay">ディレイ</a></li></ul>
   <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）</small></div>
@@ -416,7 +417,7 @@ render();
   </div>
   <aside class="ask"><h3>読者へのお願い</h3><p>プラグインを使ってもらえたら、制作している Johan Plus Kei の曲も聴いてみてください。Spotify のフォローや、プレイリストへの追加が次の開発の大きな力になります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify でフォロー・プレイリストに追加 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music でお気に入りに追加 ↗</a></li></ul></aside>
 
-  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">MIXの流れに沿って、初級 → 中級 → 上級で学ぶ</p></header>
+  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">MIXの流れに沿って、初級 → 中級 → 上級で学ぶ</p><a class="lang chap-lang" href="https://kazufumi01.github.io/#notes" hreflang="en" lang="en">English</a></header>
   <p class="note">これまでのラボを、授業やスマホでも学びやすい形に作り直したシリーズです。まずは「初級コース」を Step 1 から順に 1 周して、MIXの全体像と基本操作を掴めます。<br><small>※ 従来のカード一覧（旧 第二章・第三章の専用目次）は <a href="./classic.html">従来の目次ページ →</a> から開けます。</small></p>
 
   <p class="blog-ja">日本語での解説はブログで → <a href="https://jpk.seesaa.net/" target="_blank" rel="noopener">jpk.seesaa.net ↗</a></p>
@@ -729,7 +730,7 @@ render();
   </script>
   <aside class="ask"><h3>ノートの合間に</h3><p>学んだあとは、耳を休めるついでに 1 曲どうぞ。気に入った曲をライブラリやプレイリストに入れてもらえると、とても励みになります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
 
-  <header class="chap" id="tools"><span class="n">付録</span><h2>ユーティリティ</h2><p class="sub">作曲シリーズ Songcraft Lab</p></header>
+  <header class="chap" id="tools"><span class="n">付録</span><h2>ユーティリティ</h2><p class="sub">作曲シリーズ Songcraft Lab</p><a class="lang chap-lang" href="https://kazufumi01.github.io/#tools" hreflang="en" lang="en">English</a></header>
   <p class="note">メロディ・コード・ベース・ドラムを順に作り、MIDIでDAWに持ち込む作曲練習のシリーズです。曲データは同じサイト内のアプリ同士で受け渡せます。</p>
   <div class="tools">
     <a class="tool" href="https://kazufumi01.github.io/songcraft/key-finder.html"><img src="https://kazufumi01.github.io/songcraft/key-finder.png" alt="Key Finder" loading="lazy"><span class="tv">No.0</span><b>Key Finder</b><span class="td">メロディのキーを6つの方法で順に判別する練習。</span></a>
@@ -740,7 +741,7 @@ render();
   </div>
   <aside class="ask"><h3>作曲の参考に</h3><p>曲作りの合間に、このサイトを作っている Johan Plus Kei の曲もどうぞ。気に入ったら、プレイリストやお気に入りに入れてもらえるとうれしいです。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く・保存 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
 
-  <header class="chap" id="after"><span class="n">巻末</span><h2>あとがき</h2><p class="sub">音楽・フォロー・支援</p></header>
+  <header class="chap" id="after"><span class="n">巻末</span><h2>あとがき</h2><p class="sub">音楽・フォロー・支援</p><a class="lang chap-lang" href="https://kazufumi01.github.io/#after" hreflang="en" lang="en">English</a></header>
   <div class="after">
     <div class="col">
       <h3>Johan Plus Kei</h3>
