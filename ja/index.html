@@ -231,27 +231,28 @@ var P={
  "010":{img:"msn010",ja:["ゲイン＆メーター","メーターの読み方とゲイン調整"],en:["Gain & Meter","Meter reading and gain staging"],note:"1-gain"},
  "020":{img:"msn020",ja:["Cleanup","フィルター・EQでの掃除を判定つきで"],en:["Cleanup","Filters, EQ and notches, with judging"],note:"2-prep"},
  "025":{img:"msn025",ja:["Dynamic Cleanup","ダイナミックEQ・ゲート・共鳴抑制"],en:["Dynamic Cleanup","Dynamic EQ, gate, resonance suppressor"],note:"2-resonance",course:"intermediate"},
+ "030":{img:"msn030",ja:["Unmasking","トラック同士の周波数のかぶりを除くEQ"],en:["Unmasking","EQ that clears frequency overlap between tracks"],note:"6-space-eq"},
  "040":{plan:1,ja:["Dynamics","コンプレッサー"],en:["Dynamics","Compressor"],note:"5-comp",blurb:{ja:"コンプの働きを聴いて確かめる",en:"Hear what a compressor does"}},
  "060":{img:"msn060",ja:["Balance","8トラックのジャンル別バランス"],en:["Balance","Genre balances for 8 tracks"],note:"3-balance"},
  "065":{img:"msn065",ja:["Pan & Width","パン・広がり・モノ互換"],en:["Pan & Width","Pan, width, Haas, mono compatibility"],note:"3-balance"}
 };
-var SIGNAL=["010","020","025","040","060","065"];
+var SIGNAL=["010","020","025","030","040","060","065"];
 var STAGES=[
  {ja:["準備","音を触る前に"],en:["Prepare","Before touching the sound"],plugs:[["010","1-gain"],["020","2-prep"]]},
  {ja:["土台","フェーダーとパン"],en:["Foundation","Faders and pan"],plugs:[["060","3-balance"],["065","3-balance"]]},
- {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"]]},
+ {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"],["030","6-space-eq"]]},
  {ja:["空間","センドで響きを足す"],en:["Space","Effects on sends"],plugs:[]},
  {ja:["まとめ","質感とバス"],en:["Finish","Colour and buses"],plugs:[]}];
 var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",sig:"信号順",work:"作業順",
  leadS:"卓の信号が流れる順に並べた全体像です。番号が小さいほど信号の上流（入口側）です。",leadW:"初級コースの作業の流れに合わせた並びです。同じプラグインが複数の段階に出ることがあります。",
  get:"入手する",rel:"公開中",plan:"予定",inter:"中級ノート",none:"この段階のプラグインはまだありません。ノートで学べます。",tbd:"準備中",
- skip:"030（EQ）・050（色付け）以降の枠は、番号だけ先に確保した案です。",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
+ skip:"050（色付け）以降の枠は、番号だけ先に確保した案です。",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
  en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",sig:"Signal order",work:"Work order",
  leadS:"All plug-ins laid out in the order the signal flows through a console. Lower numbers sit closer to the input.",leadW:"Laid out along the Basic Course workflow. A plug-in can appear in more than one stage.",
  get:"Get it",rel:"Released",plan:"Planned",inter:"Intermediate note",none:"No plug-in for this stage yet. The note covers it.",tbd:"Coming",
  skip:"Slots from 030 (EQ) and 050 (Colour) on are numbers reserved in advance, not announced plug-ins.",foot:"Tens digit = role slot; a trailing 5 = a variation of the same role. Released numbers are never renumbered. The learning order is shown by the plug-in cards under each note."}};
 var L="ja",mode="sig";
-var REL={"010":"MeterBridgeLab","020":"CleanupLab","025":"CleanupLab","060":"MixBalanceLab","065":"PanWidthLab"};
+var REL={"030":"MSN030Unmasking","010":"MeterBridgeLab","020":"CleanupLab","025":"CleanupLab","060":"MixBalanceLab","065":"PanWidthLab"};
 function href(id){return P[id].plan?"#":"https://github.com/kazufumi01/"+REL[id]+"/releases/latest"}
 function node(id,t){var p=P[id],n=p[L],ph=p.plan?'<div class="mm-ph">'+t.tbd+'</div>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
  var d=p.plan?p.blurb[L]:n[1];
@@ -296,6 +297,14 @@ render();
         <h3>MSN025 Dynamic Cleanup</h3>
         <p>ダイナミックEQ・ゲート・共鳴抑制のクリーニング練習。</p>
         <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN030Unmasking">
+      <img src="https://kazufumi01.github.io/assets/msn030-main.png" alt="MSN030 Unmasking" loading="lazy">
+      <div class="body">
+        <h3>MSN030 Unmasking</h3>
+        <p>2つのトラックの周波数のかぶりを見つけて、EQで除く練習（判定つき）。</p>
+        <span class="go">Get it →</span>
       </div>
     </a>
     <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
@@ -656,6 +665,7 @@ render();
       "basic:1-gain": [["MSN010 Gain&amp;Meter", "msn010", "https://github.com/kazufumi01/MeterBridgeLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：メーターの読み方とゲイン調整を練習"]],
       "basic:2-prep": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでクリーニングを練習"]],
       "basic:4-cleaning": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでクリーニングを練習"]],
+      "basic:6-space-eq": [["MSN030 Unmasking", "msn030", "https://github.com/kazufumi01/MSN030Unmasking/releases/latest", "無料 VST3 / AU（Mac・Windows）：かぶりを見つけてEQで除く練習"]],
       "basic:3-balance": [["MSN060 Balance", "msn060", "https://github.com/kazufumi01/MixBalanceLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：8トラックのジャンル別バランスを練習"], ["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでパンと広がりを練習"]],
       "intermediate:2-resonance": [["MSN025 Dynamic Cleanup", "msn025", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：ダイナミックEQ・ゲート・共鳴抑制を練習"]],
       "intermediate:8-stereo-phase": [["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでパンと広がりを練習"]]
