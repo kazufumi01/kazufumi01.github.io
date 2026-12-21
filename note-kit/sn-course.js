@@ -86,7 +86,8 @@ self.SN_COURSE={
       {slug:'6-reverb',ja:'リバーブ',en:'Reverb',ready:true},
       {slug:'7-delay-reverb',ja:'ディレイ×リバーブ',en:'Delay × reverb',ready:true},
       {slug:'8-stereo-phase',ja:'ステレオと位相',en:'Stereo & phase',ready:true},
-      {slug:'9-modulation',ja:'モジュレーション',en:'Modulation',ready:true}
+      {slug:'9-modulation',ja:'モジュレーション',en:'Modulation',ready:true},
+      {slug:'10-meters',ja:'メーター',en:'Meters',ready:true}
     ]
   },
   // Advanced: what happens inside. Any order.
