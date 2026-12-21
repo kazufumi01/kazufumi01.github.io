@@ -29,7 +29,7 @@ document.body.innerHTML=`
     <ol class="sn-steps" id="sn-steps"></ol>
     <p class="sn-next">${C.after||''}</p>
     ${[].concat(C.plug||[]).map(g=>`<a class="sn-msn" href="${g.url}" target="_blank" rel="noopener"><img src="${g.img}" alt="${g.name}" loading="lazy"><span><b>${g.name}</b><small>${g.desc}</small><i>${T('無料で入手 →','Get it free →')}</i></span></a>`).join('')}
-    ${C.related&&C.related.length?`<nav class="sn-related" aria-label="${T('関連ページ','Related pages')}"><b>${T('関連ページ','Related pages')}</b><ul>${C.related.map(r=>`<li><a href="${r.href}">${r.label}</a>${r.note?`<small>${r.note}</small>`:''}</li>`).join('')}</ul></nav>`:''}
+    ${C.related&&C.related.length?`<nav class="sn-related" aria-label="${T('関連ページ','Related pages')}"><b>${T('関連ページ','Related pages')}</b><ul>${C.related.map(r=>`<li><a href="${r.href}">${r.label}</a>${r.rec?`<em class="rec">${T('おすすめ','Recommended')}</em>`:''}${r.note?`<small>${r.note}</small>`:''}</li>`).join('')}</ul></nav>`:''}
     <p class="sn-backwrap"><a class="sn-back" href="${L==='en'?'/#notes':'/ja/#notes'}">← ${T('スタディノートの目次に戻る','Back to the Study Notes index')}</a></p>
   </section>
   <section class="sn-card sn-plug" id="sn-panel"></section>
