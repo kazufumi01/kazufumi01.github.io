@@ -168,3 +168,8 @@ button.sn-sw{height:10px;cursor:pointer}
 .sn-langsw a,.sn-langsw b{padding:5px 12px;text-decoration:none;color:#2b2722;background:#fffdf7;white-space:nowrap}
 .sn-langsw b{background:#2b2722;color:#fffdf7}
 .sn-langsw a:hover{background:var(--hl)}
+
+/* related pages, above the back link */
+.sn-related{margin:14px 0 0;padding:10px 12px;border:1px dashed var(--kline);background:var(--page);font-size:12.5px}
+.sn-related b{display:block;font:700 11px var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.sn-related ul{margin:0;padding:0;list-style:none}.sn-related li{padding:3px 0}.sn-related small{display:block;color:var(--muted);font-size:11px}
