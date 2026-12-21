@@ -225,7 +225,7 @@ a.app:hover::after{border-color:var(--line)}
   <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）</small></div>
   <section class="msnmap" aria-labelledby="mm-h"><div class="msnmap-head"><h4 id="mm-h"></h4>
 <div class="msnmap-tabs" role="tablist"><button role="tab" id="t-sig" aria-selected="true"></button><button role="tab" id="t-work" aria-selected="false"></button></div></div>
-<p class="msnmap-lead" id="lead"></p><div id="view"></div><p class="msnmap-foot" id="foot"></p></section>
+<p class="msnmap-lead" id="lead"></p><p class="msnmap-lead" id="lnote" style="font-size:.9em"></p><div id="view"></div><p class="msnmap-foot" id="foot"></p></section>
   <script>(function(){
 var P={
  "010":{img:"msn010",ja:["ゲイン＆メーター","メーターの読み方とゲイン調整"],en:["Gain & Meter","Meter reading and gain staging"],note:"1-gain"},
@@ -247,11 +247,11 @@ var STAGES=[
  {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"],["030","6-space-eq"]]},
  {ja:["空間","センドで響きを足す"],en:["Space","Effects on sends"],plugs:[["070","7-reverb"],["080","8-delay"]]},
  {ja:["まとめ","質感とバス"],en:["Finish","Colour and buses"],plugs:[["050","9-color"],["090","10-bus"]]}];
-var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",sig:"信号順",work:"作業順",
+var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",lnote:"あくまで効果や効率も考えた学習開始時の順番になります。音色加工用に使っているエフェクターなどはこの段階の前に置いたり、残響（リバーブ、ディレイ）のエフェクターをそちらから分離してMIX段に移動することも多く、実作業ではEQとコンプレッサーの順番を入れ替えることや、コンプレッサーを多段にすること多々あります。各段階の役割やエフェクターの働きを理解してそういった判断もできるようになりましょう。",sig:"信号順",work:"作業順",
  leadS:"卓の信号が流れる順に並べた全体像です。番号が小さいほど信号の上流（入口側）です。",leadW:"初級コースの作業の流れに合わせた並びです。同じプラグインが複数の段階に出ることがあります。",
  get:"入手する",rel:"公開中",plan:"予定",inter:"中級ノート",none:"この段階のプラグインはまだありません。ノートで学べます。",tbd:"準備中",
  skip:"",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
- en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",sig:"Signal order",work:"Work order",
+ en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",lnote:"This is only the order for starting to learn, chosen for effect and efficiency. In real work, effects used for tone shaping are often placed before this chain, reverbs and delays are often split off and moved to the mix stage, EQ and compressor are frequently swapped, and compressors are often stacked in several stages. Understand each stage's role and what each effect does, so you can make those calls yourself.",sig:"Signal order",work:"Work order",
  leadS:"All plug-ins laid out in the order the signal flows through a console. Lower numbers sit closer to the input.",leadW:"Laid out along the Basic Course workflow. A plug-in can appear in more than one stage.",
  get:"Get it",rel:"Released",plan:"Planned",inter:"Intermediate note",none:"No plug-in for this stage yet. The note covers it.",tbd:"Coming",
  skip:"",foot:"Tens digit = role slot; a trailing 5 = a variation of the same role. Released numbers are never renumbered. The learning order is shown by the plug-in cards under each note."}};
@@ -268,7 +268,7 @@ function render(){var t=T[L];
  document.getElementById("mm-h").textContent=t.h;
  var ts=document.getElementById("t-sig"),tw=document.getElementById("t-work");ts.textContent=t.sig;tw.textContent=t.work;
  ts.setAttribute("aria-selected",mode=="sig");tw.setAttribute("aria-selected",mode=="work");
- document.getElementById("lead").textContent=mode=="sig"?t.leadS:t.leadW;
+ document.getElementById("lead").textContent=mode=="sig"?t.leadS:t.leadW;document.getElementById("lnote").textContent=t.lnote;
  var h;
  if(mode=="sig")h='<ol class="mm-chain">'+SIGNAL.map(function(id){return '<li style="display:contents">'+node(id,t)+'</li>'}).join("")+(t.skip?'<li class="mm-skip" style="list-style:none">'+t.skip+'</li>':'')+'</ol>';
  else h='<div class="mm-stages">'+STAGES.map(function(s,i){var x=s[L];return '<div class="mm-stage"><div><div class="mm-tg">STEP '+(i+1)+'</div><h5>'+x[0]+'</h5><div class="mm-st">'+x[1]+'</div></div><div>'+
