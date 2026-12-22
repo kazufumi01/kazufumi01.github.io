@@ -42,7 +42,7 @@
 <figure class="fig">
 <svg id="polarsvg" viewBox="0 0 320 276" role="img" aria-label="指向特性の図" width="320" height="276"></svg>
 <div class="ctl" id="polarctl" role="group" aria-label="指向特性の切り替え">
-<button data-a="1" aria-pressed="false">無指向</button><button data-a=".5" aria-pressed="true">単一指向（カーディオイド）</button><button data-a=".37" aria-pressed="false">スーパーカーディオイド</button><button data-a=".25" aria-pressed="false">ハイパーカーディオイド</button><button data-a="0" aria-pressed="false">双指向（8の字）</button>
+<button data-a="1" aria-pressed="false">無指向</button><button data-a=".5" aria-pressed="true">単一指向（カーディオイド）</button><button data-a=".37" aria-pressed="false">スーパーカーディオイド</button><button data-a=".25" aria-pressed="false">ハイパーカーディオイド</button><button data-a="0" aria-pressed="false">双指向</button>
 </div>
 <figcaption id="polarcap" class="cap"></figcaption>
 <figcaption class="cap">青＝正面と同位相、赤の点線＝逆位相（後ろ側のローブ）。感度は r = a + (1−a)·cosθ で表せます（a：無指向成分の割合）。</figcaption>
@@ -53,13 +53,13 @@
 <tr><td>カーディオイド</td><td>0.5</td><td>−∞（理論上）</td><td>180°</td><td>汎用。後ろの音（モニター、他の楽器）を抑える。ボーカルや楽器の標準</td></tr>
 <tr><td>スーパーカーディオイド</td><td>0.37</td><td>約−11.7 dB（逆位相）</td><td>約125°</td><td>カーディオイドより前の拾う範囲が狭く、横の音に強い。後ろに小さなローブ</td></tr>
 <tr><td>ハイパーカーディオイド</td><td>0.25</td><td>約−6 dB（逆位相）</td><td>約110°</td><td>さらに狭い。ライブで被りを減らしたいとき。後ろのローブがやや大きい</td></tr>
-<tr><td>双指向（8の字）</td><td>0</td><td>前と同じ感度・逆位相</td><td>90°（真横）</td><td>真横を拾わない。MS録音のSide、Blumlein、リボンマイクの基本形</td></tr>
+<tr><td>双指向</td><td>0</td><td>前と同じ感度・逆位相</td><td>90°（真横）</td><td>真横を拾わない。MS録音のSide、Blumlein、リボンマイクの基本形</td></tr>
 </table></div>
 <p>「後ろを完全に切る」わけではない点に注意してください。実際のカーディオイドも周波数や機種によって、真後ろの減衰は20〜30 dB程度で、完全には消えません。</p>
-<p>マルチパターン対応のコンデンサーマイクは、振動板を2枚（背中合わせ）持ち、その合成比率で無指向〜8の字を作ります。録音後にMS用の素材を作るときや、現場で部屋の響きの量を変えたいときに便利です。</p>
+<p>マルチパターン対応のコンデンサーマイクは、振動板を2枚（背中合わせ）持ち、その合成比率で無指向〜双指向を作ります。録音後にMS用の素材を作るときや、現場で部屋の響きの量を変えたいときに便利です。</p>
 
 <h2 id="proximity">3. 近接効果</h2>
-<p>指向性マイク（カーディオイド・8の字）は、音源に近づくほど<b>低域が持ち上がります</b>。音圧の差（前後の圧力差）で動く仕組みのため、近距離では音源からの波面の曲がりが大きく、低域の差が強調されることで起こります。無指向マイクは圧力だけで動くので、基本的に起きません。</p>
+<p>指向性マイク（カーディオイド・双指向）は、音源に近づくほど<b>低域が持ち上がります</b>。音圧の差（前後の圧力差）で動く仕組みのため、近距離では音源からの波面の曲がりが大きく、低域の差が強調されることで起こります。無指向マイクは圧力だけで動くので、基本的に起きません。</p>
 <ul>
 <li>ボーカルを近距離で録ると声が太くなる。ただし近づけすぎると「ボワつく」。ハイパスフィルターで調整</li>
 <li>遠めに置くと低域が減って軽くなる。足りない低域は距離で補うか、イコライザーで補う</li>

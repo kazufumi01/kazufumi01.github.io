@@ -42,18 +42,53 @@
 <li><span class="tag">向く音源</span>アコースティックギター、ピアノの近接、ドラムのオーバーヘッド、小さな編成</li>
 </ul>
 <h3>Blumlein（ブルームライン）</h3>
-<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":-45,"a":0,"c":"#2c4a6e"},{"x":180,"y":118,"rot":45,"a":0,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"8の字2本・90°"}]}' role="img" aria-label="Blumleinの配置図" width="360" height="200"></svg><figcaption>双指向2本を90°に。後ろの部屋鳴りも逆位相で拾う。</figcaption></figure>
-<p>双指向（8の字）2本を90°に重ねる方式で、英国の技術者アラン・ブルームラインが1930年代に考案しました。正面の定位が正確で、<b>後ろの部屋の響きも逆位相で拾う</b>ため、自然な空間感が得られます。</p>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":-45,"a":0,"c":"#2c4a6e"},{"x":180,"y":118,"rot":45,"a":0,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"双指向2本・90°"}]}' role="img" aria-label="Blumleinの配置図" width="360" height="200"></svg><figcaption>双指向2本を90°に。後ろの部屋鳴りも逆位相で拾う。</figcaption></figure>
+<p>双指向2本を90°に重ねる方式で、英国の技術者アラン・ブルームラインが1930年代に考案しました。正面の定位が正確で、<b>後ろの部屋の響きも逆位相で拾う</b>ため、自然な空間感が得られます。</p>
 <ul>
 <li><span class="tag">長所</span>空間が自然で立体的。モノ互換性も良好</li>
 <li><span class="tag">短所</span>後ろの音を拾うため、響きの良い部屋が必要。リボンマイクだと設置に制約がある</li>
 </ul>
 
 <h2 id="ms">3. MS（ミッド・サイド）</h2>
-<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":0,"a":0.5,"c":"#2c4a6e","l":""},{"x":180,"y":118,"rot":90,"a":0,"c":"#b5652a"}],"notes":[{"x":180,"y":194,"t":"Mid：正面（青） / Side：左右（橙）"}]}' role="img" aria-label="MSの配置図" width="360" height="200"></svg><figcaption>MidはカーディオイドまたはOmni、Sideは8の字を真横に向ける。</figcaption></figure>
-<p>正面に向けたMid（カーディオイド、場合により無指向）と、真横に向けた<b>Side（8の字）</b>の組み合わせです。左右の信号を直接録るのではなく、<b>「中央の音」と「横の差」</b>を録り、あとで左右に変換します。</p>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":0,"a":0.5,"c":"#2c4a6e","l":""},{"x":180,"y":118,"rot":90,"a":0,"c":"#b5652a"}],"notes":[{"x":180,"y":194,"t":"Mid：正面（青） / Side：左右（橙）"}]}' role="img" aria-label="MSの配置図" width="360" height="200"></svg><figcaption>MidはカーディオイドまたはOmni、Sideは双指向を真横に向ける。</figcaption></figure>
+<p>正面に向けたMid（カーディオイド、場合により無指向）と、真横に向けた<b>Side（双指向）</b>の組み合わせです。左右の信号を直接録るのではなく、<b>「中央の音」と「横の差」</b>を録り、あとで左右に変換します。</p>
 <h3>左右への変換（デコード）</h3>
-<p>L = Mid ＋ Side　／　R = Mid − Side</p>
+<p>基本式：L = Mid ＋ Side　／　R = Mid − Side</p>
+<h3>数式で理解する</h3>
+<p>音の到来方向を θ（正面＝0°、左を正）とします。使う指向特性の感度は次のとおりです。</p>
+<pre class="math">Mid（カーディオイド）  M(θ) = ½(1 + cosθ)
+Side（双指向）         S(θ) = sinθ      ← 左が＋、右が−（逆位相）</pre>
+<p><b>デコード</b>（Sideのゲインを g とする。g = 1 が基準）：</p>
+<pre class="math">L = M + g·S
+R = M − g·S</pre>
+<p>これは、左右に向けた2本の仮想マイクで録ったのと同じです。Lの指向特性を展開すると、</p>
+<pre class="math">L(θ) = ½ + ½cosθ + g·sinθ
+     = ½ + ½√(1+4g²) · cos(θ − ψ)       ψ = arctan(2g)
+R(θ) は左右反転（−ψ 方向）</pre>
+<p>つまり、<b>仮想マイクは ±ψ の向きを向き、Sideのゲイン g を上げるほど外側へ開きます</b>。形は一般式 a＋(1−a)cosθ で、</p>
+<pre class="math">a = 1 / (1 + √(1+4g²))        2本の開き角 = 2ψ</pre>
+<div class="tblwrap"><table>
+<tr><th>g</th><th>ψ（片側の向き）</th><th>開き角 2ψ</th><th>a</th><th>仮想マイクの形</th></tr>
+<tr><td>0</td><td>0°</td><td>0°</td><td>0.500</td><td>カーディオイド（Midだけ＝モノ）</td></tr>
+<tr><td>0.5</td><td>45.0°</td><td>90°</td><td>0.414</td><td>カーディオイドとスーパーカーディオイドの間</td></tr>
+<tr><td>1</td><td>63.4°</td><td>126.9°</td><td>0.309</td><td>スーパーとハイパーの間</td></tr>
+<tr><td>2</td><td>76.0°</td><td>151.9°</td><td>0.195</td><td>ハイパーカーディオイドより狭い</td></tr>
+</table></div>
+<p class="cap">Midをカーディオイド、MidとSideの感度を同じとした場合。g = 0.5でXY（90°・カーディオイド）に近い開き角になり、gを上げると仮想マイクは狭く、外向きになります。</p>
+<h3>定位（左右のレベル差）</h3>
+<p>左から θ の方向に来る音のレベル差は、</p>
+<pre class="math">ΔL = 20·log₁₀ ( L(θ) / R(θ) )  [dB]</pre>
+<p>例：θ = 30°（左）の音は、g = 0.5 で L = 1.183、R = 0.683 → <b>約4.8 dB</b> 左が大きい。g = 1 で L = 1.433、R = 0.433 → <b>約10.4 dB</b>。Sideを上げるほど、同じ方向の音がより左に寄ります。</p>
+<h3>モノ互換性</h3>
+<pre class="math">L + R = (M + g·S) + (M − g·S) = 2M</pre>
+<p>Sideは足すと必ず打ち消し合うので、モノにすると<b>Midだけが残り</b>、位相の干渉による音色変化は起きません（Midだけを聴いた音とまったく同じ）。</p>
+<h3>左右の録音からMSへ（エンコード）</h3>
+<p>すでにLとRで録った素材をMSに分けるには、</p>
+<pre class="math">M = (L + R) / 2
+S = (L − R) / 2</pre>
+<p>これに L = M + S、R = M − S を戻すと元の素材になります。ミックスで「Sideだけを処理する」のは、このMSエンコード後にSを加工し、デコードする手順です。</p>
+<div class="box"><b class="t">実際の注意</b>MidとSideのマイクは感度が異なる場合があります。ホワイトノイズや同じ音源で、MidとSideの出力レベルをそろえてからデコードしてください（g = 1 の基準を合わせる）。また上の式は、カプセルが同一点にある理想の場合です。</div>
+
 <p>DAWでの手順（例：Ableton Live）：</p>
 <ol>
 <li>MidとSideをそれぞれ別トラックに録る</li>
@@ -62,13 +97,13 @@
 <li>右側のSideのほうだけ、<b>位相反転</b>（Ø）をオンにする（Utility の Phase Ø ボタン。片側のSideだけ反転）</li>
 <li>Sideのレベルを上げ下げすると、広がりが変わる</li>
 </ol>
-<p>Utility の Width や Mid/Side の機能は、完成したステレオ素材の広がりを調整するためのものです。<b>MS録音そのもの</b>（Sideが8の字マイクの信号）は、上の手順でデコードします。</p>
+<p>Utility の Width や Mid/Side の機能は、完成したステレオ素材の広がりを調整するためのものです。<b>MS録音そのもの</b>（Sideが双指向マイクの信号）は、上の手順でデコードします。</p>
 <h3>広がりを動かして試す</h3>
 <figure class="fig">
 <svg id="mssvg" viewBox="0 0 360 200" role="img" aria-label="Sideレベルによって変わる左右の仮想マイクの向き" width="360" height="200"></svg>
 <div class="ctl"><label>Side のレベル <input type="range" id="msg" min="0" max="2" step="0.05" value="0.5" aria-label="Sideレベル"> <b id="msgv"></b></label></div>
 <figcaption id="mscap" class="cap"></figcaption>
-<figcaption class="cap">Mid（カーディオイド）とSide（8の字）から作られる、仮想の左右マイク（青＝L、緑＝R）。Sideを増やすほど、左右の仮想マイクが外へ向き、広がります。</figcaption>
+<figcaption class="cap">Mid（カーディオイド）とSide（双指向）から作られる、仮想の左右マイク（青＝L、緑＝R）。Sideを増やすほど、左右の仮想マイクが外へ向き、広がります。</figcaption>
 </figure>
 <ul>
 <li><span class="tag">長所</span>録音後に広がりを自由に調整できる。L+R = 2×Mid なので、<b>モノにするとSideは完全に消え、位相の問題が出ない</b></li>
@@ -111,8 +146,8 @@
 <div class="tblwrap"><table>
 <tr><th>方式</th><th>マイク</th><th>間隔・角度</th><th>定位の手がかり</th><th>広がり</th><th>モノ互換</th><th>設置</th></tr>
 <tr><td>XY</td><td>カーディオイド×2</td><td>0 cm・90〜135°</td><td>レベル差</td><td>狭〜中</td><td>◎</td><td>簡単</td></tr>
-<tr><td>Blumlein</td><td>8の字×2</td><td>0 cm・90°</td><td>レベル差</td><td>中（空間は自然）</td><td>◎</td><td>簡単</td></tr>
-<tr><td>MS</td><td>Mid＋8の字</td><td>0 cm・Side 90°</td><td>レベル差（後で調整）</td><td>可変</td><td>◎</td><td>デコードが必要</td></tr>
+<tr><td>Blumlein</td><td>双指向×2</td><td>0 cm・90°</td><td>レベル差</td><td>中（空間は自然）</td><td>◎</td><td>簡単</td></tr>
+<tr><td>MS</td><td>Mid＋双指向</td><td>0 cm・Side 90°</td><td>レベル差（後で調整）</td><td>可変</td><td>◎</td><td>デコードが必要</td></tr>
 <tr><td>ORTF</td><td>カーディオイド×2</td><td>17 cm・110°</td><td>レベル差＋時間差</td><td>中</td><td>○</td><td>専用バー推奨</td></tr>
 <tr><td>NOS</td><td>カーディオイド×2</td><td>30 cm・90°</td><td>レベル差＋時間差</td><td>中〜広</td><td>○</td><td>専用バー推奨</td></tr>
 <tr><td>AB</td><td>無指向×2</td><td>30 cm〜数m</td><td>時間差</td><td>広</td><td>△</td><td>スタンド2本</td></tr>
