@@ -18,7 +18,6 @@ a{color:var(--blue)}
 .sn-flow li.cur{color:var(--ink);font-weight:700}
 .sn-flow li.cur::before{background:var(--red);border-color:var(--red);color:#fff}
 .sn-flow li.soon{opacity:.55}
-.sn-flow.many li{font-size:0}.sn-flow.many li.cur{font-size:10.5px}.sn-flow.many li a{position:absolute;inset:0}.sn-flow.many li.cur a{position:static}
 .sn-flow a{color:inherit;text-decoration:none}.sn-flow a:hover{color:var(--blue)}
 .sn-links{font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
 .sn-links a,.sn-links span{text-decoration:none;border-bottom:1px solid var(--line)}
@@ -98,7 +97,7 @@ a{color:var(--blue)}
   .sn-main{grid-template-columns:1fr;flex:none}
   .sn-disp{height:300px;flex:none}
   .sn-flow{min-width:0;flex-basis:100%;order:3}
-  .sn-flow li{font-size:0}.sn-flow li.cur{font-size:10.5px}
+  .sn-flow li,.sn-flow.many li{font-size:0}.sn-flow li.cur,.sn-flow.many li.cur{font-size:10.5px}
   .sn-grp{border-bottom:1px solid var(--rule)}
 }
 /* device slots (EQ → Sat → Comp) and gain-reduction meter */
@@ -162,6 +161,13 @@ button.sn-sw{height:10px;cursor:pointer}
 /* flow labels wrap onto 2–3 lines instead of overlapping */
 .sn-flow li{white-space:normal;line-height:1.2;padding:18px 0 0;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-size:10px}
 .sn-flow li.cur{flex:1.5}
+/* many items (advanced course): smaller labels, up to 3 lines; the whole cell incl. the number is the link */
+.sn-flow.many{min-width:640px}
+.sn-flow.many li{font-size:9px;line-height:1.15;letter-spacing:-.02em}
+.sn-flow.many li.cur{font-size:9.5px;flex:1.3}
+.sn-flow li a::after{content:"";position:absolute;inset:0;z-index:2}
+.sn-flow li a:hover::before{content:none}
+.sn-flow li:has(a:hover)::before{border-color:var(--blue);color:var(--blue)}
 
 /* language switch (JA | EN) at the head of every Study Note */
 .sn-langsw{display:inline-flex;margin-left:auto;border:1.5px solid #2b2722;border-radius:999px;overflow:hidden;font:700 12px var(--ui)}
