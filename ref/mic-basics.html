@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マイクの基礎 — 方式・指向特性・距離と使い分け | 資料コーナー</title>
+<meta name="description" content="ダイナミック・コンデンサー・リボンの違い、指向特性と近接効果、感度・最大SPL・自己雑音の読み方、距離と角度の考え方をまとめた資料ページ。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/mic-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › マイクの基礎</p>
+<p class="eyebrow">Reference 01</p>
+<h1>マイクの基礎</h1>
+<p class="lede">方式（ダイナミック／コンデンサー／リボン）、指向特性、スペックの読み方、距離と角度。マイクを選び、置く前に知っておきたいことをまとめました。2本以上で録る方法は<a href="stereo-recording.html">ステレオ録音の方式</a>へ。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#types">3つの方式</a></li><li><a href="#polar">指向特性</a></li><li><a href="#proximity">近接効果</a></li><li><a href="#specs">スペックの読み方</a></li>
+<li><a href="#place">距離と角度</a></li><li><a href="#chain">周辺機材とゲイン</a></li><li><a href="#guide">用途別の目安</a></li><li><a href="#check">録る前のチェック</a></li></ol></nav>
+
+<h2 id="types">1. 3つの方式</h2>
+<p>マイクは空気の振動（音圧）を電気信号に変える装置です。変換の仕組みで性格が大きく変わります。</p>
+<div class="tblwrap"><table>
+<tr><th></th><th>ダイナミック</th><th>コンデンサー</th><th>リボン</th></tr>
+<tr><th>仕組み</th><td>振動板に付いたコイルが磁石の中で動き、電磁誘導で電圧を生む</td><td>振動板と背板で作るコンデンサーの容量変化を電圧にする。インピーダンス変換用の回路が内蔵</td><td>磁石の間に張った薄い金属のリボンが動いて電圧を生む</td></tr>
+<tr><th>電源</th><td>不要</td><td>必要（ファンタム電源 +48V、または電池・専用電源）</td><td>パッシブは不要。アクティブ型は電源が必要</td></tr>
+<tr><th>音の傾向</th><td>頑丈で大音量に強い。高域はやや穏やか、中域に密度が出やすい</td><td>高感度で高域まで伸び、細かい立ち上がり（トランジェント）に速く反応する</td><td>高域がなめらかで自然。双指向性が多い</td></tr>
+<tr><th>得意</th><td>スネア、ギターアンプ、ライブ、近接のボーカル</td><td>ボーカル、アコースティック楽器、オーバーヘッド、部屋鳴り</td><td>ギターアンプ、ブラス、ストリングス、ルームマイク</td></tr>
+<tr><th>注意</th><td>微弱な高域のディテールは取りにくい</td><td>湿気・衝撃・過大入力に弱め。ポップノイズを拾いやすい</td><td>繊細。強い風・吹かれ・誤ったファンタム供給で破損し得る機種がある（取扱説明書を確認）</td></tr>
+</table></div>
+<div class="box"><b class="t">ひとこと</b>「コンデンサーが高級で、ダイナミックが安物」ではありません。大音量のスネアや歪んだギターアンプはダイナミックのほうが良い結果になることが多く、ボーカルも声と曲によって選び分けます。</div>
+<h3>振動板の大きさ</h3>
+<p><b>ラージダイアフラム</b>（直径およそ1インチ＝約25mm以上）は低域まで豊かで自己雑音が少なめ、音に「太さ」が出ます。<b>スモールダイアフラム</b>（およそ1/2インチ＝約12mm前後）は高域が正確で、トランジェントが速く、指向特性が周波数に対して安定しやすいため、アコースティックギターやオーバーヘッド、ステレオペアに向きます。</p>
+
+<h2 id="polar">2. 指向特性（ポーラーパターン）</h2>
+<p>マイクが「どの方向の音を、どれだけ拾うか」を表したものです。正面（上）からの音を基準に、周囲の感度を図にします。下のボタンで切り替えてみてください。</p>
+<figure class="fig">
+<svg id="polarsvg" viewBox="0 0 320 276" role="img" aria-label="指向特性の図" width="320" height="276"></svg>
+<div class="ctl" id="polarctl" role="group" aria-label="指向特性の切り替え">
+<button data-a="1" aria-pressed="false">無指向</button><button data-a=".5" aria-pressed="true">単一指向（カーディオイド）</button><button data-a=".37" aria-pressed="false">スーパーカーディオイド</button><button data-a=".25" aria-pressed="false">ハイパーカーディオイド</button><button data-a="0" aria-pressed="false">双指向（8の字）</button>
+</div>
+<figcaption id="polarcap" class="cap"></figcaption>
+<figcaption class="cap">青＝正面と同位相、赤の点線＝逆位相（後ろ側のローブ）。感度は r = a + (1−a)·cosθ で表せます（a：無指向成分の割合）。</figcaption>
+</figure>
+<div class="tblwrap"><table>
+<tr><th>パターン</th><th>a</th><th>真後ろ</th><th>感度が最小の方向</th><th>特徴・用途</th></tr>
+<tr><td>無指向</td><td>1</td><td>0 dB</td><td>なし</td><td>方向による色づけが少なく、近接効果もほぼ無い。部屋の響き、ステレオAB、ラベリア</td></tr>
+<tr><td>カーディオイド</td><td>0.5</td><td>−∞（理論上）</td><td>180°</td><td>汎用。後ろの音（モニター、他の楽器）を抑える。ボーカルや楽器の標準</td></tr>
+<tr><td>スーパーカーディオイド</td><td>0.37</td><td>約−11.7 dB（逆位相）</td><td>約126°</td><td>カーディオイドより前の拾う範囲が狭く、横の音に強い。後ろに小さなローブ</td></tr>
+<tr><td>ハイパーカーディオイド</td><td>0.25</td><td>約−6 dB（逆位相）</td><td>約110°</td><td>さらに狭い。ライブで被りを減らしたいとき。後ろのローブがやや大きい</td></tr>
+<tr><td>双指向（8の字）</td><td>0</td><td>前と同じ感度・逆位相</td><td>90°（真横）</td><td>真横を拾わない。MS録音のSide、Blumlein、リボンマイクの基本形</td></tr>
+</table></div>
+<p>「後ろを完全に切る」わけではない点に注意してください。実際のカーディオイドも周波数や機種によって、真後ろの減衰は20〜30 dB程度で、完全には消えません。</p>
+<p>マルチパターン対応のコンデンサーマイクは、振動板を2枚（背中合わせ）持ち、その合成比率で無指向〜8の字を作ります。録音後にMS用の素材を作るときや、現場で部屋の響きの量を変えたいときに便利です。</p>
+
+<h2 id="proximity">3. 近接効果</h2>
+<p>指向性マイク（カーディオイド・8の字）は、音源に近づくほど<b>低域が持ち上がります</b>。音圧の差（前後の圧力差）で動く仕組みのため、近距離では音源からの波面の曲がりが大きく、低域の差が強調されることで起こります。無指向マイクは圧力だけで動くので、基本的に起きません。</p>
+<ul>
+<li>ボーカルを近距離で録ると声が太くなる。ただし近づけすぎると「ボワつく」。ハイパスフィルターで調整</li>
+<li>遠めに置くと低域が減って軽くなる。足りない低域は距離で補うか、イコライザーで補う</li>
+<li>機種や周波数によっては、距離を10 cm→2.5 cmに縮めると100〜200 Hz付近が10 dB前後増えることもある</li>
+</ul>
+<div class="box"><b class="t">練習</b>同じ声・同じゲインで、マイクとの距離を30 cm / 15 cm / 5 cm に変えて録り、波形のスペクトル（100〜300 Hz）を比べてみましょう。近接効果と、イコライザーの「ローカット」でどこまで直せるかが実感できます。</div>
+
+<h2 id="specs">4. スペックの読み方</h2>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>意味</th><th>見るポイント</th></tr>
+<tr><th>周波数特性</th><td>どの帯域をどれだけ平らに拾うか</td><td>「20 Hz–20 kHz」の数字より、グラフの形（高域のプレゼンスピーク、低域のロールオフ）を見る</td></tr>
+<tr><th>感度</th><td>1 Pa（94 dB SPL）の音を入れたときの出力（mV/Pa、または dBV）</td><td>高いほどゲインを下げて使えるが、大音量では歪みやすい。ダイナミックは約1.5〜3 mV/Pa、コンデンサーは約10〜30 mV/Pa が目安</td></tr>
+<tr><th>最大SPL</th><td>歪みが約0.5〜1%に達する音圧</td><td>スネアやギターアンプ、近距離のシャウトには130 dB SPL以上、またはパッド（−10/−20 dB）付きが安心</td></tr>
+<tr><th>自己雑音</th><td>音が無いときにマイク自身が出すノイズ（dB(A) 換算）</td><td>数字が小さいほど静か。小音量のアコースティック楽器やルームには15 dB(A)以下が望ましい</td></tr>
+<tr><th>ダイナミックレンジ</th><td>最大SPLと自己雑音の差</td><td>広いほど余裕がある。録音環境の騒音と比べて意味を考える</td></tr>
+<tr><th>インピーダンス</th><td>出力インピーダンス（Ω）</td><td>多くは150〜600 Ω。プリアンプの入力はその10倍以上が目安（現在のマイクプリはほぼ満たす）</td></tr>
+</table></div>
+<p>メーカーによって測定条件・表記が異なるため、「数字の比較」は参考に留め、可能なら同じ音源で聴き比べてください。</p>
+
+<h2 id="place">5. 距離と角度</h2>
+<ul>
+<li><b>距離</b>：近いほど直接音が増え、部屋の響きが減る（ドライでタイト）。遠いほど響きが増える。距離を2倍にすると、直接音は約6 dB下がるが、部屋の残響はほぼ一定（直接音対残響の比が変わる）</li>
+<li><b>角度（オフアクシス）</b>：正面から外すと高域が減り、マイクの色づけが穏やかになる。ボーカルの歯擦音（サ行）を和らげるにも有効</li>
+<li><b>ポップノイズ</b>：「パ・ブ」の息が振動板に当たる。ポップガードを使い、マイクを口の正面から少し外すか、少し上下にずらす</li>
+<li><b>反射</b>：譜面台・机・壁に近いと、直接音と反射音が干渉してくし形の音（コムフィルター）になる。マイクの周囲を片づける</li>
+<li><b>複数マイクの位相</b>：同じ音源を2本で録るとき、片方が遅れて届くと打ち消し合う帯域ができる。<b>3:1ルール</b>（2本目までの距離を、音源から1本目までの距離の3倍以上にする）で干渉を目立たなくできる。ドラムなどでは位相反転ボタンで聴き比べる</li>
+</ul>
+<h3>音速から遅れを見積もる</h3>
+<p>音速は約343 m/s（20℃）。1 msで約34 cm進みます。2本のマイクの距離差が34 cmなら約1 msの遅れで、500 Hz付近（半周期が1 ms）で逆位相になり打ち消し合います。</p>
+
+<h2 id="chain">6. 周辺機材とゲイン</h2>
+<ul>
+<li><b>ファンタム電源（+48V）</b>：コンデンサーに必要。ダイナミックには通常不要。リボンは機種により破損の恐れがあるので、不要なときはオフにし、説明書を確認する。繋ぎ変えるときもオフにして、ポップ音を避ける</li>
+<li><b>PAD</b>：大音量で歪むときは、プリアンプの前でのパッドで減衰させる</li>
+<li><b>ローカット（ハイパス）</b>：80 Hz前後で、空調音・床の振動・近接効果の低域過多を抑える。後から外せないので、迷うときはDAW側で処理</li>
+<li><b>ゲイン</b>：録音のピークが−12〜−6 dBFS程度になるよう調整（24 bit収録の場合）。0 dBFSに近づける必要はなく、余裕を残すほうが安全で、ノイズの面でも問題ない</li>
+<li><b>ショックマウント／スタンド</b>：床や机の振動を遮る。ケーブルはマイクに近い部分をクリップで固定する</li>
+</ul>
+
+<h2 id="guide">7. 用途別の目安</h2>
+<p>「正解」ではなく出発点です。必ず耳で確認してください。</p>
+<div class="tblwrap"><table>
+<tr><th>音源</th><th>マイク例</th><th>置き方の出発点</th></tr>
+<tr><td>ボーカル</td><td>ラージのコンデンサー（カーディオイド）。ダイナミックも有効</td><td>口から15〜25 cm、ポップガード。歌う音量が大きければさらに離す</td></tr>
+<tr><td>アコースティックギター</td><td>スモールのコンデンサー</td><td>12フレット付近で20〜30 cm。サウンドホールに近づけると低域が増える。2本でステレオも可能</td></tr>
+<tr><td>ギターアンプ</td><td>ダイナミック（定番はSM57系）、リボン</td><td>スピーカーの中心はアタック強め、外側は丸く。1〜5 cm。2本の場合は位相を確認</td></tr>
+<tr><td>スネア</td><td>ダイナミック</td><td>リムの上から斜めに。ヘッドから2〜5 cm</td></tr>
+<tr><td>ドラム全体</td><td>オーバーヘッド＋キック等のスポット</td><td><a href="stereo-recording.html#drums">ステレオ録音の方式</a>のドラムの節</td></tr>
+<tr><td>ピアノ</td><td>スモール×2（ステレオ）</td><td>蓋を開け、ハンマー側とキャスト側の距離を調整。AB / XY / MS</td></tr>
+<tr><td>ストリングス・合唱</td><td>ステレオペア（ORTF、ABなど）</td><td>楽器の幅の1.5〜2倍の距離。部屋の響きの量が決め手</td></tr>
+</table></div>
+
+<h2 id="check">8. 録る前のチェックリスト</h2>
+<ol>
+<li>音源は何で、どのくらいの音量か → 方式と最大SPLを決める</li>
+<li>部屋は静かか、響くか → 指向特性と距離を決める</li>
+<li>ゲインを合わせ、最も大きい音でピークが−6 dBFSを超えないことを確認</li>
+<li>位置を変えながら、ヘッドホンで直接音を聴き比べる（スピーカーで鳴らすとハウリングするので注意）</li>
+<li>複数マイクは位相反転を試し、モノにして聴いても痩せないか確認する</li>
+<li>本番前に10秒だけ録り、波形・スペクトルを見る</li>
+</ol>
+
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="stereo-recording.html">ステレオ録音の方式（XY・MS ほか）→</a></div>
+<p class="foot">数値は一般的な目安です。機種ごとの正確な値はメーカーの仕様書を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref.js"></script>
+<script>
+(function(){
+var svg=document.getElementById('polarsvg'),NS='http://www.w3.org/2000/svg';
+var caps={'1':'あらゆる方向を同じ感度で拾います。部屋の響きも拾うので、距離で調整します。','0.5':'前が最も敏感で、真後ろの感度が最小。もっとも汎用的な形です。','0.37':'横の音にさらに強く、後ろにわずかなローブがあります。','0.25':'前の拾う範囲が狭く、後ろのローブはさらに大きい。','0':'前と後ろを同じ感度で拾い、真横が無感度。後ろの音は逆位相です。'};
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function draw(a){
+  svg.innerHTML='';
+  var cx=160,cy=130,S=100;
+  [.25,.5,.75,1].forEach(function(f){el('circle',{cx:cx,cy:cy,r:S*f,fill:'none',stroke:'#c9b994','stroke-width':f==1?1.2:.8})});
+  for(var d=0;d<360;d+=30){var r=d*Math.PI/180;el('line',{x1:cx,y1:cy,x2:cx+S*Math.sin(r),y2:cy-S*Math.cos(r),stroke:'#ddd0b2','stroke-width':.8})}
+  [['0°',cx,cy-S-6],['180°',cx,cy+S+14],['90°',cx+S+14,cy+4],['270°',cx-S-14,cy+4]].forEach(function(t){var e=el('text',{x:t[1],y:t[2],'text-anchor':'middle','font-size':11,fill:'#6f6455'});e.textContent=t[3]||t[0]});
+  var L=window.lobePaths(cx,cy,0,a,S);
+  if(L.pos)el('path',{d:L.pos,fill:'#2c4a6e','fill-opacity':.22,stroke:'#2c4a6e','stroke-width':2});
+  if(L.neg)el('path',{d:L.neg,fill:'#9b3f24','fill-opacity':.16,stroke:'#9b3f24','stroke-width':2,'stroke-dasharray':'4 3'});
+  var back=Math.abs(a-(1-a)),e=el('text',{x:cx,y:cy+S+34,'text-anchor':'middle','font-size':12,fill:'#2a241d'});
+  e.textContent='真後ろの感度：'+(back<0.001?'−∞ dB（理論上）':(20*Math.log10(back)).toFixed(1)+' dB')+(a<.5?'（逆位相）':'');
+  document.getElementById('polarcap').textContent=caps[String(a)]||'';
+}
+document.getElementById('polarctl').addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  draw(parseFloat(b.dataset.a));
+});
+document.addEventListener('DOMContentLoaded',function(){draw(.5)});
+})();
+</script>
+</body>
+</html>
