@@ -125,7 +125,7 @@
 <div id="ch-ped"></div>
 
 <h2 id="twofive">7. ii–V–I とガイドトーン</h2>
-<p>ii–V–I（Dm7 → G7 → Cmaj7）は、終止の基本形です。それぞれのコードの<b>3度と7度</b>は、響きを決める音（ガイドトーン）で、この2音だけがほとんど動かずにつながります。</p>
+<p>ii–V–I（Dm7 → G7 → Cmaj7）は、終止の基本形です。それぞれのコードの<b>3度と7度</b>は、響きを決める音（ガイドトーン）で、この2音がほとんど動かずにつながります。</p>
 <div class="staffbox" id="ex-guide"></div>
 <div class="tblwrap"><table>
 <tr><th>コード</th><th>3度</th><th>7度</th><th>つながり</th></tr>
@@ -133,7 +133,7 @@
 <tr><td>G7</td><td>B</td><td>F</td><td>Dm7 の C（7度）→ G7 の B（3度）：半音下がる。Dm7 の F（3度）→ G7 の F（7度）：そのまま</td></tr>
 <tr><td>Cmaj7</td><td>E</td><td>B</td><td>G7 の F（7度）→ Cmaj7 の E（3度）：半音下がる。G7 の B（3度）→ Cmaj7 の B（7度）：そのまま</td></tr>
 </table></div>
-<p>1小節ごとに、ほぼ動かない2音と、半音で動く2音。これが、ii–V–I がなめらかに聞こえる理由です。メロディーが3度や7度を使うと、コードとの一体感が強くなります。</p>
+<p>コードが変わるたびに、1音はそのまま、もう1音が半音下がる。これが、ii–V–I がなめらかに聞こえる理由です。メロディーが3度や7度を使うと、コードとの一体感が強くなります。</p>
 <h3>裏コード（トライトーン代理）</h3>
 <p>G7 の代わりに、<b>D♭7</b> を置く方法があります。G7 の3度 B と7度 F は、D♭7 では7度（C♭＝B）と3度（F）に入れ替わるだけで、同じ2音を共有します。ベースが D♭ → C と半音で下りるのが特徴です。</p>
 <div id="ch-tri"></div>
@@ -200,7 +200,7 @@ var ms=T.staff(document.getElementById('ex-sec'),{id:'ex-sec',labels:true,bpm:84
 ms.setStates(T.fit(ms).states);
 /* ガイドトーン（3度と7度だけの譜面） */
 T.staff(document.getElementById('ex-guide'),{id:'ex-guide',bpm:60,perRow:[3,3],buttons:false,alt:'Dm7、G7、Cmaj7 の3度と7度だけを書いた譜例',
- cap:'各コードの3度（下）と7度（上）。下の声は F → F → E、上の声は C → B → B と、ほとんど動きません。',
+ cap:'各コードの3度と7度。Dm7 は下が3度（F）・上が7度（C）、G7 は下が7度（F）・上が3度（B）、Cmaj7 は下が3度（E）・上が7度（B）。下の声は F → F → E、上の声は C → B → B と、ほとんど動きません。',
  bars:[
  {n:[[['F3','C4'],4]],c:[{b:0,n:'Dm7',rn:'ii7'}]},
  {n:[[['F3','B3'],4]],c:[{b:0,n:'G7',rn:'V7'}]},

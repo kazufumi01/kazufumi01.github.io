@@ -426,7 +426,7 @@ T.fit=function(S){
     if(!n.pitches)return;
     var c=S.chordAt(n.at);if(!c)return;
     var ok=n.pitches.every(function(p){return T.isChordTone(p.pc,c.n)});
-    var strong=Math.abs(n.at-Math.round(n.at))<1e-9&&!(n.o&&n.o.tied);
+    var strong=Math.abs(n.at-Math.round(n.at))<1e-9; 
     var pb=res.perBar[n.bar];
     if(strong){pb.strong++;if(ok)pb.ok++;else pb.nct.push(n.pitches[0].l+(n.pitches[0].acc>0?'♯':n.pitches[0].acc<0?'♭':''))}
     res.states[n.gi]=ok?'ok':(strong?'ng':'mid');
