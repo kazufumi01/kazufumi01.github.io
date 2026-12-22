@@ -6,25 +6,25 @@ var BEATS=['1','e','&','a','2','e','&','a','3','e','&','a','4','e','&','a'];
 /* kit: 音色の種類。P の説明は pn */
 var PAT={
  pop:{name:'ポップス 8ビート',bpm:110,range:'100–125',swing:50,kit:'acou',pn:'Perc＝タンバリン',t:{K:'X.....x...x.....',S:'....X.......X...',H:'x.o.x.o.x.o.x.o.',P:'....x.......x...'}},
- rb1:{name:'R&B クラシック（スネア2・4）',bpm:84,range:'70–95',swing:58,kit:'soft',pn:'Perc＝Rim',t:{K:'X.....x...x.x...',S:'....X..g....X.g.',H:'xoxoxoxoxoxoxoxo',P:'..............o.'}},
+ rb1:{name:'R&B クラシック（スネア2・4）',bpm:84,range:'60–90',swing:58,kit:'soft',pn:'Perc＝Rim',t:{K:'X.....x...x.x...',S:'....X..g....X.g.',H:'xoxoxoxoxoxoxoxo',P:'..............o.'}},
  rb2:{name:'R&B モダン（ハーフタイム）',bpm:140,range:'130–150（体感は半分の65–75）',swing:52,kit:'808',pn:'Perc＝Rim',t:{K:'X.....x.....x...',S:'........X.......',H:'xoxoxoxoxoxoxoxo',P:'............o...'}},
  rock1:{name:'ロック 8ビート',bpm:120,range:'100–150',swing:50,kit:'acou',pn:'Perc＝Crash（1拍目のみ）',t:{K:'X.......X.x.....',S:'....X.......X...',H:'x.o.x.o.x.o.x.o.',P:'X...............'}},
  rock2:{name:'ロック 16ビート',bpm:100,range:'80–120',swing:50,kit:'acou',pn:'Perc＝Crash',t:{K:'X.....x.X.x.....',S:'....X..g...gX..g',H:'xoxoxoxoxoxoxoxo',P:'X...............'}},
- house:{name:'ハウス（四つ打ち）',bpm:124,range:'120–130',swing:50,kit:'house',pn:'Perc＝Shaker風',t:{K:'X...X...X...X...',C:'....X.......X...',H:'o.o.o.o.o.o.o.o.',O:'..x...x...x...x.',P:'................'}},
+ house:{name:'ハウス（四つ打ち）',bpm:124,range:'120–130',swing:50,kit:'house',pn:'',t:{K:'X...X...X...X...',C:'....X.......X...',H:'o.o.o.o.o.o.o.o.',O:'..x...x...x...x.'}},
  trap:{name:'ハーフタイム（トラップ系EDM）',bpm:140,range:'130–150',swing:50,kit:'808',pn:'Perc＝Rim',t:{K:'X.......X.x.....',C:'........X.......',H:'xoxoxoxoxoxxoxox',P:'..............o.'}},
- ukg:{name:'UKG 2ステップ',bpm:132,range:'124–140（出典で割れる）',swing:58,kit:'house',pn:'Perc＝Rim',t:{K:'X.......X..x....',S:'....X.......X..g',H:'x.o.x.o.x.o.x.o.',O:'......x.......x.',P:'.g......g.....o.'}},
+ ukg:{name:'UKG 2ステップ',bpm:130,range:'124–140（出典で割れる）',swing:58,kit:'house',pn:'Perc＝Rim（オフビートに1〜2発）',t:{K:'X.........x.....',C:'....X.......X...',H:'x.xox.xox.xox.xo',O:'..x...x...x...x.',P:'.......o......o.'}},
  afro:{name:'アフロハウス',bpm:122,range:'118–126',swing:52,kit:'house',pn:'Perc＝コンガ風',t:{K:'X...X...X...X...',C:'....x.......x...',H:'xoxoxoxoxoxoxoxo',O:'..x...x...x...x.',P:'x..x..x...x.x...'}},
- ama:{name:'アマピアノ',bpm:112,range:'108–116',swing:50,kit:'soft',pn:'Perc＝ログドラム風（低い音程つき）',t:{K:'X.......X.....x.',C:'....x.......x...',H:'xoxoxoxoxoxoxoxo',P:'..X...x...X..x..'}},
+ ama:{name:'アマピアノ',bpm:112,range:'108–116',swing:50,kit:'soft',pn:'Perc＝ログドラム風（低い音程つき）',t:{K:'X...x...x...x...',C:'....x.......x...',H:'xoxoxoxoxoxoxoxo',P:'..X...x...X..x..'}},
  hard:{name:'ハードテクノ',bpm:150,range:'145–160',swing:50,kit:'hard',pn:'Perc＝Ride風',t:{K:'X...X...X...X...',C:'....o.......o...',H:'..o...o...o...o.',O:'..x...x...x...x.',P:'o.o.o.o.o.o.o.o.'}},
  baile:{name:'ブラジリアン・ファンク（タンボルザン）',bpm:130,range:'130–150',swing:50,kit:'808',pn:'Perc＝タム風',t:{K:'X..x..x.X..x..x.',C:'....x.......x...',H:'x.x.x.x.x.x.x.x.',P:'...o..o....o..o.'}},
- dnb:{name:'ジャングル／ドラムンベース',bpm:172,range:'160–180（近年は170–175）',swing:50,kit:'dnb',pn:'Perc＝Ride風',t:{K:'X.........x.....',S:'....X..g...gX..g',H:'x.x.x.x.x.x.x.x.',P:'................'}}
+ dnb:{name:'ジャングル／ドラムンベース（2ステップ）',bpm:172,range:'160–180（近年は170–175）',swing:50,kit:'dnb',pn:'',t:{K:'X.........x.....',S:'....X..g...gX..g',H:'x.x.x.x.x.x.x.x.'}}
 };
 window.DRUMPAT=PAT;
 
 /* ---- 音づくり ---- */
 var MASTER=0.30;
 /* 最悪条件(BPM200・Swing70)でも平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下に収める補正(dB) */
-var TRIM={pop:0.2,rb1:-2.5,rb2:1.5,rock1:-1.7,rock2:-1.7,house:1.4,trap:1.3,ukg:1.5,afro:0.1,ama:1.8,hard:2.3,baile:1.8,dnb:1.5};
+var TRIM={pop:0.2,rb1:-2.5,rb2:1.5,rock1:-1.7,rock2:-1.7,house:1.4,trap:1.3,ukg:-1.1,afro:0.1,ama:1.4,hard:2.3,baile:1.8,dnb:1.5};
 function noiseBuf(ctx){if(ctx._nb)return ctx._nb;var n=ctx.sampleRate,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0),s=12345;
   for(var i=0;i<n;i++){s=(s*1664525+1013904223)>>>0;d[i]=s/2147483648-1}ctx._nb=b;return b}
 function env(g,t,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+dec)}
@@ -63,7 +63,7 @@ var active=null;
 function build(box){
   var id=box.getAttribute('data-p'),p=PAT[id];if(!p)return;
   var keys=Object.keys(p.t),state={bpm:p.bpm,swing:p.swing,mute:{},playing:false,step:-1};
-  var h='<h3>'+p.name+'</h3><p class="meta">BPM 目安 '+p.range+'／初期 '+p.bpm+'／スウィング '+p.swing+'%／'+p.pn+'</p>';
+  var h='<h3>'+p.name+'</h3><p class="meta">BPM 目安 '+p.range+'／初期 '+p.bpm+'／スウィング '+p.swing+'%'+(p.pn?'／'+p.pn:'')+'</p>';
   h+='<div class="sgwrap"><div class="sg"><span></span>';
   BEATS.forEach(function(b,i){h+='<span class="hd'+(i%4===0?' b':'')+'" data-h="'+i+'">'+b+'</span>'});
   keys.forEach(function(k){h+='<span class="lb"><button type="button" aria-pressed="true" data-m="'+k+'" title="クリックでミュート">'+TR[k].n+'</button></span>';
