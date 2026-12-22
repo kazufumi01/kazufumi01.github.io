@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ステレオ録音の方式 — XY・MS・ORTF・AB ほか | 資料コーナー</title>
+<meta name="description" content="XY、MS、Blumlein、ORTF、NOS、AB、Decca Treeなどステレオ録音の方式を、配置図・音の違い・モノ互換性・使い分けで比較する資料ページ。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/stereo-recording.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › ステレオ録音の方式</p>
+<p class="eyebrow">Reference 02</p>
+<h1>ステレオ録音の方式</h1>
+<p class="lede">XY、MS、ORTF、AB…。マイクを2本以上使って「左右の広がり」と「奥行き」を録る方法を比べます。基本の用語（指向特性・近接効果）は<a href="mic-basics.html">マイクの基礎</a>で。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#how">ステレオ感の正体</a></li><li><a href="#coincident">同軸ペア：XY・Blumlein</a></li><li><a href="#ms">MS（ミッド・サイド）</a></li><li><a href="#nearco">準同軸：ORTF・NOS</a></li>
+<li><a href="#spaced">間隔ペア：AB・Decca Tree</a></li><li><a href="#others">その他の方式</a></li><li><a href="#compare">比較表</a></li><li><a href="#drums">ドラムでの応用</a></li><li><a href="#mono">モノ互換性の確認</a></li><li><a href="#choose">選び方の目安</a></li></ol></nav>
+
+<h2 id="how">1. ステレオ感の正体</h2>
+<p>耳は、左右の音の<b>大きさの差（レベル差）</b>と<b>届く時間の差（時間差）</b>で方向を判断します。録音方式は、どちらの差を、どのくらい使うかで分けられます。</p>
+<ul>
+<li><b>レベル差だけ</b>（マイクを同じ位置に置く＝同軸）：XY、Blumlein、MS。時間差が生じないので、位相が安定し、モノにまとめても音が痩せにくい</li>
+<li><b>レベル差＋時間差</b>（少し離す＝準同軸）：ORTF、NOS、DIN。自然な広がりと定位の明瞭さのバランス</li>
+<li><b>時間差が主役</b>（大きく離す＝間隔ペア）：AB、Decca Tree。広く豊かな空間が得られる一方、位相の干渉が出やすい</li>
+</ul>
+<div class="box"><b class="t">目安</b>音速は約343 m/s、つまり1 msで約34 cm。耳の間隔（約17〜20 cm）ぶんの時間差は最大約0.6 ms。ORTFの17 cmはこれを真似た間隔です。</div>
+
+<h2 id="coincident">2. 同軸ペア：XY と Blumlein</h2>
+<h3>XY</h3>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":-45,"a":0.5,"c":"#2c4a6e"},{"x":180,"y":118,"rot":45,"a":0.5,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"同じ位置・90°〜135°"}]}' role="img" aria-label="XYの配置図" width="360" height="200"></svg><figcaption>カーディオイド2本を同じ位置で、90°〜135°に開く。</figcaption></figure>
+<p>カーディオイド2本を<b>カプセルが重なる位置</b>で、90°〜135°に開いて置きます（上下に重ね、カプセル同士をできるだけ近づける）。到来時間は同じなので、定位は音量差のみで決まります。</p>
+<ul>
+<li><span class="tag">長所</span>位相の問題が少なく、モノ互換性が高い。定位が明瞭で、後処理でも扱いやすい</li>
+<li><span class="tag">短所</span>広がり・空間感は控えめ。開き角を広げると、中央が薄くなる</li>
+<li><span class="tag">向く音源</span>アコースティックギター、ピアノの近接、ドラムのオーバーヘッド、小さな編成</li>
+</ul>
+<h3>Blumlein（ブルームライン）</h3>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":-45,"a":0,"c":"#2c4a6e"},{"x":180,"y":118,"rot":45,"a":0,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"双指向2本・90°"}]}' role="img" aria-label="Blumleinの配置図" width="360" height="200"></svg><figcaption>双指向2本を90°に。後ろの部屋鳴りも逆位相で拾う。</figcaption></figure>
+<p>双指向2本を90°に重ねる方式で、英国の技術者アラン・ブルームラインが1930年代に考案しました。正面の定位が正確で、<b>後ろの部屋の響きも逆位相で拾う</b>ため、自然な空間感が得られます。</p>
+<ul>
+<li><span class="tag">長所</span>空間が自然で立体的。モノ互換性も良好</li>
+<li><span class="tag">短所</span>後ろの音を拾うため、響きの良い部屋が必要。リボンマイクだと設置に制約がある</li>
+</ul>
+
+<h2 id="ms">3. MS（ミッド・サイド）</h2>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":180,"y":118,"rot":0,"a":0.5,"c":"#2c4a6e","l":""},{"x":180,"y":118,"rot":90,"a":0,"c":"#b5652a"}],"notes":[{"x":180,"y":194,"t":"Mid：正面（青） / Side：左右（橙）"}]}' role="img" aria-label="MSの配置図" width="360" height="200"></svg><figcaption>MidはカーディオイドまたはOmni、Sideは双指向を真横に向ける。</figcaption></figure>
+<p>正面に向けたMid（カーディオイド、場合により無指向）と、真横に向けた<b>Side（双指向）</b>の組み合わせです。左右の信号を直接録るのではなく、<b>「中央の音」と「横の差」</b>を録り、あとで左右に変換します。</p>
+<h3>左右への変換（デコード）</h3>
+<p>基本式：L = Mid ＋ Side　／　R = Mid − Side</p>
+<p>モノにすると L＋R ＝ 2×Mid となり、Sideは打ち消し合って消えます（Midだけが残る）。</p>
+<p>DAWでの手順（例：Ableton Live）：</p>
+<ol>
+<li>MidとSideをそれぞれ別トラックに録る</li>
+<li>Midトラックをそのままセンターに置く</li>
+<li>Sideトラックを複製して2本にし、一方を左に、もう一方を右に振る（パンを−100／+100）</li>
+<li>右側のSideのほうだけ、<b>位相反転</b>（Ø）をオンにする（Utility の Phase Ø ボタン。片側のSideだけ反転）</li>
+<li>Sideのレベルを上げ下げすると、広がりが変わる</li>
+</ol>
+<p>Utility の Width や Mid/Side の機能は、完成したステレオ素材の広がりを調整するためのものです。<b>MS録音そのもの</b>（Sideが双指向マイクの信号）は、上の手順でデコードします。</p>
+<h3>広がりを動かして試す</h3>
+<figure class="fig">
+<svg id="mssvg" viewBox="0 0 360 200" role="img" aria-label="Sideレベルによって変わる左右の仮想マイクの向き" width="360" height="200"></svg>
+<div class="ctl"><label>Side のレベル <input type="range" id="msg" min="0" max="2" step="0.05" value="0.5" aria-label="Sideレベル"> <b id="msgv"></b></label></div>
+<figcaption id="mscap" class="cap"></figcaption>
+<figcaption class="cap">Mid（カーディオイド）とSide（双指向）から作られる、仮想の左右マイク（青＝L、緑＝R）。Sideを増やすほど、左右の仮想マイクが外へ向き、広がります。</figcaption>
+</figure>
+<ul>
+<li><span class="tag">長所</span>録音後に広がりを自由に調整できる。L+R = 2×Mid なので、<b>モノにするとSideは完全に消え、位相の問題が出ない</b></li>
+<li><span class="tag">短所</span>デコードが必要（ヘッドホンでSideだけ聴くと不自然）。Sideを上げすぎるとノイズや部屋鳴りが目立つ</li>
+<li><span class="tag">向く音源</span>ギター、ピアノ、ストリングス、環境音、ドラムのルーム。ミックスの後半での広がりの微調整にも便利</li>
+</ul>
+<div class="box"><b class="t">MIXとのつながり</b>ステレオ素材を「Mid/Side」に分けて、Sideだけをイコライザーで処理する手法（例：Sideの低域をカットして、低域をモノにまとめる）は、MSの考え方そのものです。MSで録ると、その処理を録音の段階から行えます。</div>
+
+<h2 id="nearco">4. 準同軸：ORTF と NOS</h2>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":163,"y":118,"rot":-55,"a":0.5,"c":"#2c4a6e"},{"x":197,"y":118,"rot":55,"a":0.5,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"間隔17 cm・開き角110°"}]}' role="img" aria-label="ORTFの配置図" width="360" height="200"></svg><figcaption>カーディオイド2本。人の耳に近い間隔と角度。</figcaption></figure>
+<p><b>ORTF</b>は、フランスの放送局ORTFで考案された方式で、カーディオイド2本を<b>17 cm離し、110°に開く</b>配置です。レベル差と時間差の両方で定位が決まり、自然な広がりとモノ互換性を両立します。</p>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":150,"y":118,"rot":-45,"a":0.5,"c":"#2c4a6e"},{"x":210,"y":118,"rot":45,"a":0.5,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"間隔30 cm・開き角90°（NOS）"}]}' role="img" aria-label="NOSの配置図" width="360" height="200"></svg><figcaption>ORTFより間隔が広く、広がりが増す。</figcaption></figure>
+<p><b>NOS</b>（オランダ放送協会）は30 cm・90°、<b>DIN</b>（ドイツ規格）は20 cm・90°が一般的です。間隔が広いほど広がりと空間が増え、位相の干渉も増えます。</p>
+<ul>
+<li><span class="tag">長所</span>定位の明瞭さと空間感のバランスが良く、迷ったらまず試せる</li>
+<li><span class="tag">短所</span>同軸ほどではないがモノでやや音色が変わる。専用バーが無いと設置が不安定</li>
+<li><span class="tag">向く音源</span>ストリングス、合唱、アコースティックギター、ピアノ、ドラムのオーバーヘッド</li>
+</ul>
+
+<h2 id="spaced">5. 間隔ペア：AB と Decca Tree</h2>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":100,"y":118,"rot":0,"a":1,"c":"#2c4a6e"},{"x":260,"y":118,"rot":0,"a":1,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"間隔：30 cm〜数 m"}]}' role="img" aria-label="ABの配置図" width="360" height="200"></svg><figcaption>無指向2本を離して置く。時間差が主役。</figcaption></figure>
+<p>無指向マイクなどを数十cm〜数m離して置きます。左右のマイクに届く<b>時間差</b>で定位が決まり、低域まで豊かで広大な空間が得られます。クラシックのオーケストラ録音で広く使われます。</p>
+<ul>
+<li><span class="tag">長所</span>広く、深く、自然な空間。無指向の低域の豊かさ</li>
+<li><span class="tag">短所</span>モノにすると、くし形フィルター（周波数の凹凸）で音色が変わる。広げすぎると中央が空く</li>
+<li><span class="tag">コツ</span>音源の幅と同じくらいの間隔から始め、距離で響きの量を調整。モノでの確認が必須</li>
+</ul>
+<figure class="fig"><svg data-pair='{"w":360,"h":200,"src":[180,22],"srcw":110,"mics":[{"x":90,"y":118,"rot":0,"a":1,"c":"#2c4a6e"},{"x":180,"y":106,"rot":0,"a":1,"c":"#b5652a"},{"x":270,"y":118,"rot":0,"a":1,"c":"#3f7a4a"}],"notes":[{"x":180,"y":194,"t":"L・C・Rの3本（Decca Tree）"}]}' role="img" aria-label="Decca Treeの配置図" width="360" height="200"></svg><figcaption>ABの「中央が薄くなる」弱点を3本目で補う。</figcaption></figure>
+<p><b>Decca Tree</b>は、AB（左右）の中央に3本目を前方へ置く方式で、オーケストラでよく使われます。中央が補われ、定位が安定します。左右の間隔は伝統的には0.6〜1.2 m程度で、Schoepsは1.5 m以上（例：幅2 m・中央を前方1.5 m）を勧めています。使うのは無指向マイクが基本です。</p>
+
+<h2 id="others">6. その他の方式</h2>
+<ul>
+<li><b>バイノーラル／ダミーヘッド</b>：耳の位置に小型マイクを置く、または頭の形をしたマイクで録る方式。ヘッドホンで聴くと、前後上下まで再現される。スピーカー再生には不向き</li>
+<li><b>Jecklin Disc / OSS</b>：2つの無指向マイクの間に、円盤状の吸音板を置いて、頭の影の効果を作る方式</li>
+<li><b>スポット＋ステレオ</b>：全体用のステレオペアに、個別のスポットマイクを足す方式。足したマイクは、ステレオペアより時間的に早くなるため、DAWで遅延を補正することがある</li>
+<li><b>ステレオ対応マイク</b>：1本の筐体にペアを内蔵（MS・XYなど）。携帯録音機やフィールドレコーダーに多い</li>
+</ul>
+
+<h2 id="compare">7. 比較表</h2>
+<div class="tblwrap"><table>
+<tr><th>方式</th><th>マイク</th><th>間隔・角度</th><th>定位の手がかり</th><th>広がり</th><th>モノ互換</th><th>設置</th></tr>
+<tr><td>XY</td><td>カーディオイド×2</td><td>0 cm・90〜135°</td><td>レベル差</td><td>狭〜中</td><td>◎</td><td>簡単</td></tr>
+<tr><td>Blumlein</td><td>双指向×2</td><td>0 cm・90°</td><td>レベル差</td><td>中（空間は自然）</td><td>◎</td><td>簡単</td></tr>
+<tr><td>MS</td><td>Mid＋双指向</td><td>0 cm・Side 90°</td><td>レベル差（後で調整）</td><td>可変</td><td>◎</td><td>デコードが必要</td></tr>
+<tr><td>ORTF</td><td>カーディオイド×2</td><td>17 cm・110°</td><td>レベル差＋時間差</td><td>中</td><td>○</td><td>専用バー推奨</td></tr>
+<tr><td>NOS</td><td>カーディオイド×2</td><td>30 cm・90°</td><td>レベル差＋時間差</td><td>中〜広</td><td>○</td><td>専用バー推奨</td></tr>
+<tr><td>AB</td><td>無指向×2</td><td>30 cm〜数m</td><td>時間差</td><td>広</td><td>△</td><td>スタンド2本</td></tr>
+<tr><td>Decca Tree</td><td>無指向×3</td><td>左右0.6〜2 m程度＋中央を前方（例：幅2 m・前方1.5 m）</td><td>時間差＋中央補完</td><td>広</td><td>△</td><td>大規模</td></tr>
+</table></div>
+<p class="cap">◎ほぼ問題なし／○少し変わる／△注意が必要。数値は一般的な目安で、実際は音源と部屋で調整します。</p>
+
+<h2 id="drums">8. ドラムでの応用</h2>
+<ul>
+<li><b>オーバーヘッドXY／ORTF</b>：シンバルとキット全体のステレオ像を安全に録る。モノ互換が良い</li>
+<li><b>オーバーヘッドAB</b>：広がり豊か。ただしスネアが中央から外れやすいので、<b>スネアまでの距離を左右で等しく</b>（巻き尺で測る）</li>
+<li><b>Glyn Johns法</b>：キットの上方から1本、ドラマーの右側（フロアタム付近）から1本。2本ともスネアまでの距離を等しくして、スネアを中央に保つ。キックとスネアのスポットを足すのが一般的</li>
+<li><b>ルームマイク</b>：離れた位置にステレオ（またはMS）で置き、後からコンプレッサーで混ぜると、迫力が出る</li>
+</ul>
+<p>どの場合も、<b>キックやスネアとの位相</b>を、位相反転ボタンやDAWの波形で確認します。</p>
+
+<h2 id="mono">9. モノ互換性の確認</h2>
+<p>スマートフォンのスピーカーやラジオなど、モノで聴かれる場面は多く、ステレオ素材はモノにしても音が破綻しないか確認すべきです。</p>
+<ol>
+<li>DAWのマスターにUtilityを置き、<b>モノ</b>（Width 0%）にする</li>
+<li>モノにして痩せる・こもる帯域がないか、元と聴き比べる</li>
+<li>位相相関メーター（+1〜−1）を見る。0より下に頻繁に沈むなら、逆位相成分が多い</li>
+<li>AB・NOSなどは、マイク間隔を少し変えるだけで改善することがある</li>
+</ol>
+
+<h2 id="choose">10. 選び方の目安</h2>
+<div class="tblwrap"><table>
+<tr><th>状況</th><th>おすすめ</th></tr>
+<tr><td>迷ったら、まず安全に録りたい</td><td>XY、または ORTF</td></tr>
+<tr><td>あとで広がりを調整したい</td><td>MS</td></tr>
+<tr><td>響きの良い部屋で、豊かな空間を録りたい</td><td>AB（無指向）、Blumlein、Decca Tree</td></tr>
+<tr><td>ヘッドホン向けの作品・環境音</td><td>バイノーラル</td></tr>
+<tr><td>狭い部屋・マイク2本・スタンド1本</td><td>XY または MS（1点で済む）</td></tr>
+<tr><td>モノでの再生が多い</td><td>XY、MS、Blumlein</td></tr>
+</table></div>
+<p>2本で足りないときは、<b>全体用のステレオペア＋スポット</b>の組み合わせから始めてください。</p>
+
+<div class="nav2"><a href="mic-basics.html">← マイクの基礎</a><a href="./">資料コーナーへ →</a></div>
+<p class="foot">数値は一般的な目安です。機種・部屋・音源によって最適な配置は変わります。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref.js"></script>
+<script>
+(function(){
+var svg=document.getElementById('mssvg'),NS='http://www.w3.org/2000/svg',sl=document.getElementById('msg');
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function draw(){
+  var g=parseFloat(sl.value),cx=180,cy=100,S=84;svg.innerHTML='';
+  document.getElementById('msgv').textContent=g.toFixed(2);
+  var fl=function(t){return .5+.5*Math.cos(t)-g*Math.sin(t)},fr=function(t){return .5+.5*Math.cos(t)+g*Math.sin(t)};
+  var m=0;for(var i=0;i<360;i++){var t=i*Math.PI/180;m=Math.max(m,Math.abs(fl(t)))}
+  var sc=S/m;
+  [[fl,'#2c4a6e'],[fr,'#3f7a4a']].forEach(function(p){
+    var L=window.lobePaths(cx,cy,0,0,sc/ S*S,p[0]);
+    el('path',{d:L.pos,fill:p[1],'fill-opacity':.2,stroke:p[1],'stroke-width':1.6});
+    if(L.neg)el('path',{d:L.neg,fill:'#9b3f24','fill-opacity':.12,stroke:'#9b3f24','stroke-width':1,'stroke-dasharray':'3 2'});
+  });
+  el('rect',{x:cx-5,y:cy-9,width:10,height:18,rx:3,fill:'#2a241d'});
+  var a=el('text',{x:30,y:20,'font-size':12,fill:'#2c4a6e'});a.textContent='L（Mid＋Side）';
+  var b=el('text',{x:330,y:20,'font-size':12,'text-anchor':'end',fill:'#3f7a4a'});b.textContent='R（Mid−Side）';
+  var ang=Math.atan2(g,.5)*180/Math.PI;
+  document.getElementById('mscap').textContent='Side = '+g.toFixed(2)+'：左右の仮想マイクはおよそ ±'+ang.toFixed(0)+'° の向き'+(g==0?'（Midだけ＝モノ）':'')+'。L＋R は常に Mid の2倍なので、モノにしても Side は消えるだけ。';
+}
+sl.addEventListener('input',draw);document.addEventListener('DOMContentLoaded',draw);
+})();
+</script>
+</body>
+</html>
