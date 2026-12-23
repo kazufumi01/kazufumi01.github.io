@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>メロディーにコードを付ける — 基本の手順 | 資料コーナー</title>
+<meta name="description" content="メロディーに合うコードの選び方を、キー・ダイアトニックコード・強拍の音・終止の順に解説。譜例を鳴らしながら、コードを選んで合い具合を確かめられます。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/chord-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › メロディーにコードを付ける</p>
+<p class="eyebrow">Reference 09</p>
+<h1>メロディーにコードを付ける</h1>
+<p class="lede">メロディーができたあと、どのコードを当てるか。キーを決め、強い拍の音を手がかりに候補を絞り、流れと終わり方で選ぶ。その基本の手順を、鳴らしながら確かめます。コード付けを広げる方法は<a href="chord-advanced.html">資料10</a>、コードからメロディーを作る方法は<a href="melody-from-chords.html">資料11</a>へ。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#diatonic">キーとダイアトニックコード</a></li><li><a href="#function">コードの3つの働き</a></li><li><a href="#relation">メロディーとコードの関係</a></li><li><a href="#steps">コード付けの手順</a></li>
+<li><a href="#example">実例：4小節に付ける</a></li><li><a href="#cadence">終わり方（終止）</a></li><li><a href="#minor">短調のメロディー</a></li><li><a href="#trouble">よくある失敗</a></li><li><a href="#practice">練習</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>このページの「▶」で鳴る音は、確認用のシンプルな音色です。音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）にしてあるので、聞こえにくければ端末側で上げてください。</div>
+
+<h2 id="diatonic">1. キーとダイアトニックコード</h2>
+<p>コードを付ける前に、メロディーの<b>キー</b>を決めます。キーが決まると、そのキーの音階（スケール）の7音だけで作る<b>ダイアトニックコード</b>が7つ決まります。コード付けの候補は、まずこの7つから選びます。ハ長調（Cメジャー）なら次のとおりです。</p>
+<div class="tblwrap"><table>
+<tr><th>度数</th><th>コード</th><th>構成音</th><th>7th付き</th><th>働き</th><th>響き</th></tr>
+<tr><td>I</td><td><b>C</b></td><td>C E G</td><td>Cmaj7（C E G B）</td><td>T（トニック）</td><td>安定。「ここが家」</td></tr>
+<tr><td>ii</td><td><b>Dm</b></td><td>D F A</td><td>Dm7（D F A C）</td><td>SD（サブドミナント）</td><td>切ない、前へ進む</td></tr>
+<tr><td>iii</td><td><b>Em</b></td><td>E G B</td><td>Em7（E G B D）</td><td>T の代理</td><td>淡い、浮遊感</td></tr>
+<tr><td>IV</td><td><b>F</b></td><td>F A C</td><td>Fmaj7（F A C E）</td><td>SD</td><td>広がる、明るい</td></tr>
+<tr><td>V</td><td><b>G</b></td><td>G B D</td><td>G7（G B D F）</td><td>D（ドミナント）</td><td>緊張。Iに戻りたくなる</td></tr>
+<tr><td>vi</td><td><b>Am</b></td><td>A C E</td><td>Am7（A C E G）</td><td>T の代理</td><td>哀愁。Cの「相方」</td></tr>
+<tr><td>vii°</td><td><b>Bdim</b></td><td>B D F</td><td>Bm7♭5（B D F A）</td><td>D の代理</td><td>不安定。単独では使いにくい</td></tr>
+</table></div>
+<p class="cap">ここではハ長調で説明します。他のキーでも、度数（I、ii、iii…）の並びは同じです。ト長調（Gメジャー）なら I＝G、IV＝C、V＝D になります。</p>
+<p>ボタンを押すと、コードが鳴って鍵盤に構成音が出ます。3つの音を積んだ形が基本で、4つ目の音（7度）を足すと響きが柔らかくなります。</p>
+<div id="ch-tri"></div>
+<div id="ch-sev"></div>
+
+<h2 id="function">2. コードの3つの働き</h2>
+<p>7つのコードは、役割で3グループに分かれます。この分け方があると、「前のコードの次に何が来ると自然か」を理屈で選べます。</p>
+<figure class="fig">
+<svg viewBox="0 -30 640 250" role="img" aria-label="トニック、サブドミナント、ドミナントの流れの図。トニックからサブドミナント、ドミナントへ進み、トニックに戻る">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a241d"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b3f24"/></marker></defs>
+<g font-family="'Zen Kaku Gothic New',sans-serif">
+<rect x="20" y="40" width="170" height="90" fill="#f6f0e1" stroke="#2a241d" stroke-width="1.5"/>
+<text x="105" y="64" text-anchor="middle" font-size="15" font-weight="700">T　トニック</text>
+<text x="105" y="88" text-anchor="middle" font-size="18" font-family="'EB Garamond',serif" font-weight="600">C　（Am　Em）</text>
+<text x="105" y="114" text-anchor="middle" font-size="12" fill="#6f6455">安定・出発点と到着点</text>
+<rect x="235" y="40" width="170" height="90" fill="#f6f0e1" stroke="#2a241d" stroke-width="1.5"/>
+<text x="320" y="64" text-anchor="middle" font-size="15" font-weight="700">SD　サブドミナント</text>
+<text x="320" y="88" text-anchor="middle" font-size="18" font-family="'EB Garamond',serif" font-weight="600">F　（Dm）</text>
+<text x="320" y="114" text-anchor="middle" font-size="12" fill="#6f6455">動き出す・広がる</text>
+<rect x="450" y="40" width="170" height="90" fill="#f6f0e1" stroke="#2a241d" stroke-width="1.5"/>
+<text x="535" y="64" text-anchor="middle" font-size="15" font-weight="700">D　ドミナント</text>
+<text x="535" y="88" text-anchor="middle" font-size="18" font-family="'EB Garamond',serif" font-weight="600">G　（Bdim）</text>
+<text x="535" y="114" text-anchor="middle" font-size="12" fill="#6f6455">緊張・Tに戻りたい</text>
+<line x1="192" y1="85" x2="232" y2="85" stroke="#2a241d" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="407" y1="85" x2="447" y2="85" stroke="#2a241d" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M535 134 C535 190 105 190 105 134" fill="none" stroke="#9b3f24" stroke-width="2" marker-end="url(#ar2)"/>
+<text x="320" y="208" text-anchor="middle" font-size="12" fill="#9b3f24">D → T　（解決。いちばん強い終わり方）</text>
+<path d="M105 38 C105 -20 535 -20 535 38" fill="none" stroke="#6f6455" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<text x="320" y="-14" text-anchor="middle" font-size="12" fill="#6f6455">T → D（SDを飛ばしてもよい）</text>
+</g></svg>
+<figcaption class="cap">基本の流れは T → SD → D → T。かっこ内は代理コード（同じ働きで、響きが少し違う）。逆向き（D → SD など）は「戻る」動きで、意図して使うと独特の味になります。</figcaption>
+</figure>
+<p>代表的な4コード進行を、鳴らして比べてみましょう。</p>
+<div id="ch-prog"></div>
+<div class="tblwrap"><table>
+<tr><th>進行</th><th>度数</th><th>流れ</th><th>印象</th></tr>
+<tr><td>C → Am → F → G</td><td>I – vi – IV – V</td><td>T → T → SD → D</td><td>王道。「戻る」前の緊張で止まるので、くり返しやすい</td></tr>
+<tr><td>C → G → Am → F</td><td>I – V – vi – IV</td><td>T → D → T → SD</td><td>明るく開いて切なく戻る。ループ向き</td></tr>
+<tr><td>Dm → G → C</td><td>ii – V – I</td><td>SD → D → T</td><td>終止の基本形。曲の区切りに</td></tr>
+</table></div>
+<p class="cap">コード進行そのものは広く共有されている型で、これだけで曲が決まるわけではありません。メロディーとリズムで、同じ進行でもまったく違う曲になります。</p>
+
+<h2 id="relation">3. メロディーとコードの関係</h2>
+<p>メロディーとコードの関係は、ひとことで言うと「<b>強く聞こえる音は、そのときのコードの構成音（和声音）であると安定する</b>」です。</p>
+<ul>
+<li><b>強い音</b>：拍の頭（特に1拍目・3拍目）に置かれた音、長く伸ばす音、フレーズの最初と最後の音</li>
+<li><b>弱い音</b>：拍の裏（8分音符の後ろ）で、すぐ次へ進む短い音。コードに入っていなくても、前後が滑らかにつながれば自然に聞こえる（<a href="melody-from-chords.html#nct">非和声音</a>）</li>
+</ul>
+<p>したがって手がかりは、各小節の<b>強い音がどのコードに含まれているか</b>です。ハ長調の7音について、それを含むダイアトニックコード（3和音）を表にしました。</p>
+<div class="tblwrap"><table>
+<tr><th>メロディーの音</th><th>含むコード（括弧は、その音が和音の中で何番目か）</th></tr>
+<tr><th>C（ド）</th><td>C（根音）／ F（5度）／ Am（3度）</td></tr>
+<tr><th>D（レ）</th><td>Dm（根音）／ G（5度）／ Bdim（3度）</td></tr>
+<tr><th>E（ミ）</th><td>Em（根音）／ C（3度）／ Am（5度）</td></tr>
+<tr><th>F（ファ）</th><td>F（根音）／ Dm（3度）／ Bdim（5度）</td></tr>
+<tr><th>G（ソ）</th><td>G（根音）／ C（5度）／ Em（3度）</td></tr>
+<tr><th>A（ラ）</th><td>Am（根音）／ F（3度）／ Dm（5度）</td></tr>
+<tr><th>B（シ）</th><td>Bdim（根音）／ G（3度）／ Em（5度）</td></tr>
+</table></div>
+<p>どの音も、3つのコードに入っています。つまり<b>1つの音だけでは決まらない</b>ので、同じ小節の他の強い音、前後のコード、終わり方で絞り込みます。</p>
+<div class="box"><b class="t">3度は「色」を決める</b>和音の中でメロディーが3度になっていると、そのコードの明るさ・暗さ（長調・短調）がいちばんはっきり出ます。逆に、根音や5度は、長調でも短調でも使えるので、コードを決める力が弱めです。</div>
+
+<h2 id="steps">4. コード付けの手順</h2>
+<div class="steps">
+<div class="step"><b class="h">キーを決める</b>最後の音と、よく出る音を見る。ハ長調ならCが中心。迷うときは<a href="https://kazufumi01.github.io/songcraft/key-finder.html">Key Finder</a>で練習できます。</div>
+<div class="step"><b class="h">小節ごとに強い音を拾う</b>1拍目・3拍目の音、長い音を抜き出す。8分音符の裏は、いったん無視します。</div>
+<div class="step"><b class="h">強い音をすべて含むコードを探す</b>上の表から、候補を2〜3つに絞ります。1つも見つからなければ、コード付けの前提（キー）かメロディーを見直します。</div>
+<div class="step"><b class="h">機能と流れで選ぶ</b>最初と最後は T（C か Am）、最後の直前は D（G）が基本。前のコードとのつながり（T → SD → D → T）が自然か確かめます。</div>
+<div class="step"><b class="h">コードを変える位置を決める</b>最初は1小節に1コード、慣れたら半小節ごと（1拍目と3拍目）。コードチェンジは強拍で行います。</div>
+<div class="step"><b class="h">鳴らして確認する</b>メロディーとコードを同時に弾き、「ぶつかる」「落ち着かない」箇所があれば、候補から別のコードを試す。最終判断は耳です。</div>
+</div>
+
+<h2 id="example">5. 実例：4小節に付ける</h2>
+<p>次の4小節のメロディー（ハ長調、4/4拍子。この資料用に作ったものです）にコードを付けてみます。<b>青い音符は、その時点のコードの構成音</b>、<span class="k-av">赤い音符</span>は強い位置でコードから外れた音、<span style="color:#8a6b1f;font-weight:700">黄土色</span>は弱い位置（裏拍）でコードから外れた音です。</p>
+<p>下の選択欄で、各小節（前半・後半）のコードを選ぶと、譜面の色と判定が変わります。最初に選ばれているのは、いちばん素直な付け方です。</p>
+<div class="staffbox" id="ex1"></div>
+<div class="legend"><span><i style="background:#2c4a6e"></i>和声音</span><span><i style="background:#9b3f24"></i>強拍で和声音から外れる</span><span><i style="background:#8a6b1f"></i>弱拍で外れる（経過・刺繍の音なら問題なし）</span></div>
+<div class="pickgrid" id="pick1"></div>
+<div class="row" id="pickbtn" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center"></div>
+<p class="cap" id="presetcap"></p>
+
+<h3>この例で何を見ているか</h3>
+<div class="tblwrap"><table>
+<tr><th>小節</th><th>強い音</th><th>弱い音</th><th>選べるコード</th></tr>
+<tr><th>1</th><td>E・G・G・G</td><td>A（G–A–G の刺繍音）</td><td>C が最も素直。Em も入るが、曲頭は T で始めたい</td></tr>
+<tr><th>2</th><td>A・C・E（E は2拍伸ばす）</td><td>なし</td><td>Am（3音とも和声音）。Fmaj7（F A C E）もこの3音を含む</td></tr>
+<tr><th>3</th><td>C・A・A・F</td><td>G（A–G–F の経過音）</td><td>F、または Dm7（D F A C）。どちらも SD</td></tr>
+<tr><th>4</th><td>G・B｜C（後半）</td><td>なし</td><td>前半は G（V）、後半は C（I）で終止</td></tr>
+</table></div>
+<p>ここで大事なのは、「1小節につき強い音をすべて含むコード」が見つかる点です。見つからないときは、メロディーのその音が、本当に強い音かどうかを疑ってください（実は経過音だった、など）。</p>
+
+<h3>同じメロディーの3つのコード付け</h3>
+<p>上の「プリセット」ボタンで切り替えて聴き比べてください。メロディーは同じでも、印象が変わります。</p>
+<div class="tblwrap"><table>
+<tr><th>案</th><th>進行</th><th>聴こえ方</th></tr>
+<tr><th>A 基本</th><td>C｜Am｜F｜G → C</td><td>I – vi – IV – V – I。素直で、すっきり聞こえる</td></tr>
+<tr><th>B 7thを足す</th><td>C｜Am7｜Dm7｜G7 → C</td><td>Am7 と Dm7 は A と C を共有。動きが滑らかで、少し大人びた響き</td></tr>
+<tr><th>C 浮遊感</th><td>C｜Fmaj7｜Dm7｜G → C</td><td>2小節目が Am でなく Fmaj7。メロディーは同じ音で、背景だけが柔らかくなる</td></tr>
+<tr><th>× 合わない例</th><td>C｜Em｜F｜G → C</td><td>2小節目の A と C が強い位置でコードから外れ、赤くなる</td></tr>
+</table></div>
+
+<h2 id="cadence">6. 終わり方（終止）</h2>
+<p>フレーズの終わりは、最後の2つのコードで「終わった感じ」の強さが決まります。コード付けでは、まずここを決めると全体が決めやすくなります。</p>
+<div class="tblwrap"><table>
+<tr><th>名前</th><th>進行（ハ長調）</th><th>印象</th><th>聴く</th></tr>
+<tr><td>完全終止</td><td>V → I　（G → C）</td><td>一番はっきりした「終わり」。曲の最後に</td><td class="cb" data-p="G,C"></td></tr>
+<tr><td>半終止</td><td>… → V　（Dm → G）</td><td>「まだ続く」。前半フレーズの終わりに</td><td class="cb" data-p="Dm,G"></td></tr>
+<tr><td>変格終止</td><td>IV → I　（F → C）</td><td>やわらかい終わり。「アーメン終止」とも呼ばれる</td><td class="cb" data-p="F,C"></td></tr>
+<tr><td>偽終止</td><td>V → vi　（G → Am）</td><td>「Iに戻る」と思わせて外す。続きを期待させる</td><td class="cb" data-p="G,Am"></td></tr>
+</table></div>
+<p>8小節のメロディーなら、「4小節目で半終止（Vで止まる）、8小節目で完全終止（V → I）」にすると、問いと答えのように聞こえます。</p>
+
+<h2 id="minor">7. 短調のメロディー</h2>
+<p>短調（イ短調＝Aマイナー）は、ハ長調と同じ7つの音を使い、Aを中心にします。ダイアトニックコードも、ハ長調のコードをAから数え直したものです。</p>
+<div class="tblwrap"><table>
+<tr><th>度数</th><th>i</th><th>ii°</th><th>III</th><th>iv</th><th>v</th><th>VI</th><th>VII</th></tr>
+<tr><th>コード</th><td>Am</td><td>Bdim</td><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td></tr>
+</table></div>
+<p>短調ではもう1つ決まりごとがあります。V のコードは、<b>長3和音（E や E7）</b>にすることがよくあります。Em の構成音は E G B ですが、メロディーに <b>G♯</b>（導音）が出てくると、それを含む E（E G♯ B）か E7（E G♯ B D）しか選べません。この G♯ が「Aに戻りたい」感じを作っています（和声的短音階）。</p>
+<div class="staffbox" id="ex2"></div>
+<p>メロディーの強い音を、1音ずつ確かめます。</p>
+<ul>
+<li>1小節目（Am）：A・C・E はすべて Am の構成音</li>
+<li>2小節目（Dm）：D・F・F・D が Dm の構成音。E は F から D へ下る経過音（裏拍）</li>
+<li>3小節目（E7）：B・G♯・B・D が E7 の構成音。G♯ があるので Em ではなく E7</li>
+<li>4小節目（Am）：C と A。直前の D（E7 の7度）が C へ全音下がって解決する</li>
+</ul>
+
+<h2 id="trouble">8. よくある失敗と直し方</h2>
+<div class="tblwrap"><table>
+<tr><th>症状</th><th>原因</th><th>直し方</th></tr>
+<tr><td>落ち着かない、ずれて聞こえる</td><td>強拍や長い音が、コードの構成音から外れている</td><td>その小節のコードを、強い音を含むものに変える。変えられなければ、メロディーの音を1つ動かす</td></tr>
+<tr><td>コードが目まぐるしい</td><td>メロディーの音ごとにコードを変えている</td><td>1小節に1コードに戻す。経過音は無視して、強い音だけで決める</td></tr>
+<tr><td>ずっと同じ響きで退屈</td><td>I と V だけ、または3つ以内のコードで固めている</td><td>vi や IV、ii を足す。<a href="chord-advanced.html">資料10</a>の7th・代理コード</td></tr>
+<tr><td>最後が終わった感じにならない</td><td>最後が V や ii で止まっている</td><td>最後を I にし、直前を V にする（V → vi は偽終止で、わざと「続き」を感じさせたいときだけ）</td></tr>
+<tr><td>メロディーが濁る</td><td>コードの音が、メロディーの半音下にある（例：メロディー C に対して、Cmaj7 の B が近くにある）</td><td>コードを三和音に戻す、または B をコードの低い位置に置く</td></tr>
+<tr><td>どれも正解に思えて決められない</td><td>候補が複数あるのは普通。優劣は曲の雰囲気で決まる</td><td>候補を全部弾いて、聴き比べる。曲の「明るさ」「切なさ」に合わせて選ぶ</td></tr>
+</table></div>
+
+<h2 id="practice">9. 練習</h2>
+<ol>
+<li>好きな曲のサビを1つ選び（自分の耳で）、最初の4小節の強い音を書き出して、上の表で候補のコードを探してみる。コードは答え合わせでなく、「自分ならどうするか」を先に出す</li>
+<li>上の実例で、1小節ごとに別のコードを3パターン試し、いちばん気に入ったものと、いちばん合わないものを比べる</li>
+<li>自分で4小節のメロディーを作り、A案（I – vi – IV – V）で当てる。次に、2小節目と3小節目だけを入れ替える</li>
+</ol>
+<p>手を動かして試すなら、作曲シリーズの<a href="https://kazufumi01.github.io/songcraft/hum-to-song.html">Hum to Song</a>（鼻歌からキーとコードを付ける）、<a href="https://kazufumi01.github.io/songcraft/first-song.html">First Song</a>（コード進行から8小節を作る）が使えます。</p>
+
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="chord-advanced.html">資料10　コード付けの発展 →</a></div>
+<p class="foot">例のメロディーとコード進行は、この資料のために作成したものです。既存の楽曲の旋律・歌詞は掲載していません。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="theory.js"></script>
+<script>
+(function(){
+var T=Theory;
+T.chart(document.getElementById('ch-tri'),[
+ {n:'C',rn:'I · T'},{n:'Dm',rn:'ii · SD'},{n:'Em',rn:'iii · T'},{n:'F',rn:'IV · SD'},{n:'G',rn:'V · D'},{n:'Am',rn:'vi · T'},{n:'Bdim',rn:'vii° · D'}],
+ {cols:7,bpm:80,beats:2,cap:'3和音。ボタンを押すと鳴らして、鍵盤に構成音を表示します（赤＝根音、青＝その他）。'});
+T.chart(document.getElementById('ch-sev'),[
+ {n:'Cmaj7',rn:'Imaj7'},{n:'Dm7',rn:'iim7'},{n:'Em7',rn:'iiim7'},{n:'Fmaj7',rn:'IVmaj7'},{n:'G7',rn:'V7'},{n:'Am7',rn:'vim7'},{n:'Bm7♭5',rn:'viim7♭5'}],
+ {cols:7,bpm:80,beats:2,cap:'7th付き（4和音）。3和音に、さらに3度上の音を足した形です。'});
+T.chart(document.getElementById('ch-prog'),[{n:'C',rn:'I'},{n:'Am',rn:'vi'},{n:'F',rn:'IV'},{n:'G',rn:'V'}],{cols:4,bpm:84,beats:4,cap:'I – vi – IV – V。1コード4拍。'});
+
+/* 実例のメロディー（自作）。f はコードとの関係の注記（検算用） */
+var bars=[
+ {n:[['E4',1,{f:'CT'}],['G4',1,{f:'CT'}],['G4',.5,{f:'CT'}],['A4',.5,{f:'NT'}],['G4',1,{f:'CT'}]],c:[]},
+ {n:[['A4',1,{f:'CT'}],['C5',1,{f:'CT'}],['E5',2,{f:'CT'}]],c:[]},
+ {n:[['C5',1,{f:'CT'}],['A4',1,{f:'CT'}],['A4',.5,{f:'CT'}],['G4',.5,{f:'PT'}],['F4',1,{f:'CT'}]],c:[]},
+ {n:[['G4',1,{f:'CT'}],['B4',1,{f:'CT'}],['C5',2,{f:'CT'}]],c:[]}];
+var RN={C:'I',Dm:'ii',Em:'iii',F:'IV',G:'V',Am:'vi',Bdim:'vii°',Cmaj7:'Imaj7',Dm7:'iim7',Em7:'iiim7',Fmaj7:'IVmaj7',G7:'V7',Am7:'vim7','Bm7♭5':'viim7♭5'};
+var S1=T.staff(document.getElementById('ex1'),{id:'ex1',bars:bars,bpm:88,perRow:[2,4],alt:'4小節のメロディーと、選んだコード。ハ長調',buttons:false});
+S1.addButtons([['メロディー','mel'],['コード','chord'],['メロディー＋コード','both']]);
+var CH=['C','Dm','Em','F','G','Am','Bdim','Cmaj7','Dm7','Em7','Fmaj7','G7','Am7','Bm7♭5'];
+var presets={A:['C','C','Am','Am','F','F','G','C'],B:['C','C','Am7','Am7','Dm7','Dm7','G7','C'],C:['C','C','Fmaj7','Fmaj7','Dm7','Dm7','G','C'],X:['C','C','Em','Em','F','F','G','C']};
+var pcap={A:'A 基本：I – vi – IV – V → I',B:'B 7thを足す：Am7 と Dm7 は A と C を共有していて、動きが滑らか',C:'C 浮遊感：Fmaj7 は Am の3音に F を足した形',X:'× 合わない例：2小節目の Em は A と C を含まず、強い位置で外れる'};
+var pg=document.getElementById('pick1'),sels=[],res=[];
+for(var b=0;b<4;b++){
+  var d=document.createElement('div');d.className='bar';
+  d.innerHTML='<b>BAR '+(b+1)+'</b>';
+  for(var h=0;h<2;h++){
+    var s=document.createElement('select');s.setAttribute('aria-label',(b+1)+'小節目 '+(h?'後半（3拍目から）':'前半（1拍目から）')+'のコード');
+    CH.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c+'（'+RN[c]+'）';s.appendChild(o)});
+    s.addEventListener('change',upd);d.appendChild(s);sels.push(s);
+  }
+  var r=document.createElement('div');r.className='res';d.appendChild(r);res.push(r);pg.appendChild(d);
+}
+function setPreset(k){presets[k].forEach(function(c,i){sels[i].value=c});document.getElementById('presetcap').textContent=pcap[k];upd()}
+function upd(){
+  for(var b=0;b<4;b++){
+    var a=sels[b*2].value,c=sels[b*2+1].value,cs=[{b:0,n:a,rn:RN[a]}];
+    if(c!==a)cs.push({b:2,n:c,rn:RN[c]});
+    S1.spec.bars[b].c=cs;
+  }
+  var f=T.fit(S1);S1.setStates(f.states);
+  f.perBar.forEach(function(p,i){
+    var r=res[i];
+    if(p.nct.length==0){r.className='res ok';r.textContent='強い音 '+p.strong+'つがすべて和声音'}
+    else{r.className='res ng';r.textContent='強い音 '+p.strong+'つ中 '+p.ok+'つが和声音。外れ：'+p.nct.join('・')}
+  });
+}
+var pb=document.getElementById('pickbtn');
+[['A','A 基本'],['B','B 7thを足す'],['C','C 浮遊感'],['X','× 合わない例']].forEach(function(k){
+  var b=document.createElement('button');b.type='button';b.className='play ghost';b.textContent='プリセット '+k[1];
+  b.addEventListener('click',function(){T.stopAll();setPreset(k[0])});pb.appendChild(b);
+});
+setPreset('A');
+
+/* 終止の聴き比べ */
+document.querySelectorAll('td.cb').forEach(function(td){
+  var p=td.getAttribute('data-p').split(',');
+  T.btn(td,p.join(' → '),function(){return T.chordEvents(p[0],0,2).concat(T.chordEvents(p[1],2,3))},72);
+});
+
+/* 短調の例（自作） */
+var s2=T.staff(document.getElementById('ex2'),{id:'ex2',bpm:84,perRow:[2,4],alt:'イ短調の4小節のメロディー。Am、Dm、E7、Am',
+ bars:[
+ {n:[['A4',1,{f:'CT'}],['C5',1,{f:'CT'}],['E5',2,{f:'CT'}]],c:[{b:0,n:'Am',rn:'i'}]},
+ {n:[['D5',1,{f:'CT'}],['F5',1,{f:'CT'}],['F5',.5,{f:'CT'}],['E5',.5,{f:'PT'}],['D5',1,{f:'CT'}]],c:[{b:0,n:'Dm',rn:'iv'}]},
+ {n:[['B4',1,{f:'CT'}],['G#4',1,{f:'CT'}],['B4',1,{f:'CT'}],['D5',1,{f:'CT'}]],c:[{b:0,n:'E7',rn:'V7'}]},
+ {n:[['C5',2,{f:'CT'}],['A4',2,{f:'CT'}]],c:[{b:0,n:'Am',rn:'i'}]}]});
+T.staff;
+document.getElementById('ex2')._s=T.registry[T.registry.length-1];
+var s2=T.registry[T.registry.length-1];s2.setStates(T.fit(s2).states);
+})();
+</script>
+</body>
+</html>

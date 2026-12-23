@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>コード付けの発展 — 7th・代理・セカンダリードミナント・借用・ベース | 資料コーナー</title>
+<meta name="description" content="基本のコード付けから先へ。7th・テンション、代理コード、セカンダリードミナント、借用和音、分数コードとベースライン、ii–V–Iを、鳴らして試しながら解説。メロディーとの合い具合を判定する実験場つき。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/chord-advanced.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › コード付けの発展</p>
+<p class="eyebrow">Reference 10</p>
+<h1>コード付けの発展</h1>
+<p class="lede"><a href="chord-basics.html">資料09</a>で、メロディーに基本のコードを付けられるようになったら、次は「同じメロディーに、別のコードを付ける」段階です。コードを差し替える、足す、つなぐ。6つの方法を、鳴らしながら比べます。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#base">発展の前提</a></li><li><a href="#seventh">7th・テンション</a></li><li><a href="#sub">代理コード</a></li><li><a href="#secdom">セカンダリードミナント</a></li>
+<li><a href="#borrow">借用和音</a></li><li><a href="#bass">分数コードとベース</a></li><li><a href="#twofive">ii–V–Iとガイドトーン</a></li><li><a href="#rhythm">コードを置くリズム</a></li><li><a href="#lab">実験場</a></li><li><a href="#sum">使い分けのまとめ</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>「▶」で鳴る音は確認用のシンプルな音色で、音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）です。</div>
+
+<h2 id="base">1. 発展の前提</h2>
+<p>コードを凝るほど、メロディーとのぶつかりが起きやすくなります。次の4つを、コードを変えるたびに確かめます。</p>
+<div class="steps">
+<div class="step"><b class="h">強い音を含んでいるか</b>変えたコードが、その小節の強拍の音・長い音を構成音に持っているか（資料09の条件）。</div>
+<div class="step"><b class="h">メロディーの半音下に、コードの音がないか</b>メロディー C に対して、コードの B が C のすぐ下（半音下）や1オクターブ下の近くにあると濁ります（Cmaj7 を最後の C の下に置く場合など）。三和音に戻すか、B を低く置きます。</div>
+<div class="step"><b class="h">働きが変わっていないか</b>T のところに D を置くと、曲の進み方そのものが変わります。同じ働きのコードで置き換えるのが安全です。</div>
+<div class="step"><b class="h">なぜ変えたか言えるか</b>「切なくしたい」「次への引力を強くしたい」「ベースを滑らかにしたい」。理由なく複雑にすると、まとまりが悪くなります。</div>
+</div>
+<p>以下の例は、資料09で使った4小節のメロディーを基に、「実験場」（<a href="#lab">9章</a>）で自由に試せるようにしてあります。</p>
+
+<h2 id="seventh">2. 7th・テンション：色を足す</h2>
+<p>3和音の上に、3度ずつ音を重ねると、7th（7度）、9th（9度）が出ます。<b>コードの機能は変わらず、色だけが変わる</b>のがポイントです。</p>
+<div class="tblwrap"><table>
+<tr><th>種類</th><th>例</th><th>構成音</th><th>響き</th></tr>
+<tr><td>メジャー7th</td><td>Cmaj7</td><td>C E G B</td><td>やわらかく、都会的。I と IV に使う</td></tr>
+<tr><td>マイナー7th</td><td>Am7</td><td>A C E G</td><td>哀愁がやわらぐ。ii・iii・vi に</td></tr>
+<tr><td>ドミナント7th</td><td>G7</td><td>G B D F</td><td>強い緊張。I へ解決したくなる。V のみ</td></tr>
+<tr><td>マイナー7th ♭5</td><td>Bm7♭5</td><td>B D F A</td><td>不安定。ii–V の ii（短調）に</td></tr>
+<tr><td>add9</td><td>Cadd9</td><td>C E G D</td><td>3和音に9度を足した、きらめく響き</td></tr>
+<tr><td>sus4</td><td>Csus4</td><td>C F G</td><td>3度を4度に替えた宙づりの響き。C に戻ると解決</td></tr>
+<tr><td>6th</td><td>C6</td><td>C E G A</td><td>やさしく落ち着く。Am7 と同じ音（根音が違う）</td></tr>
+</table></div>
+<h3>メロディーの音を取り込む</h3>
+<p>C のコードの上で、メロディーが C E G 以外の音を長く伸ばすときは、その音を取り込んだコードにすると、外れた音が「和声音」になります。</p>
+<div class="tblwrap"><table>
+<tr><th>伸ばす音</th><th>コード</th><th>理由</th></tr>
+<tr><td>D</td><td>Cadd9（C E G D）</td><td>D は C の9度</td></tr>
+<tr><td>F</td><td>Csus4（C F G）→ C</td><td>F は4度。次の E（C の3度）へ解決させる</td></tr>
+<tr><td>A</td><td>C6（C E G A）</td><td>A は6度。Am7 の構成音とも同じ</td></tr>
+<tr><td>B</td><td>Cmaj7（C E G B）</td><td>B は長7度。メロディー自身が B のときは問題なし</td></tr>
+</table></div>
+<div id="ch-c"></div>
+
+<h2 id="sub">3. 代理コード：同じ働きの別コード</h2>
+<p>構成音が2〜3音共通のコードは、同じ働きを持つので入れ替えられます。メロディーの強い音を含むなら、置き換えても成立します。</p>
+<div class="tblwrap"><table>
+<tr><th>元のコード</th><th>代理</th><th>共通音</th><th>ポイント</th></tr>
+<tr><td>C</td><td>Am</td><td>C E</td><td>明るさが哀愁に変わる。T のまま</td></tr>
+<tr><td>C</td><td>Em</td><td>E G</td><td>淡く、浮遊する T</td></tr>
+<tr><td>Cmaj7</td><td>Am7</td><td>C E G</td><td>3音共通。Am7 は C6 と同じ構成音</td></tr>
+<tr><td>F</td><td>Dm</td><td>F A</td><td>SD の代理。Dm7 は F6 と同じ構成音</td></tr>
+<tr><td>Fmaj7</td><td>Dm7</td><td>F A C</td><td>3音共通</td></tr>
+<tr><td>G</td><td>Bdim</td><td>B D</td><td>G の根音を抜いた形。単独では不安定</td></tr>
+<tr><td>G7</td><td>Bm7♭5</td><td>B D F</td><td>3音共通。G7 から根音を抜いた形</td></tr>
+<tr><td>Am</td><td>Fmaj7</td><td>A C E</td><td>Am に F を足した形。同じ3音を持つ</td></tr>
+</table></div>
+<p>資料09の実例では、3小節目の F を Dm7 に、2小節目の Am を Fmaj7 に置き換えても、強い音はすべて和声音のままでした。<a href="#lab">実験場</a>で確認できます。</p>
+
+<h2 id="secdom">4. セカンダリードミナント：一時的に別のコードへ向かう</h2>
+<p>V7 が I を引っぱるように、<b>どのダイアトニックコードにも、その手前に置ける「V7」があります</b>。これをセカンダリードミナント（副ドミナント）と呼びます。次のコードを「仮のトニック」に見立てて、強く引っぱります。</p>
+<div class="tblwrap"><table>
+<tr><th>向かう先</th><th>手前の V7</th><th>構成音</th><th>新しく出る音（key外）</th></tr>
+<tr><td>Dm（ii）</td><td>A7　V7/ii</td><td>A C♯ E G</td><td>C♯</td></tr>
+<tr><td>Em（iii）</td><td>B7　V7/iii</td><td>B D♯ F♯ A</td><td>D♯・F♯</td></tr>
+<tr><td>F（IV）</td><td>C7　V7/IV</td><td>C E G B♭</td><td>B♭</td></tr>
+<tr><td>G（V）</td><td>D7　V7/V</td><td>D F♯ A C</td><td>F♯</td></tr>
+<tr><td>Am（vi）</td><td>E7　V7/vi</td><td>E G♯ B D</td><td>G♯</td></tr>
+</table></div>
+<p>「V7/vi」は「vi から見た V7」という意味です（Am から見た V7 が E7）。それぞれ、ハ長調には存在しない音（シャープやフラット）を含むのが特徴です。</p>
+<div id="ch-sec"></div>
+<div class="box"><b class="t">メロディーに半音上がる音が出たら</b>メロディーに F♯ や G♯ のような key外の音が出てきたら、「セカンダリードミナントのサイン」かもしれません。逆に、コードだけ E7 にしても、メロディーが G♮（ナチュラル）のままだと、G♯ とぶつかります（実験場で確認できます）。</div>
+<p>下は、セカンダリードミナントが成立するように作ったメロディーです（この資料用の自作）。2小節目の G♯、4小節目の F♯ が、それぞれ E7・D7 の3度になっています。</p>
+<div class="staffbox" id="ex-sec"></div>
+<ul>
+<li>1小節目（C）：G・E・C はすべて C の構成音</li>
+<li>2小節目（E7）：B・G♯・B・D はすべて E7 の構成音（B は5度、G♯ は3度、D は7度）</li>
+<li>3小節目（Am）：C・E・E・C が Am の構成音。D は E から C へ下る経過音（裏拍）</li>
+<li>4小節目（前半 D7、後半 G）：A・F♯ が D7 の構成音。F♯ から G へ半音で上がって解決し、G が G の根音</li>
+</ul>
+
+<h2 id="borrow">5. 借用和音：同主調からコードを借りる</h2>
+<p>ハ長調（C メジャー）に対して、同じ主音 C で始まる短調（C マイナー）やミクソリディアンから、コードを借りる方法です。<b>暗さや陰りを、一瞬だけ差し込めます</b>。</p>
+<div class="tblwrap"><table>
+<tr><th>コード</th><th>構成音</th><th>借用元</th><th>効果</th></tr>
+<tr><td>Fm（iv）</td><td>F A♭ C</td><td>C マイナー</td><td>F（明るい IV）が暗くなる。切なさ、映画的な陰り。メロディーの A は A♭ に</td></tr>
+<tr><td>B♭（♭VII）</td><td>B♭ D F</td><td>C ミクソリディアン</td><td>ロック、ポップの開放感。F → C の前に置くと勢いが出る</td></tr>
+<tr><td>A♭（♭VI）</td><td>A♭ C E♭</td><td>C マイナー</td><td>壮大。B♭ → C につなげると一気に開ける</td></tr>
+<tr><td>E♭（♭III）</td><td>E♭ G B♭</td><td>C マイナー</td><td>陰りと温かさの中間</td></tr>
+</table></div>
+<div id="ch-bor"></div>
+<p>借用和音の構成音には、ハ長調にない音（A♭、B♭、E♭）が入るので、メロディーの強い音に A や B や E があると、半音でぶつかります（実験場で確かめられます）。借用するときは、メロディーのその音も A♭ などに変えるのが基本です。</p>
+
+<h2 id="bass">6. 分数コードとベース：低音を歩かせる</h2>
+<p>「G/B」のように、スラッシュのあとが<b>ベースの音</b>です。コードの響きは G のまま、いちばん低い音だけを B にします。ベースが階段状に動くと、同じコードの繰り返しにも流れが生まれます。</p>
+<div class="tblwrap"><table>
+<tr><th>表記</th><th>意味</th><th>構成音</th><th>ベース</th></tr>
+<tr><td>C/E</td><td>C のコード、ベースは E</td><td>C E G</td><td>E</td></tr>
+<tr><td>G/B</td><td>G のコード、ベースは B</td><td>G B D</td><td>B</td></tr>
+<tr><td>F/C</td><td>F のコード、ベースは C</td><td>F A C</td><td>C</td></tr>
+<tr><td>Dm7/C</td><td>Dm7 のコード、ベースは C</td><td>D F A C</td><td>C</td></tr>
+</table></div>
+<h3>ベースが下がっていく進行</h3>
+<p>ベースが C → B → A → G → F → E → D と音階を下り、最後に G へ戻る進行です。クラシックの時代から使われてきた型で、俗に「カノン進行」とも呼ばれます。</p>
+<div id="ch-bass"></div>
+<h3>ベースを動かさない（ペダルポイント）</h3>
+<p>逆に、ベースを C のままにして、上のコードだけが動く方法もあります。ベースが「地面」になり、上のコードが浮かぶように聞こえます。</p>
+<div id="ch-ped"></div>
+
+<h2 id="twofive">7. ii–V–I とガイドトーン</h2>
+<p>ii–V–I（Dm7 → G7 → Cmaj7）は、終止の基本形です。それぞれのコードの<b>3度と7度</b>は、響きを決める音（ガイドトーン）で、この2音がほとんど動かずにつながります。</p>
+<div class="staffbox" id="ex-guide"></div>
+<div class="tblwrap"><table>
+<tr><th>コード</th><th>3度</th><th>7度</th><th>つながり</th></tr>
+<tr><td>Dm7</td><td>F</td><td>C</td><td></td></tr>
+<tr><td>G7</td><td>B</td><td>F</td><td>Dm7 の C（7度）→ G7 の B（3度）：半音下がる。Dm7 の F（3度）→ G7 の F（7度）：そのまま</td></tr>
+<tr><td>Cmaj7</td><td>E</td><td>B</td><td>G7 の F（7度）→ Cmaj7 の E（3度）：半音下がる。G7 の B（3度）→ Cmaj7 の B（7度）：そのまま</td></tr>
+</table></div>
+<p>コードが変わるたびに、1音はそのまま、もう1音が半音下がる。これが、ii–V–I がなめらかに聞こえる理由です。メロディーが3度や7度を使うと、コードとの一体感が強くなります。</p>
+<h3>裏コード（トライトーン代理）</h3>
+<p>G7 の代わりに、<b>D♭7</b> を置く方法があります。G7 の3度 B と7度 F は、D♭7 では7度（C♭＝B）と3度（F）に入れ替わるだけで、同じ2音を共有します。ベースが D♭ → C と半音で下りるのが特徴です。</p>
+<div id="ch-tri"></div>
+
+<h2 id="rhythm">8. コードを置くリズム</h2>
+<p>どのコードを選ぶかと同じくらい、「いつ変えるか」で曲の雰囲気が変わります。</p>
+<div class="tblwrap"><table>
+<tr><th>置き方</th><th>例</th><th>印象</th></tr>
+<tr><td>2小節に1コード</td><td>｜C　　　｜Am　　　｜</td><td>ゆったり、広がり。バラードや、メロディーを聴かせる曲に</td></tr>
+<tr><td>1小節に1コード</td><td>｜C｜Am｜F｜G｜</td><td>標準。最初はこれ</td></tr>
+<tr><td>半小節（2拍）ずつ</td><td>｜C　G｜Am　F｜</td><td>動きが多く、軽快。ポップス・ロックに</td></tr>
+<tr><td>先取り（プッシュ）</td><td>4拍目の裏から、次のコードを先に鳴らす</td><td>リズムが前へ押される。ダンス系・R&amp;B・ファンクで多用</td></tr>
+</table></div>
+<p>先取りは、メロディーではなく伴奏側のタイミング操作です。メロディーが次のコードの音を裏拍で先に出す「先取音」は、<a href="melody-from-chords.html#nct">資料11</a>で扱います。</p>
+
+<h2 id="lab">9. 実験場：同じメロディーに別のコードを付ける</h2>
+<p>資料09の4小節のメロディーです。小節ごとにコードを選ぶと、強い音がコードの構成音かどうかが色で判定されます。プリセットで例を読み込むこともできます。</p>
+<div class="staffbox" id="lab1"></div>
+<div class="legend"><span><i style="background:#2c4a6e"></i>和声音</span><span><i style="background:#9b3f24"></i>強拍で和声音から外れる</span><span><i style="background:#8a6b1f"></i>弱拍で外れる</span></div>
+<div class="pickgrid" id="pick2"></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center" id="pickbtn2"></div>
+<p class="cap" id="presetcap2"></p>
+<h3>試してみてほしいこと</h3>
+<ul>
+<li>プリセット「下降する3度」：Am7 → Fmaj7 → Dm7 → G7 → C。メロディーを変えずに、すべて強い音を満たす、別の景色</li>
+<li>プリセット「ベースで C へ」：4小節目の前半を G/B にして、ベースが B → C と半音でつながる</li>
+<li>プリセット「合わない例」：2小節目に E7 を置くと、A と C が赤くなる。メロディーの A・C は、E7 の構成音 E G♯ B D のどれでもない</li>
+<li>2小節目で Fm や B♭ を選ぶ（借用和音）。A が A♭ や B♭ とぶつかる</li>
+</ul>
+
+<h2 id="sum">10. 使い分けのまとめ</h2>
+<div class="tblwrap"><table>
+<tr><th>方法</th><th>変わるもの</th><th>メロディーへの影響</th><th>最初に試す場所</th></tr>
+<tr><td>7th・テンション</td><td>色だけ</td><td>小。強い音との半音の衝突に注意</td><td>I と IV を maj7 に、V を V7 に</td></tr>
+<tr><td>代理コード</td><td>色と、ベースの動き</td><td>小。強い音を含むか確認</td><td>F → Dm7、C → Am7</td></tr>
+<tr><td>セカンダリードミナント</td><td>進行の引力</td><td>大。key外の音を含むのでメロディーも調整</td><td>vi の手前に E7</td></tr>
+<tr><td>借用和音</td><td>明暗</td><td>大。A→A♭ などメロディーも調整</td><td>F → Fm（SD を暗く）</td></tr>
+<tr><td>分数コード</td><td>ベースの流れ</td><td>なし（ベースだけ）</td><td>V の前に G/B、C の前に C/E</td></tr>
+<tr><td>ii–V–I・裏コード</td><td>終止の強さ</td><td>中。3度・7度とメロディーの関係</td><td>終わりの2小節を Dm7 → G7 → C</td></tr>
+</table></div>
+<p>まず「色だけ」を変える方法（7th、代理、分数コード）から試し、物足りなくなったら、メロディーも調整する方法（セカンダリードミナント、借用）へ進むのが順当です。</p>
+<p>コードからメロディーを作る方向は<a href="melody-from-chords.html">資料11</a>、手を動かして曲を作るなら<a href="https://kazufumi01.github.io/songcraft/first-song.html">First Song</a>や<a href="https://kazufumi01.github.io/songcraft/call-response.html">Call &amp; Response</a>が使えます。</p>
+
+<div class="nav2"><a href="chord-basics.html">← 資料09　メロディーにコードを付ける</a><a href="melody-from-chords.html">資料11　コードからメロディーを作る →</a></div>
+<p class="foot">例のメロディーとコード進行は、この資料のために作成したものです。既存の楽曲の旋律・歌詞は掲載していません。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="theory.js"></script>
+<script>
+(function(){
+var T=Theory;
+T.chart(document.getElementById('ch-c'),[{n:'C',rn:'基本'},{n:'Cadd9',rn:'D を足す'},{n:'Csus4',rn:'→ C へ'},{n:'C6',rn:'A を足す'},{n:'Cmaj7',rn:'B を足す'}],{cols:5,bpm:70,beats:3,cap:'C の仲間たち。「進行を通して聴く」で、順番に聴き比べられます。'});
+T.chart(document.getElementById('ch-sec'),[{n:'C',rn:'I'},{n:'E7',rn:'V7/vi',borrow:true},{n:'Am',rn:'vi'},{n:'A7',rn:'V7/ii',borrow:true},{n:'Dm',rn:'ii'},{n:'G7',rn:'V7'}],{cols:6,bpm:84,beats:2,cap:'C → E7 → Am → A7 → Dm → G7。点線のボタンがセカンダリードミナントです。'});
+T.chart(document.getElementById('ch-bor'),[{n:'C',rn:'I'},{n:'F',rn:'IV'},{n:'Fm',rn:'iv（借用）',borrow:true},{n:'C',rn:'I'},{n:'B♭',rn:'♭VII（借用）',borrow:true},{n:'A♭',rn:'♭VI（借用）',borrow:true},{n:'B♭',rn:'♭VII（借用）',borrow:true},{n:'C',rn:'I'}],{cols:4,bpm:80,beats:3,cap:'前半は C → F → Fm → C、後半は C 以外が B♭ → A♭ → B♭ → C のイメージ。'});
+T.chart(document.getElementById('ch-bass'),[{n:'C',rn:'ベース C'},{n:'G/B',rn:'ベース B'},{n:'Am',rn:'ベース A'},{n:'Em/G',rn:'ベース G'},{n:'F',rn:'ベース F'},{n:'C/E',rn:'ベース E'},{n:'Dm7',rn:'ベース D'},{n:'G7',rn:'ベース G'}],{cols:4,bpm:76,beats:2,cap:'ベースは C B A G F E D G。コードは基本のものばかりで、ベースの流れが進行を作っています。'});
+T.chart(document.getElementById('ch-ped'),[{n:'C',rn:'ベース C'},{n:'F/C',rn:'ベース C'},{n:'G/C',rn:'ベース C'},{n:'C',rn:'ベース C'}],{cols:4,bpm:76,beats:3,cap:'F/C と G/C は、ベースが C のまま、上の和音だけ F、G に動きます。'});
+T.chart(document.getElementById('ch-tri'),[{n:'Dm7',rn:'ii7'},{n:'G7',rn:'V7'},{n:'D♭7',rn:'♭II7（裏）',borrow:true},{n:'Cmaj7',rn:'Imaj7'}],{cols:4,bpm:80,beats:2,cap:'Dm7 → G7 → Cmaj7 と、Dm7 → D♭7 → Cmaj7。2回目の D♭7 は、G7 と同じ B と F を共有します。'});
+/* 自作メロディー（セカンダリードミナント用） */
+var ms=T.staff(document.getElementById('ex-sec'),{id:'ex-sec',labels:true,bpm:84,perRow:[2,4],alt:'セカンダリードミナントが成立する4小節のメロディー。C、E7、Am、D7とG',
+ bars:[
+ {n:[['G4',1,{f:'CT'}],['E5',1,{f:'CT'}],['C5',2,{f:'CT'}]],c:[{b:0,n:'C',rn:'I'}]},
+ {n:[['B4',1,{f:'CT'}],['G#4',1,{f:'CT'}],['B4',1,{f:'CT'}],['D5',1,{f:'CT'}]],c:[{b:0,n:'E7',rn:'V7/vi'}]},
+ {n:[['C5',1,{f:'CT'}],['E5',1,{f:'CT'}],['E5',.5,{f:'CT'}],['D5',.5,{f:'PT'}],['C5',1,{f:'CT'}]],c:[{b:0,n:'Am',rn:'vi'}]},
+ {n:[['A4',1,{f:'CT'}],['F#4',1,{f:'CT'}],['G4',2,{f:'CT'}]],c:[{b:0,n:'D7',rn:'V7/V'},{b:2,n:'G',rn:'V'}]}]});
+ms.setStates(T.fit(ms).states);
+/* ガイドトーン（3度と7度だけの譜面） */
+T.staff(document.getElementById('ex-guide'),{id:'ex-guide',bpm:60,perRow:[3,3],buttons:false,alt:'Dm7、G7、Cmaj7 の3度と7度だけを書いた譜例',
+ cap:'各コードの3度と7度。Dm7 は下が3度（F）・上が7度（C）、G7 は下が7度（F）・上が3度（B）、Cmaj7 は下が3度（E）・上が7度（B）。下の声は F → F → E、上の声は C → B → B と、ほとんど動きません。',
+ bars:[
+ {n:[[['F3','C4'],4]],c:[{b:0,n:'Dm7',rn:'ii7'}]},
+ {n:[[['F3','B3'],4]],c:[{b:0,n:'G7',rn:'V7'}]},
+ {n:[[['E3','B3'],4]],c:[{b:0,n:'Cmaj7',rn:'Imaj7'}]}]}).addButtons([['3度と7度だけ','mel'],['コードも一緒に','both']]);
+
+/* 実験場 */
+var mel=[
+ {n:[['E4',1,{f:'CT'}],['G4',1,{f:'CT'}],['G4',.5,{f:'CT'}],['A4',.5,{f:'NT'}],['G4',1,{f:'CT'}]],c:[]},
+ {n:[['A4',1,{f:'CT'}],['C5',1,{f:'CT'}],['E5',2,{f:'CT'}]],c:[]},
+ {n:[['C5',1,{f:'CT'}],['A4',1,{f:'CT'}],['A4',.5,{f:'CT'}],['G4',.5,{f:'PT'}],['F4',1,{f:'CT'}]],c:[]},
+ {n:[['G4',1,{f:'CT'}],['B4',1,{f:'CT'}],['C5',2,{f:'CT'}]],c:[]}];
+var S=T.staff(document.getElementById('lab1'),{id:'lab',bars:mel,bpm:88,perRow:[2,4],buttons:false,alt:'4小節のメロディーと、選んだコード'});
+S.addButtons([['メロディー','mel'],['コード','chord'],['メロディー＋コード','both']]);
+var groups=[
+ ['ダイアトニック',[['C','C（I）'],['Dm','Dm（ii）'],['Em','Em（iii）'],['F','F（IV）'],['G','G（V）'],['Am','Am（vi）'],['Bdim','Bdim（vii°）']]],
+ ['7th',[['Cmaj7','Cmaj7'],['Dm7','Dm7'],['Em7','Em7'],['Fmaj7','Fmaj7'],['G7','G7'],['Am7','Am7'],['Bm7♭5','Bm7♭5']]],
+ ['分数・テンション',[['C/E','C/E'],['G/B','G/B'],['F/C','F/C'],['Dm7/C','Dm7/C'],['Cadd9','Cadd9'],['Csus4','Csus4'],['G7sus4','G7sus4']]],
+ ['セカンダリードミナント',[['A7','A7（V7/ii）'],['B7','B7（V7/iii）'],['C7','C7（V7/IV）'],['D7','D7（V7/V）'],['E7','E7（V7/vi）']]],
+ ['借用・裏',[['Fm','Fm（iv）'],['B♭','B♭（♭VII）'],['A♭','A♭（♭VI）'],['E♭','E♭（♭III）'],['D♭7','D♭7（♭II7 裏）']]]];
+var LABEL={};groups.forEach(function(g){g[1].forEach(function(c){LABEL[c[0]]=c[1].replace(/^[^（]*（?/,'').replace(/）$/,'')})});
+var pg=document.getElementById('pick2'),sels=[],res=[];
+for(var b=0;b<4;b++){
+  var d=document.createElement('div');d.className='bar';d.innerHTML='<b>BAR '+(b+1)+'</b>';
+  for(var h=0;h<2;h++){
+    var s=document.createElement('select');s.setAttribute('aria-label',(b+1)+'小節目 '+(h?'後半':'前半')+'のコード');
+    groups.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1];og.appendChild(o)});s.appendChild(og)});
+    s.addEventListener('change',upd);d.appendChild(s);sels.push(s);
+  }
+  var r=document.createElement('div');r.className='res';d.appendChild(r);res.push(r);pg.appendChild(d);
+}
+var presets={
+ A:{t:'王道：C｜Am｜F｜G → C',s:['C','C','Am','Am','F','F','G','C']},
+ B:{t:'下降する3度：Am7｜Fmaj7｜Dm7｜G7 → C。始まりが Am7 になり、切なさが前に出る',s:['Am7','Am7','Fmaj7','Fmaj7','Dm7','Dm7','G7','C']},
+ C:{t:'ベースで C へ：4小節目の前半を G/B にして、ベースが B → C と半音でつながる',s:['C','C','Am','Am','Fmaj7','Fmaj7','G/B','C']},
+ X:{t:'合わない例：2小節目に E7。メロディーの A・C が E7 の構成音（E G♯ B D）にないので赤くなる',s:['C','C','E7','E7','F','F','G','C']},
+ Y:{t:'借用の例：2小節目に Fm。メロディーの A が A♭（Fm の構成音）と半音でぶつかる',s:['C','C','Fm','Fm','F','F','G','C']}};
+function setP(k){presets[k].s.forEach(function(c,i){sels[i].value=c});document.getElementById('presetcap2').textContent=presets[k].t;upd()}
+function upd(){
+  for(var b=0;b<4;b++){
+    var a=sels[b*2].value,c=sels[b*2+1].value,cs=[{b:0,n:a}];
+    if(c!==a)cs.push({b:2,n:c});
+    S.spec.bars[b].c=cs;
+  }
+  var f=T.fit(S);S.setStates(f.states);
+  f.perBar.forEach(function(p,i){var r=res[i];
+    if(!p.nct.length){r.className='res ok';r.textContent='強い音 '+p.strong+'つがすべて和声音'}
+    else{r.className='res ng';r.textContent='強い音 '+p.strong+'つ中 '+p.ok+'つが和声音。外れ：'+p.nct.join('・')}});
+}
+var pb=document.getElementById('pickbtn2');
+[['A','王道'],['B','下降する3度'],['C','ベースで C へ'],['X','合わない例（E7）'],['Y','借用の例（Fm）']].forEach(function(k){
+  var b=document.createElement('button');b.type='button';b.className='play ghost';b.textContent='プリセット '+k[1];
+  b.addEventListener('click',function(){T.stopAll();setP(k[0])});pb.appendChild(b)});
+setP('A');
+})();
+</script>
+</body>
+</html>

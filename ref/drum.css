@@ -1,0 +1,30 @@
+/* 資料12 ドラムパターン用（ref.cssには手を入れない） */
+.seq{background:var(--page);border:1px solid var(--line);padding:12px 12px 10px;margin:16px 0}
+.seq h3{margin:0 0 2px;font-size:16px}
+.seq .meta{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.sg{display:grid;grid-template-columns:44px repeat(16,minmax(15px,1fr));gap:2px;align-items:stretch;min-width:360px;font-family:var(--mono);font-size:10.5px}
+.sgwrap{overflow-x:auto;padding-bottom:4px}
+.sg .lb{display:flex;align-items:center;font-weight:500;color:var(--ink);padding-right:2px}
+.sg .hd{text-align:center;color:var(--muted);font-size:10px;line-height:1.4}
+.sg .hd.b{color:var(--red);font-weight:500}
+.sg .c{height:22px;background:#efe6cf;border:1px solid var(--rule)}
+.sg .c.b4{margin-left:3px}
+.sg .c.on{border-color:var(--ink)}
+.sg .c.cur{outline:2px solid var(--blue);outline-offset:-1px}
+.sg .hd.cur{background:var(--hl)}
+.sg .c.mt{opacity:.25}
+.sg .lb button{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit;text-align:left}
+.sg .lb button[aria-pressed=false]{text-decoration:line-through;color:var(--muted)}
+.sctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0 4px;font-size:13px}
+.sctl button.play{font:inherit;font-size:13px;padding:3px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--on);cursor:pointer;min-width:84px}
+.sctl label{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.sctl input[type=range]{width:110px}
+.sctl output{min-width:3.2em;display:inline-block}
+.sdaw{font-size:12.5px;margin-top:6px}
+.sdaw summary{cursor:pointer;color:var(--blue)}
+.sdaw table{font-size:12px;margin:6px 0 2px}
+.sdaw td,.sdaw th{padding:3px 7px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin:6px 0}
+.leg i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);vertical-align:-3px;margin-right:4px}
+.src{font-size:12px;color:var(--muted)}
+.todo{background:#f3dfd2;border:1px dashed var(--red);padding:0 5px;font-size:12px}
