@@ -47,3 +47,7 @@ th{background:var(--hl);font-weight:700;white-space:nowrap}
 svg text{font-family:var(--ui)}
 @media(max-width:560px){.toc ol{columns:1}}
 pre.math{background:var(--page);border:1px solid var(--line);border-left:3px solid var(--red);padding:8px 12px;margin:8px 0 14px;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto}
+
+.gh{font-family:var(--serif);font-size:22px;margin:34px 0 2px;padding-top:12px;border-top:2px solid var(--ink);font-weight:600;line-height:1.35}
+.gd{font-size:13px;color:var(--muted);margin:0 0 2px}
+.gh+.gd+.grid{margin-top:8px}
