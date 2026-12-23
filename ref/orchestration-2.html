@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>オーケストレーション続編①：音色の重ねと受け渡し | 資料コーナー</title>
+<meta name="description" content="オーケストラ編曲の続編。テクスチャー（質感）の種類、楽器の重ね方（ブレンドとコントラスト）、旋律の受け渡し、クレッシェンドを楽器の足し算で作る方法を、パートを切り替えて聴ける実例と、ボレロの分析でまとめました。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/orchestration-2.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="arr.css">
+<style>.ser{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;font-size:13px}.ser a,.ser span{border:1px solid var(--ink);padding:2px 10px;text-decoration:none;background:var(--page);color:var(--ink)}.ser .now{background:var(--ink);color:var(--on)}.ser .soon{border-style:dashed;color:var(--muted)}</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › オーケストレーション続編①</p>
+<p class="eyebrow">Reference 35 · オーケストレーション シリーズ ②</p>
+<h1>オーケストレーション続編①：音色の重ねと受け渡し</h1>
+<p class="lede">基礎編（<a href="orchestration.html">資料23</a>）では、ピアノ譜を楽器に「割り振る」手順を扱いました。この続編では、割り振った後の<b>「どう組み合わせると、どんな音になるか」</b>を扱います。楽器を重ねる、旋律をリレーする、楽器を足してクレッシェンドを作る。どれも、音を足すほど良くなるのではなく、<b>足し方で色が決まる</b>という話です。</p>
+<div class="ser" aria-label="シリーズの位置"><a href="orchestration.html">① 基礎編（資料23）</a><span class="now">② 続編①：重ねと受け渡し（このページ）</span><span class="soon">③ 予定：特殊奏法・打楽器・ハープ</span><span class="soon">④ 予定：スコアリーディング</span></div>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#tex">テクスチャー（質感）の種類</a></li><li><a href="#blend">ブレンドとコントラスト</a></li><li><a href="#dbl">重ねの実験：同じ旋律に楽器を足す</a></li><li><a href="#relay">旋律の受け渡し</a></li>
+<li><a href="#acc">伴奏の型と楽器</a></li><li><a href="#cresc">クレッシェンドの作り方</a></li><li><a href="#seat">配置とバランス</a></li><li><a href="#bolero">分析：ボレロの組み立て</a></li><li><a href="#next">練習課題と次回</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>「▶」で鳴る音は、配置を確かめるための簡易的な合成音で、実際の楽器の音色とは別物です。音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）に揃えています。音名は実音（コンサートピッチ）、中央のドは C4 です。実際の楽器どうしの混ざり方は、この合成音では確かめられません。「どの楽器をどう重ねるか」の構造を聴き取るためのものとして使ってください。</div>
+
+<h2 id="tex">1. テクスチャー（質感）の種類</h2>
+<p>オーケストレーションの前に、まず「この場面は、どんな音の織り方にするか」を決めます。大きく4種類あります。</p>
+<div class="tblwrap"><table>
+<tr><th>種類</th><th>内容</th><th>オーケストラでの例</th></tr>
+<tr><td>ユニゾン／オクターブ</td><td>全員が同じ旋律を、同じ高さかオクターブ違いで</td><td>曲の冒頭の主題提示、強いキメ。弦全員＋木管の重ね</td></tr>
+<tr><td>旋律＋伴奏（ホモフォニー）</td><td>1本の旋律と、それを支える和音・動き・ベース。基礎編で扱った形</td><td>弦の旋律に、ハープと内声が付く</td></tr>
+<tr><td>コラール（和音のブロック）</td><td>全パートが同じリズムで、和音として動く</td><td>金管のコラール、弦だけの賛歌的な場面</td></tr>
+<tr><td>ポリフォニー</td><td>複数の旋律が、それぞれ独立して絡む</td><td>フーガ、対旋律。作り方は<a href="counterpoint-basics.html">資料21</a></td></tr>
+</table></div>
+<p>1つの曲の中で、これらを<b>切り替える</b>ことが、変化の基本です。たとえば、静かなAメロは「少ない楽器の旋律＋伴奏」、サビは「全員のユニゾン＋オクターブ」、間奏は「木管のポリフォニー」のようにします。</p>
+
+<h2 id="blend">2. ブレンドとコントラスト</h2>
+<p>2つ以上の楽器を重ねると、2つの方向に分かれます。</p>
+<ul>
+<li><b>ブレンド（溶け合う）</b>：重ねた楽器が、新しい1つの音色のように聞こえる。</li>
+<li><b>コントラスト（際立つ）</b>：重ねた楽器それぞれの個性が分かれて聞こえる。旋律の輪郭を出したいときに使う。</li>
+</ul>
+<p>教科書で一般的に言われる傾向をまとめます。実際は音域・音量・奏者で変わるので、あくまで目安です。</p>
+<div class="tblwrap"><table>
+<tr><th>組み合わせ</th><th>傾向</th></tr>
+<tr><td>弦 ＋ ホルン</td><td>よく溶ける。内声や持続音の「クッション」に向く</td></tr>
+<tr><td>ホルン ＋ 木管（クラリネット・ファゴットなど）</td><td>溶けやすい。木管の和音にホルンを足すと、まとまりが出る</td></tr>
+<tr><td>弦のユニゾン ＋ オーボエ（またはフルート）</td><td>弦のなめらかさに、木管の輪郭が足される。旋律をはっきり聞かせたいときの定番</td></tr>
+<tr><td>弦 ＋ フルートを1オクターブ上</td><td>弦の上に、きらめきと空気感が足される</td></tr>
+<tr><td>チェロ ＋ ファゴット（低音）</td><td>低音の輪郭が出る</td></tr>
+<tr><td>トランペット ＋ 弦</td><td>金管が強く、弦は埋もれやすい。弦を厚く（多声部に）するか、金管を抑える</td></tr>
+<tr><td>フルート ＋ オーボエ ＋ クラリネットを同じ音で重ねる</td><td>音域によっては、どの楽器か分からなくなる。1つの混ざった音色として聞こえる</td></tr>
+</table></div>
+
+<h2 id="dbl">3. 重ねの実験：同じ旋律に楽器を足す</h2>
+<p>ハ長調の旋律（C → Am → F → G7）を、ヴァイオリンだけから始めて、他の楽器を足していきます。下の持続和音（第2ヴァイオリンとヴィオラ）は、全パターンで共通です。ボタンで「重ねる楽器」を切り替えて、聴き比べてください。</p>
+<div id="ex1"></div>
+<ul>
+<li><b>同じ音（ユニゾン）で重ねる</b>：色が変わるだけで、音の高さは変わらない。ヴァイオリン＋オーボエなど。</li>
+<li><b>1オクターブ上を重ねる</b>：明るく、輝く。フルートが定番。上に重ねすぎると、旋律が軽くなる。</li>
+<li><b>1オクターブ下を重ねる</b>：厚みと重さが増える。ホルンやチェロ。</li>
+</ul>
+<p>大事なのは「重ねる目的を決める」ことです。<b>輪郭が欲しい</b>のか、<b>輝きが欲しい</b>のか、<b>厚みが欲しい</b>のかで、足す楽器が変わります。</p>
+
+<h2 id="relay">4. 旋律の受け渡し</h2>
+<p>同じ旋律を、楽器を変えながら<b>リレー</b>する方法です。聴き手は、旋律は同じなのに色が変わっていくのを楽しめます。伴奏が一定に続いている間に旋律の楽器を変えると、飽きずに繰り返せます。</p>
+<div id="ex2"></div>
+<ol>
+<li>1小節目：フルート（軽い、澄んだ）</li>
+<li>2小節目：クラリネット（丸い）に交代</li>
+<li>3小節目：オーボエ＋ヴァイオリン（輪郭が付く）</li>
+<li>4小節目：ヴァイオリン＋フルート（オクターブ上）＋ホルン（オクターブ下）で、盛り上がる</li>
+</ol>
+<div class="box"><b class="t">受け渡しのコツ</b>①旋律の<b>切れ目（フレーズの終わり）</b>で交代する。音の途中で変えると、つながりが悪い。②交代の瞬間に、<b>前の楽器を少し残して新しい楽器を重ねる</b>と、なめらかに受け渡せる。③伴奏のリズムは、受け渡しの間も止めない。</div>
+
+<h2 id="acc">5. 伴奏の型と楽器</h2>
+<div class="tblwrap"><table>
+<tr><th>型</th><th>内容</th><th>向く楽器</th></tr>
+<tr><td>持続音（パッド）</td><td>和音を伸ばす</td><td>弦（弱音器付き）、ホルン、木管のロングトーン</td></tr>
+<tr><td>リズム刻み</td><td>8分音符などで和音をくり返す</td><td>弦のスタッカート、木管のスタッカート、ピチカート</td></tr>
+<tr><td>アルペジオ</td><td>和音を分散して動く</td><td>ハープ、ピチカートの弦、クラリネット</td></tr>
+<tr><td>オスティナート</td><td>同じ音型を、ずっとくり返す</td><td>小太鼓、ティンパニ、低弦、ピアノ。旋律が変わっても続ける</td></tr>
+<tr><td>対旋律</td><td>旋律と別のなだらかな線</td><td>チェロ、ホルン、ファゴット、第2ヴァイオリン</td></tr>
+<tr><td>合いの手（フィルイン）</td><td>旋律の切れ目に入る短い動き</td><td>木管、ハープのグリッサンド、グロッケンシュピール</td></tr>
+</table></div>
+<p>伴奏の型を<b>曲の場面ごとに変える</b>と、同じ旋律でも、まったく違う場面に聞こえます。</p>
+
+<h2 id="cresc">6. クレッシェンドの作り方</h2>
+<p>クレッシェンド（だんだん強く）を作るには、2つの方法があります。</p>
+<ul>
+<li><b>音量だけ上げる</b>：同じ楽器の強弱記号を上げる（p → f）。</li>
+<li><b>楽器を足す</b>：楽器の数・音域・音色を増やす。</li>
+</ul>
+<p>オーケストラでは、<b>両方を組み合わせる</b>ことで、大きな盛り上がりが作れます。下の実例は、C → Am → F → G の4小節で、片方は弦だけで音量を上げ、もう片方は楽器を足していきます。</p>
+<div id="ex3"></div>
+<ol>
+<li>1小節目：ヴィオラとチェロだけ（p）</li>
+<li>2小節目：第2ヴァイオリンとホルンを足す</li>
+<li>3小節目：第1ヴァイオリン、オーボエ、フルートを足す（音域も上がる）</li>
+<li>4小節目：トランペット、トロンボーン、ティンパニを足す（最大）</li>
+</ol>
+<div class="box"><b class="t">ポイント</b>弦だけで強く弾くと、音は大きくなりますが、音色は変わらず単調です。楽器を足していくと、<b>音量と音色の両方</b>が変化して、盛り上がりが立体的になります。金管やティンパニは<b>最後に</b>足すのが基本です。先に出すと、頂点で出せる音が残りません。</div>
+
+<h2 id="seat">7. 配置とバランス</h2>
+<p>実際のオーケストラは、楽器が決まった位置に座ります。位置は、音の聞こえ方（遠さ、左右）に直結します。標準的な配置の一例を示します。</p>
+<figure class="fig" style="margin:14px 0"><svg viewBox="0 0 680 372" role="img" aria-label="オーケストラの標準的な配置の例（弧状）" font-size="12" id="seat-svg"></svg><figcaption>オーケストラの標準的な配置の一例（上から見た図、下が客席）。指揮者を中心に弧を描いて並びます。同じ弧の上の楽器は、指揮者から同じ距離です。第1・第2ヴァイオリンは同じ列に左右で並び、前後の差はありません。実際の配置は団体や曲によって変わります。</figcaption></figure>
+<ul>
+<li><b>指揮者のまわりに、弦が弧を描いて並ぶ</b>（左から第1ヴァイオリン、第2ヴァイオリン、ヴィオラ、チェロ。図は、弦の弧が一番手前＝指揮者に近い）。その後ろに木管、さらに後ろに金管と打楽器の順。音の大きい楽器ほど後ろにいるのは、全体のバランスを取るためです。</li>
+<li>DAWでパンを振るとき、この配置を参考にすると、自然な広がりになります（左から第1ヴァイオリン、第2ヴァイオリン、ヴィオラ、チェロ。コントラバスは右奥など。左右の並びは、団体によって違います）。</li>
+<li>奥の楽器ほど、リバーブを多めにかけると、距離感が出ます。</li>
+</ul>
+
+<h2 id="bolero">8. 分析：ラヴェル「ボレロ」の組み立て</h2>
+<p>「ボレロ」は、<b>旋律と伴奏がほとんど変わらないまま、楽器の組み合わせだけで曲を作った</b>例として、オーケストレーションの教材によく使われます。旋律は、楽器を変えながら、何度もくり返されます。</p>
+<div class="tblwrap"><table>
+<tr><th>回</th><th>旋律を演奏する楽器（概要）</th><th>この章で学べること</th></tr>
+<tr><td>最初</td><td>フルート → クラリネット → ファゴット → E♭クラリネット → オーボエ・ダモーレ</td><td>単独の楽器による受け渡し（第4章）</td></tr>
+<tr><td>中盤</td><td>トランペットとフルート → テナーサックス → ソプラノサックス</td><td>異なる楽器の組み合わせで、色を変える（第2章）</td></tr>
+<tr><td>中盤の山</td><td>ホルンが旋律、ピッコロ2本とチェレスタが別の調で同時に重なる（ホルンはハ長調、ピッコロはト長調とホ長調）</td><td>倍音を足すようなオルガン風の重ね。1オクターブ上だけでなく、5度・3度の音で重ねる特別な例</td></tr>
+<tr><td>終盤</td><td>ヴァイオリンと木管、さらにオーケストラの大部分へ</td><td>楽器を足していくクレッシェンド（第6章）</td></tr>
+</table></div>
+<p>伴奏の小太鼓のリズムが一貫して続くので、旋律の楽器が変わるたびに、色の違いがはっきり聞こえます。<b>自分で編曲するときは、「同じ旋律を、何回、どの楽器でくり返すか」を表にして設計する</b>と、ボレロのような構成が作れます。</p>
+
+<h2 id="next">9. 練習課題と次回</h2>
+<h3>練習課題</h3>
+<ol>
+<li>8小節の短い旋律を作り、<b>3回くり返し</b>ます。1回目は単独の木管、2回目は弦＋木管、3回目はオクターブ違いを加えた全体、と<b>楽器を足していく</b>配置表を作る。</li>
+<li>同じ旋律を、<b>ブレンド重ね</b>と<b>コントラスト重ね</b>の2通りで配置して、聴き比べる。</li>
+<li>好きなオーケストラ曲の1フレーズを、「テクスチャーの4種類」のどれかに分類する。</li>
+</ol>
+<h3>シリーズの次回</h3>
+<ul>
+<li><b>③ 予定：特殊奏法・打楽器・ハープ</b>（弦と管の特殊奏法、打楽器の種類と記譜、ハープの書き方）</li>
+<li><b>④ 予定：スコアリーディング</b>（名曲のスコアを、役割と配置で読み解く）</li>
+<li>弦楽四重奏の続編は、別のシリーズとして<b>資料36</b>で扱います。</li>
+</ul>
+<div class="nav2"><a href="orchestration.html">← 資料23 オーケストラ編曲の手順（基礎編）</a><a href="./">資料コーナーへ戻る</a></div>
+
+<h2 id="src">出典と確認状況</h2>
+<ul class="src">
+<li>ボレロの旋律の順序と、ホルン・ピッコロ・チェレスタの重ね：<a href="https://en.wikipedia.org/wiki/Bol%C3%A9ro">Wikipedia「Boléro」</a>の記述で確認（ホルンがハ長調、チェレスタが2・3オクターブ上、ピッコロ2本がト長調とホ長調）。表の「中盤」「終盤」は概要で、細かい順序は出典を参照してください。</li>
+<li>楽器の音域と移調：<a href="orchestration.html#src">資料23の出典</a>に同じ。</li>
+<li>オーケストレーションの教科書：N. Rimsky-Korsakov『Principles of Orchestration』、S. Adler『The Study of Orchestration』、W. Piston『Orchestration』、K. Kennan・D. Grantham『The Technique of Orchestration』。</li>
+<li><b>確認が取れていないもの</b>：第2章の「ブレンド／コントラスト」の傾向、第5章の伴奏の型と楽器の対応、第7章の配置図は、教科書や実務で一般に言われる内容を簡略にまとめたもので、個別の出典で1つずつ確認したものではありません。配置は団体や時代で違います（左右の並びや、コントラバスの位置など）。本ページの再生音は合成音のため、実楽器の溶け合い方は再現していません。</li>
+</ul>
+<p class="foot">© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="arr.js"></script>
+<script>
+(function(){
+var mel=[[0,1,67],[1,1,72],[2,2,76],[4,1.5,76],[5.5,.5,74],[6,2,72],[8,1,69],[9,1,72],[10,2,77],[12,1.5,74],[13.5,.5,71],[14,2,67]];
+function shift(a,s){return a.map(function(n){return [n[0],n[1],n[2]+s]})}
+function seg(a,b0,b1){return a.filter(function(n){return n[0]>=b0&&n[0]<b1})}
+var v2=[[0,4,64],[4,4,64],[8,4,65],[12,4,62]],va=[[0,4,60],[4,4,57],[8,4,57],[12,4,59]];
+var arp=[],rA=[48,45,41,43],ints=[[0,7,12,16,7,12,16,12],[0,7,12,15,7,12,15,12],[0,7,12,16,7,12,16,12],[0,7,10,16,7,10,16,10]];
+rA.forEach(function(r,i){ints[i].forEach(function(x,k){arp.push([i*4+k*.5,.5,r+x])})});
+var marks=[[0,'C'],[4,'Am'],[8,'F'],[12,'G7']];
+
+/* 3. 重ね */
+Arr.roll(document.getElementById('ex1'),{beats:16,bpb:4,bpm:72,lo:52,hi:92,marks:marks,alt:'同じ旋律に楽器を重ねる図',
+ presets:[['ヴァイオリンだけ',['v1','pad']],['＋オーボエ（同じ音）',['v1','ob','pad']],['＋フルート（1オクターブ上）',['v1','fl','pad']],['＋ホルン（1オクターブ下）',['v1','hn','pad']],['全部重ねる',['v1','ob','fl','hn','pad']]],
+ tracks:[
+  {id:'v1',name:'第1ヴァイオリン（旋律）',tb:'str',col:'#2c4a6e',on:true,notes:mel},
+  {id:'ob',name:'オーボエ（同じ音）',tb:'wood',col:'#4f7a52',on:false,notes:mel},
+  {id:'fl',name:'フルート（+1oct）',tb:'flute',col:'#7da580',on:false,notes:shift(mel,12)},
+  {id:'hn',name:'ホルン（−1oct）',tb:'horn',col:'#9b3f24',on:false,notes:shift(mel,-12)},
+  {id:'pad',name:'第2Vn・ヴィオラ（持続）',tb:'str',col:'#7b9bc0',on:true,notes:v2.concat(va)}
+ ],cap:'実音。ボタンで重ねる楽器を切り替えます。チップで個別のオン／オフもできます。'});
+
+/* 4. 受け渡し */
+var cl=seg(mel,4,8),ob3=seg(mel,8,12);
+Arr.roll(document.getElementById('ex2'),{beats:16,bpb:4,bpm:72,lo:40,hi:92,marks:[[0,'フルート'],[4,'クラリネット'],[8,'オーボエ＋Vn'],[12,'Vn＋Fl＋Hn']],alt:'旋律を楽器から楽器へ受け渡す図',
+ presets:[['伴奏つき',['fl','cl','ob','v1','fl2','hn','hp']],['旋律だけ',['fl','cl','ob','v1','fl2','hn']],['伴奏だけ',['hp']]],
+ tracks:[
+  {id:'fl',name:'フルート',tb:'flute',col:'#7da580',on:true,notes:seg(mel,0,4)},
+  {id:'cl',name:'クラリネット',tb:'wood',col:'#4f7a52',on:true,notes:cl},
+  {id:'ob',name:'オーボエ',tb:'wood',col:'#3a6140',on:true,notes:ob3},
+  {id:'v1',name:'ヴァイオリン',tb:'str',col:'#2c4a6e',on:true,notes:seg(mel,8,16)},
+  {id:'fl2',name:'フルート（+1oct）',tb:'flute',col:'#a6c4a8',on:true,notes:shift(seg(mel,12,16),12)},
+  {id:'hn',name:'ホルン（−1oct）',tb:'horn',col:'#9b3f24',on:true,notes:shift(seg(mel,12,16),-12)},
+  {id:'hp',name:'ハープ（伴奏）',tb:'pluck',col:'#b08a2a',on:true,notes:arp}
+ ],cap:'実音。旋律は同じで、担当する楽器だけが変わります。伴奏（ハープのアルペジオ）は止まりません。'});
+
+/* 6. クレッシェンド */
+var CH=[[36,48,[52,55,60]],[33,45,[52,57,60]],[29,41,[53,57,60]],[31,43,[50,53,59]]]; /* チェロ根音, ティンパニ根音, 上3声 */
+var sv=[],L1=[],L2=[],L3=[],L4=[];
+CH.forEach(function(c,i){
+ var t=c[2],v=[.28,.5,.75,1][i],d=3.9;
+ sv.push([i*4,d,c[0]+12,v]);t.forEach(function(m){sv.push([i*4,d,m,v])});
+ L1.push([i*4,d,c[0]+12,.5]);L1.push([i*4,d,t[0],.5]);                 /* チェロ・ヴィオラ */
+ if(i>=1){L2.push([i*4,d,t[2],.5]);L2.push([i*4,d,t[1],.5])}            /* 第2Vn・ホルン */
+ if(i>=2){L3.push([i*4,d,t[2]+12,.5]);L3.push([i*4,d,t[1]+12,.5]);L3.push([i*4,d,t[2]+24,.45])} /* 第1Vn・Ob・Fl */
+ if(i>=3){L4.push([i*4,d,t[2]+12,.55]);L4.push([i*4,d,t[1],.55]);L4.push([i*4,d,c[1],.7])}     /* Tp・Tb・Timp */
+});
+Arr.roll(document.getElementById('ex3'),{beats:16,bpb:4,bpm:60,lo:34,hi:90,marks:[[0,'C ヴィオラ・チェロ'],[4,'Am ＋Vn2・Hn'],[8,'F ＋Vn1・Ob・Fl'],[12,'G7 ＋Tp・Tb・Timp']],alt:'音量だけで上げる場合と、楽器を足す場合の比較',
+ presets:[['弦だけ（音量だけ上げる）',['sv']],['楽器を足していく',['l1','l2','l3','l4']]],
+ tracks:[
+  {id:'sv',name:'弦だけ（p→ff）',tb:'str',col:'#2c4a6e',on:false,notes:sv},
+  {id:'l1',name:'ヴィオラ・チェロ',tb:'str',col:'#1f3550',on:true,notes:L1},
+  {id:'l2',name:'第2Vn・ホルン',tb:'horn',col:'#7b9bc0',on:true,notes:L2},
+  {id:'l3',name:'第1Vn・オーボエ・フルート',tb:'wood',col:'#4f7a52',on:true,notes:L3},
+  {id:'l4',name:'トランペット・トロンボーン・ティンパニ',tb:'brass',col:'#9b3f24',on:true,notes:L4}
+ ],cap:'実音。左の「弦だけ」は、同じ弦で音量（ベロシティ）だけを上げた場合。「楽器を足していく」は、小節ごとに楽器を足した場合です。'});
+
+/* 配置図：指揮者を中心にした弧（客席から見た図） */
+(function(){
+ var s=document.getElementById('seat-svg'),NS='http://www.w3.org/2000/svg',cx=340,cy=346;
+ function pt(r,a){var t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+ function wedge(r0,r1,a0,a1,label,col,fs){
+  var p1=pt(r1,a0),p2=pt(r1,a1),p3=pt(r0,a1),p4=pt(r0,a0),pa=document.createElementNS(NS,'path');
+  pa.setAttribute('d','M'+p1+' A'+r1+' '+r1+' 0 0 1 '+p2+' L'+p3+' A'+r0+' '+r0+' 0 0 0 '+p4+' Z');
+  pa.setAttribute('fill',col);pa.setAttribute('fill-opacity',.88);pa.setAttribute('stroke','#f6f0e1');pa.setAttribute('stroke-width',2);s.appendChild(pa);
+  var m=pt((r0+r1)/2,(a0+a1)/2),t=document.createElementNS(NS,'text');
+  t.setAttribute('x',m[0]);t.setAttribute('y',m[1]+4);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs||11);t.setAttribute('fill','#fffdf7');t.textContent=label;s.appendChild(t)}
+ var S='#2c4a6e',W='#4f7a52',B='#9b3f24',P='#6f6455';
+ /* 弦：同じ半径の弧に、左から 第1Vn・第2Vn・ヴィオラ・チェロ */
+ wedge(70,150,190,233,'第1Vn',S);wedge(70,150,233,266,'第2Vn','#5b7da3');wedge(70,150,266,303,'ヴィオラ','#44688f');wedge(70,150,303,350,'チェロ',S);
+ wedge(154,200,318,350,'Cb',S);
+ /* 木管：弦の後ろ */
+ wedge(154,198,242,271,'Fl・Ob',W);wedge(154,198,271,298,'Fl・Ob',W,0);
+ wedge(202,246,242,271,'Cl・Fg',W);wedge(202,246,271,298,'Cl・Fg',W);
+ /* 金管・打楽器：さらに後ろ */
+ wedge(250,290,222,252,'ホルン',B);wedge(250,290,252,276,'Tp',B);wedge(250,290,276,300,'Tb',B);wedge(250,290,300,322,'Tuba',B);
+ wedge(294,326,236,308,'ティンパニ・打楽器',P);
+ wedge(154,200,196,236,'ハープ',P);
+ var c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy-20);c.setAttribute('r',9);c.setAttribute('fill','#2a241d');s.appendChild(c);
+ var t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',cy+8);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',11);t.setAttribute('fill','#6f6455');t.textContent='指揮者';s.appendChild(t);
+ var au=document.createElementNS(NS,'text');au.setAttribute('x',cx);au.setAttribute('y',cy+22);au.setAttribute('text-anchor','middle');au.setAttribute('font-size',10.5);au.setAttribute('fill','#6f6455');au.textContent='▼ 客席';s.appendChild(au);
+})();
+})();
+</script>
+</body>
+</html>
