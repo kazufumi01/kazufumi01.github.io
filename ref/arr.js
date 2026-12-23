@@ -51,7 +51,7 @@ function poly(events){
   pts.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
   var c=0,m=1;pts.forEach(function(p){c+=p[1];if(c>m)m=c});return m;
 }
-A.MASTER=0.2;
+A.MASTER=0.18;
 A._graph=function(ctx,events,bpm,t0){
   var spb=60/bpm,bus=ctx.createGain();
   bus.gain.value=A.MASTER/Math.sqrt(poly(events));
