@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>洋楽でよく使うコードの付け方 — ベース先・機能先・パターン・クラシック和声 | 資料コーナー</title>
+<meta name="description" content="メロディーからだけでなく、ベースラインから、コードの機能から、定番の進行パターンからコードを決める方法と、クラシック和声から借りられる考え方（転回形、終止の6/4、ナポリの六ほか）を、鳴らしながら解説します。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/chord-methods.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › 洋楽でよく使うコードの付け方</p>
+<p class="eyebrow">Reference 14</p>
+<h1>洋楽でよく使うコードの付け方</h1>
+<p class="lede">メロディーを見てコードを選ぶ方法（<a href="chord-basics.html">資料09</a>）のほかにも、コードの決め方はいくつもあります。ベースから決める、コードの「機能」を先に並べる、定番の進行パターンを借りる。それに、クラシック和声から取り入れられる考え方。出発点ごとの手順と、向いている場面をまとめます。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#starts">4つの出発点</a></li><li><a href="#bass">ベースから付ける</a></li><li><a href="#func">機能を先に置く</a></li><li><a href="#pattern">定番パターンを借りる</a></li>
+<li><a href="#classic">クラシック和声から借りる考え方</a></li><li><a href="#lab">実験場：同じメロディーに4つの方法で</a></li><li><a href="#sum">まとめ</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>「▶」で鳴る音は確認用のシンプルな音色で、音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）です。ハ長調（C メジャー）で説明します。他のキーへは度数（I、IV、V…）で置き換えます。</div>
+
+<h2 id="starts">1. 4つの出発点</h2>
+<p>コードは、どこから決め始めても構いません。どこから始めるかで、できあがる音の傾向が変わります。</p>
+<div class="tblwrap"><table>
+<tr><th>出発点</th><th>やること</th><th>向いている場面</th><th>注意</th></tr>
+<tr><th>メロディー先</th><td>メロディーの強い音を含むコードを選ぶ（<a href="chord-basics.html">資料09</a>）</td><td>歌メロが先にあるとき</td><td>ベースの動きが場当たりになりやすい</td></tr>
+<tr><th>ベース先</th><td>ベースの動きを決め、その上にコードを重ねる</td><td>バンドサウンド、ループ、バラード</td><td>ベースに合うメロディーの音が限られる</td></tr>
+<tr><th>機能先</th><td>T・SD・D の並びを決めてから、各所に当てはまるコードを選ぶ</td><td>曲の構成を先に設計したいとき</td><td>同じ機能でも響きが違うので、最後は耳で選ぶ</td></tr>
+<tr><th>パターン先</th><td>定番の進行をそのまま使い、メロディーを乗せる（<a href="melody-from-chords.html">資料11</a>）</td><td>トラックメイク、ループ制作、素早いスケッチ</td><td>似た曲になりやすい。リズムとメロディーで個性を出す</td></tr>
+</table></div>
+<p>実際の制作では、これらを行き来します。たとえば、パターンで骨組みを決める → ベースを滑らかにする → メロディーに合わせて1か所だけ差し替える、のように。</p>
+
+<h2 id="bass">2. ベースから付ける</h2>
+<p>ベースはコードの響きのいちばん下にあり、「次にどこへ行くか」の感覚を決めます。ベースラインを先に決めると、コードチェンジが滑らかになります。下の譜面は、低音部記号（ヘ音記号）で書いたベースです。</p>
+<h3>ベースの動かし方</h3>
+<div class="tblwrap"><table>
+<tr><th>動き</th><th>特徴</th><th>コードの付け方</th></tr>
+<tr><td>順次進行（階段）</td><td>2度ずつ上がる／下がる。流れがなめらか</td><td>各ベース音を、その音を根音または3度・5度に持つコードにする。根音以外の音がベースに来るときは分数コード（転回形）</td></tr>
+<tr><td>ペダル（同じ音を保つ）</td><td>地面が動かず、上のコードだけが動く</td><td>主音（または属音）をベースに固定して、上の和音を動かす</td></tr>
+<tr><td>4度上行／5度下行</td><td>もっとも強く「進む」感じ。終止の動き</td><td>ベース＝根音の基本形。V→I、ii→V</td></tr>
+<tr><td>半音進行（クリシェ）</td><td>ベースが半音ずつ下がる／上がる。哀愁</td><td>ベース音に合わせて、上のコードを分数コードで選ぶ</td></tr>
+</table></div>
+<h3>例1　音階をくだるベース</h3>
+<p>ベースを C → B → A → G → F → E → D → G と、2拍ごとに動かします。コードは、それぞれのベース音を持つコードです。G/B や C/E のスラッシュの右がベース、「V6」「I6」の6は、第一転回形（3度がベース）を表す数字です。</p>
+<div class="staffbox" id="bsA"></div>
+<h3>例2　ペダル（C を保つ）</h3>
+<p>ベースは C のまま、上のコードだけが C → F → G → C と動きます。</p>
+<div class="staffbox" id="bsB"></div>
+<h3>例3　半音でくだるベース（ラインクリシェ）</h3>
+<p>ベースが A → G♯ → G → F♯ と半音ずつ下がります。G♯ では E のコード（E G♯ B）、G では Am7（A C E G）、F♯ では D のコード（D F♯ A）が、それぞれベース音を含みます。</p>
+<div class="staffbox" id="bsC"></div>
+<div class="box"><b class="t">ベース先のコツ</b>ベースが1拍目に来る音は、そのコードの根音か3度が基本です。メロディーの強い音とベースが半音でぶつからないか（例：ベース F とメロディー E）、確かめてください。</div>
+
+<h2 id="func">3. 機能を先に置く</h2>
+<p>先にコードの機能（T・SD・D、<a href="chord-basics.html#function">資料09の2章</a>）だけを並べ、各所に当てはまるコードを選ぶ方法です。曲の「設計図」を先に描くやり方で、メロディーがあとから決まるときや、構成を変えながら試したいときに便利です。</p>
+<div class="tblwrap"><table>
+<tr><th>機能</th><th>役割</th><th>当てはまるコード（ハ長調）</th><th>選ぶ基準</th></tr>
+<tr><th>T</th><td>出発・到着</td><td>C、Am、Em（C/E、Cmaj7、Am7、Em7）</td><td>C＝明るく安定／Am＝哀愁／Em＝淡い</td></tr>
+<tr><th>SD</th><td>動き出す・広がる</td><td>F、Dm（Fmaj7、Dm7）</td><td>F＝開放的／Dm＝切ない・前進</td></tr>
+<tr><th>D</th><td>緊張・T へ戻りたい</td><td>G、Bdim（G7、G/B）</td><td>G7＝緊張が強い／G＝素直／G/B＝ベースが B で C へ半音でつながる</td></tr>
+</table></div>
+<h3>機能の並べ方（テンプレート）</h3>
+<div class="tblwrap"><table>
+<tr><th>並び</th><th>例</th><th>印象</th></tr>
+<tr><td>T → SD → D → T</td><td>C → F → G → C</td><td>もっとも基本。出発して、離れて、緊張して、戻る</td></tr>
+<tr><td>T → T → SD → D</td><td>C → Am → F → G</td><td>T を2つ続けて、落ち着いてから動く</td></tr>
+<tr><td>SD → D → T → T</td><td>Dm → G → C → Am</td><td>動きから始まり、2つの T で着地する</td></tr>
+<tr><td>T → D → T → SD</td><td>C → G → Am → F</td><td>D を早めに置く。ループ向きで、SD で終わるので繰り返しやすい</td></tr>
+</table></div>
+<p>「実験場」（<a href="#lab">6章</a>）では、機能の並びだけ決めてから、同じ機能の中でコードを入れ替えて、メロディーとの合い具合を確かめられます。</p>
+
+<h2 id="pattern">4. 定番パターンを借りる</h2>
+<p>ポップス・ロック・ブルース・フラメンコなどには、くり返し使われる進行の型があります。度数で覚えておくと、どのキーでも使えます。</p>
+<div class="tblwrap"><table>
+<tr><th>名前</th><th>度数</th><th>ハ長調</th><th>傾向</th></tr>
+<tr><td>I–V–vi–IV</td><td>I V vi IV</td><td>C G Am F</td><td>ポップス・ロックで非常に多い。明るく開き、切なく戻る</td></tr>
+<tr><td>vi–IV–I–V</td><td>vi IV I V</td><td>Am F C G</td><td>上の進行の始点をずらした形。切なさから始まる</td></tr>
+<tr><td>I–vi–IV–V</td><td>I vi IV V</td><td>C Am F G</td><td>1950年代のポップスに多く、いまも使われる定番</td></tr>
+<tr><td>I–IV–V</td><td>I IV V</td><td>C F G</td><td>3コードだけの進行。ロックンロール、ブルース、フォーク</td></tr>
+<tr><td>ii–V–I</td><td>ii V I</td><td>Dm7 G7 Cmaj7</td><td>終止の基本形。ジャズ、R&amp;B、ポップスのつなぎ</td></tr>
+<tr><td>12小節ブルース</td><td>I7 IV7 I7 I7 / IV7 IV7 I7 I7 / V7 IV7 I7 V7</td><td>C7 F7 C7 C7 / F7 F7 C7 C7 / G7 F7 C7 G7</td><td>ブルース・ロックンロール・ジャズの基本形式。すべてドミナント7th</td></tr>
+<tr><td>下降する4コード（アンダルシア進行）</td><td>i ♭VII ♭VI V</td><td>Am G F E</td><td>ベースが4度分くだる。フラメンコ由来で、ロックやポップスにも</td></tr>
+<tr><td>♭VII を使う進行</td><td>I ♭VII IV I</td><td>C B♭ F C</td><td>ミクソリディアン調。ロックの開放感</td></tr>
+</table></div>
+<div id="ch-p1"></div>
+<div id="ch-p2"></div>
+<div id="ch-p3"></div>
+<div id="ch-p4"></div>
+<h3>キーを変える（度数で覚える）</h3>
+<p>パターンは度数で覚えておけば、どのキーにも移せます。I–V–vi–IV の例です。</p>
+<div class="tblwrap"><table>
+<tr><th>キー</th><th>I</th><th>V</th><th>vi</th><th>IV</th></tr>
+<tr><th>C</th><td>C</td><td>G</td><td>Am</td><td>F</td></tr>
+<tr><th>G</th><td>G</td><td>D</td><td>Em</td><td>C</td></tr>
+<tr><th>D</th><td>D</td><td>A</td><td>Bm</td><td>G</td></tr>
+<tr><th>A</th><td>A</td><td>E</td><td>F♯m</td><td>D</td></tr>
+<tr><th>F</th><td>F</td><td>C</td><td>Dm</td><td>B♭</td></tr>
+<tr><th>E♭</th><td>E♭</td><td>B♭</td><td>Cm</td><td>A♭</td></tr>
+</table></div>
+<p class="cap">進行そのものは広く共有された型です。同じ進行でも、メロディー、リズム、ベースの動き、音色で、まったく別の曲になります。</p>
+
+<h2 id="classic">5. クラシック和声から借りる考え方</h2>
+<p>クラシックの和声（機能和声）は、いまのポップスのコード進行の土台でもあります。ここでは、<b>コードを付けるときに役立つ考え方</b>に絞ります。声部の動きの規則（4声の書き方）は、別の資料で扱います。</p>
+<h3>1) 根音の動き方で、進み方の強さが変わる</h3>
+<div class="tblwrap"><table>
+<tr><th>根音の動き</th><th>例</th><th>印象（傾向）</th></tr>
+<tr><td>4度上行（5度下行）</td><td>V → I、ii → V、vi → ii</td><td>もっとも強く進む。終止や、連続するとなめらかな流れ</td></tr>
+<tr><td>3度下行</td><td>I → vi、IV → ii</td><td>自然で、同じ働きの代理に移る感じ</td></tr>
+<tr><td>2度上行</td><td>IV → V、I → ii</td><td>前へ押し出す。ドミナントへ向かう動き</td></tr>
+<tr><td>3度上行</td><td>I → iii、IV → vi</td><td>弱めの動き。ふわりと移る</td></tr>
+<tr><td>2度下行</td><td>V → IV、vi → V</td><td>「戻る」動き。古典和声では原則避けられ、ロックやポップスでは意図して使われる</td></tr>
+</table></div>
+<p>4度上行を連ねる進行を、下に聴いてみましょう。ハ長調のコードだけで、一周します。</p>
+<div id="ch-fifth"></div>
+<h3>2) 転回形：ベースを滑らかにする</h3>
+<p>コードの3度や5度をベースに置く形を<b>転回形</b>と呼びます。コードの機能は変わらず、ベースの動きだけが変わります。</p>
+<div class="tblwrap"><table>
+<tr><th>形</th><th>例</th><th>ベース</th><th>効果</th></tr>
+<tr><td>基本形</td><td>C</td><td>根音（C）</td><td>安定、はっきり</td></tr>
+<tr><td>第一転回形（6）</td><td>C/E</td><td>3度（E）</td><td>軽やか。ベースを階段にしやすい</td></tr>
+<tr><td>第二転回形（6/4）</td><td>C/G</td><td>5度（G）</td><td>不安定で、次へ進みたくなる</td></tr>
+</table></div>
+<h3>3) 終止の6/4：C/G から G7 へ</h3>
+<p>終止の直前に、I の第二転回形（C/G）を置く手法があります。ベースは G のまま、上の C と E が B と D へ半音・全音で下りて、G7 に変わります。「C/G は C というより V の飾り」と考えるとわかりやすく、クラシックでもポップスでも、終止の前の定番です。</p>
+<div id="ch-64"></div>
+<h3>4) 色のある終わり方</h3>
+<div class="tblwrap"><table>
+<tr><th>名前</th><th>内容</th><th>聴く</th></tr>
+<tr><td>ナポリの六</td><td>短調で、サブドミナントの代わりに II♭ の第一転回形（D♭/F）を置く。ベースは F のまま、Fm → D♭/F → G7 → Cm。暗さから一気に緊張へ</td><td class="cb" data-p="Fm,D♭/F,G7,Cm"></td></tr>
+<tr><td>ピカルディ終止</td><td>短調の曲の最後を、同じ主音の長3和音で終える（Am の曲を A で終わる）。暗い曲に、最後の一瞬だけ光が差す</td><td class="cb" data-p="Dm,E7,A"></td></tr>
+<tr><td>偽終止</td><td>V → vi。I に戻ると思わせて外す（<a href="chord-basics.html#cadence">資料09の6章</a>）</td><td class="cb" data-p="G7,Am"></td></tr>
+</table></div>
+<h3>5) 古典の考え方をポップスに置き換えると</h3>
+<div class="tblwrap"><table>
+<tr><th>古典和声の考え方</th><th>制作での使い方</th></tr>
+<tr><td>機能（T・SD・D）</td><td>コードを置き換えるときの基準。同じ機能なら入れ替えられる</td></tr>
+<tr><td>終止型（完全・半・偽・変格）</td><td>フレーズの終わりの形を先に決める</td></tr>
+<tr><td>転回形</td><td>ベースを階段にする、同じコードの繰り返しに動きをつける</td></tr>
+<tr><td>ドミナントの解決（3度が主音へ、7度が下行）</td><td>メロディーの3度・7度を意識して、解決先を決める（<a href="chord-advanced.html#twofive">資料10の7章</a>）</td></tr>
+<tr><td>ベースと上声の反行</td><td>ベースが上がるとき、メロディーが下がる、のように逆向きに動かすと、立体感が出る</td></tr>
+</table></div>
+
+<h2 id="lab">6. 実験場：同じメロディーに4つの方法で</h2>
+<p>資料09の4小節のメロディーに、4つの出発点からコードを付けてみます。プリセットを読み込んで聴き比べ、メロディーとの合い具合（色）を確かめてください。選択欄は、機能ごとにグループ分けしてあります。</p>
+<div class="staffbox" id="lab1"></div>
+<div class="legend"><span><i style="background:#2c4a6e"></i>和声音</span><span><i style="background:#9b3f24"></i>強拍で和声音から外れる</span><span><i style="background:#8a6b1f"></i>弱拍で外れる</span></div>
+<div class="pickgrid" id="pick"></div>
+<div id="pickfn" class="cap" style="margin:2px 0 6px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center" id="pickbtn"></div>
+<p class="cap" id="presetcap"></p>
+<div class="tblwrap"><table>
+<tr><th>方法</th><th>進行</th><th>結果</th></tr>
+<tr><th>メロディー先</th><td>C｜Am｜F｜G → C</td><td>すべての強い音が和声音。素直</td></tr>
+<tr><th>ベース先</th><td>C/E｜Am｜Dm7｜G → C（ベース E→A→D→G→C）</td><td>ベースが4度ずつ上がる強い流れ。メロディーも合う</td></tr>
+<tr><th>機能先（T T SD D → T の骨組みだけ）</th><td>C｜C｜F｜G → C</td><td>2小節目の A が外れる。同じ T の Am に替えると合う</td></tr>
+<tr><th>機能先（T の中で選び直し）</th><td>C｜Am｜F｜G → C</td><td>同じ機能でも、メロディーに合うコードを選ぶ段階</td></tr>
+<tr><th>パターン先（I–V–vi–IV そのまま）</th><td>C｜G｜Am｜F</td><td>2〜4小節目の強い音が外れる。パターンに合わせてメロディーを作り直すか、別のパターンに</td></tr>
+</table></div>
+
+<h2 id="sum">7. まとめ</h2>
+<ul>
+<li>メロディーが先ならメロディー先。ベースが気持ちよく動く曲にしたいなら、ベース先で決める</li>
+<li>構成（どこで盛り上げ、どこで落ち着くか）を先に決めたいなら、機能先</li>
+<li>早くスケッチを作るときは、定番のパターンを借りて、メロディーとリズムで個性を出す</li>
+<li>クラシック和声からは、根音の進行の強さ、転回形、終止の形を借りると、ポップスにも効く</li>
+</ul>
+<p>7th・代理・借用などコードの中身を変える方法は<a href="chord-advanced.html">資料10</a>、コードの上にメロディーを作る方法は<a href="melody-from-chords.html">資料11</a>へ。手を動かすなら作曲シリーズの<a href="https://kazufumi01.github.io/songcraft/first-song.html">First Song</a>（進行を選んで8小節を作る）が使えます。</p>
+
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="chord-basics.html">資料09　メロディーにコードを付ける →</a></div>
+<p class="foot">例のメロディーとコード進行は、この資料のために作成したものです。既存の楽曲の旋律・歌詞は掲載していません。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="theory.js"></script>
+<script>
+(function(){
+var T=Theory;
+/* ベース先：ヘ音記号の譜例（自作） */
+function bs(id,bars,alt,cap){
+  var S=T.staff(document.getElementById(id),{id:id,clef:'bass',melKind:'bass',bassStaff:true,bpm:84,perRow:[2,4],buttons:false,alt:alt,cap:cap,bars:bars});
+  S.addButtons([['ベースだけ','mel'],['上のコードだけ','chord'],['ベース＋コード','both']]);
+  return S;
+}
+var B='BASS';
+bs('bsA',[
+ {n:[['C3',2,{f:B}],['B2',2,{f:B}]],c:[{b:0,n:'C',rn:'I'},{b:2,n:'G/B',rn:'V6'}]},
+ {n:[['A2',2,{f:B}],['G2',2,{f:B}]],c:[{b:0,n:'Am',rn:'vi'},{b:2,n:'Em/G',rn:'iii6'}]},
+ {n:[['F2',2,{f:B}],['E2',2,{f:B}]],c:[{b:0,n:'F',rn:'IV'},{b:2,n:'C/E',rn:'I6'}]},
+ {n:[['D2',2,{f:B}],['G2',2,{f:B}]],c:[{b:0,n:'Dm7',rn:'ii7'},{b:2,n:'G7',rn:'V7'}]}],
+ '階段状にくだるベースと、コード','ベースは C B A G F E D G。上のコードは、それぞれのベース音を含む形です。');
+bs('bsB',[
+ {n:[['C2',4,{f:B}]],c:[{b:0,n:'C',rn:'I'}]},
+ {n:[['C2',4,{f:B}]],c:[{b:0,n:'F/C',rn:'IV'}]},
+ {n:[['C2',4,{f:B}]],c:[{b:0,n:'G/C',rn:'V'}]},
+ {n:[['C2',4,{f:B}]],c:[{b:0,n:'C',rn:'I'}]}],
+ 'C のペダルの上で動くコード','ベースは C のまま。F/C と G/C は、上の和音だけが動きます。');
+bs('bsC',[
+ {n:[['A2',4,{f:B}]],c:[{b:0,n:'Am',rn:'i'}]},
+ {n:[['G#2',4,{f:B}]],c:[{b:0,n:'E/G#',rn:'V6'}]},
+ {n:[['G2',4,{f:B}]],c:[{b:0,n:'Am7/G',rn:'i7'}]},
+ {n:[['F#2',4,{f:B}]],c:[{b:0,n:'D/F#',rn:'IV6'}]}],
+ '半音でくだるベース','A → G♯ → G → F♯。次の F（Fmaj7 など）や E へつなげる形です。');
+
+/* パターン */
+var nop={piano:false};
+function ch(id,items,cap,beats,cols){T.chart(document.getElementById(id),items,{cols:cols||4,bpm:80,beats:beats||4,piano:false,cap:cap})}
+ch('ch-p1',[{n:'C',rn:'I'},{n:'G',rn:'V'},{n:'Am',rn:'vi'},{n:'F',rn:'IV'}],'I–V–vi–IV。1コード4拍。');
+ch('ch-p2',[{n:'Dm7',rn:'ii7'},{n:'G7',rn:'V7'},{n:'Cmaj7',rn:'Imaj7'},{n:'Cmaj7',rn:'Imaj7'}],'ii–V–I。',4);
+ch('ch-p3',[{n:'C7',rn:'I7'},{n:'F7',rn:'IV7'},{n:'C7',rn:'I7'},{n:'C7',rn:'I7'},{n:'F7',rn:'IV7'},{n:'F7',rn:'IV7'},{n:'C7',rn:'I7'},{n:'C7',rn:'I7'},{n:'G7',rn:'V7'},{n:'F7',rn:'IV7'},{n:'C7',rn:'I7'},{n:'G7',rn:'V7'}],'12小節ブルース。1コード1小節（4拍）。',4,4);
+ch('ch-p4',[{n:'Am',rn:'i'},{n:'G',rn:'♭VII'},{n:'F',rn:'♭VI'},{n:'E',rn:'V'}],'アンダルシア進行。ベースは A G F E。');
+ch('ch-fifth',[{n:'Cmaj7',rn:'Imaj7'},{n:'Fmaj7',rn:'IVmaj7'},{n:'Bm7♭5',rn:'viim7♭5'},{n:'Em7',rn:'iiim7'},{n:'Am7',rn:'vim7'},{n:'Dm7',rn:'iim7'},{n:'G7',rn:'V7'},{n:'Cmaj7',rn:'Imaj7'}],'ルート C F B E A D G C。すべて4度上行（ハ長調のコードだけ）。',2,4);
+ch('ch-64',[{n:'F',rn:'IV'},{n:'C/G',rn:'I 6/4'},{n:'G7',rn:'V7'},{n:'C',rn:'I'}],'F → C/G → G7 → C。C/G のベース G が、そのまま G7 の根音になります。',3);
+document.querySelectorAll('td.cb').forEach(function(td){
+  var p=td.getAttribute('data-p').split(',');
+  T.btn(td,p.join(' → '),function(){var ev=[];p.forEach(function(c,i){ev=ev.concat(T.chordEvents(c,i*2,2))});return ev},72);
+});
+
+/* 実験場（資料09のメロディー） */
+var mel=[
+ {n:[['E4',1,{f:'CT'}],['G4',1,{f:'CT'}],['G4',.5,{f:'CT'}],['A4',.5,{f:'NT'}],['G4',1,{f:'CT'}]],c:[]},
+ {n:[['A4',1,{f:'CT'}],['C5',1,{f:'CT'}],['E5',2,{f:'CT'}]],c:[]},
+ {n:[['C5',1,{f:'CT'}],['A4',1,{f:'CT'}],['A4',.5,{f:'CT'}],['G4',.5,{f:'PT'}],['F4',1,{f:'CT'}]],c:[]},
+ {n:[['G4',1,{f:'CT'}],['B4',1,{f:'CT'}],['C5',2,{f:'CT'}]],c:[]}];
+var S=T.staff(document.getElementById('lab1'),{id:'lab',bars:mel,bpm:88,perRow:[2,4],buttons:false,alt:'4小節のメロディーと、選んだコード'});
+S.addButtons([['メロディー','mel'],['コード','chord'],['メロディー＋コード','both']]);
+var groups=[
+ ['T（トニック）',['C','Am','Em','C/E','Cmaj7','Am7','Em7']],
+ ['SD（サブドミナント）',['F','Dm','Fmaj7','Dm7']],
+ ['D（ドミナント）',['G','G7','G/B','Bdim']]];
+var FN={};groups.forEach(function(g){g[1].forEach(function(c){FN[c]=g[0].split('（')[0]})});
+var pg=document.getElementById('pick'),sels=[],res=[];
+for(var b=0;b<4;b++){
+  var d=document.createElement('div');d.className='bar';d.innerHTML='<b>BAR '+(b+1)+'</b>';
+  for(var h=0;h<2;h++){
+    var s=document.createElement('select');s.setAttribute('aria-label',(b+1)+'小節目 '+(h?'後半':'前半')+'のコード');
+    groups.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;og.appendChild(o)});s.appendChild(og)});
+    s.addEventListener('change',upd);d.appendChild(s);sels.push(s);
+  }
+  var r=document.createElement('div');r.className='res';d.appendChild(r);res.push(r);pg.appendChild(d);
+}
+var presets={
+ M:{t:'メロディー先：強い音から選ぶ。C｜Am｜F｜G → C',s:['C','C','Am','Am','F','F','G','C']},
+ B:{t:'ベース先：ベースを E → A → D → G → C と4度ずつ上げ、その上にコードを重ねる',s:['C/E','C/E','Am','Am','Dm7','Dm7','G','C']},
+ F:{t:'機能先（骨組み）：T T SD D → T を、各機能の最初のコード（C、F、G）で埋めた状態。2小節目の A が外れるのを確かめて、T のグループから Am に替えてみてください',s:['C','C','C','C','F','F','G','C']},
+ F2:{t:'機能先（選び直し）：T の中で、2小節目を Am に替える。機能は同じまま、強い音が合う',s:['C','C','Am','Am','F','F','G','C']},
+ P:{t:'パターン先：I–V–vi–IV（C G Am F）をそのまま当てた状態。2〜4小節目で強い音が外れる',s:['C','C','G','G','Am','Am','F','F']}};
+function setP(k){presets[k].s.forEach(function(c,i){sels[i].value=c});document.getElementById('presetcap').textContent=presets[k].t;upd()}
+function upd(){
+  var fn=[];
+  for(var b=0;b<4;b++){
+    var a=sels[b*2].value,c=sels[b*2+1].value,cs=[{b:0,n:a}];
+    if(c!==a)cs.push({b:2,n:c});
+    S.spec.bars[b].c=cs;
+    fn.push((b+1)+'小節：'+FN[a]+(c!==a?' → '+FN[c]:''));
+  }
+  document.getElementById('pickfn').textContent='機能の並び　'+fn.join('　｜　');
+  var f=T.fit(S);S.setStates(f.states);
+  f.perBar.forEach(function(p,i){var r=res[i];
+    if(!p.nct.length){r.className='res ok';r.textContent='強い音 '+p.strong+'つがすべて和声音'}
+    else{r.className='res ng';r.textContent='強い音 '+p.strong+'つ中 '+p.ok+'つが和声音。外れ：'+p.nct.join('・')}});
+}
+var pb=document.getElementById('pickbtn');
+[['M','メロディー先'],['B','ベース先'],['F','機能先（骨組み）'],['F2','機能先（選び直し）'],['P','パターン先（I–V–vi–IV）']].forEach(function(k){
+  var b=document.createElement('button');b.type='button';b.className='play ghost';b.textContent=k[1];
+  b.addEventListener('click',function(){T.stopAll();setP(k[0])});pb.appendChild(b)});
+setP('M');
+})();
+</script>
+</body>
+</html>
