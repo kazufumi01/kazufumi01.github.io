@@ -107,9 +107,9 @@
 
 <h2 id="seat">7. 配置とバランス</h2>
 <p>実際のオーケストラは、楽器が決まった位置に座ります。位置は、音の聞こえ方（遠さ、左右）に直結します。標準的な配置の一例を示します。</p>
-<figure class="fig" style="margin:14px 0"><svg viewBox="0 0 680 330" role="img" aria-label="オーケストラの標準的な配置の例" font-size="12" id="seat-svg"></svg><figcaption>オーケストラの標準的な配置の一例（客席から見た図）。指揮者が手前の中央。実際の配置は、曲や指揮者によって変わります。</figcaption></figure>
+<figure class="fig" style="margin:14px 0"><svg viewBox="0 0 680 372" role="img" aria-label="オーケストラの標準的な配置の例（弧状）" font-size="12" id="seat-svg"></svg><figcaption>オーケストラの標準的な配置の一例（上から見た図、下が客席）。指揮者を中心に弧を描いて並びます。同じ弧の上の楽器は、指揮者から同じ距離です。第1・第2ヴァイオリンは同じ列に左右で並び、前後の差はありません。実際の配置は団体や曲によって変わります。</figcaption></figure>
 <ul>
-<li><b>前列（客席に近い）は弦</b>。後ろへ行くほど、木管 → 金管 → 打楽器の順。音が大きい楽器ほど後ろにいるのは、全体のバランスを取るためです。</li>
+<li><b>指揮者のまわりに、弦が弧を描いて並ぶ</b>（左から第1ヴァイオリン、第2ヴァイオリン、ヴィオラ、チェロ。図は、弦の弧が一番手前＝指揮者に近い）。その後ろに木管、さらに後ろに金管と打楽器の順。音の大きい楽器ほど後ろにいるのは、全体のバランスを取るためです。</li>
 <li>DAWでパンを振るとき、この配置を参考にすると、自然な広がりになります（左から第1ヴァイオリン、第2ヴァイオリン、ヴィオラ、チェロ。コントラバスは右奥など。左右の並びは、団体によって違います）。</li>
 <li>奥の楽器ほど、リバーブを多めにかけると、距離感が出ます。</li>
 </ul>
@@ -206,21 +206,30 @@ Arr.roll(document.getElementById('ex3'),{beats:16,bpb:4,bpm:60,lo:34,hi:90,marks
   {id:'l4',name:'トランペット・トロンボーン・ティンパニ',tb:'brass',col:'#9b3f24',on:true,notes:L4}
  ],cap:'実音。左の「弦だけ」は、同じ弦で音量（ベロシティ）だけを上げた場合。「楽器を足していく」は、小節ごとに楽器を足した場合です。'});
 
-/* 配置図 */
+/* 配置図：指揮者を中心にした弧（客席から見た図） */
 (function(){
- var s=document.getElementById('seat-svg'),NS='http://www.w3.org/2000/svg';
- function box(x,y,w,h,t,c,tc){var r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',3);r.setAttribute('fill',c);r.setAttribute('fill-opacity',.88);s.appendChild(r);
-  var tx=document.createElementNS(NS,'text');tx.setAttribute('x',x+w/2);tx.setAttribute('y',y+h/2+4);tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size',11.5);tx.setAttribute('fill',tc||'#fffdf7');tx.textContent=t;s.appendChild(tx)}
+ var s=document.getElementById('seat-svg'),NS='http://www.w3.org/2000/svg',cx=340,cy=346;
+ function pt(r,a){var t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+ function wedge(r0,r1,a0,a1,label,col,fs){
+  var p1=pt(r1,a0),p2=pt(r1,a1),p3=pt(r0,a1),p4=pt(r0,a0),pa=document.createElementNS(NS,'path');
+  pa.setAttribute('d','M'+p1+' A'+r1+' '+r1+' 0 0 1 '+p2+' L'+p3+' A'+r0+' '+r0+' 0 0 0 '+p4+' Z');
+  pa.setAttribute('fill',col);pa.setAttribute('fill-opacity',.88);pa.setAttribute('stroke','#f6f0e1');pa.setAttribute('stroke-width',2);s.appendChild(pa);
+  var m=pt((r0+r1)/2,(a0+a1)/2),t=document.createElementNS(NS,'text');
+  t.setAttribute('x',m[0]);t.setAttribute('y',m[1]+4);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',fs||11);t.setAttribute('fill','#fffdf7');t.textContent=label;s.appendChild(t)}
  var S='#2c4a6e',W='#4f7a52',B='#9b3f24',P='#6f6455';
- /* 奥（上）から */
- box(150,12,380,28,'打楽器・ティンパニ',P);
- box(130,50,150,28,'トロンボーン・チューバ',B);box(290,50,100,28,'トランペット',B);box(400,50,100,28,'ホルン',B);
- box(210,90,76,28,'クラリネット',W);box(296,90,76,28,'ファゴット',W);
- box(210,126,76,28,'フルート',W);box(296,126,76,28,'オーボエ',W);
- box(20,150,130,34,'第1ヴァイオリン',S);box(20,190,150,34,'第2ヴァイオリン',S);
- box(180,196,120,34,'ヴィオラ',S);box(380,150,120,34,'チェロ',S);box(510,110,110,34,'コントラバス',S);box(560,196,100,28,'ハープ',P);
- var c=document.createElementNS(NS,'circle');c.setAttribute('cx',340);c.setAttribute('cy',290);c.setAttribute('r',11);c.setAttribute('fill','#2a241d');s.appendChild(c);
- var t=document.createElementNS(NS,'text');t.setAttribute('x',340);t.setAttribute('y',316);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',11.5);t.setAttribute('fill','#6f6455');t.textContent='指揮者（客席側）';s.appendChild(t);
+ /* 弦：同じ半径の弧に、左から 第1Vn・第2Vn・ヴィオラ・チェロ */
+ wedge(70,150,190,233,'第1Vn',S);wedge(70,150,233,266,'第2Vn','#5b7da3');wedge(70,150,266,303,'ヴィオラ','#44688f');wedge(70,150,303,350,'チェロ',S);
+ wedge(154,200,318,350,'Cb',S);
+ /* 木管：弦の後ろ */
+ wedge(154,198,242,271,'Fl・Ob',W);wedge(154,198,271,298,'Fl・Ob',W,0);
+ wedge(202,246,242,271,'Cl・Fg',W);wedge(202,246,271,298,'Cl・Fg',W);
+ /* 金管・打楽器：さらに後ろ */
+ wedge(250,290,222,252,'ホルン',B);wedge(250,290,252,276,'Tp',B);wedge(250,290,276,300,'Tb',B);wedge(250,290,300,322,'Tuba',B);
+ wedge(294,326,236,308,'ティンパニ・打楽器',P);
+ wedge(154,200,196,236,'ハープ',P);
+ var c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy-20);c.setAttribute('r',9);c.setAttribute('fill','#2a241d');s.appendChild(c);
+ var t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',cy+8);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',11);t.setAttribute('fill','#6f6455');t.textContent='指揮者';s.appendChild(t);
+ var au=document.createElementNS(NS,'text');au.setAttribute('x',cx);au.setAttribute('y',cy+22);au.setAttribute('text-anchor','middle');au.setAttribute('font-size',10.5);au.setAttribute('fill','#6f6455');au.textContent='▼ 客席';s.appendChild(au);
 })();
 })();
 </script>
