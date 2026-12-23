@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI音楽生成の仕組みと技術的な課題 | 資料コーナー</title>
+<meta name="description" content="AI音楽生成の方式（MIDI型・トークン型・拡散型）、技術的な問題点、DAWのAI機能との違いを技術面だけで整理した資料。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/ai-music-tech.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › AI音楽生成の仕組み</p>
+<p class="eyebrow">Reference 18</p>
+<h1>AI音楽生成の仕組みと技術的な課題</h1>
+<p class="lede">曲を作るAIは、どうやって音を出しているのか。生成の方式、方式ごとの弱点、そして制作ソフトに入っている「AI機能」との違いを、技術の面だけで整理します。権利・規約・倫理の話は、別ページの<a href="ai-music-rights.html">資料19</a>にまとめました。</p>
+<div class="box"><b class="t">このページの範囲</b>仕組みと性能の話です。「この曲は使ってよいか」「学習データは適法か」は扱いません（資料19へ）。製品名は代表例で、仕様は更新が早いため、導入前に各社の最新情報を確認してください。確認日：2026年12月23日。</div>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#what">AIが扱う「音楽」の表し方</a></li><li><a href="#symbolic">方式1：記号（MIDI・譜面）を作る</a></li><li><a href="#audio">方式2：音そのものを作る</a></li><li><a href="#diff">拡散モデルと潜在空間</a></li><li><a href="#flow">曲として仕上げるまでの流れ</a></li>
+<li><a href="#problems">技術的な問題点</a></li><li><a href="#tools">制作中に使うAI機能との違い</a></li><li><a href="#check">聴いて見分ける・確認するポイント</a></li></ol></nav>
+
+<h2 id="what">1. AIが扱う「音楽」の表し方</h2>
+<p>音楽をAIに学習させるには、まず数字の列にします。大きく2通りあります。</p>
+<ul>
+<li><b>記号（シンボリック）</b>：音符の高さ・長さ・タイミング・楽器といった、MIDIや譜面に近い情報。データが小さく、後から1音ずつ直せる。</li>
+<li><b>音（オーディオ）</b>：波形そのもの。44.1 kHzなら1秒に44,100個の値があり、そのまま扱うには重すぎる。そこで圧縮して扱う（次節以降）。</li>
+</ul>
+<p>前者は「楽譜を書くAI」、後者は「演奏と録音まで一度に作るAI」と考えると、できることと苦手なことの違いが分かります。</p>
+
+<h2 id="symbolic">2. 方式1：記号（MIDI・譜面）を作る</h2>
+<p>次に来る音符を予測する方式です。文章生成と同じく「ここまでの並びから次を当てる」ことを繰り返します。古くはマルコフ連鎖、のちにRNN、現在は<b>Transformer</b>が主流です（例：Music Transformer、MuseNet、Magentaの各種モデル）。</p>
+<ul>
+<li><b>長所</b>：出力がMIDIなので、<b>音色・テンポ・コードをDAWで自由に差し替え・修正</b>できる。データも軽い。</li>
+<li><b>短所</b>：演奏表現（ベロシティの揺れ、ピッチベンド、アーティキュレーション）や音色は別に作る必要がある。歌声や生楽器の質感は出せない。</li>
+</ul>
+<p>DTMの感覚に最も近いのはこの方式です。コード進行やドラムパターンの案を出す機能（資料09〜12の内容を自動化したもの）は、多くがこちらです。</p>
+
+<h2 id="audio">3. 方式2：音そのものを作る</h2>
+<p>歌入りの曲を文章から作る生成サービスは、波形を直接出力します。ここで鍵になるのが<b>ニューラル・オーディオコーデック</b>（音を圧縮して小さな「トークン」の列にする仕組み。例：EnCodec、SoundStream）です。</p>
+<figure class="fig">
+<svg viewBox="0 0 640 250" role="img" aria-label="自己回帰型の生成の流れ図">
+<style>.b{fill:#f6f0e1;stroke:#2a241d;stroke-width:1.2}.t{font-size:12.5px;fill:#2a241d;text-anchor:middle}.s{font-size:11px;fill:#6f6455;text-anchor:middle}.a{stroke:#9b3f24;stroke-width:1.5;fill:none;marker-end:url(#ar)}</style>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9b3f24"/></marker></defs>
+<text x="10" y="18" font-size="12" fill="#9b3f24" font-family="IBM Plex Mono,monospace">学習のとき</text>
+<rect class="b" x="10" y="30" width="110" height="46"/><text class="t" x="65" y="50">録音された音</text><text class="s" x="65" y="66">波形</text>
+<path class="a" d="M120 53H152"/>
+<rect class="b" x="154" y="30" width="120" height="46"/><text class="t" x="214" y="50">コーデック</text><text class="s" x="214" y="66">音→トークン列</text>
+<path class="a" d="M274 53H306"/>
+<rect class="b" x="308" y="30" width="150" height="46"/><text class="t" x="383" y="50">Transformer</text><text class="s" x="383" y="66">「次のトークン」を当てる</text>
+<text x="480" y="46" class="s" style="text-anchor:start">＋ 説明文・歌詞</text><text x="480" y="62" class="s" style="text-anchor:start">も条件として入力</text>
+<text x="10" y="128" font-size="12" fill="#9b3f24" font-family="IBM Plex Mono,monospace">生成のとき</text>
+<rect class="b" x="10" y="140" width="130" height="46"/><text class="t" x="75" y="160">文章の指示</text><text class="s" x="75" y="176">ジャンル・雰囲気・歌詞</text>
+<path class="a" d="M140 163H172"/>
+<rect class="b" x="174" y="140" width="150" height="46"/><text class="t" x="249" y="160">Transformer</text><text class="s" x="249" y="176">トークンを1つずつ予測</text>
+<path class="a" d="M324 163H356"/>
+<rect class="b" x="358" y="140" width="120" height="46"/><text class="t" x="418" y="160">デコーダー</text><text class="s" x="418" y="176">トークン→波形</text>
+<path class="a" d="M478 163H510"/>
+<rect class="b" x="512" y="140" width="118" height="46"/><text class="t" x="571" y="160">完成した音</text><text class="s" x="571" y="176">ステレオ波形</text>
+<path d="M249 140V112H383" stroke="#6f6455" stroke-dasharray="3 3" fill="none"/><text class="s" x="316" y="108">学習済みの重み</text>
+<text x="320" y="228" class="s">トークンは1秒に数十〜数百個。長い曲ほど数が増え、構成を保つのが難しくなる。</text>
+</svg>
+<figcaption>図1 トークン型（自己回帰）の考え方。MusicGen、AudioLM系などが代表的（概念図で、実際の層構成は製品により異なる）。</figcaption></figure>
+<p>ほかに、波形やスペクトログラム（周波数の画像）から直接学ぶ方式もあります。OpenAIのJukebox（2020）は圧縮した音をトークン化して学習する先駆けで、歌入りの音楽を直接生成しました。</p>
+
+<h2 id="diff">4. 拡散モデルと潜在空間</h2>
+<p>画像生成で有名な<b>拡散モデル</b>は、音楽にも使われます。ノイズだらけの状態から、少しずつノイズを取り除いて音に近づけていく方式です。</p>
+<ul>
+<li>音をそのまま扱わず、<b>圧縮された空間（潜在空間）</b>の上でノイズ除去を行う。これで計算量を大きく減らせる（Stable Audioなど）。</li>
+<li>スペクトログラムを画像として生成し、あとで波形に戻す方法もある（Riffusion）。</li>
+<li>「ノイズから音へ」の道筋を直接学ぶ<b>フローマッチング</b>など、拡散の発展形も増えている。</li>
+</ul>
+<div class="tblwrap"><table>
+<tr><th></th><th>記号型（MIDI）</th><th>トークン型（自己回帰）</th><th>拡散・潜在型</th></tr>
+<tr><th>出力</th><td>音符データ</td><td>波形</td><td>波形</td></tr>
+<tr><th>後から直す</th><td>◎ 1音ずつ</td><td>△ 部分的に再生成</td><td>○ 一部を「塗り直す」機能がある場合も</td></tr>
+<tr><th>音質の傾向</th><td>音源次第</td><td>全体の流れが自然。細部に荒れが出ることがある</td><td>音が滑らか。長尺は構成が崩れやすい（製品による）</td></tr>
+<tr><th>歌</th><td>×（別処理）</td><td>○ 歌詞つきで生成する例が多い</td><td>○</td></tr>
+<tr><th>代表例</th><td>Music Transformer、MuseNet</td><td>MusicGen、AudioLM、MusicLM</td><td>Stable Audio、Riffusion</td></tr>
+</table></div>
+<p class="cap">歌入りの商用サービス（Suno、Udio、Google Lyriaなど）は、内部の方式を公開していないことが多く、上の分類はあくまで研究・公開モデルに基づく整理です。実際には複数の方式を組み合わせている可能性があります。</p>
+
+<h2 id="flow">5. 曲として仕上げるまでの流れ</h2>
+<p>多くのサービスでは、次の段階を経ます。ここに「どこまで人間が手を入れられるか」の差があります。</p>
+<ol>
+<li><b>指示</b>：文章（ジャンル、テンポ、雰囲気、歌詞）、または参照音声・鼻歌・MIDIなどを入力。</li>
+<li><b>生成</b>：数十秒〜数分のオーディオを複数案出力。</li>
+<li><b>延長・部分修正</b>：続きを作る、サビだけ作り直す、歌詞を差し替える等（製品による）。</li>
+<li><b>分離・書き出し</b>：ステム分離（ボーカル・ドラム等への分解）や、WAV・MIDIの書き出し。多くは<b>最初から別トラックで作っているのではなく、完成した混合音から後で分けています</b>。</li>
+</ol>
+<div class="box"><b class="t">ミックスする人への注意</b>ステムは「分離で作った近似」なので、元のミックスにあった他の楽器の漏れ、リバーブの切れ端、高域のにじみが残ります。差し替えやミックスのやり直しには限界があります。</div>
+
+<h2 id="problems">6. 技術的な問題点</h2>
+<div class="tblwrap"><table>
+<tr><th>課題</th><th>何が起きるか</th><th>確認・対処の例</th></tr>
+<tr><th>高域・位相の荒れ</th><td>シンバルやボーカルの歯擦音が金属的になる、ステレオ像が不安定、高域が揺らぐ。圧縮（コーデック）の副作用として出やすい</td><td>スペクトラムで高域の断面を見る。モノにして位相の崩れを確認（資料02）</td></tr>
+<tr><th>長い構成の維持</th><td>曲の後半でテンポ・キー・楽器編成がずれる。Aメロ・サビの対応が曖昧になる</td><td>短い区間を作ってDAWで組み立てる</td></tr>
+<tr><th>制御しにくい</th><td>「BPM 92」「Aマイナー」と書いても守られないことがある。細かい指定（コード、休符の位置）は効きにくい</td><td>MIDIや参照音声で与える方式を使う</td></tr>
+<tr><th>歌詞・発音</th><td>言葉が聞き取れない、同じ語が別の発音になる、日本語の長音・促音が崩れる</td><td>歌詞をひらがな・ローマ字で補う、短く区切る</td></tr>
+<tr><th>音量・ダイナミクス</th><td>最初から強くリミッティングされ、ミックス後のマスタリング余地が少ない。LUFSが高く、ダイナミクスが潰れる傾向</td><td>書き出し時に余裕（ヘッドルーム）を確認（資料06）</td></tr>
+<tr><th>サンプリング周波数・ビット</th><td>内部は低い解像度で生成し、アップサンプルして出力する場合がある。48 kHz出力でも実質は帯域が狭いことがある</td><td>スペクトラムで高域のカットオフ線を確認</td></tr>
+<tr><th>丸暗記（メモリゼーション）</th><td>学習データの一部に酷似した旋律・歌詞が出ることがある。<b>技術的には、学習データの重複が多いほど起きやすい</b>とされる</td><td>フレーズをメロディー検索や耳で確認。法的な扱いは資料19</td></tr>
+<tr><th>偏り</th><td>学習データの多いジャンル（英語圏のポップ等）は得意で、民族音楽・微分音・変拍子は弱い</td><td>期待値を調整</td></tr>
+<tr><th>再現性</th><td>同じ指示でも毎回違う。同じ曲を後から再生成できない</td><td>気に入った案は<b>その場で保存</b>し、設定を記録</td></tr>
+<tr><th>評価が難しい</th><td>音質・音楽性の客観指標は未成熟。研究ではFAD（Fréchet Audio Distance）などの統計指標と、聴取実験を併用</td><td>最終判断は自分の耳</td></tr>
+</table></div>
+
+<h2 id="tools">7. 制作中に使うAI機能との違い</h2>
+<p>「AI」と呼ばれるものには、性格の違う3種類があります。</p>
+<figure class="fig">
+<svg viewBox="0 0 640 170" role="img" aria-label="AIの関与の度合いの帯図">
+<style>.t2{font-size:12.5px;fill:#2a241d;text-anchor:middle}.s2{font-size:11px;fill:#6f6455;text-anchor:middle}</style>
+<rect x="10" y="20" width="200" height="90" fill="#f6f0e1" stroke="#2c4a6e" stroke-width="1.5"/>
+<rect x="220" y="20" width="200" height="90" fill="#f6f0e1" stroke="#2a241d" stroke-width="1.5"/>
+<rect x="430" y="20" width="200" height="90" fill="#f6f0e1" stroke="#9b3f24" stroke-width="1.5"/>
+<text class="t2" x="110" y="44" font-weight="700">A 分析・補正</text><text class="s2" x="110" y="64">ステム分離、ノイズ除去、</text><text class="s2" x="110" y="80">ピッチ補正、音声認識、</text><text class="s2" x="110" y="96">レベル・EQの提案</text>
+<text class="t2" x="320" y="44" font-weight="700">B 提案・補助</text><text class="s2" x="320" y="64">コード・ドラム・メロディーの</text><text class="s2" x="320" y="80">候補、ミックス自動設定、</text><text class="s2" x="320" y="96">サウンド検索</text>
+<text class="t2" x="530" y="44" font-weight="700">C 生成</text><text class="s2" x="530" y="64">曲・歌・フレーズ・ループを</text><text class="s2" x="530" y="80">ゼロから音として作る</text>
+<path d="M10 140H630" stroke="#9b3f24" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="10" y="160" class="s2" style="text-anchor:start">人間の素材が中心</text><text x="630" y="160" class="s2" style="text-anchor:end">AIが素材そのものを作る</text>
+</svg>
+<figcaption>図2 AI機能の3つの性格。境界は連続していて、製品は複数にまたがります。</figcaption></figure>
+<div class="tblwrap"><table>
+<tr><th></th><th>A 分析・補正</th><th>B 提案・補助</th><th>C 生成</th></tr>
+<tr><th>入力</th><td>自分の録音・素材</td><td>自分の素材＋設定</td><td>文章など（素材がなくてもよい）</td></tr>
+<tr><th>出力</th><td>入力を加工したもの</td><td>候補（MIDI・設定値）</td><td>新しい音そのもの</td></tr>
+<tr><th>例</th><td>RXのノイズ除去、Demucs等のステム分離、Melodyne、ピッチ補正</td><td>iZotope Ozone／Neutronのアシスタント、sonibleのスマート系プラグイン、DAW内のコード候補</td><td>Suno、Udio、Stable Audio、MusicGen</td></tr>
+<tr><th>最終判断</th><td>人間</td><td>人間（採用・不採用）</td><td>「どれを選ぶか」だけになりがち</td></tr>
+<tr><th>注意点</th><td>処理の副作用（アーティファクト）</td><td>提案を鵜呑みにしない。耳で確認</td><td>資料19の権利・規約確認が必須</td></tr>
+</table></div>
+<p>技術的には、AとBは「入力された素材を処理する」ので、その素材の権利は元のままです。Cは学習したデータから新しい音を作るので、<b>出力の著作物性・学習データの扱い・規約</b>の問題が付きまとう点が決定的な違いです（詳細は<a href="ai-music-rights.html">資料19</a>）。なお、同じ製品でも機能によりAにもCにもなるので、機能単位で確認してください。</p>
+
+<h2 id="check">8. 聴いて見分ける・確認するポイント</h2>
+<ul>
+<li><b>スペクトラムを見る</b>：高域に不自然な壁（16 kHzで切れる等）やノイズ状のざらつきがないか。</li>
+<li><b>モノで聴く</b>：ステレオ像が崩れていないか。位相の打ち消しで音がやせないか。</li>
+<li><b>ボーカルの子音と息</b>：ブレスや子音が不自然に滑らかでないか。</li>
+<li><b>繰り返しの精度</b>：同じフレーズなのに微妙に違い続けないか（人間のループは通常ほぼ同一）。</li>
+<li><b>構成の根拠</b>：コード進行と旋律の対応（資料09〜11）が最後まで保たれているか。</li>
+</ul>
+<div class="box"><b class="t">透かし（ウォーターマーク）と検出</b>生成物に人間には聞こえない目印を埋める技術（例：GoogleのSynthID）や、AIらしさを統計的に見分ける検出器があります。ただし、再エンコードや加工で外れる場合があり、<b>完全な判定はできません</b>。配信サービス側の表示や検出の動きは<a href="ai-music-rights.html#platform">資料19</a>を参照してください。</div>
+
+<p class="cap"><b>この資料の信頼度：</b>方式の分類と一般的な課題は、公開論文・公開モデルの解説に基づく整理です（出典は個別に確認していない箇所があり、製品固有の内部仕様は非公開）。特定の製品の機能・仕様は、公式情報で確認してください。</p>
+<div class="nav2"><a href="./">← 資料コーナー</a><a href="ai-music-rights.html">資料19 AI音楽の権利・規約・倫理 →</a></div>
+<p class="foot">© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+</body>
+</html>
