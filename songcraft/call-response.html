@@ -691,6 +691,9 @@ function transform(kind,srcIdx,dstIdx,vi){
       degs.push(strong?nearestDeg(chordDegs(bar),want):want); cur=degs[i];
     }
   }
+  if(kind==='newpitch'?vi>=2:vi>=4){ // after the fixed variants: random wobble on inner notes, strong beats snapped back to chord tones
+    degs=degs.map((d,i)=>{if(i===0||i===degs.length-1)return d;const nd=d+[-1,0,0,1][Math.floor(Math.random()*4)];
+      return Math.abs((rhythm[i].t%2))<1e-6?nearestDeg(chordDegs(dstIdx*2+(rhythm[i].t>=4?1:0)),nd):nd})}
   // land the phrase end on the role's target degree
   const tg=endTarget(role);
   if(tg&&degs.length){const i=degs.length-1;degs[i]=nearestDeg(tg,degs[i])}
@@ -713,9 +716,8 @@ function miniSvg(notes,dst){
 function varTray(){
   if(!VAR||VAR.turn!==S.turn)return '';
   const nm={repeat:'そのまま返す',sequence:'形を移す',invert:'上下を逆にする',rhythm:'リズムを変える',newpitch:'リズムを借りて新しい音'}[VAR.kind]||'';
-  return `<div class="vtray"><span class="lbl">バリエーション（${nm}）：気に入ったものを選ぶと、下の譜面に入って鳴ります。譜面で直すこともできます。</span>
-  <div class="vlist">${VAR.list.map((nt,k)=>`<button class="vcard${VAR.sel===k?' on':''}" data-vpick="${k}" aria-pressed="${VAR.sel===k}"><span class="lbl">案 ${k+1}</span>${miniSvg(nt,S.turn)}</button>`).join('')}
-  <button class="vmore" data-vmore="1">＋ さらに作る</button></div></div>`;
+  return `<div class="vtray"><span class="lbl">「${nm}」を押すたびに新しい案を作ります（今は案 ${VAR.sel+1}）。前の案はここから選び直せます。譜面で直すこともできます。</span>
+  <div class="vlist">${VAR.list.map((nt,k)=>`<button class="vcard${VAR.sel===k?' on':''}" data-vpick="${k}" aria-pressed="${VAR.sel===k}"><span class="lbl">案 ${k+1}</span>${miniSvg(nt,S.turn)}</button>`).join('')}</div></div>`;
 }
 
 /* ---------- structure analysis ---------- */
@@ -786,7 +788,7 @@ function renderTop(){
 /* "what do I do now" banner: which 2 bars of the 8 this phrase fills, and what kind of phrase it is (display only; no state) */
 const TASKS=[
   ['いま作るもの','Call 1 ＝ 曲の最初の呼びかけ','1〜2小節目の2小節ぶんを、あなたが書きます。4〜5音の短い形で十分です（2小節目は休みや伸ばしで余白を残す）。'],
-  ['いま作るもの','Response 1 ＝ Call 1への返事','3〜4小節目に、Call 1とは別の2小節を新しく作ります（Call 1の続きではありません）。下の方法ボタンを押すと候補が入るので、直してください。'],
+  ['いま作るもの','Response 1 ＝ Call 1への返事','3〜4小節目に、Call 1とは別の2小節を新しく作ります（Call 1の続きではありません）。下の方法ボタンを押すたびに新しいフレーズが入るので、気に入るまで押して、直してください。'],
   ['いま作るもの','Call 2 ＝ 2回目の呼びかけ','5〜6小節目の2小節ぶんです。Call 1と同じにするか、変えるかで曲の形が決まります。'],
   ['いま作るもの','Response 2 ＝ 最後の返事','7〜8小節目の2小節ぶんです。最後の音はトニックで終わらせ、8小節を締めくくります。']];
 function taskBanner(i){
@@ -805,7 +807,7 @@ function renderTurn(){
     const kinds=tn.role==='Q2'?[['repeat','Call 1をそのまま','同じCallをもう一度。AABA や ABAB の形になります。'],['sequence','Call 1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
       :[['newpitch','リズムを借りて新しい音','Callのリズムを使い、新しい音の流れで返事します。'],['sequence','形を移す','Callの形を高さを変えてくり返します（'+term('ゼクエンツ')+'）。'],['invert','上下を逆にする','Callの上下の動きを逆さにします（'+term('反行')+'）。'],['rhythm','リズムを変える','音は同じで、長さの並びを入れ替えます。'],['repeat','そのまま返す','同じ形で返事します。くり返しの安心感が出ます。']];
     const end=tn.role==='A1'?`最後の音は、まだ続く感じの音（2度・5度・7度）にそろえます（${term('半終止')}の感覚）。`:tn.role==='A2'?`最後の音は${term('トニック')}にそろえて、8小節を締めくくります（${term('全終止')}の感覚）。`:'';
-    guide=`<p>${tn.role==='Q2'?'2回目のCallです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に返事するフレーズを作ります。下の方法から選ぶと候補が入るので、そこから直してください。`} ${end}</p>`;
+    guide=`<p>${tn.role==='Q2'?'2回目のCallです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に返事するフレーズを作ります。下の方法ボタンを押すたびに新しいフレーズが入ります。気に入るまで押して、そこから直してください。`} ${end}</p>`;
     tx=phrase(src).length?`<div class="tx">${kinds.map(([k,n,dsc])=>`<button data-tx="${k}" data-src="${src}"><b>${n}</b><span>${dsc}</span></button>`).join('')}</div>`:`<p class="notice">先に「${TURNS[src].name}」を書いてください。</p>`;
   }
   el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}${varTray()}
@@ -846,10 +848,12 @@ document.addEventListener('click',e=>{
   if(d.len){S.len=+d.len;renderTurn()}
   if(d.mute){A.init();muted.has(d.mute)?muted.delete(d.mute):muted.add(d.mute);A.mute(d.mute,muted.has(d.mute));renderTop()}
   const auditionTurn=()=>play(null,S.turn%2?(S.turn-1)*8:S.turn*8,16);
-  if(d.tx){VAR=null;const g=makeVariants(d.tx,+d.src,S.turn,4,0);if(!g.out.length){SC.toast('候補を作れませんでした');return}
-    VAR={turn:S.turn,kind:d.tx,src:+d.src,list:g.out,next:g.next,sel:0};setPhrase(S.turn,g.out[0]);renderAll();auditionTurn()}
+  if(d.tx){ // every press makes a new, different phrase; earlier ones stay in the tray to go back to
+    if(!VAR||VAR.turn!==S.turn||VAR.kind!==d.tx)VAR={turn:S.turn,kind:d.tx,src:+d.src,list:[],next:0,sel:-1};
+    const g=makeVariants(d.tx,+d.src,S.turn,1,VAR.next);if(!g.out.length){SC.toast('新しい候補を作れませんでした');return}
+    VAR.next=g.next;VAR.list.push(g.out[0]);if(VAR.list.length>12)VAR.list.shift();VAR.sel=VAR.list.length-1;
+    setPhrase(S.turn,g.out[0]);renderAll();auditionTurn()}
   if(d.vpick!=null&&VAR){VAR.sel=+d.vpick;setPhrase(S.turn,VAR.list[VAR.sel]);renderAll();auditionTurn()}
-  if(d.vmore&&VAR){const g=makeVariants(VAR.kind,VAR.src,VAR.turn,4,VAR.next);VAR.next=g.next;if(!g.out.length)SC.toast('これ以上、違う候補は作れません');else{VAR.list=VAR.list.concat(g.out);renderTurn()}}
   if(d.pick){const [bar,deg]=d.pick.split(',').map(Number);S.chords[bar]=deg;persist();renderAll();const c=diat()[deg];A.chord(T.voice(c.root,c.q,58))}
   const act=d.act;
   if(act==='play-turn')play(null,S.turn*8,8);
