@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>倍音の仕組み — 倍音列・音色・制作での使いどころ | 資料コーナー</title>
+<meta name="description" content="倍音（部分音）とは何か。倍音列と平均律のずれ、倍音の足し合わせで音色が決まる仕組みを、図と音で確かめられる資料ページ。EQ・サチュレーション・低音の聴かせ方など、制作での使いどころも。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/harmonics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>
+.num{font-family:var(--mono);text-align:right}
+.pb,.btn{font:inherit;font-size:13px;padding:2px 10px;border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer}
+.pb:hover,.btn:hover{background:var(--hl)}
+.btn.stop{border-color:var(--red);color:var(--red)}
+#ed{touch-action:none;cursor:pointer}
+.warn{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › 倍音の仕組み</p>
+<p class="eyebrow">Reference 07</p>
+<h1>倍音の仕組み</h1>
+<p class="lede">ギターの「ポーン」という澄んだ音も、シンセのノコギリ波も、同じ音の高さで鳴っていながら、まるで違って聞こえます。その違いをつくっているのが倍音です。倍音列の並び方、足し合わせによる音色の変化、そして音律（<a href="temperament.html">資料08</a>）につながる理由を、図と音で確かめます。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#what">倍音とは</a></li><li><a href="#series">倍音列：整数倍の並び</a></li><li><a href="#timbre">足し合わせで音色が決まる</a></li><li><a href="#inst">楽器と倍音</a></li>
+<li><a href="#ear">耳と倍音：基音がなくても聞こえる</a></li><li><a href="#use">制作での使いどころ</a></li><li><a href="#ref">出典と確認状況</a></li></ol></nav>
+<p class="warn">▶ ボタンで音が鳴ります。音量は平均RMS −18 dBFS、ピーク −6 dBFS 以下に抑えてあります（DAWで0 VU付近の信号より小さめ）。再生前にモニターの音量を確認してください。</p>
+
+<h2 id="what">1. 倍音とは</h2>
+<p>楽器の弦や空気の柱は、全体で1回振動するだけでなく、<b>2等分・3等分・4等分…した部分もそれぞれ振動</b>します。全体が振動する最も低い成分を<b>基音</b>、それより高い成分を<b>倍音</b>と呼びます。理想的な弦では、倍音の振動数は基音の整数倍（2倍、3倍、4倍…）になります。</p>
+<div class="fig"><svg viewBox="0 0 620 236" role="img" aria-label="弦の振動モード。1倍音は節が両端だけ、2倍音は中央にも節が1つ、3倍音は2つ、4倍音は3つ"><line x1="20" y1="34" x2="440" y2="34" stroke="#c9b994"/><path d="M20.0 34.0L24.2 33.4L28.4 32.9L32.6 32.3L36.8 31.7L41.0 31.2L45.2 30.6L49.4 30.1L53.6 29.5L57.8 29.0L62.0 28.4L66.2 27.9L70.4 27.4L74.6 26.9L78.8 26.3L83.0 25.8L87.2 25.3L91.4 24.8L95.6 24.4L99.8 23.9L104.0 23.4L108.2 23.0L112.4 22.5L116.6 22.1L120.8 21.7L125.0 21.3L129.2 20.9L133.4 20.5L137.6 20.1L141.8 19.8L146.0 19.4L150.2 19.1L154.4 18.8L158.6 18.5L162.8 18.2L167.0 18.0L171.2 17.7L175.4 17.5L179.6 17.3L183.8 17.1L188.0 16.9L192.2 16.7L196.4 16.6L200.6 16.4L204.8 16.3L209.0 16.2L213.2 16.1L217.4 16.1L221.6 16.0L225.8 16.0L230.0 16.0L234.2 16.0L238.4 16.0L242.6 16.1L246.8 16.1L251.0 16.2L255.2 16.3L259.4 16.4L263.6 16.6L267.8 16.7L272.0 16.9L276.2 17.1L280.4 17.3L284.6 17.5L288.8 17.7L293.0 18.0L297.2 18.2L301.4 18.5L305.6 18.8L309.8 19.1L314.0 19.4L318.2 19.8L322.4 20.1L326.6 20.5L330.8 20.9L335.0 21.3L339.2 21.7L343.4 22.1L347.6 22.5L351.8 23.0L356.0 23.4L360.2 23.9L364.4 24.4L368.6 24.8L372.8 25.3L377.0 25.8L381.2 26.3L385.4 26.9L389.6 27.4L393.8 27.9L398.0 28.4L402.2 29.0L406.4 29.5L410.6 30.1L414.8 30.6L419.0 31.2L423.2 31.7L427.4 32.3L431.6 32.9L435.8 33.4L440.0 34.0" fill="none" stroke="#2c4a6e" stroke-width="1.8"/><path d="M20.0 34.0L24.2 34.6L28.4 35.1L32.6 35.7L36.8 36.3L41.0 36.8L45.2 37.4L49.4 37.9L53.6 38.5L57.8 39.0L62.0 39.6L66.2 40.1L70.4 40.6L74.6 41.1L78.8 41.7L83.0 42.2L87.2 42.7L91.4 43.2L95.6 43.6L99.8 44.1L104.0 44.6L108.2 45.0L112.4 45.5L116.6 45.9L120.8 46.3L125.0 46.7L129.2 47.1L133.4 47.5L137.6 47.9L141.8 48.2L146.0 48.6L150.2 48.9L154.4 49.2L158.6 49.5L162.8 49.8L167.0 50.0L171.2 50.3L175.4 50.5L179.6 50.7L183.8 50.9L188.0 51.1L192.2 51.3L196.4 51.4L200.6 51.6L204.8 51.7L209.0 51.8L213.2 51.9L217.4 51.9L221.6 52.0L225.8 52.0L230.0 52.0L234.2 52.0L238.4 52.0L242.6 51.9L246.8 51.9L251.0 51.8L255.2 51.7L259.4 51.6L263.6 51.4L267.8 51.3L272.0 51.1L276.2 50.9L280.4 50.7L284.6 50.5L288.8 50.3L293.0 50.0L297.2 49.8L301.4 49.5L305.6 49.2L309.8 48.9L314.0 48.6L318.2 48.2L322.4 47.9L326.6 47.5L330.8 47.1L335.0 46.7L339.2 46.3L343.4 45.9L347.6 45.5L351.8 45.0L356.0 44.6L360.2 44.1L364.4 43.6L368.6 43.2L372.8 42.7L377.0 42.2L381.2 41.7L385.4 41.1L389.6 40.6L393.8 40.1L398.0 39.6L402.2 39.0L406.4 38.5L410.6 37.9L414.8 37.4L419.0 36.8L423.2 36.3L427.4 35.7L431.6 35.1L435.8 34.6L440.0 34.0" fill="none" stroke="#2c4a6e" stroke-width="1" stroke-dasharray="3 3"/><circle cx="20.0" cy="34" r="3.6" fill="#9b3f24"/><circle cx="440.0" cy="34" r="3.6" fill="#9b3f24"/><text x="454" y="38" font-size="12.5" fill="#2a241d">1倍音（基音）</text><line x1="20" y1="92" x2="440" y2="92" stroke="#c9b994"/><path d="M20.0 92.0L24.2 90.9L28.4 89.7L32.6 88.6L36.8 87.5L41.0 86.4L45.2 85.4L49.4 84.3L53.6 83.3L57.8 82.4L62.0 81.4L66.2 80.5L70.4 79.7L74.6 78.9L78.8 78.1L83.0 77.4L87.2 76.8L91.4 76.2L95.6 75.7L99.8 75.3L104.0 74.9L108.2 74.6L112.4 74.3L116.6 74.1L120.8 74.0L125.0 74.0L129.2 74.0L133.4 74.1L137.6 74.3L141.8 74.6L146.0 74.9L150.2 75.3L154.4 75.7L158.6 76.2L162.8 76.8L167.0 77.4L171.2 78.1L175.4 78.9L179.6 79.7L183.8 80.5L188.0 81.4L192.2 82.4L196.4 83.3L200.6 84.3L204.8 85.4L209.0 86.4L213.2 87.5L217.4 88.6L221.6 89.7L225.8 90.9L230.0 92.0L234.2 93.1L238.4 94.3L242.6 95.4L246.8 96.5L251.0 97.6L255.2 98.6L259.4 99.7L263.6 100.7L267.8 101.6L272.0 102.6L276.2 103.5L280.4 104.3L284.6 105.1L288.8 105.9L293.0 106.6L297.2 107.2L301.4 107.8L305.6 108.3L309.8 108.7L314.0 109.1L318.2 109.4L322.4 109.7L326.6 109.9L330.8 110.0L335.0 110.0L339.2 110.0L343.4 109.9L347.6 109.7L351.8 109.4L356.0 109.1L360.2 108.7L364.4 108.3L368.6 107.8L372.8 107.2L377.0 106.6L381.2 105.9L385.4 105.1L389.6 104.3L393.8 103.5L398.0 102.6L402.2 101.6L406.4 100.7L410.6 99.7L414.8 98.6L419.0 97.6L423.2 96.5L427.4 95.4L431.6 94.3L435.8 93.1L440.0 92.0" fill="none" stroke="#2c4a6e" stroke-width="1.8"/><path d="M20.0 92.0L24.2 93.1L28.4 94.3L32.6 95.4L36.8 96.5L41.0 97.6L45.2 98.6L49.4 99.7L53.6 100.7L57.8 101.6L62.0 102.6L66.2 103.5L70.4 104.3L74.6 105.1L78.8 105.9L83.0 106.6L87.2 107.2L91.4 107.8L95.6 108.3L99.8 108.7L104.0 109.1L108.2 109.4L112.4 109.7L116.6 109.9L120.8 110.0L125.0 110.0L129.2 110.0L133.4 109.9L137.6 109.7L141.8 109.4L146.0 109.1L150.2 108.7L154.4 108.3L158.6 107.8L162.8 107.2L167.0 106.6L171.2 105.9L175.4 105.1L179.6 104.3L183.8 103.5L188.0 102.6L192.2 101.6L196.4 100.7L200.6 99.7L204.8 98.6L209.0 97.6L213.2 96.5L217.4 95.4L221.6 94.3L225.8 93.1L230.0 92.0L234.2 90.9L238.4 89.7L242.6 88.6L246.8 87.5L251.0 86.4L255.2 85.4L259.4 84.3L263.6 83.3L267.8 82.4L272.0 81.4L276.2 80.5L280.4 79.7L284.6 78.9L288.8 78.1L293.0 77.4L297.2 76.8L301.4 76.2L305.6 75.7L309.8 75.3L314.0 74.9L318.2 74.6L322.4 74.3L326.6 74.1L330.8 74.0L335.0 74.0L339.2 74.0L343.4 74.1L347.6 74.3L351.8 74.6L356.0 74.9L360.2 75.3L364.4 75.7L368.6 76.2L372.8 76.8L377.0 77.4L381.2 78.1L385.4 78.9L389.6 79.7L393.8 80.5L398.0 81.4L402.2 82.4L406.4 83.3L410.6 84.3L414.8 85.4L419.0 86.4L423.2 87.5L427.4 88.6L431.6 89.7L435.8 90.9L440.0 92.0" fill="none" stroke="#2c4a6e" stroke-width="1" stroke-dasharray="3 3"/><circle cx="20.0" cy="92" r="3.6" fill="#9b3f24"/><circle cx="230.0" cy="92" r="3.6" fill="#9b3f24"/><circle cx="440.0" cy="92" r="3.6" fill="#9b3f24"/><text x="454" y="96" font-size="12.5" fill="#2a241d">2倍音（振動数 ×2）</text><line x1="20" y1="150" x2="440" y2="150" stroke="#c9b994"/><path d="M20.0 150.0L24.2 148.3L28.4 146.6L32.6 145.0L36.8 143.4L41.0 141.8L45.2 140.4L49.4 139.0L53.6 137.7L57.8 136.5L62.0 135.4L66.2 134.5L70.4 133.7L74.6 133.1L78.8 132.6L83.0 132.2L87.2 132.0L91.4 132.0L95.6 132.1L99.8 132.4L104.0 132.9L108.2 133.5L112.4 134.2L116.6 135.1L120.8 136.1L125.0 137.3L129.2 138.5L133.4 139.9L137.6 141.3L141.8 142.9L146.0 144.4L150.2 146.1L154.4 147.7L158.6 149.4L162.8 151.1L167.0 152.8L171.2 154.5L175.4 156.1L179.6 157.7L183.8 159.2L188.0 160.6L192.2 161.9L196.4 163.1L200.6 164.2L204.8 165.2L209.0 166.0L213.2 166.7L217.4 167.3L221.6 167.7L225.8 167.9L230.0 168.0L234.2 167.9L238.4 167.7L242.6 167.3L246.8 166.7L251.0 166.0L255.2 165.2L259.4 164.2L263.6 163.1L267.8 161.9L272.0 160.6L276.2 159.2L280.4 157.7L284.6 156.1L288.8 154.5L293.0 152.8L297.2 151.1L301.4 149.4L305.6 147.7L309.8 146.1L314.0 144.4L318.2 142.9L322.4 141.3L326.6 139.9L330.8 138.5L335.0 137.3L339.2 136.1L343.4 135.1L347.6 134.2L351.8 133.5L356.0 132.9L360.2 132.4L364.4 132.1L368.6 132.0L372.8 132.0L377.0 132.2L381.2 132.6L385.4 133.1L389.6 133.7L393.8 134.5L398.0 135.4L402.2 136.5L406.4 137.7L410.6 139.0L414.8 140.4L419.0 141.8L423.2 143.4L427.4 145.0L431.6 146.6L435.8 148.3L440.0 150.0" fill="none" stroke="#2c4a6e" stroke-width="1.8"/><path d="M20.0 150.0L24.2 151.7L28.4 153.4L32.6 155.0L36.8 156.6L41.0 158.2L45.2 159.6L49.4 161.0L53.6 162.3L57.8 163.5L62.0 164.6L66.2 165.5L70.4 166.3L74.6 166.9L78.8 167.4L83.0 167.8L87.2 168.0L91.4 168.0L95.6 167.9L99.8 167.6L104.0 167.1L108.2 166.5L112.4 165.8L116.6 164.9L120.8 163.9L125.0 162.7L129.2 161.5L133.4 160.1L137.6 158.7L141.8 157.1L146.0 155.6L150.2 153.9L154.4 152.3L158.6 150.6L162.8 148.9L167.0 147.2L171.2 145.5L175.4 143.9L179.6 142.3L183.8 140.8L188.0 139.4L192.2 138.1L196.4 136.9L200.6 135.8L204.8 134.8L209.0 134.0L213.2 133.3L217.4 132.7L221.6 132.3L225.8 132.1L230.0 132.0L234.2 132.1L238.4 132.3L242.6 132.7L246.8 133.3L251.0 134.0L255.2 134.8L259.4 135.8L263.6 136.9L267.8 138.1L272.0 139.4L276.2 140.8L280.4 142.3L284.6 143.9L288.8 145.5L293.0 147.2L297.2 148.9L301.4 150.6L305.6 152.3L309.8 153.9L314.0 155.6L318.2 157.1L322.4 158.7L326.6 160.1L330.8 161.5L335.0 162.7L339.2 163.9L343.4 164.9L347.6 165.8L351.8 166.5L356.0 167.1L360.2 167.6L364.4 167.9L368.6 168.0L372.8 168.0L377.0 167.8L381.2 167.4L385.4 166.9L389.6 166.3L393.8 165.5L398.0 164.6L402.2 163.5L406.4 162.3L410.6 161.0L414.8 159.6L419.0 158.2L423.2 156.6L427.4 155.0L431.6 153.4L435.8 151.7L440.0 150.0" fill="none" stroke="#2c4a6e" stroke-width="1" stroke-dasharray="3 3"/><circle cx="20.0" cy="150" r="3.6" fill="#9b3f24"/><circle cx="160.0" cy="150" r="3.6" fill="#9b3f24"/><circle cx="300.0" cy="150" r="3.6" fill="#9b3f24"/><circle cx="440.0" cy="150" r="3.6" fill="#9b3f24"/><text x="454" y="154" font-size="12.5" fill="#2a241d">3倍音（振動数 ×3）</text><line x1="20" y1="208" x2="440" y2="208" stroke="#c9b994"/><path d="M20.0 208.0L24.2 205.7L28.4 203.5L32.6 201.4L36.8 199.3L41.0 197.4L45.2 195.7L49.4 194.1L53.6 192.8L57.8 191.7L62.0 190.9L66.2 190.3L70.4 190.0L74.6 190.0L78.8 190.3L83.0 190.9L87.2 191.7L91.4 192.8L95.6 194.1L99.8 195.7L104.0 197.4L108.2 199.3L112.4 201.4L116.6 203.5L120.8 205.7L125.0 208.0L129.2 210.3L133.4 212.5L137.6 214.6L141.8 216.7L146.0 218.6L150.2 220.3L154.4 221.9L158.6 223.2L162.8 224.3L167.0 225.1L171.2 225.7L175.4 226.0L179.6 226.0L183.8 225.7L188.0 225.1L192.2 224.3L196.4 223.2L200.6 221.9L204.8 220.3L209.0 218.6L213.2 216.7L217.4 214.6L221.6 212.5L225.8 210.3L230.0 208.0L234.2 205.7L238.4 203.5L242.6 201.4L246.8 199.3L251.0 197.4L255.2 195.7L259.4 194.1L263.6 192.8L267.8 191.7L272.0 190.9L276.2 190.3L280.4 190.0L284.6 190.0L288.8 190.3L293.0 190.9L297.2 191.7L301.4 192.8L305.6 194.1L309.8 195.7L314.0 197.4L318.2 199.3L322.4 201.4L326.6 203.5L330.8 205.7L335.0 208.0L339.2 210.3L343.4 212.5L347.6 214.6L351.8 216.7L356.0 218.6L360.2 220.3L364.4 221.9L368.6 223.2L372.8 224.3L377.0 225.1L381.2 225.7L385.4 226.0L389.6 226.0L393.8 225.7L398.0 225.1L402.2 224.3L406.4 223.2L410.6 221.9L414.8 220.3L419.0 218.6L423.2 216.7L427.4 214.6L431.6 212.5L435.8 210.3L440.0 208.0" fill="none" stroke="#2c4a6e" stroke-width="1.8"/><path d="M20.0 208.0L24.2 210.3L28.4 212.5L32.6 214.6L36.8 216.7L41.0 218.6L45.2 220.3L49.4 221.9L53.6 223.2L57.8 224.3L62.0 225.1L66.2 225.7L70.4 226.0L74.6 226.0L78.8 225.7L83.0 225.1L87.2 224.3L91.4 223.2L95.6 221.9L99.8 220.3L104.0 218.6L108.2 216.7L112.4 214.6L116.6 212.5L120.8 210.3L125.0 208.0L129.2 205.7L133.4 203.5L137.6 201.4L141.8 199.3L146.0 197.4L150.2 195.7L154.4 194.1L158.6 192.8L162.8 191.7L167.0 190.9L171.2 190.3L175.4 190.0L179.6 190.0L183.8 190.3L188.0 190.9L192.2 191.7L196.4 192.8L200.6 194.1L204.8 195.7L209.0 197.4L213.2 199.3L217.4 201.4L221.6 203.5L225.8 205.7L230.0 208.0L234.2 210.3L238.4 212.5L242.6 214.6L246.8 216.7L251.0 218.6L255.2 220.3L259.4 221.9L263.6 223.2L267.8 224.3L272.0 225.1L276.2 225.7L280.4 226.0L284.6 226.0L288.8 225.7L293.0 225.1L297.2 224.3L301.4 223.2L305.6 221.9L309.8 220.3L314.0 218.6L318.2 216.7L322.4 214.6L326.6 212.5L330.8 210.3L335.0 208.0L339.2 205.7L343.4 203.5L347.6 201.4L351.8 199.3L356.0 197.4L360.2 195.7L364.4 194.1L368.6 192.8L372.8 191.7L377.0 190.9L381.2 190.3L385.4 190.0L389.6 190.0L393.8 190.3L398.0 190.9L402.2 191.7L406.4 192.8L410.6 194.1L414.8 195.7L419.0 197.4L423.2 199.3L427.4 201.4L431.6 203.5L435.8 205.7L440.0 208.0" fill="none" stroke="#2c4a6e" stroke-width="1" stroke-dasharray="3 3"/><circle cx="20.0" cy="208" r="3.6" fill="#9b3f24"/><circle cx="125.0" cy="208" r="3.6" fill="#9b3f24"/><circle cx="230.0" cy="208" r="3.6" fill="#9b3f24"/><circle cx="335.0" cy="208" r="3.6" fill="#9b3f24"/><circle cx="440.0" cy="208" r="3.6" fill="#9b3f24"/><text x="454" y="212" font-size="12.5" fill="#2a241d">4倍音（振動数 ×4）</text></svg><figcaption>弦の振動モード。赤い点は動かない点（節）。n倍音では弦がn個の「ふくらみ」に分かれて振動し、振動数は基音のn倍になる</figcaption></div>
+<div class="box"><b class="t">数え方の注意</b>「第2倍音」が<b>基音の2倍</b>を指す流儀と、<b>基音の次（＝2倍）を第1倍音</b>と数える流儀があり、資料によって番号が1つずれます。このページでは<b>基音を「1倍音」とし、n倍音＝基音のn倍の振動数</b>で統一します。なお、整数倍とは限らない成分も含めて「部分音（パーシャル）」と呼び、倍音は「整数倍の部分音」を指して使い分けることもあります。</div>
+
+<h2 id="series">2. 倍音列：整数倍の並び</h2>
+<p>基音をA2（110 Hz）にして、1〜16倍音を並べました。周波数は <b>110 × n</b>。最寄りの平均律の音名と、そこからのずれ（セント、¢。100¢＝半音）も載せています。</p>
+<div class="tblwrap"><table>
+<tr><th>n</th><th>周波数</th><th>最寄りの音</th><th>ずれ（¢）</th><th>基音との関係</th><th>試聴</th></tr>
+<tr><td>1</td><td>110 Hz</td><td>A2</td><td class="num">±0</td><td>基音</td><td><button class="pb" data-n="1" aria-label="1倍音を鳴らす">▶</button></td></tr>
+<tr><td>2</td><td>220 Hz</td><td>A3</td><td class="num">±0</td><td>1オクターブ上</td><td><button class="pb" data-n="2" aria-label="2倍音を鳴らす">▶</button></td></tr>
+<tr><td>3</td><td>330 Hz</td><td>E4</td><td class="num">+2</td><td>オクターブ＋完全5度</td><td><button class="pb" data-n="3" aria-label="3倍音を鳴らす">▶</button></td></tr>
+<tr><td>4</td><td>440 Hz</td><td>A4</td><td class="num">±0</td><td>2オクターブ上</td><td><button class="pb" data-n="4" aria-label="4倍音を鳴らす">▶</button></td></tr>
+<tr><td>5</td><td>550 Hz</td><td>C♯5</td><td class="num">-14</td><td>2オクターブ＋長3度</td><td><button class="pb" data-n="5" aria-label="5倍音を鳴らす">▶</button></td></tr>
+<tr><td>6</td><td>660 Hz</td><td>E5</td><td class="num">+2</td><td>2オクターブ＋完全5度</td><td><button class="pb" data-n="6" aria-label="6倍音を鳴らす">▶</button></td></tr>
+<tr><td>7</td><td>770 Hz</td><td>G5</td><td class="num">-31</td><td>2オクターブ＋短7度（やや低い）</td><td><button class="pb" data-n="7" aria-label="7倍音を鳴らす">▶</button></td></tr>
+<tr><td>8</td><td>880 Hz</td><td>A5</td><td class="num">±0</td><td>3オクターブ上</td><td><button class="pb" data-n="8" aria-label="8倍音を鳴らす">▶</button></td></tr>
+<tr><td>9</td><td>990 Hz</td><td>B5</td><td class="num">+4</td><td>3オクターブ＋長2度</td><td><button class="pb" data-n="9" aria-label="9倍音を鳴らす">▶</button></td></tr>
+<tr><td>10</td><td>1100 Hz</td><td>C♯6</td><td class="num">-14</td><td>3オクターブ＋長3度</td><td><button class="pb" data-n="10" aria-label="10倍音を鳴らす">▶</button></td></tr>
+<tr><td>11</td><td>1210 Hz</td><td>E♭6</td><td class="num">-49</td><td>3オクターブ＋増4度付近（約1/4音低い）</td><td><button class="pb" data-n="11" aria-label="11倍音を鳴らす">▶</button></td></tr>
+<tr><td>12</td><td>1320 Hz</td><td>E6</td><td class="num">+2</td><td>3オクターブ＋完全5度</td><td><button class="pb" data-n="12" aria-label="12倍音を鳴らす">▶</button></td></tr>
+<tr><td>13</td><td>1430 Hz</td><td>F6</td><td class="num">+41</td><td>3オクターブ＋短6度（やや高い）</td><td><button class="pb" data-n="13" aria-label="13倍音を鳴らす">▶</button></td></tr>
+<tr><td>14</td><td>1540 Hz</td><td>G6</td><td class="num">-31</td><td>3オクターブ＋短7度（やや低い）</td><td><button class="pb" data-n="14" aria-label="14倍音を鳴らす">▶</button></td></tr>
+<tr><td>15</td><td>1650 Hz</td><td>G♯6</td><td class="num">-12</td><td>3オクターブ＋長7度</td><td><button class="pb" data-n="15" aria-label="15倍音を鳴らす">▶</button></td></tr>
+<tr><td>16</td><td>1760 Hz</td><td>A6</td><td class="num">±0</td><td>4オクターブ上</td><td><button class="pb" data-n="16" aria-label="16倍音を鳴らす">▶</button></td></tr>
+</table></div>
+<div class="ctl"><button class="btn" id="seqBtn">1〜8倍音を順に鳴らす</button><button class="btn" id="stackBtn">1倍音から順に積み上げる</button><button class="btn stop" id="stopBtn">止める</button></div>
+<div class="fig"><svg viewBox="0 0 780 156" role="img" aria-label="基音A2（110 Hz）の1〜16倍音を、平均律の半音目盛りの上に対数軸で並べた図"><line x1="24.0" y1="60" x2="24.0" y2="74" stroke="#6f6455" stroke-width="1.4"/><text x="24.0" y="90" text-anchor="middle" font-size="11" fill="#6f6455">A2</text><line x1="38.8" y1="66" x2="38.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="53.7" y1="66" x2="53.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="68.5" y1="66" x2="68.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="83.3" y1="66" x2="83.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="98.2" y1="66" x2="98.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="113.0" y1="66" x2="113.0" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="127.8" y1="66" x2="127.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="142.7" y1="66" x2="142.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="157.5" y1="66" x2="157.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="172.3" y1="66" x2="172.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="187.2" y1="66" x2="187.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="202.0" y1="60" x2="202.0" y2="74" stroke="#6f6455" stroke-width="1.4"/><text x="202.0" y="90" text-anchor="middle" font-size="11" fill="#6f6455">A3</text><line x1="216.8" y1="66" x2="216.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="231.7" y1="66" x2="231.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="246.5" y1="66" x2="246.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="261.3" y1="66" x2="261.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="276.2" y1="66" x2="276.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="291.0" y1="66" x2="291.0" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="305.8" y1="66" x2="305.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="320.7" y1="66" x2="320.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="335.5" y1="66" x2="335.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="350.3" y1="66" x2="350.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="365.2" y1="66" x2="365.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="380.0" y1="60" x2="380.0" y2="74" stroke="#6f6455" stroke-width="1.4"/><text x="380.0" y="90" text-anchor="middle" font-size="11" fill="#6f6455">A4</text><line x1="394.8" y1="66" x2="394.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="409.7" y1="66" x2="409.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="424.5" y1="66" x2="424.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="439.3" y1="66" x2="439.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="454.2" y1="66" x2="454.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="469.0" y1="66" x2="469.0" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="483.8" y1="66" x2="483.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="498.7" y1="66" x2="498.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="513.5" y1="66" x2="513.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="528.3" y1="66" x2="528.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="543.2" y1="66" x2="543.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="558.0" y1="60" x2="558.0" y2="74" stroke="#6f6455" stroke-width="1.4"/><text x="558.0" y="90" text-anchor="middle" font-size="11" fill="#6f6455">A5</text><line x1="572.8" y1="66" x2="572.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="587.7" y1="66" x2="587.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="602.5" y1="66" x2="602.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="617.3" y1="66" x2="617.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="632.2" y1="66" x2="632.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="647.0" y1="66" x2="647.0" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="661.8" y1="66" x2="661.8" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="676.7" y1="66" x2="676.7" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="691.5" y1="66" x2="691.5" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="706.3" y1="66" x2="706.3" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="721.2" y1="66" x2="721.2" y2="74" stroke="#6f6455" stroke-width="0.8"/><line x1="736.0" y1="60" x2="736.0" y2="74" stroke="#6f6455" stroke-width="1.4"/><text x="736.0" y="90" text-anchor="middle" font-size="11" fill="#6f6455">A6</text><line x1="24" y1="74" x2="736" y2="74" stroke="#6f6455"/><line x1="24.0" y1="48" x2="24.0" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="24.0" cy="74" r="3.2" fill="#9b3f24"/><text x="24.0" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">1</text><line x1="202.0" y1="32" x2="202.0" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="202.0" cy="74" r="3.2" fill="#9b3f24"/><text x="202.0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">2</text><line x1="306.1" y1="48" x2="306.1" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="306.1" cy="74" r="3.2" fill="#9b3f24"/><text x="306.1" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">3</text><line x1="380.0" y1="32" x2="380.0" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="380.0" cy="74" r="3.2" fill="#9b3f24"/><text x="380.0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">4</text><line x1="437.3" y1="48" x2="437.3" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="437.3" cy="74" r="3.2" fill="#9b3f24"/><text x="437.3" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">5</text><text x="437.3" y="124" text-anchor="middle" font-size="10.5" fill="#2c4a6e">-14¢</text><line x1="484.1" y1="32" x2="484.1" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="484.1" cy="74" r="3.2" fill="#9b3f24"/><text x="484.1" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">6</text><line x1="523.7" y1="48" x2="523.7" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="523.7" cy="74" r="3.2" fill="#9b3f24"/><text x="523.7" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">7</text><text x="523.7" y="124" text-anchor="middle" font-size="10.5" fill="#2c4a6e">-31¢</text><line x1="558.0" y1="32" x2="558.0" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="558.0" cy="74" r="3.2" fill="#9b3f24"/><text x="558.0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">8</text><line x1="588.2" y1="48" x2="588.2" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="588.2" cy="74" r="3.2" fill="#9b3f24"/><text x="588.2" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">9</text><line x1="615.3" y1="32" x2="615.3" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="615.3" cy="74" r="3.2" fill="#9b3f24"/><text x="615.3" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">10</text><text x="615.3" y="110" text-anchor="middle" font-size="10.5" fill="#2c4a6e">-14¢</text><line x1="639.8" y1="48" x2="639.8" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="639.8" cy="74" r="3.2" fill="#9b3f24"/><text x="639.8" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">11</text><text x="639.8" y="124" text-anchor="middle" font-size="10.5" fill="#2c4a6e">-49¢</text><line x1="662.1" y1="32" x2="662.1" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="662.1" cy="74" r="3.2" fill="#9b3f24"/><text x="662.1" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">12</text><line x1="682.7" y1="48" x2="682.7" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="682.7" cy="74" r="3.2" fill="#9b3f24"/><text x="682.7" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">13</text><text x="682.7" y="124" text-anchor="middle" font-size="10.5" fill="#2c4a6e">+41¢</text><line x1="701.7" y1="32" x2="701.7" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="701.7" cy="74" r="3.2" fill="#9b3f24"/><text x="701.7" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">14</text><text x="701.7" y="110" text-anchor="middle" font-size="10.5" fill="#2c4a6e">-31¢</text><line x1="719.4" y1="48" x2="719.4" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="719.4" cy="74" r="3.2" fill="#9b3f24"/><text x="719.4" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">15</text><text x="719.4" y="124" text-anchor="middle" font-size="10.5" fill="#2c4a6e">-12¢</text><line x1="736.0" y1="32" x2="736.0" y2="74" stroke="#9b3f24" stroke-width="1.4"/><circle cx="736.0" cy="74" r="3.2" fill="#9b3f24"/><text x="736.0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9b3f24">16</text><text x="24" y="146" font-size="11.5" fill="#6f6455">灰色の目盛り＝平均律の半音（1オクターブ12個）。赤＝倍音（数字は倍音の番号）。青の数字＝最も近い平均律の音とのずれ（セント）。</text></svg><figcaption>倍音列を、音の高さに比例する（対数）軸に並べた図。倍音は上へ行くほど間隔が詰まる</figcaption></div>
+<h3>この表から読み取れること</h3>
+<ul>
+<li><b>2、4、8、16倍音はすべてA</b>。倍音を2倍するごとに1オクターブ上がる。オクターブが「同じ音名」に聞こえる理由の一つ。</li>
+<li><b>3、6、12倍音は、ずれが＋2¢だけの「ほぼ平均律のE」</b>。周波数比3:2＝純正な5度が、平均律の5度とほぼ一致している（比3:2は701.96¢、平均律の5度は700¢）。</li>
+<li><b>5倍音（長3度）は平均律より約14¢低く</b>、<b>7倍音（短7度）は約31¢低い</b>。<b>11倍音は約49¢のずれで、ほぼ平均律の音の中間（約1/4音）</b>、13倍音は約41¢高い。平均律の鍵盤には、自然な倍音列にそのまま重なる音が、オクターブと5度以外ほとんどない。</li>
+<li>この「倍音列と平均律のずれ」が、<a href="temperament.html">音律</a>の違い（純正律・平均律）を生む出発点。</li>
+</ul>
+<pre class="math">差は「純正の比のセント − 平均律のセント」で統一（マイナス＝平均律より低い）
+
+周波数比 3:2 → 1200 × log2(3/2) = 701.96¢   （平均律の完全5度 700¢ との差 ＝ +1.96¢）
+周波数比 5:4 → 1200 × log2(5/4) = 386.31¢   （平均律の長3度 400¢ との差 ＝ −13.69¢）
+周波数比 7:4 → 1200 × log2(7/4) = 968.83¢   （平均律の短7度 1000¢ との差 ＝ −31.17¢）</pre>
+
+<h2 id="timbre">3. 足し合わせで音色が決まる</h2>
+<p>どの倍音がどれだけ含まれるか（<b>倍音構成</b>）で、同じ高さでも音色が変わります。下の棒グラフは1〜16倍音の大きさです。<b>棒をクリック・ドラッグして高さを変えると</b>、波形が変わり、▶で音が聴けます。</p>
+<div class="ctl" id="presets" role="group" aria-label="倍音構成のプリセット">
+<button data-p="sine" aria-pressed="false">サイン波（基音のみ）</button><button data-p="saw" aria-pressed="false">ノコギリ波（全部・1/n）</button><button data-p="square" aria-pressed="false">矩形波（奇数のみ・1/n）</button><button data-p="tri" aria-pressed="false">三角波（奇数のみ・1/n²）</button><button data-p="even" aria-pressed="false">偶数のみ</button><button data-p="hollow" aria-pressed="false">基音を抜く</button>
+</div>
+<div class="fig"><svg id="ed" viewBox="0 0 760 330" role="img" aria-label="倍音の大きさを変えられる棒グラフと、その合成波形"></svg>
+<figcaption id="edcap">基音 220 Hz。波形は16倍音までの合成（無限に足すノコギリ波や矩形波と違い、角がやや丸い）。</figcaption></div>
+<div class="ctl"><button class="btn" id="edPlay">▶ この音を鳴らす（1.5秒）</button><button class="btn stop" id="edStop">止める</button><label style="font-size:13px">基音 <select id="edF"><option value="110">110 Hz（A2）</option><option value="220" selected>220 Hz（A3）</option><option value="440">440 Hz（A4）</option></select></label></div>
+<ul>
+<li><b>サイン波</b>：倍音がなく、のっぺりした丸い音。</li>
+<li><b>ノコギリ波</b>：全ての倍音が1/nで減っていく。明るく、シンセのブラス・ストリングス系の元になる波形。</li>
+<li><b>矩形波</b>：奇数倍音（1、3、5…）だけ。中が空洞のような音。</li>
+<li><b>三角波</b>：奇数倍音だが1/n²でぐっと減る。サインに近い丸さ。</li>
+<li><b>基音を抜く</b>：2倍音以降だけ。次の5章の「基音がなくても高さが聞こえる」現象を試せる。</li>
+</ul>
+<div class="box"><b class="t">フィルターとの関係</b>ローパスフィルターは、高い倍音から順に削ります。ノコギリ波にローパスをかけてカットオフを下げていくと、上の棒グラフで右から棒を減らしていくのと同じ変化（明るい→丸い音）になります。EQで高域を持ち上げる操作は、その帯域にある倍音を増やす操作です。</div>
+
+<h2 id="inst">4. 楽器と倍音</h2>
+<div class="tblwrap"><table>
+<tr><th>音源</th><th>倍音の特徴（傾向）</th></tr>
+<tr><th>擦弦（バイオリンなど）・管楽器の多く</th><td>倍音がほぼ整数倍に揃い、高い倍音まで多く含まれる</td></tr>
+<tr><th>クラリネット</th><td>低音域で奇数倍音が強く、偶数倍音が弱い（片側が閉じた円筒管に近いため）。矩形波に似た「中空」の音色</td></tr>
+<tr><th>フルート</th><td>基音が強く、倍音は比較的少なめ。サインに近い澄んだ音</td></tr>
+<tr><th>人の声</th><td>声帯の振動は倍音が多く、口や喉の形（母音）で特定の帯域が強調される（フォルマント）</td></tr>
+<tr><th>ピアノ・ギターなど撥弦・打弦</th><td>弦に硬さがあるため、高い倍音ほど整数倍よりわずかに高くなる（インハーモニシティ）</td></tr>
+<tr><th>ベル・チャイム・シンバル</th><td>整数倍にならない部分音が多く、音の高さがはっきりしない／独特の金属質な響きになる</td></tr>
+</table></div>
+<h3>ピアノのインハーモニシティ（音が「少し広がる」理由）</h3>
+<p>理想的な弦は倍音が整数倍に並びますが、実際の太く硬い弦では、倍音の周波数が次の式で表されるモデルがよく使われます。</p>
+<pre class="math">f(n) = n × f(1) × √(1 + B × n²)      B：弦の硬さで決まる小さな定数（インハーモニシティ係数）
+
+例（B = 0.0004 と仮定した場合の計算例）
+  8倍音：√(1 + 0.0004 × 64) = 1.0127  → 整数倍より約 +21.9¢ 高い</pre>
+<p>この影響で、ピアノでは高音域ほど、高い倍音と、その1オクターブ上の基音を合わせるように、<b>オクターブを少し広めに調律（ストレッチチューニング）</b>します。電子ピアノやサンプル音源が「本物らしく」聞こえるのは、これを再現していることが一因です。</p>
+<p class="warn">Bの値は弦ごとに異なり、上は計算例用の仮の数値です。</p>
+
+<h2 id="ear">5. 耳と倍音：基音がなくても聞こえる</h2>
+<p>私たちの耳は、倍音列の規則的な並びから音の高さを判断します。そのため、<b>基音が鳴っていなくても、2倍音以上が整数倍で並んでいれば、基音の高さに聞こえる</b>ことがあります（ミッシング・ファンダメンタル）。下のボタンで、110 Hz の音の「基音あり」と「基音なし」を聴き比べてください。</p>
+<div class="ctl"><button class="btn" id="mfA">A: 1〜6倍音（110 Hz を含む）</button><button class="btn" id="mfB">B: 2〜6倍音（110 Hz を抜く）</button><button class="btn" id="mfC">A→B と続けて</button></div>
+<p>Bは、110 Hz の成分が無いのに、高さはAとほぼ同じに聞こえるはずです（音色は細くなります）。ただし、聞こえ方には個人差があります。Bには基音が元々入っていないので、再生機器が低域を出せるかどうかには左右されません。</p>
+
+<h3>制作での応用：小さなスピーカーで低音を聴かせる</h3>
+<p>スマホやノートPCのスピーカーは、おおむね100 Hz前後より下をほとんど再生できません。そこで、低音の<b>2〜4倍音を足す</b>（サチュレーションやハーモニックエンハンサー）と、基音が出なくても低音の高さと存在感が伝わります。下は代表的な低音と、その倍音の周波数です。</p>
+<div class="tblwrap"><table>
+<tr><th>低音</th><th>基音(Hz)</th><th>2倍音</th><th>3倍音</th><th>4倍音</th><th>5倍音</th></tr>
+<tr><th>E1</th><td>41.2</td><td>82</td><td>124</td><td>165</td><td>206</td></tr>
+<tr><th>A1</th><td>55.0</td><td>110</td><td>165</td><td>220</td><td>275</td></tr>
+<tr><th>C2</th><td>65.4</td><td>131</td><td>196</td><td>262</td><td>327</td></tr>
+<tr><th>E2</th><td>82.4</td><td>165</td><td>247</td><td>330</td><td>412</td></tr>
+<tr><th>A2</th><td>110.0</td><td>220</td><td>330</td><td>440</td><td>550</td></tr>
+<tr><th>A3</th><td>220.0</td><td>440</td><td>660</td><td>880</td><td>1100</td></tr>
+</table></div>
+<p class="cap">E1＝ベース4弦の開放弦。値は A4＝440 Hz の平均律（小数点以下四捨五入）。キックやベースの「基音は何Hzか」を知っておくと、EQで削る・足す位置、倍音を足す位置の判断がしやすくなります。</p>
+
+<h2 id="use">6. 制作での使いどころ</h2>
+<div class="tblwrap"><table>
+<tr><th>場面</th><th>倍音の視点</th></tr>
+<tr><th>シンセの音作り</th><td>音源の波形（サイン・三角・矩形・ノコギリ）は、倍音の量の違い。まず波形で倍音の量を決め、フィルターで削る（減算合成）。</td></tr>
+<tr><th>サチュレーション・歪み</th><td>波形をゆがめると、元の音になかった倍音が生まれる。<b>上下対称にゆがめると奇数倍音</b>（ハードクリップなど）、<b>非対称だと偶数倍音</b>が増える、というのが基本。真空管やテープは偶数倍音が多い、とよく言われるが、実機・設定による（傾向の話）。<a href="../sat-note/">サチュレーションのStudy Note</a>参照。</td></tr>
+<tr><th>EQ</th><td>楽器の「存在感」「抜け」は、基音よりも倍音の帯域で決まることが多い。ボーカルの明るさを出すとき、基音でなく倍音帯域を触っている。</td></tr>
+<tr><th>低音の聴かせ方</th><td>上の5章。基音を足すより、倍音を足す方が小さなスピーカーで効く。</td></tr>
+<tr><th>マスキング</th><td>低い音の倍音は、より高い帯域の他の楽器と重なる。「低音が濁る」とき、基音だけでなく倍音がぶつかっていないかも見る。</td></tr>
+<tr><th>ギターのハーモニクス</th><td>弦の節に軽く触れると、その倍音だけが鳴る。<b>12フレットで2倍音、7フレットで3倍音、5フレットで4倍音</b>（4・9フレット付近は5倍音）。実際には5倍音は平均律より約14¢低いので、チューナーに頼ると少しずれて見える。</td></tr>
+<tr><th>エイリアシング</th><td>デジタルでは、サンプリング周波数の半分（ナイキスト周波数）より高い倍音が折り返して、元の音にない不協和な成分になる。生成する倍音が高い歪み系・シンセで問題になりやすく、オーバーサンプリングで抑える。</td></tr>
+</table></div>
+<div class="nav2"><a href="speakers.html">← スピーカーの種類と設置</a><a href="temperament.html">資料08：音律 →</a></div>
+
+<h2 id="ref">出典と確認状況</h2>
+<ul class="warn">
+<li><b>計算で検算した値</b>：1〜16倍音の周波数、セント値（1200×log2(比)）、平均律との差、ピアノの計算例。</li>
+<li><b>一般的な音響学の知識（標準的な教科書的説明）</b>：弦の振動モードと整数倍の倍音、ミッシング・ファンダメンタル、ノコギリ波・矩形波・三角波のフーリエ成分（1/n、奇数のみ1/n、奇数のみ1/n²）、ギターのハーモニクス位置、対称・非対称の歪みと奇数・偶数次倍音。</li>
+<li><b>参照した資料</b>：<a href="https://en.wikipedia.org/wiki/Inharmonicity">Wikipedia “Inharmonicity”</a>（ストレッチチューニング、弦楽器・管楽器・ベル類の倍音の性質）。</li>
+<li><b>未確認（一次資料での照合なし）</b>：クラリネットの奇数倍音が強い点、フルートの倍音が少なめという点は、一般的な説明を定性的に書いたもの。ピアノの式 f(n)＝n·f(1)·√(1+Bn²) は標準的なモデルだが、今回は一次資料と照合していない。真空管・テープが偶数倍音を多く含むという通説も未確認。</li>
+</ul>
+<p class="foot">© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref-snd.js"></script>
+<script>
+(function(){
+var F0=110;
+function pr(n){JPK.stopAll();JPK.play([{f:F0*n,a:1}],1.2)}
+document.querySelectorAll('.pb').forEach(function(b){b.addEventListener('click',function(){pr(+b.dataset.n)})});
+document.getElementById('seqBtn').onclick=function(){JPK.stopAll();for(var n=1;n<=8;n++)JPK.play([{f:F0*n,a:1}],0.45,(n-1)*0.5)};
+document.getElementById('stackBtn').onclick=function(){JPK.stopAll();for(var k=1;k<=8;k++)JPK.play(JPK.harm(F0,k,1),0.65,(k-1)*0.7)};
+document.getElementById('stopBtn').onclick=function(){JPK.stopAll()};
+function mf(inc){return JPK.harm(F0,6,0,function(n){return inc||n>1})}
+document.getElementById('mfA').onclick=function(){JPK.stopAll();JPK.play(mf(true),1.5)};
+document.getElementById('mfB').onclick=function(){JPK.stopAll();JPK.play(mf(false),1.5)};
+document.getElementById('mfC').onclick=function(){JPK.stopAll();JPK.play(mf(true),1.2);JPK.play(mf(false),1.2,1.5)};
+/* 倍音エディター */
+var NS='http://www.w3.org/2000/svg',svg=document.getElementById('ed'),N=16,amp=[],sgn=[],i;
+for(i=0;i<N;i++){amp.push(0);sgn.push(1)}
+var BX=40,BW=44,BT=20,BH=120,WY=250,WH=52;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+var bars=[],hit=[],wave;
+el('text',{x:4,y:BT+8,'font-size':10.5,fill:'#6f6455'}).textContent='大';
+el('text',{x:4,y:BT+BH,'font-size':10.5,fill:'#6f6455'}).textContent='0';
+el('line',{x1:BX,y1:BT+BH,x2:BX+N*BW,y2:BT+BH,stroke:'#6f6455'});
+for(i=0;i<N;i++){(function(i){
+  bars[i]=el('rect',{x:BX+i*BW+6,width:BW-12,fill:'#2c4a6e'});
+  el('text',{x:BX+i*BW+BW/2,y:BT+BH+16,'text-anchor':'middle','font-size':11.5,fill:'#2a241d'}).textContent=i+1;
+  hit[i]=el('rect',{x:BX+i*BW,y:BT,width:BW,height:BH+4,fill:'transparent'});
+})(i)}
+el('text',{x:BX,y:BT+BH+34,'font-size':11,fill:'#6f6455'}).textContent='倍音の番号（基音＝1）';
+el('line',{x1:BX,y1:WY,x2:BX+N*BW,y2:WY,stroke:'#c9b994'});
+el('text',{x:4,y:WY-WH-6,'font-size':10.5,fill:'#6f6455'}).textContent='合成波形（2周期）';
+wave=el('path',{fill:'none',stroke:'#9b3f24','stroke-width':1.8});
+function draw(){
+  for(var i=0;i<N;i++){var h=amp[i]*BH;bars[i].setAttribute('y',BT+BH-h);bars[i].setAttribute('height',Math.max(h,0))}
+  var pts=[],mx=0,k,j,x,v=[];
+  for(k=0;k<=400;k++){x=0;for(j=0;j<N;j++)x+=sgn[j]*amp[j]*Math.sin(2*Math.PI*(j+1)*k/200);v.push(x);if(Math.abs(x)>mx)mx=Math.abs(x)}
+  var d='';for(k=0;k<=400;k++){d+=(k?'L':'M')+(BX+k/400*N*BW).toFixed(1)+' '+(WY-(mx?v[k]/mx:0)*WH).toFixed(1)}
+  wave.setAttribute('d',d);
+}
+function setP(name){
+  var a=[],s=[],n;
+  for(n=1;n<=N;n++){var v=0,g=1;
+    if(name==='sine')v=n===1?1:0;
+    if(name==='saw'){v=1/n;g=(n%2)?1:-1}
+    if(name==='square')v=n%2?1/n:0;
+    if(name==='tri'){v=n%2?1/(n*n):0;g=((n-1)/2)%2?-1:1}
+    if(name==='even')v=n%2?0:1/n;
+    if(name==='hollow'){v=n>1?1/n:0;g=(n%2)?1:-1}
+    a.push(v);s.push(g)}
+  amp=a;sgn=s;draw();
+  document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===name)});
+}
+document.querySelectorAll('#presets button').forEach(function(b){b.onclick=function(){setP(b.dataset.p)}});
+var drag=false;
+function setBar(i,ev){var r=svg.getBoundingClientRect(),y=(ev.clientY-r.top)/r.height*330;var v=Math.max(0,Math.min(1,(BT+BH-y)/BH));amp[i]=v<0.03?0:v;draw();
+  document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed','false')})}
+function idx(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*760;return Math.floor((x-BX)/BW)}
+svg.addEventListener('pointerdown',function(ev){var i=idx(ev);if(i<0||i>=N)return;drag=true;svg.setPointerCapture(ev.pointerId);setBar(i,ev)});
+svg.addEventListener('pointermove',function(ev){if(!drag)return;var i=idx(ev);if(i>=0&&i<N)setBar(i,ev)});
+svg.addEventListener('pointerup',function(){drag=false});
+svg.addEventListener('pointercancel',function(){drag=false});
+function comps(){var f=+document.getElementById('edF').value,o=[];for(var j=0;j<N;j++)if(amp[j]>0)o.push({f:f*(j+1),a:sgn[j]*amp[j]});return o}
+document.getElementById('edPlay').onclick=function(){var c=comps();if(!c.length)return;JPK.stopAll();JPK.play(c,1.5)};
+document.getElementById('edStop').onclick=function(){JPK.stopAll()};
+document.getElementById('edF').onchange=function(){document.getElementById('edcap').textContent='基音 '+this.value+' Hz。波形は16倍音までの合成（無限に足すノコギリ波や矩形波と違い、角がやや丸い）。'};
+setP('saw');
+})();
+</script>
+</body>
+</html>
