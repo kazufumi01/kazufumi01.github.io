@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>弦楽四重奏の書き方 — 4つの楽器に声部を振り分ける | 資料コーナー</title>
+<meta name="description" content="和声の4声を、第1・第2ヴァイオリン、ヴィオラ、チェロに振り分ける実践編。開放弦と音域、配置の考え方、旋律と伴奏の書き方、奏法、DAWでの打ち込みまでを、声部ごとに聴ける譜例で解説します。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/string-quartet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="part-writing.css">
+<style>.two .pw .pwctl{display:flex}.hear{background:var(--page);border:1px solid var(--line);border-left:3px solid var(--red);padding:8px 14px;margin:14px 0;font-size:14px}.hear b.t{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--red);display:block}</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › 弦楽四重奏の書き方</p>
+<p class="eyebrow">Reference 36 · 和声シリーズ 続編①</p>
+<h1>弦楽四重奏の書き方</h1>
+<p class="lede"><a href="harmony-basics.html">資料20</a>では、和声を4つの声部で考えました。ここでは、その4声を<b>第1ヴァイオリン・第2ヴァイオリン・ヴィオラ・チェロ</b>の4人に渡し、実際の弦楽器の音楽として書く方法を扱います。「声部を線として歌える」ことに加えて、楽器ごとの音域・響き・奏法を知ると、打ち込みでも、生演奏の譜面でも説得力が増します。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#instr">4つの楽器と開放弦</a></li><li><a href="#spacing">配置：低い音は広く、高い音は詰めてよい</a></li><li><a href="#texture">4声の使い方（テクスチャ）</a></li><li><a href="#melacc">実践：旋律と伴奏に振り分ける</a></li>
+<li><a href="#inner">内声を退屈にしない</a></li><li><a href="#tech">奏法の基本</a></li><li><a href="#daw">DAWで打ち込む</a></li><li><a href="#next">このシリーズの続き</a></li><li><a href="#practice">練習</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>譜例の「▶ 聴く」で鳴る音は、確認用のシンプルな音色で、実際の弦楽器の音ではありません。音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）です。「鳴らす声部」で、各楽器のパートだけを聴けます。</div>
+
+<h2 id="instr">1. 4つの楽器と開放弦</h2>
+<p>弦楽四重奏の4つの楽器は、すべて<b>4本の弦を5度ずつ重ねて</b>調弦します。開放弦の音は共鳴がよく、書くうえでの目安になります。</p>
+<div class="tblwrap"><table>
+<tr><th>楽器</th><th>音部記号</th><th>開放弦（低→高）</th><th>四重奏での役割</th></tr>
+<tr><td>第1ヴァイオリン</td><td>ト音記号</td><td>G3 – D4 – A4 – E5</td><td>旋律。最も目立つ</td></tr>
+<tr><td>第2ヴァイオリン</td><td>ト音記号</td><td>G3 – D4 – A4 – E5</td><td>内声。旋律と和音のつなぎ役</td></tr>
+<tr><td>ヴィオラ</td><td>アルト記号（高い音はト音記号）</td><td>C3 – G3 – D4 – A4</td><td>内声。音色は少し暗く、柔らかい</td></tr>
+<tr><td>チェロ</td><td>ヘ音記号（高い音はテノール記号・ト音記号）</td><td>C2 – G2 – D3 – A3</td><td>低音。時に旋律も担う</td></tr>
+</table></div>
+<div id="open1"></div><div id="open3"></div><div id="open4"></div>
+<p class="cap">各楽器の開放弦（低い弦から順に）。各段の「▶ 聴く」で、その楽器の4本の弦を順に鳴らせます。ヴァイオリン2本は同じ音で、役割が違います。ヴィオラはヴァイオリンより5度低く、チェロはヴィオラよりさらに1オクターブ低い、というのが覚え方です。</p>
+<p>書くときの基本は次のとおりです。</p>
+<ul>
+<li><b>最低音はチェロのC2（開放弦）</b>。標準調弦では、これより低い音は出せません</li>
+<li>ヴィオラの最低音はC3、ヴァイオリンの最低音はG3。内声が下に潜りすぎないよう注意する</li>
+<li>弦楽器の高音域は、奏者や曲によって難しさが大きく変わります。まずは第1ヴァイオリンで<b>E5〜A5くらいまで</b>を中心に書くと、演奏しやすくなります（目安）</li>
+<li>開放弦を含む調（ハ長調、ト長調、ニ長調、イ長調、ヘ長調など）は、響きが豊かで書きやすい、というのが一般的な目安です</li>
+</ul>
+
+<div class="hear"><b class="t">聴いてみる</b>音域の広さは、下から上へ並べた音で実感できます。チェロの最低弦（C2）は、ヴァイオリンの最高の開放弦（E5）より3オクターブ以上低く、ヴィオラは両者のちょうど間にあります。</div>
+
+<h2 id="spacing">2. 配置：低い音は広く、高い音は詰めてよい</h2>
+<p>同じハ長調のC（C–E–G）でも、4人への並べ方で響きが変わります。低い音域で3度を詰めて重ねると、音の振動がぶつかって濁りやすく、低い音域ほど音程を広くとるのが、オーケストレーションの基本的な考え方です。</p>
+<div class="two">
+<div id="sp1"></div><div id="sp2"></div>
+</div>
+<p class="cap">左：低い音域で詰めた配置（チェロC2、ヴィオラE3、第2ヴァイオリンG3）。右：低音を広くとった配置（チェロC2、ヴィオラG3、第2ヴァイオリンE4、第1ヴァイオリンC5）。同じCでも、右のほうが音が澄みます。</p>
+<p>ただし、これは「必ずそうしなければいけない」決まりではありません。濁りは、音色や音量でも変わります。内声を厚くしたいとき、暗い響きを狙うときには、あえて詰めることもあります。</p>
+
+<h2 id="texture">3. 4声の使い方（テクスチャ）</h2>
+<p>4つの楽器の分担には、代表的な型が4つあります。1つの曲の中で、これらを切り替えていきます。</p>
+<div class="tblwrap"><table>
+<tr><th>型</th><th>内容</th><th>向く場面</th></tr>
+<tr><td><b>ホモフォニー（コラール）</b></td><td>4声が同じリズムで動く（資料20の書き方）</td><td>はじめ、終わり、和声を聴かせたいところ</td></tr>
+<tr><td><b>旋律＋伴奏</b></td><td>1人が旋律、残りが和音・低音</td><td>最も多い。歌いやすい旋律を引き立てる</td></tr>
+<tr><td><b>対話・模倣</b></td><td>同じ素材を、楽器どうしが受け渡す（資料21）</td><td>展開部、盛り上げ</td></tr>
+<tr><td><b>ユニゾン・オクターブ</b></td><td>複数の楽器が同じ旋律を、同音またはオクターブで重ねる</td><td>力強い主題、強調</td></tr>
+</table></div>
+
+<div class="hear"><b class="t">聴き比べ</b>4つの型を、同じハ長調で鳴らして比べます。各段の「▶ 聴く」を押してください。</div>
+<h3>ホモフォニー（コラール）</h3>
+<div id="tx1"></div>
+<h3>ユニゾン・オクターブ</h3>
+<div id="tx2"></div>
+<p class="cap">第1・第2ヴァイオリンが同音、ヴィオラが1オクターブ下、チェロが2オクターブ下。1本の旋律が太く、遠くまで届く響きになります。</p>
+<h3>対話・模倣</h3>
+<div id="tx3"></div>
+<p class="cap">第1ヴァイオリンの主題（2小節）を、第2ヴァイオリンが1オクターブ下で追いかけます。第1ヴァイオリンは、その間に対旋律へ移ります（強拍は6度・3度などの協和音程）。「鳴らす声部」で片方ずつ聴くと、受け渡しがわかります。</p>
+
+<h2 id="melacc">4. 実践：旋律と伴奏に振り分ける</h2>
+<p>C–Am–F–G7–C の上に、第1ヴァイオリンの旋律を載せ、残りの3人に伴奏を振り分けます。手順は次のとおりです。</p>
+<ol>
+<li><b>旋律を決める</b>：強拍はコードトーン、弱拍は経過音（p）や隣接音（n）（資料21の和声的対位法）</li>
+<li><b>チェロにバス</b>：各コードの根音。C → A → F → G → C</li>
+<li><b>内声を決める</b>：共通音は保留し、動くなら最短で。第2ヴァイオリンとヴィオラの間の連続5度・8度、旋律やバスとの平行がないかを確認する</li>
+<li><b>最後のV7→I</b>：導音B（旋律）はCへ上行、第7音F（第2ヴァイオリン）はEへ下行</li>
+</ol>
+<div id="ex1"></div>
+<p class="cap">旋律（第1ヴァイオリン）は4分音符、内声とチェロは全音符。線は各声部の動きです。内声は、小節の中でほとんど動かず（E→E→F→F→E、G→A→C→G→G）、旋律を邪魔しません。</p>
+<div class="box"><b class="t">確認済み</b>この譜例は、各小節の頭の4声を取り出して、音域・声部間隔・声部交差、連続5度・8度（全6組）をスクリプトで点検しています。第3小節（F）は第5音を含み、第4小節（G7）は導音を重複していません。</div>
+<p>聴き比べのコツ：「鳴らす声部」で第1ヴァイオリンとチェロだけにして、<b>外声の反進行</b>を確認します。次に、内声（第2ヴァイオリン・ヴィオラ）だけにして、2本が<b>歌える線</b>になっているかを聴きます。</p>
+
+<div class="hear"><b class="t">聴き比べ</b>下の譜例は、同じ伴奏のチェロだけを<b>ピツィカート</b>にした版です。上の弓で弾く版と聴き比べると、低音の存在感がどう変わるか（短く減衰して軽くなる）がわかります。</div>
+<div id="ex1b"></div>
+
+<h2 id="inner">5. 内声を退屈にしない</h2>
+<p>伴奏に回った内声は、全音符をずっと伸ばすだけだと単調になり、奏者にとっても退屈です。次のような工夫があります。</p>
+<ul>
+<li><b>リズムを足す</b>：2分音符や4分音符で刻む、あるいは、旋律が休む瞬間に動く（旋律と補い合う）</li>
+<li><b>順次進行の線にする</b>：コードの音を飛ばして並べるのではなく、近い音へなめらかにつなぐ（資料20の「最短進行」）</li>
+<li><b>ヴィオラや第2ヴァイオリンにも、短い旋律のかけらを</b>：旋律の合間に受け渡す（対話・模倣）</li>
+<li><b>休符を使う</b>：4人全員が常に鳴っている必要はない。薄いところが、厚いところを引き立てる</li>
+</ul>
+
+<div class="hear"><b class="t">聴き比べ</b>下の譜例は、音（ピッチ）は上の譜例と同じまま、第2ヴァイオリンとヴィオラの全音符を2分音符に割って、弾き直しを入れた版です。「鳴らす声部」で、内声だけを聴いてみてください。</div>
+<div id="ex1c"></div>
+
+<h2 id="tech">6. 奏法の基本</h2>
+<p>譜面や音源の指定に出てくる、弦楽器の代表的な奏法です。</p>
+<div class="tblwrap"><table>
+<tr><th>奏法</th><th>記号・用語</th><th>どんな音</th></tr>
+<tr><td>弓で弾く</td><td>arco（アルコ）</td><td>基本。持続音を出せる</td></tr>
+<tr><td>弦をはじく</td><td>pizz.（ピツィカート）</td><td>短く、減衰する。リズムやバスに</td></tr>
+<tr><td>細かく震わせる</td><td>tremolo（トレモロ）</td><td>緊張感、持続的な厚みを作る</td></tr>
+<tr><td>弱音器をつける</td><td>con sord.（コン・ソルディーノ）</td><td>音が柔らかく、遠くなる</td></tr>
+<tr><td>駒の近くで弾く</td><td>sul pont.（スル・ポンティチェロ）</td><td>硬くて冷たい音</td></tr>
+<tr><td>倍音を出す</td><td>harm.（ハーモニクス）</td><td>澄んだ高音</td></tr>
+<tr><td>同時に2音</td><td>重音（double stop）</td><td>隣り合う2本の弦を同時に弾く。ヴァイオリン、ヴィオラ、チェロで可能。協和する音程が書きやすい</td></tr>
+</table></div>
+
+<div class="hear"><b class="t">奏法の聴き比べ</b>同じG4を、左から arco・pizz.・tremolo・con sord.・sul pont. で鳴らします。</div>
+<div id="art"></div>
+<p class="cap">※ これは奏法の違いをおおまかに伝えるための近似です。実際の弦楽器の音とは違います（ピツィカートは短く減衰、トレモロは細かい音量の揺れ、弱音器は高域をカット、スル・ポンティチェロは倍音を強調、として作っています）。</p>
+
+<h2 id="daw">7. DAWで打ち込む</h2>
+<ul>
+<li><b>4トラックに分ける</b>：多くのストリングス音源には、アンサンブルを1つで鳴らす音色と、楽器別の音色があります。弦楽四重奏として書くなら、4つの楽器別の音色を4トラックに割り当て、声部ごとにピアノロールで管理すると、線の動きが確認できます</li>
+<li><b>音域は楽器の範囲内に</b>：ヴィオラ音源にC3より低い音、チェロ音源にC2より低い音を打ち込まない。音源が鳴っても、実際の楽器では弾けません</li>
+<li><b>ダイナミクス</b>：多くの音源は、モジュレーション（CC1）などの連続値で音量・音色を変えられます（割り当ては音源による）。長い音は、始めと終わりをなだらかにすると自然になります</li>
+<li><b>奏法の切り替え</b>：arco・pizz.・tremolo は、音源のキースイッチやアーティキュレーション設定で切り替えます（方式は音源による）</li>
+<li><b>同じ音型の繰り返し</b>：全く同じタイミング・音量で4声を揃えると、機械的に聞こえる。わずかにずらすと、4人が弾いている感じが出る</li>
+</ul>
+
+<h2 id="next">8. このシリーズの続き</h2>
+<p>和声シリーズは、次のように広げていく予定です。</p>
+<ol>
+<li><a href="harmony-basics.html">資料20 和声の基本</a>：4声の動かし方（基礎）</li>
+<li><b>資料36（このページ）</b>：弦楽四重奏の書き方①：楽器に振り分ける</li>
+<li>続編（予定）：対話・模倣を使った書き方、転調、旋律の受け渡し</li>
+<li>続編（予定）：既存の曲を弦楽四重奏に編曲する手順</li>
+</ol>
+<p>オーケストラへの広がりは、<a href="orchestration.html">オーケストラ編曲の手順</a>を参照してください。</p>
+
+<h2 id="practice">9. 練習</h2>
+<ol>
+<li>ハ長調で I–vi–IV–V7–I を、資料20の方法で4声に書き、第1ヴァイオリン・第2ヴァイオリン・ヴィオラ・チェロに振り分ける</li>
+<li>各パートの音域が、開放弦から考えて無理のない範囲か確かめる</li>
+<li>旋律＋伴奏の型に書き直す。第1ヴァイオリンの旋律は4分音符を混ぜて作る</li>
+<li>内声に短いリズムを足し、「鳴らす声部」で、内声だけで歌えるか確かめる</li>
+</ol>
+
+<h2 id="src">出典と確認状況</h2>
+<ul class="src">
+<li>開放弦（ヴァイオリンG3・D4・A4・E5、ヴィオラC3・G3・D4・A4、チェロC2・G2・D3・A3）：標準調弦で、広く知られた事実（確認済み）</li>
+<li>音部記号の使い分け、奏法の用語（arco・pizz.・tremolo・con sord.・sul pont.・harm.・重音）：一般的な知識として記載（個別の出典照合なし）</li>
+<li>弦楽器の音域の上限、「E5〜A5」「開放弦のある調が書きやすい」：目安であり、楽器・奏者・曲によって変わります</li>
+<li>「低音域は音程を広く」：オーケストレーションの一般的な指針として記載（出典照合なし）</li>
+<li>譜例：旋律＋伴奏の例の4声連結はスクリプトで点検済み（連続5度・8度の確認を含む）</li>
+<li>奏法の聴き比べ：Web Audioによる近似音（実際の弦楽器の音ではありません）。対話・模倣の譜例は、強拍の音程がすべて協和であることを手作業で確認（並行5度・8度なし）</li>
+<li>DAWの項：一般的な制作手法（音源やDAWにより方式が異なる）</li>
+</ul>
+<div class="nav2"><a href="harmony-basics.html">← 資料20 和声の基本</a><a href="./">資料コーナーへ →</a></div>
+<p class="foot">数値は一般的な目安です。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="part-writing.js"></script>
+<script>
+(function(){
+var C1='#9b3f24',C2='#a8700f',C3='#2c4a6e',C4='#3f6b4a';
+var ST=[{clef:'treble',voices:[0]},{clef:'treble',voices:[1]},{clef:'alto',voices:[2]},{clef:'bass',voices:[3]}];
+var NM=['Vn. I','Vn. II','Va.','Vc.'];
+function voices(P,d){return NM.map(function(n,i){return {n:n,notes:P[i].map(function(p){return [p,d]})}})}
+/* 開放弦 */
+(function(){var D=[['open1','treble','Vn. I / II',['G3','D4','A4','E5'],C1],['open2','treble','Vn. II',['G3','D4','A4','E5'],C2],['open3','alto','Va.',['C3','G3','D4','A4'],C3],['open4','bass','Vc.',['C2','G2','D3','A3'],C4]];
+D.slice(0,1).concat(D.slice(2)).forEach(function(d){
+ PW.score(document.getElementById(d[0]),{staves:[{clef:d[1],voices:[0]}],voices:[{n:d[2],col:d[4],notes:d[3].map(function(p){return [p,2]})}],bpb:4,beatW:30,perRow:[2,2],bpm:80,chips:false,gain:2,alt:d[2]+'の開放弦',maxScale:1.1,chords:[{t:0,txt:d[2]}]})});
+})();
+/* 配置 */
+function chord(id,P,lab){PW.score(document.getElementById(id),{staves:ST,gap:26,voices:voices(P.map(function(p){return [p]}),4),bpb:4,beatW:22,perRow:[1,1],chips:false,chords:[{t:0,txt:lab}],alt:lab,maxScale:1.1,bpm:40})}
+chord('sp1',['C4','G3','E3','C2'],'詰めた配置');
+chord('sp2',['C5','E4','G3','C2'],'広い配置');
+/* 旋律＋伴奏 */
+var mel=[['E5',1],['D5',1,{tag:'p'}],['C5',1],['D5',1,{tag:'n'}],['C5',1],['B4',1,{tag:'p'}],['A4',1],['B4',1,{tag:'n'}],
+ ['A4',1],['G4',1,{tag:'n'}],['A4',1],['C5',1],['B4',1],['C5',1,{tag:'p'}],['D5',1],['B4',1],['C5',4]];
+function whole(a){return a.map(function(p){return [p,4]})}
+PW.score(document.getElementById('ex1'),{staves:ST,gap:30,trace:true,
+ voices:[{n:'Vn. I',notes:mel},{n:'Vn. II',notes:whole(['E4','E4','F4','F4','E4'])},{n:'Va.',notes:whole(['G3','A3','C4','G3','G3'])},{n:'Vc.',notes:whole(['C3','A2','F2','G2','C3'])}],
+ bpb:4,beatW:19,time:[4,4],perRow:[1,3],bpm:72,
+ chords:[{t:0,txt:'C',rn:'I'},{t:4,txt:'Am',rn:'vi'},{t:8,txt:'F',rn:'IV'},{t:12,txt:'G7',rn:'V7'},{t:16,txt:'C',rn:'I'}],alt:'弦楽四重奏への振り分け',maxScale:1.5});
+
+/* ホモフォニー */
+PW.score(document.getElementById('tx1'),{staves:ST,gap:30,voices:voices([['G4','A4','G4','G4'],['E4','F4','D4','E4'],['C4','C4','B3','C4'],['C3','F3','G3','C3']],2),bpb:4,beatW:30,time:[4,4],perRow:[2,2],bpm:60,trace:true,chords:[{t:0,txt:'C',rn:'I'},{t:2,txt:'F',rn:'IV'},{t:4,txt:'G',rn:'V'},{t:6,txt:'C',rn:'I'}],alt:'4声のコラール',maxScale:1.3});
+/* ユニゾン・オクターブ */
+(function(){var th=[['G4',1],['C5',1],['B4',1],['C5',1],['D5',1],['E5',1],['D5',1],['C5',1]];
+function tr(k){return th.map(function(n){var p=PW.note(n[0]),m=p.midi+k,N=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];return [N[m%12]+(Math.floor(m/12)-1),n[1]]})}
+PW.score(document.getElementById('tx2'),{staves:ST,gap:30,voices:[{n:'Vn. I',notes:th},{n:'Vn. II',notes:th},{n:'Va.',notes:tr(-12)},{n:'Vc.',notes:tr(-24)}],bpb:4,beatW:26,time:[4,4],perRow:[2,2],bpm:84,gain:0.7,alt:'ユニゾンとオクターブ',maxScale:1.3})})();
+/* 対話・模倣 */
+(function(){
+function q(a){return a.split(' ').map(function(p){return [p,1]})}
+var v1=q('E5 F5 G5 E5 D5 C5 D5 B4 C5 D5 B4 C5 B4 E5 F5 D5').concat([['C5',4]]);
+var v2=[['r',4],['r',4]].concat(q('E4 F4 G4 E4 D4 C4 D4 B3'),[['C4',4]]);
+PW.score(document.getElementById('tx3'),{staves:[{clef:'treble',voices:[0]},{clef:'treble',voices:[1]}],gap:30,voices:[{n:'Vn. I',notes:v1},{n:'Vn. II',col:C2,notes:v2}],bpb:4,beatW:19,time:[4,4],perRow:[2,3],bpm:80,alt:'主題と応答',maxScale:1.4})})();
+/* ピツィカート版 */
+(function(){var base={staves:ST,gap:30,bpb:4,beatW:19,time:[4,4],perRow:[1,3],bpm:72,alt:'',maxScale:1.5,chords:[{t:0,txt:'C'},{t:4,txt:'Am'},{t:8,txt:'F'},{t:12,txt:'G7'},{t:16,txt:'C'}]};
+var vc=whole(['C3','A2','F2','G2','C3']);
+var o=JSON.parse(JSON.stringify(base));o.alt='チェロをピツィカートにした版';
+o.voices=[{n:'Vn. I',notes:mel},{n:'Vn. II',notes:whole(['E4','E4','F4','F4','E4'])},{n:'Va.',notes:whole(['G3','A3','C4','G3','G3'])},{n:'Vc. pizz.',art:'pizz',notes:vc}];
+PW.score(document.getElementById('ex1b'),o);
+/* 内声に弾き直し */
+function split(a){var r=[];a.forEach(function(p){r.push([p,2]);r.push([p,2])});return r}
+var o2=JSON.parse(JSON.stringify(base));o2.alt='内声を2分音符で弾き直す版';
+o2.voices=[{n:'Vn. I',notes:mel},{n:'Vn. II',notes:split(['E4','E4','F4','F4','E4'].slice(0,4)).concat([['E4',4]])},{n:'Va.',notes:split(['G3','A3','C4','G3']).concat([['G3',4]])},{n:'Vc.',notes:vc}];
+PW.score(document.getElementById('ex1c'),o2)})();
+/* 奏法の聴き比べ */
+(function(){var A=[['arco','arco'],['pizz','pizz.'],['trem','trem.'],['sord','sord.'],['pont','pont.']];
+PW.score(document.getElementById('art'),{staves:[{clef:'treble',voices:[0]}],voices:[{n:'Vn.',notes:A.map(function(a){return ['G4',2,{art:a[0],tag:a[1]}]})}],bpb:4,beatW:30,perRow:[3,5],bpm:64,chips:false,gain:2,alt:'奏法の聴き比べ',maxScale:1.2})})();
+})();
+</script>
+</body>
+</html>
