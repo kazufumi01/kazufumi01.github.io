@@ -158,9 +158,9 @@ footer a{color:var(--muted)}
 <link rel="stylesheet" href="csn-ui.css">
 <style>
 /* Key Finder：プラグイン版のHINT表示と CSN020 の列構成にそろえる */
-.kf-main{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"hint task" "hint ans" "hint roll" "hint try" "hint dock" "hint .";gap:12px}
-.kf-hint{grid-area:hint;align-self:start}.kf-task{grid-area:task}.kf-ans{grid-area:ans}.kf-roll{grid-area:roll}.kf-try{grid-area:try}.kf-dock{grid-area:dock}
-@media(max-width:900px){.kf-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "ans" "roll" "hint" "try" "dock"}}
+.kf-main{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;grid-template-areas:"hint task" "hint ans" "hint roll" "hint out" "hint try" "hint dock" "hint .";gap:12px}
+.kf-hint{grid-area:hint;align-self:start}.kf-task{grid-area:task}.kf-ans{grid-area:ans}.kf-roll{grid-area:roll}.kf-try{grid-area:try}.kf-out{grid-area:out;min-width:0}.kf-dock{grid-area:dock}
+@media(max-width:900px){.kf-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "ans" "roll" "out" "hint" "try" "dock"}}
 .kf-hh{display:flex;justify-content:space-between;align-items:center}
 .kf-hh #h-steps{color:var(--ink);font-size:12px}
 .kf-zero{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);padding:2px 0 6px}
@@ -171,7 +171,8 @@ footer a{color:var(--muted)}
 .hrow .hv{display:block;margin:2px 0 0 32px;font:12px/1.4 var(--f-mono);letter-spacing:0;text-transform:none;color:var(--teal);font-weight:400}
 .hrow.lock .hn{color:var(--muted)}.hrow.lock .hv{color:var(--muted);opacity:.55;letter-spacing:.08em}
 .hrow .hb{display:none;margin:6px 0 0 32px;font-size:12px;line-height:1.55;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
-.hrow.on{background:var(--sel)}.hrow.on .num{background:var(--ink);color:var(--bg)}.hrow.on .hb{display:block}
+.hrow.pick{box-shadow:inset 3px 0 0 var(--amber)}.hrow.pick .num{background:var(--amber);color:var(--bg)}.hrow.on{background:var(--sel)}.hrow.on:not(.pick) .num{background:var(--ink);color:var(--bg)}.hrow.on .hb{display:block}
+.hrow .tg{display:none;margin:4px 0 0 32px;font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.04em}.hrow.pick .tg{display:block}
 .hrow.on::after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
 #btn-autohint[aria-pressed=true]{background:var(--sel)}
 #btn-autohint[aria-pressed=true]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-left:8px}
@@ -180,6 +181,7 @@ footer a{color:var(--muted)}
 .kf-ansrow .modegrid{width:170px}
 @media(max-width:700px){.kf-ansrow .tonicgrid{grid-template-columns:repeat(6,1fr);flex-basis:100%}}
 .kf-ansrow .tools{margin:0}
+.kf-out .csn-res .vgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .kf-dock>summary{padding:2px 0}.kf-dock[open]>summary{margin-bottom:10px}
 .kf-dock .csn-dock{padding:0;border-top:0}
 </style>
@@ -196,8 +198,6 @@ footer a{color:var(--muted)}
     <div class="kf-zero"><span class="no">0</span><span>ヒントを開く前に、まず聴いて一度答えてみましょう。</span></div>
     <div class="steplist" id="tabs" role="tablist"></div>
     <div class="tools"><button id="btn-hint" title="ヒントを1つ開く（最大6つ）">Hint</button><button id="btn-autohint" aria-pressed="false" title="メロディを再生し終えるたびに、ヒントを1つ自動で開く">Auto hint</button></div>
-    <span class="lab cap" style="margin-top:6px">Result</span>
-    <div class="csn-res" id="verdict" aria-live="polite" aria-label="判定と答え合わせ"></div>
   </aside>
   <div class="csn-task kf-task"><span class="no">1</span><span><b>TASK</b>　このメロディのキー（TONIC と MODE）を答えます。わからなければ左の HINT を1つずつ開きます。</span></div>
 
@@ -227,6 +227,7 @@ footer a{color:var(--muted)}
       <p class="lbl" style="margin:6px 0 0">鍵盤クリック、またはPCキー A W S E D F T G Y H U J K（C4〜C5）で入力できます。出題中のメロディを編集すると「自作メロディ」扱いになり、正解は表示されません。</p>
     </details>
   </section>
+  <section class="csn-pn kf-out" aria-label="Result"><span class="lab">Result</span><div class="csn-res" id="verdict" aria-live="polite" aria-label="判定と答え合わせ"></div></section>
   <section class="csn-try kf-try" aria-label="Try on this melody"><div id="panel" class="step" role="tabpanel"></div></section>
   <details class="csn-pn kf-dock"><summary class="lab" style="cursor:pointer">Explain　例題で解き方を見る（折りたたみ）</summary>
   <section class="csn-dock" aria-label="Explain">
@@ -279,7 +280,7 @@ const SAMPLES=[
   [0,'major','5度で終わる長調（最後の音がトニックではない）',[[64,1],[67,1],[72,2],[71,1],[69,1],[67,1],[65,1],[64,1],[62,1],[60,2],[62,1],[64,1],[65,1],[62,1],[67,2]]]
 ];
 
-const state={hints:0,auto:false,melody:[],dur:1,bpm:92,tonic:null,mode:null,tab:0,playIdx:-1,revealed:false,
+const state={extra:[],pickWhy:'',picks:[],hints:0,auto:false,melody:[],dur:1,bpm:92,tonic:null,mode:null,tab:0,playIdx:-1,revealed:false,
   source:{type:'sample',label:'',name:'',answer:null}};
 let useFlats=false, A=null;
 
@@ -454,7 +455,7 @@ function setPlayIdx(i){
 }
 
 /* ---------- melody state ---------- */
-function resetJudgement(){state.tonic=null;state.mode=null;state.revealed=false;state.tab=0;state.hints=0}
+function resetJudgement(){state.tonic=null;state.mode=null;state.revealed=false;state.tab=0;state.hints=0;state.picks=[];state.extra=[]}
 function toCustom(){
   if(state.source.type!=='custom'){
     const was=state.source.type==='empty'?'':'（出題を編集）';
@@ -547,7 +548,7 @@ document.getElementById('tonicgrid').innerHTML=[...Array(12).keys()].map(pc=>`<b
 /* ---------- steps ---------- */
 const STEPS=['ホームノート','最後の音','ドローンテスト','スケール特定','長調か短調か','間違えやすいキー'];
 const STEP_HINT=['終わりの音を探す','最後の音を確かめる','ドローンで聴き比べる','使われている音を集める','3度が長いか短いか','平行調と間違えない'];
-const stepOpen=i=>i<state.hints||state.revealed;
+const stepOpen=i=>i<state.hints||state.picks.includes(i+1)||state.extra.includes(i+1);
 function hintValue(i){
   if(!A||!state.melody.length)return '-';
   const t=state.tonic, pn=pc=>pcName(pc);
@@ -561,10 +562,10 @@ function hintValue(i){
   const mn=state.mode==='minor';return 'REL '+pn(mn?(t+3)%12:(t+9)%12)+(mn?'':'m')+'  PAR '+pn(t)+(mn?'':'m')+'  5th '+pn((t+7)%12)+(mn?'m':'');
 }
 function renderTabs(){
-  document.getElementById('h-count').textContent=(state.revealed?6:state.hints)+' / 6';
-  document.getElementById('btn-hint').disabled=state.revealed||state.hints>=6||!state.melody.length;
+  document.getElementById('h-count').textContent=[...Array(6).keys()].filter(stepOpen).length+' / 6';
+  document.getElementById('btn-hint').disabled=!state.melody.length||[...Array(6).keys()].every(stepOpen);
   document.getElementById('tabs').innerHTML=STEPS.map((s,i)=>{const open=stepOpen(i),on=open&&state.tab===i+1;
-    return `<button class="hrow${open?'':' lock'}${on?' on':''}" role="tab" aria-selected="${on}" data-tab="${i+1}"><span class="hn"><span class="num">${i+1}</span>${s}</span><span class="hv">${open?hintValue(i):'LOCKED'}</span><span class="hb">${STEP_HINT[i]}。</span></button>`}).join('');
+    return `<button class="hrow${open?'':' lock'}${on?' on':''}${state.picks.includes(i+1)?' pick':''}" role="tab" aria-selected="${on}" data-tab="${i+1}"><span class="hn"><span class="num">${i+1}</span>${s}</span><span class="hv">${open?hintValue(i):'LOCKED'}</span><span class="tg">${state.picks.includes(i+1)?(state.pickWhy||''):''}</span><span class="hb">${STEP_HINT[i]}。</span></button>`}).join('');
 }
 function tonicPicker(){
   const pcs=A.used.length?A.used:[...Array(12).keys()];
@@ -749,7 +750,24 @@ function renderGlossary(){
 
 function update(){analyze();renderSource();renderRoll();renderKeyboard();renderVerdict();renderTabs();renderPanel()}
 function renderSource(){document.getElementById('source').innerHTML=state.melody.length?'出題: '+state.source.label:''}
-function reveal(){if(!state.melody.length)return;state.revealed=true;update()}
+/* CHECK後：誤りに対応するヒント（正解時は、この問題で押さえるヒント）だけを開く */
+function learnPicks(){
+  const ans=state.source.answer, me=(state.tonic!==null&&state.mode!==null)?{t:state.tonic,mode:state.mode}:null;
+  if(!ans||!me)return {p:[1,2,3,4,5,6],why:''};
+  const r=relation(me,ans);
+  if(r==='relative')return {p:[1,2],why:'平行調と取り違え：ここを見直す'};
+  if(r==='parallel')return {p:[5],why:'同主調と取り違え：ここを見直す'};
+  if(r==='fifth')return {p:[4],why:'属調／下属調と取り違え：ここを見直す'};
+  if(r!=='same')return {p:[3],why:'まずここで聴き比べる'};
+  const nm=state.source.name||'';
+  let p;
+  if(/最後の音がトニックではない/.test(nm)||A.last!==ans.t)p=[2];
+  else if(/同じ音|ペンタ/.test(nm))p=[6];
+  else if(/導音|短調/.test(nm)||ans.mode==='minor')p=[5];
+  else p=[4];
+  return {p,why:'この問題で押さえるヒント'};
+}
+function reveal(){if(!state.melody.length)return;state.revealed=true;const L=learnPicks();state.picks=L.p;state.pickWhy=L.why;state.tab=L.p[0];update()}
 
 /* ---------- events ---------- */
 const sel=document.getElementById('sample');
@@ -789,9 +807,9 @@ bpm.addEventListener('input',()=>{state.bpm=+bpm.value;document.getElementById('
 document.querySelectorAll('.dur').forEach(b=>b.addEventListener('click',()=>{state.dur=+b.dataset.dur;document.querySelectorAll('.dur').forEach(x=>x.classList.toggle('on',x===b))}));
 document.getElementById('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-key]');if(!k)return;e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);addNote(+k.dataset.key)});
 document.getElementById('roll').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r)playNote(+r.dataset.m,0.5)});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const n=+b.dataset.tab;if(n>state.hints&&!state.revealed)state.hints=n;state.tab=n;renderTabs();renderPanel();dockSelect(n-1)});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const n=+b.dataset.tab;if(!stepOpen(n-1)){if(state.revealed)state.extra.push(n);else state.hints=n}state.tab=n;renderTabs();renderPanel();dockSelect(n-1)});
 document.getElementById('btn-reveal').addEventListener('click',reveal);
-function openHint(){if(!state.melody.length||state.revealed||state.hints>=6)return;state.hints++;state.tab=state.hints;renderTabs();renderPanel();dockSelect(state.tab-1)}
+function openHint(){if(!state.melody.length)return;const i=[...Array(6).keys()].find(k=>!stepOpen(k));if(i===undefined)return;if(state.revealed)state.extra.push(i+1);else state.hints=i+1;state.tab=i+1;renderTabs();renderPanel();dockSelect(state.tab-1)}
 document.getElementById('btn-hint').addEventListener('click',openHint);
 document.getElementById('btn-autohint').addEventListener('click',e=>{state.auto=!state.auto;e.currentTarget.setAttribute('aria-pressed',state.auto)});
 document.getElementById('btn-giveup').addEventListener('click',reveal);
