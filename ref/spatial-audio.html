@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>立体音響と仮想空間の最新技術 — Dolby Atmos・Eclipsa・MPEG-I | 資料コーナー</title>
+<meta name="description" content="Dolby Atmos、Apple空間オーディオ（ASAF/APAC）、Eclipsa Audio（IAMF）、アンビソニックス、MPEG-Iなど、立体音響と仮想空間の音の技術を、原理・制作環境・注意点つきで紹介する資料ページ。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/spatial-audio.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › 立体音響と仮想空間</p>
+<p class="eyebrow">Reference 17</p>
+<h1>立体音響と仮想空間の最新技術</h1>
+<p class="lede">Dolby Atmos、Appleの空間オーディオ、Eclipsa Audio、アンビソニックス、VR／ARのための MPEG-I。名前は多いですが、整理すると「どう録り、どう持ち運び、どう再生するか」の3段に分かれます。仕組みと、いま自分の制作環境で何ができるかをまとめます。ステレオの基本は<a href="stereo-recording.html">ステレオ録音の方式</a>、ヘッドフォンは<a href="headphones.html">ヘッドフォンの基礎</a>も参照してください。</p>
+
+<div class="box"><b class="t">この資料の確認状況（2026年12月23日）</b>製品名・対応状況・数値は、各社の公式ページなどで確認できたものだけを書いています。確認できなかったものは本文中で「要確認」と明記しました。この分野は仕様や対応が数か月で変わるので、制作前に最新の公式情報を見てください。出典は末尾にあります。</div>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#models">3つの表現方式</a></li><li><a href="#hear">立体に聞こえる仕組み</a></li><li><a href="#atmos">Dolby Atmos</a></li><li><a href="#apple">Appleの空間オーディオ</a></li>
+<li><a href="#open">オープン規格：Eclipsa Audio</a></li><li><a href="#ambi">アンビソニックス</a></li><li><a href="#vr">仮想空間・VR／AR：6DoFとMPEG-I</a></li><li><a href="#live">ライブ会場の立体音響</a></li>
+<li><a href="#compare">比較表</a></li><li><a href="#daw">制作環境と始め方</a></li><li><a href="#caution">制作の注意点</a></li><li><a href="#src">出典と未確認事項</a></li></ol></nav>
+
+<h2 id="models">1. 3つの表現方式</h2>
+<p>立体音響の規格は、音をどう記録するかで3種類に分けられます。ステレオ（2ch）やサラウンド（5.1など）は、最初の方式です。</p>
+<figure class="fig">
+<svg viewBox="0 0 640 200" role="img" aria-label="チャンネルベース、オブジェクトベース、シーンベースの違い" width="640" height="200">
+<g font-size="12" fill="#2a241d">
+<rect x="8" y="8" width="200" height="184" fill="none" stroke="#c9b994"/><rect x="220" y="8" width="200" height="184" fill="none" stroke="#c9b994"/><rect x="432" y="8" width="200" height="184" fill="none" stroke="#c9b994"/>
+<text x="108" y="28" text-anchor="middle" font-weight="700">チャンネルベース</text>
+<text x="320" y="28" text-anchor="middle" font-weight="700">オブジェクトベース</text>
+<text x="532" y="28" text-anchor="middle" font-weight="700">シーンベース</text>
+<!-- channel: speakers on circle -->
+<circle cx="108" cy="104" r="46" fill="none" stroke="#c9b994" stroke-dasharray="3 3"/>
+<g fill="#2c4a6e"><rect x="100" y="52" width="16" height="10"/><rect x="146" y="82" width="10" height="16"/><rect x="146" y="112" width="10" height="16"/><rect x="60" y="82" width="10" height="16"/><rect x="60" y="112" width="10" height="16"/></g>
+<circle cx="108" cy="104" r="5" fill="#9b3f24"/>
+<text x="108" y="176" text-anchor="middle" fill="#6f6455">スピーカーごとの信号</text>
+<!-- object -->
+<circle cx="320" cy="104" r="46" fill="none" stroke="#c9b994" stroke-dasharray="3 3"/>
+<circle cx="350" cy="74" r="7" fill="#b5652a"/><circle cx="288" cy="126" r="7" fill="#3f7a4a"/>
+<path d="M350 74 L360 64 M288 126 L278 136" stroke="#6f6455"/>
+<text x="320" y="176" text-anchor="middle" fill="#6f6455">音＋位置情報（メタデータ）</text>
+<!-- scene -->
+<circle cx="532" cy="104" r="46" fill="#e9dcb9" fill-opacity=".5" stroke="#c9b994"/>
+<circle cx="532" cy="104" r="26" fill="none" stroke="#c9b994"/>
+<circle cx="532" cy="104" r="5" fill="#9b3f24"/>
+<text x="532" y="176" text-anchor="middle" fill="#6f6455">1点の音場そのもの</text>
+</g></svg>
+<figcaption>どれも、再生側で聴き手の環境（スピーカー配置・ヘッドフォン）に変換して鳴らす。</figcaption></figure>
+<div class="tblwrap"><table>
+<tr><th>方式</th><th>中身</th><th>代表例</th><th>強み／弱み</th></tr>
+<tr><td>チャンネルベース</td><td>スピーカーの数だけの信号</td><td>ステレオ、5.1、7.1.4</td><td>確実に意図どおり鳴る／配置が違うと作り直し</td></tr>
+<tr><td>オブジェクトベース</td><td>音そのものと、位置・大きさのデータ</td><td>Dolby Atmos、MPEG-H、Eclipsa Audio（IAMF）</td><td>どんな環境にも合わせて再生側が計算／再生側の変換品質に依存</td></tr>
+<tr><td>シーンベース</td><td>ある1点の音場全体（球面調和関数）</td><td>アンビソニックス</td><td>回転に強く、VR・360度映像向き／空間の解像度に次数の制約</td></tr>
+</table></div>
+<p>実際の規格は混在します。Dolby Atmosは「チャンネルのベッド＋オブジェクト」、IAMFはチャンネル・オブジェクト・アンビソニックスのどれも入れられる、という具合です。</p>
+
+<h2 id="hear">2. 立体に聞こえる仕組み</h2>
+<p>ヘッドフォンで前後上下まで聞こえさせる処理を<b>バイノーラル</b>と呼びます。スピーカーなしで立体音響を聴ける理由は、次の3つの手がかりを計算で再現するからです。</p>
+<ul>
+<li><b>ITD（両耳間時間差）</b>：左右の耳に届く時間の差。最大でも約0.6 ms</li>
+<li><b>ILD（両耳間レベル差）</b>：頭が影になって生じる音量差。高域ほど大きい</li>
+<li><b>HRTF（頭部伝達関数）</b>：耳たぶ・頭・肩で変わる周波数特性。上下・前後の判別は主にこの「スペクトルの癖」に頼る</li>
+</ul>
+<p>HRTFは人によって違うため、標準的な頭のデータでは前後が入れ替わったり、音が頭の中にこもったりすることがあります（個人差）。このため各社は、自分の耳に合わせる機能を競っています。AppleはiPhoneのカメラで耳の形を測る「パーソナライズされた空間オーディオ」を提供しています。</p>
+<div class="box"><b class="t">頭の動きに追従させる（ヘッドトラッキング）</b>頭を回しても音の位置が空間に固定されるようにする技術。Appleの説明では、対応するヘッドフォンとiPhone・iPad・Macの組み合わせ、およびApple Vision Proで使えます。頭を動かした分だけ逆回転して計算するので、元の音は「聴き手の頭が動かない前提」で作られていても成立します。</div>
+
+<h2 id="atmos">3. Dolby Atmos</h2>
+<p>音楽の立体音響で現在もっとも普及している規格です。<b>ベッド</b>（チャンネルベースの土台）と<b>オブジェクト</b>（位置を自由に動かせる音）を組み合わせます。</p>
+<ul>
+<li><span class="tag">レンダラー</span>Dolby Atmos Rendererは、ベッドとオブジェクトを合わせて最大128入力まで扱い、モニター環境や配信用のチャンネル配置へ変換する（Dolby公式）。一般にはベッド7.1.2＋最大118オブジェクトと紹介される（この内訳は今回の確認範囲では未確認）</li>
+<li><span class="tag">マスター</span>制作結果は Dolby Atmos のマスターファイル（ADM BWFなど）として書き出し、配信会社へ納品する（ADMの細部は要確認）</li>
+<li><span class="tag">聴き方</span>7.1.4などのスピーカーのほか、バイノーラルでヘッドフォンにも変換される。音楽ファンの大多数はこの<b>ヘッドフォン再生</b>で聴く</li>
+</ul>
+<h3>どこで聴けるか（Apple Musicの例）</h3>
+<p>Apple Musicの公式説明では、対応曲をDolby Atmosで再生するには、Apple Music の購読と対応機器が必要です。</p>
+<ul>
+<li>iPhone・iPad・Mac：自動の設定では、AppleまたはBeatsのBluetoothヘッドフォンと、対応する内蔵スピーカーで有効。他のヘッドフォンは「常にオン」を選ぶ</li>
+<li>HomePod、Apple TV 4K（Atmos対応のサウンドバー、AVレシーバー、テレビなどと接続）、Apple Vision Pro</li>
+<li>Android、Windows：Atmosに対応した機器で再生可能（機器による）</li>
+</ul>
+<p>配信各社の対応は変化が速いので、アーティスト向けの案内（Apple Musicなら artists.apple.com）を直接確認してください。Spotifyについては、二次情報では「2026年時点で非対応」と書かれていますが、公式に確認できていないため要確認です。</p>
+<h3>主なDAWの対応（Sound On Sound、Dolby公式による）</h3>
+<div class="tblwrap"><table>
+<tr><th>DAW</th><th>Atmosの扱い</th></tr>
+<tr><td>Logic Pro</td><td>内蔵。3Dオブジェクトパンナー、バイノーラルモニター、ADM入出力</td></tr>
+<tr><td>Pro Tools</td><td>別アプリ Dolby Atmos Renderer と連携（Studioは7.1.6まで、Ultimateは9.1.6まで）</td></tr>
+<tr><td>Studio One Professional</td><td>内蔵（9.1.6まで）</td></tr>
+<tr><td>Nuendo／Cubase Pro</td><td>内蔵レンダラー（7.1.4まで）。Nuendoは外部レンダラーでそれ以上も可</td></tr>
+<tr><td>DaVinci Resolve Studio</td><td>Fairlightに内蔵（7.1.4まで）</td></tr>
+<tr><td>Ableton Live</td><td>今回確認したLive 12系のリリースノートには、サラウンドやAtmosの記載なし（12.2以前の一部は未確認）。後述のとおり、別の方法が必要</td></tr>
+</table></div>
+<p class="cap">対応バージョンや上限は更新されます。表のバージョン表記は、Sound On Soundの比較記事の時点（Pro Tools・Nuendo・Cubaseは12世代など）のものです。</p>
+
+<h2 id="apple">4. Appleの空間オーディオ</h2>
+<p>Appleは自社機器向けに、Dolby Atmosの再生と、頭の動きへの追従を組み合わせて「空間オーディオ」として提供しています。さらに2025年のWWDCで、開発者向けに新しい形式を発表しました。</p>
+<ul>
+<li><span class="tag">ASAF</span>Apple Spatial Audio Format。仮想空間の中の音（音量・リバーブなど）を、環境に合わせて変えられる形式。Atmosは聴き手が中心で動かない前提だが、ASAFは動く前提の表現を含む（TechRadarの報道による）</li>
+<li><span class="tag">APAC</span>Apple Positional Audio Codec。ASAFを運ぶコーデックで、64〜768 kbps。Apple Immersive Video（Vision Pro向け）のタイトルではAPACが必須とされる。Atmosのデータも運べる</li>
+<li>対応プラットフォームは、watchOSを除くApple各OSとされる（報道ベース。公式の詳細は未確認）</li>
+</ul>
+<p>音楽制作者にとっての現状の意味は、「Atmosで作れば、Apple機器では空間オーディオとして聴かれる」で十分です。ASAFは映像・ゲーム・アプリ寄りの技術で、音楽配信での利用は現時点で未確認です。</p>
+
+<h2 id="open">5. オープン規格：Eclipsa Audio（IAMF）</h2>
+<p>GoogleとSamsungが開発した、無償で使える立体音響の形式です。ベースの規格 <b>IAMF</b>（Immersive Audio Model and Formats）は、Alliance for Open Media（AOMedia）が策定し、ロイヤリティフリーで公開されています（2025年1月15日の発表）。</p>
+<ul>
+<li>前後左右、上下の音を扱え、チャンネル・オブジェクトの入力（ADM-BWF、WAV、動画）から<code>iamf_tools</code>や<code>ffmpeg</code>で作れる</li>
+<li>YouTubeは2025年から、Eclipsa Audioのトラックつき動画のアップロードを受け付けると案内。Samsungは2025年のテレビ全般への搭載を表明</li>
+<li>Pro Toolsの無償プラグインや、Chromeでの再生、Androidへの組み込みなども予定として挙げられた（2025年時点の予定。現状は要確認）</li>
+</ul>
+<div class="box"><b class="t">なぜ重要か</b>Atmosは優れた規格ですが、制作・配信にライセンスや機材の壁があります。Eclipsa Audioは、ライセンス費用なしでYouTubeなどに立体音響を載せる道を作ろうとしています。ただし、音楽配信での普及はこれからで、現状はDolby Atmosのほうが圧倒的に流通しています。</div>
+
+<h2 id="ambi">6. アンビソニックス</h2>
+<p>ある一点の音場を、<b>球面調和関数</b>という数学の関数で展開して記録する方式です。スピーカーの数に依存せず、音場全体を回転させる計算が簡単なため、<b>360度動画やVRの音</b>によく使われます。</p>
+<ul>
+<li><b>1次（FOA）</b>：W（全方向）、X、Y、Z（3方向の双指向）の4ch。専用マイク（テトラ型）で直接録れる</li>
+<li>次数Nのチャンネル数は (N＋1)²。2次で9ch、3次で16ch。次数が高いほど、音の方向が細かく表現できる</li>
+<li>1次は「無指向のW＋双指向3本」で、<a href="stereo-recording.html#ms">MS録音</a>の「Mid＋Side」を前後・左右・上下の3方向に広げた形と考えると理解しやすい</li>
+<li>再生時に、スピーカー配置またはバイノーラルへデコードする。ヘッドトラッキングに合わせて回転させるのも簡単</li>
+</ul>
+<p>無償で使えるツールとして、IEM Plug-in Suite や SPARTA などのプラグイン集が知られています（導入や対応DAWは各配布元で確認してください）。</p>
+
+<h2 id="vr">7. 仮想空間・VR／AR：6DoFとMPEG-I</h2>
+<figure class="fig">
+<svg viewBox="0 0 560 170" role="img" aria-label="3DoFは頭の回転だけ、6DoFは移動も含む" width="560" height="170">
+<g font-size="12" fill="#2a241d">
+<rect x="8" y="8" width="265" height="154" fill="none" stroke="#c9b994"/><rect x="287" y="8" width="265" height="154" fill="none" stroke="#c9b994"/>
+<text x="140" y="28" text-anchor="middle" font-weight="700">3DoF：向きだけ</text>
+<text x="420" y="28" text-anchor="middle" font-weight="700">6DoF：向き＋位置</text>
+<circle cx="140" cy="88" r="9" fill="#9b3f24"/><path d="M118 70 A28 28 0 0 1 162 70" fill="none" stroke="#9b3f24"/><path d="M162 70l-6-1 3 7z" fill="#9b3f24"/>
+<circle cx="220" cy="60" r="7" fill="#b5652a"/><circle cx="62" cy="118" r="7" fill="#3f7a4a"/>
+<text x="140" y="148" text-anchor="middle" fill="#6f6455">その場で頭を回すだけ</text>
+<rect x="320" y="46" width="30" height="60" fill="#c9b994" fill-opacity=".6" stroke="#6f6455"/><text x="335" y="80" text-anchor="middle" font-size="10">壁</text>
+<circle cx="400" cy="120" r="9" fill="#9b3f24"/><path d="M410 120 L470 100" stroke="#9b3f24" stroke-dasharray="4 3"/><circle cx="480" cy="98" r="9" fill="#9b3f24" fill-opacity=".4"/>
+<circle cx="300" cy="76" r="7" fill="#b5652a"/>
+<text x="420" y="148" text-anchor="middle" fill="#6f6455">歩き回ると距離・遮蔽・響きが変わる</text>
+</g></svg>
+<figcaption>橙・緑の丸が音源。6DoFでは、聴き手が動いた結果を再生側で計算する。</figcaption></figure>
+<p>ここまでの技術は、基本的に聴き手が<b>その場で頭を回す</b>だけの3DoF（3 Degrees of Freedom）が前提でした。VR・AR・ゲームでは、聴き手が<b>歩き回る</b>6DoFが必要になります。</p>
+<ul>
+<li><span class="tag">MPEG-I Immersive Audio</span>ISO/MPEG による6DoF向けのオーディオ規格。Fraunhofer IISの説明では、聴き手の位置に合わせて、障害物による回り込み、広い空間・反響する空間での伝わり方、音源の指向性や広がり、ドップラー効果を、再生装置が実時間で計算する。音源・環境の形状や素材は、オーサリング時に定義して送る</li>
+<li>MPEG-H Audio（チャンネル・オブジェクト・高次アンビソニックス）と組み合わせて使える設計とされる。標準化の最終的な位置づけは、情報源ごとに表現が異なり、今回の確認では未確定（要確認）</li>
+<li><span class="tag">Apple</span>Vision Proの空間ビデオ・没入ビデオでは、APACが使われる（4章）</li>
+<li><span class="tag">ゲーム</span>ゲームエンジン（Unity、Unrealなど）は以前から、音源の距離減衰、遮蔽、部屋ごとのリバーブを実時間で計算する仕組みを持つ。MPEG-Iは、それを再生側の標準仕様として整理する流れとも見られる（解釈）</li>
+</ul>
+<p>音楽制作者にとっては、ステム（パートごとの音）やオブジェクトを、<b>空間のどこに置いてもよい素材</b>として用意する発想が、今後ますます役立つと考えられます（見通し）。</p>
+
+<h2 id="live">8. ライブ会場の立体音響</h2>
+<p>会場では、多数のスピーカーを使って、オブジェクトごとの位置を会場全体に再現する<b>イマーシブPA</b>があります。L-Acoustics の L-ISA、d&amp;b audiotechnik の Soundscape、Meyer Sound の Spacemap Go などが代表例として知られています（各社の公式情報で詳細は要確認）。スピーカーの数と配置が大きく違っても、同じ考え方（位置を持つ音）で扱えるのが利点です。</p>
+
+<h2 id="compare">9. 比較表</h2>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>方式</th><th>主な用途</th><th>オープン性</th><th>聴き手の移動</th></tr>
+<tr><td>Dolby Atmos</td><td>ベッド＋オブジェクト</td><td>音楽配信、映画、ゲーム</td><td>ライセンス制</td><td>頭の回転（再生側で対応）</td></tr>
+<tr><td>Apple空間オーディオ</td><td>Atmos再生＋ヘッドトラッキング</td><td>Apple機器での音楽・映像</td><td>Apple機器向け</td><td>頭の回転</td></tr>
+<tr><td>ASAF / APAC</td><td>オブジェクト・環境依存</td><td>没入ビデオ、アプリ</td><td>Apple独自</td><td>6DoF的な用途を含む</td></tr>
+<tr><td>Eclipsa Audio（IAMF）</td><td>チャンネル／オブジェクト／アンビソニックス</td><td>動画配信、テレビ</td><td>ロイヤリティフリー</td><td>頭の回転</td></tr>
+<tr><td>アンビソニックス</td><td>シーンベース</td><td>360度動画、VR、研究</td><td>公開仕様</td><td>頭の回転（回転が得意）</td></tr>
+<tr><td>MPEG-I Immersive Audio</td><td>オブジェクト＋空間情報</td><td>VR・AR・ゲーム</td><td>国際標準（ISO/MPEG）</td><td>6DoF</td></tr>
+</table></div>
+<p class="cap">表は、各規格の資料から読み取れる範囲の整理です。「用途」は代表的なもので、限定ではありません。</p>
+
+<h2 id="daw">10. 制作環境と始め方</h2>
+<ol>
+<li><b>まずヘッドフォンで聴く</b>：Logic ProのAtmosバイノーラル、またはApple Musicの空間オーディオ対応曲を、AirPods等のAppleヘッドフォンで聴いて、「どの音がどこに置かれているか」を知る</li>
+<li><b>ステレオミックスを仕上げる</b>：Atmos向けの作業も、まず質の高いステム（パート別の書き出し）が土台。ステレオのバランスが整っていない曲は、立体にしても整わない</li>
+<li><b>Ableton Liveで制作している場合</b>：Liveの内部でAtmosを直接作る機能は、確認した範囲では見当たらない。実務的には、(a) パートごとにステムを書き出し、Atmos対応のDAWで配置する、(b) 無償のアンビソニックスのプラグインで、VR・360度向けの音を作る、のどちらかになる（要確認：サードパーティ製プラグインの対応状況は変わる）</li>
+<li><b>配信を目指す場合</b>：Atmosのマスターを配信会社へ納品する流れは、ディストリビューターごとに条件が違う。提出前に、各サービスの制作ガイドを確認</li>
+</ol>
+
+<h2 id="caution">11. 制作の注意点</h2>
+<ul>
+<li><b>バイノーラルと実スピーカーの差</b>：ヘッドフォンの変換結果と、7.1.4スピーカーの結果は同じではない。音色が変わることがあり、両方で確認する</li>
+<li><b>ステレオ・モノへの折り返し</b>：多くのリスナーは、立体ではなくステレオで聴く。ステレオへ変換した結果も、必ず確認する（<a href="stereo-recording.html#mono">モノ互換性の確認</a>と同じ考え方）</li>
+<li><b>低域</b>：低音は方向感が出にくいため、キックやベースは中央に置くのが一般的な目安（作品による）</li>
+<li><b>やりすぎ</b>：すべての音を動かすと、疲れる。音楽的な意味のある位置と動きだけに絞る</li>
+<li><b>ラウドネスの基準</b>：配信サービスごとに目標値や真のピークの上限が異なる。数値は各サービスの公式ガイドで確認する（<a href="loudness-units.html">音量と音楽で使う単位</a>も参照）</li>
+</ul>
+
+<h2 id="src">12. 出典と未確認事項</h2>
+<h3>参照した出典（2026年12月23日に確認）</h3>
+<ul>
+<li>Apple「About Spatial Audio with Dolby Atmos in Apple Music」 <a href="https://support.apple.com/109354">support.apple.com/109354</a></li>
+<li>Dolby Professional「Digital Audio Workstations」 <a href="https://professional.dolby.com/music/daw/">professional.dolby.com/music/daw</a>、「Dolby Atmos Renderer」 <a href="https://professional.dolby.com/product/dolby-atmos-content-creation/dolby-atmos-renderer/">同サイト</a></li>
+<li>Sound On Sound「Atmos-capable DAWs」 <a href="https://www.soundonsound.com/reviews/atmos-capable-daws">soundonsound.com</a></li>
+<li>Google Open Source Blog（Eclipsa Audio／IAMF、2025年1月15日） <a href="https://opensource.googleblog.com/search/label/spatial?m=0">opensource.googleblog.com</a></li>
+<li>Fraunhofer IIS「MPEG-I Immersive Audio」 <a href="https://www.iis.fraunhofer.de/en/ff/amm/for/mpegi.html">iis.fraunhofer.de</a></li>
+<li>TechRadar「Apple quietly just unveiled a new spatial audio format…」（2025年6月20日、ASAF/APAC） <a href="https://www.techradar.com/audio/apple-quietly-just-unveiled-a-new-spatial-audio-format-that-expands-on-dolby-atmos-and-that-rivals-google-and-samsungs-eclipsa-audio">techradar.com</a>、Apple「Apple Positional Audio Codec」資料 <a href="https://developer.apple.com/av-foundation/Apple-Positional-Audio-Codec.pdf">developer.apple.com</a>（本文の数値は報道側の記述による）</li>
+<li>Ableton「Live 12 Release Notes」 <a href="https://www.ableton.com/en/release-notes/live-12/">ableton.com</a>（先頭約10万文字の範囲で、サラウンド／Atmosの記載なし）</li>
+</ul>
+<h3>未確認・解釈として書いた点</h3>
+<ul>
+<li>Dolby Atmosのベッド7.1.2＋118オブジェクトの内訳、ADM BWFの詳細、バイノーラルの各モード</li>
+<li>Spotifyが非対応であること（二次情報のみ）、各サービスの対応曲数</li>
+<li>ASAF/APACの対応OSの詳細、音楽配信での利用</li>
+<li>Eclipsa Audioの予定機能（Pro Toolsプラグイン、Chrome再生など）の実現状況</li>
+<li>MPEG-Iの標準化の最終状況、ライブ会場の各システムの仕様、無償アンビソニックスツールの対応DAW</li>
+<li>ITDが最大約0.6 msという目安（一般的な教科書的数値。本ページでは出典未確認）</li>
+<li>「MPEG-Iは、ゲームエンジンの仕組みを標準化する流れ」「ステムを素材として用意する発想が役立つ」は、筆者の解釈・見通し</li>
+</ul>
+
+<div class="nav2"><a href="headphones.html">← 資料03 ヘッドフォンの基礎</a><a href="./">資料コーナーへ →</a></div>
+<p class="foot">製品名・規格名はそれぞれの権利者の商標です。仕様は変更されるため、制作前に公式情報を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref.js"></script>
+</body>
+</html>
