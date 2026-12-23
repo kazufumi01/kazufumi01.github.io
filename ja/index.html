@@ -95,6 +95,7 @@ a.app:hover::after{border-color:var(--line)}
 .tool img{width:100%;aspect-ratio:1200/630;object-fit:cover;border:1px solid var(--line);filter:sepia(.25) saturate(.8);margin-bottom:6px}
 .tool .tv{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--red)}
 .tool b{font-family:var(--serif);font-size:17px;font-weight:600}
+.chips{margin:2px 0 10px}.chip{display:inline-block;background:var(--page);border:1px solid var(--line);padding:2px 9px;margin:3px 4px 3px 0;font-size:13px;line-height:1.7;text-decoration:none;color:inherit}.chip:hover{border-color:var(--ink)}.chip em{font-family:var(--mono);font-size:10.5px;color:var(--red);font-style:normal;margin-right:6px}.gh2{font-family:var(--serif);font-size:16px;margin:18px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px;font-weight:600}
 .tool .td{font-size:12.5px;color:var(--muted);line-height:1.55}
 /* afterword */
 .after{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -799,44 +800,23 @@ render();
     <a class="tool" href="https://kazufumi01.github.io/songcraft/riff-lab.html"><img src="https://kazufumi01.github.io/songcraft/riff-lab.png" alt="Riff Lab" loading="lazy"><span class="tv">Vol.4</span><b>Riff Lab</b><span class="td">リフを作り、ループ耐久テスト、ベースとドラム、メロディを乗せる。</span></a>
   </div>
   <h3 class="sub-h" style="font-family:var(--serif);font-size:18px;margin:22px 0 4px">資料コーナー</h3>
-  <p class="note">マイク、ステレオ録音、ヘッドフォン、スピーカーの読みものと、録音機材の歴史シリーズ。作曲シリーズのあとに、録音の準備にどうぞ。</p>
-  <div class="tools">
-    <a class="tool" href="https://kazufumi01.github.io/ref/mic-basics.html"><span class="tv">資料 01</span><b>マイクの基礎</b><span class="td">ダイナミック・コンデンサー・リボン、指向特性、近接効果、距離と角度。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/stereo-recording.html"><span class="tv">資料 02</span><b>ステレオ録音の方式</b><span class="td">XY・MS・ORTF・ABなどを配置図で比較。MSの広がりを試せる。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/headphones.html"><span class="tv">資料 03</span><b>ヘッドフォンの基礎</b><span class="td">方式、開放型と密閉型、インピーダンスと感度、用途別の選び方。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/speakers.html"><span class="tv">資料 04</span><b>スピーカーの種類と設置</b><span class="td">アクティブとパッシブ、ニアフィールドモニターの選び方と設置。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/digital-audio.html"><span class="tv">資料 05</span><b>デジタルオーディオの基礎</b><span class="td">サンプリング、ビット深度、WAV・FLAC・MP3などの形式、レイテンシー。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/loudness-units.html"><span class="tv">資料 06</span><b>音量と音楽で使う単位</b><span class="td">dB・dBFS・dBu・VU・LUFSの基準と換算、周波数と時間の単位。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/harmonics.html"><span class="tv">資料 07</span><b>倍音の仕組み</b><span class="td">倍音列と平均律のずれ、音色が決まる仕組み、低音の聴かせ方。音で確かめられる。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/temperament.html"><span class="tv">資料 08</span><b>音律の基礎</b><span class="td">純正律・ピタゴラス・中全音律・平均律の比較。うなりを聴き比べられる。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/chord-basics.html"><span class="tv">資料 09</span><b>メロディーにコードを付ける</b><span class="td">ダイアトニックコード、強拍の音から候補を絞る手順、終止。合い具合が色で分かる譜例つき。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/chord-advanced.html"><span class="tv">資料 10</span><b>コード付けの発展</b><span class="td">7th、代理コード、セカンダリードミナント、借用和音、分数コード、ii–V–I。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/melody-from-chords.html"><span class="tv">資料 11</span><b>コードからメロディーを作る</b><span class="td">和声音とアヴォイドノート、非和声音、モチーフの展開、骨格から4小節の実例。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/drum-patterns.html"><span class="tv">資料 12</span><b>ジャンル別ドラムパターン</b><span class="td">ポップス・R&amp;B・ロック・EDM・最近のダンスミュージックを16ステップで。BPM・スウィングの目安つき、ブラウザで再生できます。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/song-structure.html"><span class="tv">資料 13</span><b>音楽の構成</b><span class="td">J-POP・洋楽・EDM・ブルース・ジャズ・クラシックの形式を、小節数と盛り上がりの図で比較。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/chord-methods.html"><span class="tv">資料 14</span><b>洋楽でよく使うコードの付け方</b><span class="td">ベース先・機能先・定番パターン、クラシック和声から借りる考え方。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/analog-synth.html"><span class="tv">資料 15</span><b>アナログシンセの音作り</b><span class="td">オシレーター・フィルター・ADSR・LFOを音で確認。ドラム合成とレシピつき。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/synth-types.html"><span class="tv">資料 16</span><b>シンセサイザーの方式</b><span class="td">FM・サンプル・ウェーブテーブル・加算・グラニュラー・物理モデリングの原理と実機。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/spatial-audio.html"><span class="tv">資料 17</span><b>立体音響と仮想空間の最新技術</b><span class="td">Dolby Atmos・空間オーディオ・Eclipsa・アンビソニックス・MPEG-I。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/ai-music-tech.html"><span class="tv">資料 18</span><b>AI音楽生成の仕組みと課題</b><span class="td">MIDI型・トークン型・拡散型の方式、技術的な問題点、DAWのAI機能との違い。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/ai-music-rights.html"><span class="tv">資料 19</span><b>AI音楽の権利・規約・倫理</b><span class="td">学習データ訴訟、生成物の著作物性、配信サービスの扱い、AI製ループの使い方。出典・確認日つき。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/harmony-basics.html"><span class="tv">資料 20</span><b>和声の基本</b><span class="td">4部合唱・弦楽四重奏から学ぶ声部の動かし方、連続5度・8度の禁則、I–IV–V–I。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/counterpoint-basics.html"><span class="tv">資料 21</span><b>対位法の基本</b><span class="td">2声の第1種〜第4種、和声的対位法、現代の制作での使い方。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/piano-accompaniment.html"><span class="tv">資料 22</span><b>ピアノ伴奏法とソロピアノアレンジ</b><span class="td">左手のパターン、右手の和音と転回形、リズム型、ペダル、ソロピアノにする手順。譜例つき。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/orchestration.html"><span class="tv">資料 23</span><b>オーケストラ編曲の手順</b><span class="td">ピアノ譜から楽器に配るまで。音域と移調、声部の役割、音量バランス、聴ける実例つき。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/big-band.html"><span class="tv">資料 24</span><b>ビッグバンド編曲の手順</b><span class="td">メロディーとコードからセクションへ。クローズ／ドロップ2のボイシング計算、ソリ、シャウト、オーケストラとの違い。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/pops-brass.html"><span class="tv">資料 25</span><b>POPSのブラスアレンジ</b><span class="td">コードとトップラインから2〜4管のホーンを作る。ヒット・パッド・ライン、ボイシング計算、ミックスの注意点。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/term-differences.html"><span class="tv">資料 26</span><b>日本と洋楽の用語の違い</b><span class="td">サビとChorus、ブレイクとbreakなど、同じ言葉で意味が違う例をPops・HipHop・EDM別に整理。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/voice-types.html"><span class="tv">資料 27</span><b>声の特性</b><span class="td">声種ごとの音域、男女・年齢の違い、母音とフォルマント、言語による傾向、周波数の目安。音域図は鳴らせます。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/singing-styles.html"><span class="tv">資料 28</span><b>歌唱法の移り変わり</b><span class="td">地声・ミックス・ベルトなどの用語、録音技術と歌い方、ジャンル別・時代別・日本の歌唱の違い。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/swing-shuffle.html"><span class="tv">資料 29</span><b>シャッフルとスイングの違い</b><span class="td">長短比（1:1〜3:1）とSwing％、裏拍の遅れ時間、テンポとの関係を、音で試せるデモつきで解説。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/history/recorder.html"><span class="tv">歴史 01</span><b>レコーダーの歴史</b><span class="td">円筒・ディスクからテープ、マルチトラック、デジタル、DAWまで。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/history/equalizer.html"><span class="tv">歴史 02</span><b>イコライザーの歴史</b><span class="td">電話の補正から Pultec、Neve、パラメトリック、デジタルEQまで。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/history/compressor.html"><span class="tv">歴史 03</span><b>コンプレッサーの歴史</b><span class="td">放送用リミッターから Fairchild、1176、VCA、バスコンプまで。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/history/reverb.html"><span class="tv">歴史 04</span><b>リバーブの歴史</b><span class="td">エコーチェンバー、スプリング、プレート、デジタル、コンボリューション。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/history/delay.html"><span class="tv">歴史 05</span><b>ディレイの歴史</b><span class="td">テープエコー、BBD、デジタルディレイ。BPMからmsの換算表つき。</span></a>
-    <a class="tool" href="https://kazufumi01.github.io/ref/history/noise.html"><span class="tv">歴史 07</span><b>ノイズ音楽とジャンルの歴史</b><span class="td">ジャパノイズ、シューゲイザー、ポストロック、グリッチ、グリッチホップの系譜。</span></a>
-  </div>
+  <p class="note">録音・作曲・編曲・音色・ボーカルなどの読みものと、録音機材の歴史シリーズ。分野ごとに並べています。</p>
+  
+    <h4 class="gh2">録音と機材</h4>
+    <p class="chips" data-group="rec"><a class="chip" href="https://kazufumi01.github.io/ref/mic-basics.html"><em>01</em>マイクの基礎</a><a class="chip" href="https://kazufumi01.github.io/ref/stereo-recording.html"><em>02</em>ステレオ録音の方式</a><a class="chip" href="https://kazufumi01.github.io/ref/headphones.html"><em>03</em>ヘッドフォンの基礎</a><a class="chip" href="https://kazufumi01.github.io/ref/speakers.html"><em>04</em>スピーカーの種類と設置</a><a class="chip" href="https://kazufumi01.github.io/ref/impedance-cables.html"><em>30</em>インピーダンスとケーブルの種類</a><!-- ref-insert:rec --></p>
+    <h4 class="gh2">音の基礎と単位</h4>
+    <p class="chips" data-group="basic"><a class="chip" href="https://kazufumi01.github.io/ref/digital-audio.html"><em>05</em>デジタルオーディオの基礎</a><a class="chip" href="https://kazufumi01.github.io/ref/loudness-units.html"><em>06</em>音量と音楽で使う単位</a><a class="chip" href="https://kazufumi01.github.io/ref/harmonics.html"><em>07</em>倍音の仕組み</a><a class="chip" href="https://kazufumi01.github.io/ref/temperament.html"><em>08</em>音律の基礎</a><!-- ref-insert:basic --></p>
+    <h4 class="gh2">作曲：コード・メロディー・リズム</h4>
+    <p class="chips" data-group="comp"><a class="chip" href="https://kazufumi01.github.io/ref/chord-basics.html"><em>09</em>メロディーにコードを付ける</a><a class="chip" href="https://kazufumi01.github.io/ref/chord-advanced.html"><em>10</em>コード付けの発展</a><a class="chip" href="https://kazufumi01.github.io/ref/melody-from-chords.html"><em>11</em>コードからメロディーを作る</a><a class="chip" href="https://kazufumi01.github.io/ref/chord-methods.html"><em>14</em>洋楽でよく使うコードの付け方</a><a class="chip" href="https://kazufumi01.github.io/ref/drum-patterns.html"><em>12</em>ジャンル別ドラムパターン</a><a class="chip" href="https://kazufumi01.github.io/ref/song-structure.html"><em>13</em>音楽の構成</a><a class="chip" href="https://kazufumi01.github.io/ref/swing-shuffle.html"><em>29</em>シャッフルとスイングの違い</a><!-- ref-insert:comp --></p>
+    <h4 class="gh2">和声と編曲</h4>
+    <p class="chips" data-group="arr"><a class="chip" href="https://kazufumi01.github.io/ref/harmony-basics.html"><em>20</em>和声の基本</a><a class="chip" href="https://kazufumi01.github.io/ref/counterpoint-basics.html"><em>21</em>対位法の基本</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-accompaniment.html"><em>22</em>ピアノ伴奏法とソロピアノアレンジ</a><a class="chip" href="https://kazufumi01.github.io/ref/orchestration.html"><em>23</em>オーケストラ編曲の手順</a><a class="chip" href="https://kazufumi01.github.io/ref/orchestration-2.html"><em>35</em>オーケストレーション続編①：音色の重ねと受け渡し</a><a class="chip" href="https://kazufumi01.github.io/ref/big-band.html"><em>24</em>ビッグバンド編曲の手順</a><a class="chip" href="https://kazufumi01.github.io/ref/pops-brass.html"><em>25</em>POPSのブラスアレンジ</a><!-- ref-insert:arr --></p>
+    <h4 class="gh2">音色と空間</h4>
+    <p class="chips" data-group="tone"><a class="chip" href="https://kazufumi01.github.io/ref/analog-synth.html"><em>15</em>アナログシンセの音作り</a><a class="chip" href="https://kazufumi01.github.io/ref/synth-types.html"><em>16</em>シンセサイザーの方式</a><a class="chip" href="https://kazufumi01.github.io/ref/spatial-audio.html"><em>17</em>立体音響と仮想空間の最新技術</a><!-- ref-insert:tone --></p>
+    <h4 class="gh2">ボーカル</h4>
+    <p class="chips" data-group="vox"><a class="chip" href="https://kazufumi01.github.io/ref/voice-types.html"><em>27</em>声の特性</a><a class="chip" href="https://kazufumi01.github.io/ref/singing-styles.html"><em>28</em>歌唱法の移り変わり</a><a class="chip" href="https://kazufumi01.github.io/ref/harmony-chorus.html"><em>31</em>ハモリとコーラスの作り方</a><!-- ref-insert:vox --></p>
+    <h4 class="gh2">用語・AI・歴史</h4>
+    <p class="chips" data-group="misc"><a class="chip" href="https://kazufumi01.github.io/ref/term-differences.html"><em>26</em>日本と洋楽の用語の違い</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-tech.html"><em>18</em>AI音楽生成の仕組みと課題</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-rights.html"><em>19</em>AI音楽の権利・規約・倫理</a><a class="chip" href="https://kazufumi01.github.io/ref/history/recorder.html"><em>H01</em>レコーダーの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/equalizer.html"><em>H02</em>イコライザーの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/compressor.html"><em>H03</em>コンプレッサーの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/reverb.html"><em>H04</em>リバーブの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/delay.html"><em>H05</em>ディレイの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/noise.html"><em>H07</em>ノイズ音楽とジャンルの歴史</a><!-- ref-insert:misc --></p>
+
   <aside class="ask"><h3>作曲の参考に</h3><p>曲作りの合間に、このサイトを作っている Johan Plus Kei の曲もどうぞ。気に入ったら、プレイリストやお気に入りに入れてもらえるとうれしいです。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く・保存 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
 
   <header class="chap" id="after"><span class="n">巻末</span><h2>あとがき</h2><p class="sub">音楽・フォロー・支援</p><a class="lang chap-lang" href="https://kazufumi01.github.io/#after" hreflang="en" lang="en">English</a></header>
