@@ -50,6 +50,7 @@ P.render=function(){
     const cls=o.noteClass?o.noteClass(n):'';
     s+=`<rect x="${x}" y="${y}" width="${w}" height="${RH-2}" class="r-note ${cls}${this.sel.has(n)?' sel':''}" data-i="${i}"/>`;
     if(w>30)s+=`<text x="${x+4}" y="${y+RH-5}" class="r-ntxt">${T.noteName(n.m,o.flats)}</text>`});
+  if(o.contour&&!o.rowFilter){ let d='',prev=null; o.contour.forEach(c=>{ if(c.m==null){prev=null;return} const x=LW+c.t*BW,y=CH+(o.hi-c.m+.5)*RH; if(y<CH||y>GH){prev=null;return} d+=(prev==null||c.t-prev>.25?'M':'L')+x.toFixed(1)+' '+y.toFixed(1); prev=c.t }); if(d)s+=`<path class="r-contour" d="${d}"/>` }
   if(VH){ s+=`<rect x="${LW}" y="${GH+4}" width="${W-LW}" height="${VH}" class="r-vbg"/><text x="4" y="${GH+16}" class="r-lbl">VEL</text>`;
     this.notes.forEach((n,i)=>{ if(rows.indexOf(n.m)<0)return; const h=Math.max(2,(n.v==null?.85:n.v)*(VH-4)); s+=`<rect x="${LW+n.t*BW+1}" y="${GH+4+VH-h}" width="${Math.min(6,Math.max(3,n.d*BW-2))}" height="${h}" class="r-vel${this.sel.has(n)?' sel':''}" data-vi="${i}"/>` }) }
   if(this.band)s+=`<rect class="r-band" x="${Math.min(this.band.x0,this.band.x1)}" y="${Math.min(this.band.y0,this.band.y1)}" width="${Math.abs(this.band.x1-this.band.x0)}" height="${Math.abs(this.band.y1-this.band.y0)}"/>`;

@@ -1,6 +1,6 @@
 /* CSN 共通フレーム: 上部のアプリ切替バーを全アプリに同じ形で差し込む（key-finder は自前で持つ） */
 (function(){
-  var APPS=[['key-finder.html','Key Finder'],['first-song.html','First Song'],['hum-to-song.html','Hum to Song'],['call-response.html','Call & Response'],['riff-lab.html','Riff Lab']];
+  var APPS=[['key-finder.html','Key Finder'],['first-song.html','First Song'],['hum-to-song.html','Hum to Song'],['call-response.html','Call & Response'],['riff-lab.html','Riff Lab'],['one-chorus.html','One Chorus']];
   var cur=(location.pathname.split('/').pop()||'').replace(/\?.*$/,'');
   function esc(t){return t.replace(/&/g,'&amp;')}
   function mount(){
