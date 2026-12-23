@@ -473,6 +473,19 @@ function loadSample(i){
 }
 
 /* ---------- render: roll ---------- */
+/* プラグイン版と同じ：開いているヒント（選択中のステップ）に応じて、ロールの音名の行を色分けして強調する */
+function rowHL(){
+  const m=new Map(); let dim=false, band=null; const f=state.tab;
+  if(!f||!stepOpen(f-1)||!A||!state.melody.length)return {m,dim,band};
+  const t=state.tonic, mk=(pc,c,tag)=>m.set(((pc%12)+12)%12,{c,tag});
+  if(f===1){let b=0;A.hist.forEach((v,pc)=>{if(v>A.hist[b])b=pc});mk(b,'--amber','HOME')}
+  if(f===2)mk(A.last,'--amber','LAST');
+  if(f===3&&t!==null){mk(t,'--amber','DRONE');band=t}
+  if(f===4){dim=true;A.used.forEach(pc=>mk(pc,'--teal','IN'))}
+  if(f===5&&t!==null){mk(t,'--ink','1');mk(t+4,'--amber','M3');mk(t+3,'--clash','m3')}
+  if(f===6&&state.revealed&&t!==null&&state.mode){const mn=state.mode==='minor';mk(t,'--ink',mn?'MINOR':'MAJOR');mk(mn?t+3:t+9,'--amber','REL');mk(t+7,'--teal','5th')}
+  return {m,dim,band};
+}
 function renderRoll(){
   const box=document.getElementById('roll'), mel=state.melody;
   if(!mel.length){box.innerHTML='<div class="roll-empty">鍵盤をクリックしてメロディを入力するか、サンプル問題・自動出題を選んでください。</div>';return}
@@ -480,7 +493,11 @@ function renderRoll(){
   const RH=14, BW=36, LW=34, beats=mel.reduce((s,n)=>s+n.d,0), totalBeats=Math.max(8,Math.ceil(beats/4)*4);
   const W=LW+totalBeats*BW+8, H=(hi-lo+1)*RH+4;
   let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ピアノロール">`;
-  for(let p=hi;p>=lo;p--){const y=(hi-p)*RH+2; if(p%12===0||p===hi||p===lo) s+=`<text class="p-lbl" x="4" y="${y+10}">${noteName(p)}</text>`; s+=`<line class="g-line" x1="${LW}" x2="${W}" y1="${y+RH}" y2="${y+RH}"/>`}
+  const HL=rowHL();
+  for(let p=hi;p>=lo;p--){const y=(hi-p)*RH+2,h=HL.m.get(((p%12)+12)%12);
+    if(h)s+=`<rect x="${LW}" y="${y}" width="${W-LW}" height="${RH}" style="fill:var(${h.c});opacity:${h.c==='--ink'?.16:.22}"/><rect x="${LW}" y="${y}" width="3" height="${RH}" style="fill:var(${h.c})"/><text x="${LW+8}" y="${y+10}" style="fill:var(${h.c});font:700 9px var(--f-mono);letter-spacing:.06em">${h.tag}</text>`;
+    else if(HL.dim)s+=`<rect x="${LW}" y="${y}" width="${W-LW}" height="${RH}" style="fill:var(--bg);opacity:.6"/>`;
+    if(p%12===0||p===hi||p===lo) s+=`<text class="p-lbl" x="4" y="${y+10}">${noteName(p)}</text>`; s+=`<line class="g-line" x1="${LW}" x2="${W}" y1="${y+RH}" y2="${y+RH}"/>`}
   for(let b=0;b<=totalBeats;b++){const x=LW+b*BW; s+=`<line class="${b%4===0?'g-bar':'g-line'}" x1="${x}" x2="${x}" y1="2" y2="${H-2}"/>`}
   let t=0; mel.forEach((n,i)=>{const x=LW+t*BW+1, y=(hi-n.m)*RH+3, w=n.d*BW-2;
     s+=`<rect class="n-rect${i===state.playIdx?' playing':''}" data-ni="${i}" data-m="${n.m}" x="${x}" y="${y}" width="${w}" height="${RH-2}" rx="3"><title>${noteName(n.m)}</title></rect>`;
@@ -807,9 +824,9 @@ bpm.addEventListener('input',()=>{state.bpm=+bpm.value;document.getElementById('
 document.querySelectorAll('.dur').forEach(b=>b.addEventListener('click',()=>{state.dur=+b.dataset.dur;document.querySelectorAll('.dur').forEach(x=>x.classList.toggle('on',x===b))}));
 document.getElementById('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-key]');if(!k)return;e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);addNote(+k.dataset.key)});
 document.getElementById('roll').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r)playNote(+r.dataset.m,0.5)});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const n=+b.dataset.tab;if(!stepOpen(n-1)){if(state.revealed)state.extra.push(n);else state.hints=n}state.tab=n;renderTabs();renderPanel();dockSelect(n-1)});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const n=+b.dataset.tab;if(!stepOpen(n-1)){if(state.revealed)state.extra.push(n);else state.hints=n}state.tab=n;renderTabs();renderPanel();renderRoll();dockSelect(n-1)});
 document.getElementById('btn-reveal').addEventListener('click',reveal);
-function openHint(){if(!state.melody.length)return;const i=[...Array(6).keys()].find(k=>!stepOpen(k));if(i===undefined)return;if(state.revealed)state.extra.push(i+1);else state.hints=i+1;state.tab=i+1;renderTabs();renderPanel();dockSelect(state.tab-1)}
+function openHint(){if(!state.melody.length)return;const i=[...Array(6).keys()].find(k=>!stepOpen(k));if(i===undefined)return;if(state.revealed)state.extra.push(i+1);else state.hints=i+1;state.tab=i+1;renderTabs();renderPanel();renderRoll();dockSelect(state.tab-1)}
 document.getElementById('btn-hint').addEventListener('click',openHint);
 document.getElementById('btn-autohint').addEventListener('click',e=>{state.auto=!state.auto;e.currentTarget.setAttribute('aria-pressed',state.auto)});
 document.getElementById('btn-giveup').addEventListener('click',reveal);
