@@ -32,8 +32,8 @@ function pluck(out,L,sr,t,m,vel,pm,rnd,wrap,end){
  for(i=0;i<N;i++){var w=rnd()*2-1;prev=prev*0.55+w*0.45;buf[i]=prev}
  for(k=0;k<n;k++){
   y=buf[idx];j=s0+k;
-  y*=vel;if(k>n-fl)y*=(n-k)/fl;
-  if(wrap)out[j%L]+=y;else if(j<L)out[j]+=y;
+  var o2=y*vel;if(k>n-fl)o2*=(n-k)/fl;
+  if(wrap)out[j%L]+=o2;else if(j<L)out[j]+=o2;
   buf[idx]=0.5*(y+buf[(idx+1)%N])*g;idx=(idx+1)%N;
  }
 }
