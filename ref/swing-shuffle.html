@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>シャッフルとスイングの違い — 長短比・テンポ・DAWでの作り方 | 資料コーナー</title>
+<meta name="description" content="シャッフルとスイングの違いを、長短比（1:1〜3:1）の図、Swing％と遅れ時間（ms）の表、音で試せるデモで解説。8分と16分の違い、DAWでの設定のしかたも。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/swing-shuffle.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>
+.demo{background:var(--page);border:1px solid var(--line);padding:12px 14px;margin:14px 0}
+.demo label{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:4px 10px 4px 0}
+.demo input[type=range]{width:150px}
+.demo output{font-family:var(--mono);font-size:12px;min-width:3.2em}
+.demo .big{font-family:var(--mono);font-size:13px;color:var(--red);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › シャッフルとスイング</p>
+<p class="eyebrow">Reference 29</p>
+<h1>シャッフルとスイングの違い</h1>
+<p class="lede">どちらも「2つに割った拍の前を長く、後ろを短く」して、跳ねた感じを作ります。違いは、<b>跳ね方が固定か可変か</b>と、<b>パターンの名前かノリの名前か</b>です。長短比の図と、音で試せるデモで確かめます。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#diff">違いの早見表</a></li><li><a href="#ratio">長短比とSwing％</a></li><li><a href="#demo">音で試す</a></li><li><a href="#tempo">テンポとの関係</a></li>
+<li><a href="#grid">8分のスイングと16分のスイング</a></li><li><a href="#daw">DAWでの作り方</a></li><li><a href="#mix">ミックスでの注意</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<h2 id="diff">1. 違いの早見表</h2>
+<div class="tblwrap"><table>
+<tr><th></th><th>シャッフル</th><th>スイング</th></tr>
+<tr><th>跳ね方（長：短）</th><td>ほぼ固定の<b>2:1</b>（3連符の1つ目と3つ目）</td><td><b>可変</b>。1:1（ストレート）〜3:1程度</td></tr>
+<tr><th>何を指すか</th><td>リズムパターン、またはそのノリ</td><td>演奏全体のノリ、またはDAWの設定名</td></tr>
+<tr><th>主なジャンル</th><td>ブルース、ロックンロール、R&amp;B、ブギ</td><td>ジャズ、ヒップホップ、R&amp;B、ハウスなど</td></tr>
+<tr><th>テンポが変わると</th><td>2:1のまま</td><td>速いほど浅く、遅いほど深くなる傾向</td></tr>
+<tr><th>音の並べ方</th><td>3連の「1つ目・3つ目」を弾き、2つ目は休むことが多い</td><td>8分（または16分）の裏拍だけが後ろへずれる</td></tr>
+</table></div>
+<div class="box"><b class="t">境界はあいまい</b>現場では「シャッフル＝3連のスイング」と同じ意味で使う人もいます。上の表は、よくある使い分けの整理です。会話では、どちらの意味で言っているか確認してください。</div>
+
+<h2 id="ratio">2. 長短比とSwing％</h2>
+<p>1拍を2つの8分音符に分けたとき、<b>前の音が占める割合</b>を％で表したものがSwing％です（資料12のドラムパターンと同じ考え方です）。50％がストレート、66％が3連のはねです。</p>
+<figure class="fig"><svg viewBox="0 0 720 270" role="img" aria-label="1拍を2つの8分音符に分けたとき、裏の音の位置が比率によって変わる図" width="720" height="270"><text x="40" y="24" font-size="12" fill="#2a241d">ストレート 50%（1:1）</text><line x1="40" y1="44" x2="680" y2="44" stroke="#c9b994" stroke-width="2"/><rect x="40" y="35" width="317.0" height="18" fill="#2c4a6e" fill-opacity=".8"/><rect x="360.0" y="35" width="317.0" height="18" fill="#9b3f24" fill-opacity=".85"/><text x="360.0" y="70" font-size="11" fill="#6f6455" text-anchor="middle">裏拍の位置 50%</text><text x="40" y="86" font-size="12" fill="#2a241d">浅いスイング 58%（約1.4:1）</text><line x1="40" y1="106" x2="680" y2="106" stroke="#c9b994" stroke-width="2"/><rect x="40" y="97" width="368.2" height="18" fill="#2c4a6e" fill-opacity=".8"/><rect x="411.2" y="97" width="265.8" height="18" fill="#9b3f24" fill-opacity=".85"/><text x="411.2" y="132" font-size="11" fill="#6f6455" text-anchor="middle">裏拍の位置 58%</text><text x="40" y="148" font-size="12" fill="#2a241d">シャッフル／3連 66%（2:1）</text><line x1="40" y1="168" x2="680" y2="168" stroke="#c9b994" stroke-width="2"/><rect x="40" y="159" width="419.4" height="18" fill="#2c4a6e" fill-opacity=".8"/><rect x="462.4" y="159" width="214.6" height="18" fill="#9b3f24" fill-opacity=".85"/><text x="462.4" y="194" font-size="11" fill="#6f6455" text-anchor="middle">裏拍の位置 66%</text><text x="40" y="210" font-size="12" fill="#2a241d">深い 75%（3:1）</text><line x1="40" y1="230" x2="680" y2="230" stroke="#c9b994" stroke-width="2"/><rect x="40" y="221" width="477.0" height="18" fill="#2c4a6e" fill-opacity=".8"/><rect x="520.0" y="221" width="157.0" height="18" fill="#9b3f24" fill-opacity=".85"/><text x="520.0" y="256" font-size="11" fill="#6f6455" text-anchor="middle">裏拍の位置 75%</text><text x="40" y="262" font-size="10" fill="#6f6455">1拍の始まり</text><text x="680" y="262" font-size="10" fill="#6f6455" text-anchor="end">次の拍</text></svg><figcaption>青＝表拍の音（長い）、赤＝裏拍の音（短い）。裏拍の開始位置が右へずれるほど、跳ねが深くなります。</figcaption></figure>
+<div class="tblwrap"><table>
+<tr><th>Swing％</th><th>長：短</th><th>感じ方の目安</th></tr>
+<tr><td>50％</td><td>1:1</td><td>ストレート</td></tr>
+<tr><td>54〜58％</td><td>約1.2:1〜1.4:1</td><td>わずかな跳ね。ヒップホップやR&amp;Bの「ゆれ」</td></tr>
+<tr><td>62〜66％</td><td>約1.6:1〜2:1</td><td>3連に近い跳ね。シャッフルの範囲</td></tr>
+<tr><td>75％</td><td>3:1</td><td>付点8分＋16分。かなり強い</td></tr>
+</table></div>
+<p class="cap">注意：厳密な3連は66.7％（2:1）です。表の66％はその近似です。範囲の言葉づかい（「ゆれ」「かなり強い」）は私の整理で、規格ではありません。</p>
+
+<h3>裏拍は何ms遅れるか</h3>
+<p>ストレートの裏拍位置（拍の50％）からの遅れは、<b>遅れ(ms) ＝ 60000 ÷ BPM × (Swing％ − 50) ÷ 100</b> で求まります。8分音符を基準にした値です。</p>
+<div class="tblwrap"><table>
+<tr><th>BPM</th><th>58％</th><th>66％</th><th>75％</th></tr>
+<tr><th>80</th><td>60 ms</td><td>120 ms</td><td>188 ms</td></tr><tr><th>100</th><td>48 ms</td><td>96 ms</td><td>150 ms</td></tr><tr><th>120</th><td>40 ms</td><td>80 ms</td><td>125 ms</td></tr><tr><th>140</th><td>34 ms</td><td>69 ms</td><td>107 ms</td></tr><tr><th>160</th><td>30 ms</td><td>60 ms</td><td>94 ms</td></tr><tr><th>200</th><td>24 ms</td><td>48 ms</td><td>75 ms</td></tr>
+</table></div>
+<p class="cap">同じ66％でも、BPM80では約125ms、BPM200では約50ms遅れます。テンポが速いほど、ずれは時間として小さくなります。</p>
+
+<h2 id="demo">3. 音で試す</h2>
+<p>ハイハットの8分（または16分）を刻み、裏拍の位置を動かします。プリセットで、ストレート・浅いスイング・シャッフル・深いスイングを切り替えられます。ヘッドフォンや小さめの音量で始めてください（出力は平均RMS −18 dBFS、ピーク −6 dBFS 以下に抑えています）。</p>
+<div class="demo" id="demo">
+<div class="ctl" id="presets"></div>
+<div>
+<label>Swing <input type="range" id="sw" min="50" max="75" step="1" value="66"><output id="swo">66%</output></label>
+<label>BPM <input type="range" id="bp" min="60" max="200" step="1" value="100"><output id="bpo">100</output></label>
+</div>
+<div class="ctl" style="justify-content:flex-start">
+<button type="button" id="go">▶ 再生</button>
+<button type="button" id="g8" aria-pressed="true">8分で跳ねる</button>
+<button type="button" id="g16" aria-pressed="false">16分で跳ねる</button>
+<button type="button" id="soft" aria-pressed="false">裏拍を弱くする</button>
+</div>
+<p class="big" id="info"></p>
+</div>
+<p class="cap">キックは1・3拍（16分モードでは3拍目の裏にも1つ）、スネアは2・4拍で、これらは跳ねません。ずれるのはハイハットの裏拍だけです。</p>
+
+<h2 id="tempo">4. テンポとの関係</h2>
+<p>ジャズのスイングは、<b>テンポが遅いほど長短比が大きく、速いほど1:1に近づく</b>ことが知られています（出典：Wikipedia「Swing (jazz performance style)」）。速いテンポで3連のような深い跳ねを保つと、音の間隔がつまって窮屈になるためです。</p>
+<ul>
+<li>ジャズの長短比は、実際には2:1にぴったり合わないことが多く、「3連で書いて、演奏は少し違う」と説明されます。</li>
+<li>シャッフルは、パターンとして2:1に揃える約束なので、テンポが変わっても比率を変えません。</li>
+<li>DAWで曲のBPMを変えるときは、<b>Swing％を固定のままでよいか</b>を耳で確認します。テンポを上げたら、2〜5％ほど浅くするとノリが保てる場合があります（この数字は制作上の経験則で、出典は未確認です）。</li>
+</ul>
+<div class="box"><b class="t">具体的な数値は要確認</b>ジャズドラマーの比率とテンポの関係を測った研究（Friberg &amp; Sundström、2002）があります。「テンポ約120で3.5:1前後から、約300で1:1付近まで下がる」といった具体的な数字を見かけますが、原論文で数値を確認できていないため、このページには載せていません。</div>
+
+<h2 id="grid">5. 8分のスイングと16分のスイング</h2>
+<p>跳ねる対象の音符が違うと、ジャンルの響きが変わります。</p>
+<div class="tblwrap"><table>
+<tr><th>対象</th><th>2つ組の長さ</th><th>よく出会う場面</th></tr>
+<tr><th>8分</th><td>1拍</td><td>ジャズ、ブルースのシャッフル、ロックンロール</td></tr>
+<tr><th>16分</th><td>8分1つ分（半拍）</td><td>ヒップホップ、R&amp;B、ファンク、MPC系のSwing</td></tr>
+</table></div>
+<p>16分で66％にすると、「16分3連」のはねになります。同じ66％でも、跳ねる単位が半分なので、速く細かく感じます。ドラマーのこの種の跳ねを「ハーフタイム・シャッフル」と呼ぶことがあります（スネアを3拍目に置き、12/8的に3連のゴーストノートを散らすパターン。Bernard Purdieの演奏に由来する呼び名ですが、詳しい出典は未確認です）。</p>
+<p>16分のSwing％とドラムパターンの組み合わせは、<a href="drum-patterns.html">資料12 ジャンル別ドラムパターン</a>のデモで確かめられます。</p>
+
+<h2 id="daw">6. DAWでの作り方</h2>
+<h3>方法A：Swing（グルーヴ）機能を使う</h3>
+<ul>
+<li>Ableton Liveは、Groove Pool のグルーヴを基準の音符（Base：1/8、1/16など）に合わせて掛けます。Timingで強さを調整し、裏拍の位置を耳と波形で確認します。</li>
+<li>MPCやその系統の機能では、Swing％がこのページの％とほぼ同じ意味で使われます（機種により0〜100や50〜75など範囲が違うので、取扱説明書で確認してください）。</li>
+<li>DAWごとに％の定義が違うことがあります。<b>数字を移し替えず</b>、同じフレーズを書き出して、波形で裏拍の位置を測るのが確実です。</li>
+</ul>
+<h3>方法B：MIDIノートを直接置く（シャッフル向き）</h3>
+<p>解像度480 PPQ（4分音符＝480 tick）なら、8分の裏拍は240 tickです。これを次の位置へ動かします。</p>
+<div class="tblwrap"><table>
+<tr><th>狙い</th><th>裏拍の位置（tick）</th><th>Swing％</th></tr>
+<tr><td>ストレート</td><td>240</td><td>50％</td></tr>
+<tr><td>3連（シャッフル）</td><td>320</td><td>66.7％</td></tr>
+<tr><td>3:1（付点8分＋16分）</td><td>360</td><td>75％</td></tr>
+</table></div>
+<p>DAWが960 PPQなら、tickの値を2倍にします。グリッドを「1/8T（8分3連）」にして置く方法も、同じ結果になります。</p>
+
+<h2 id="mix">7. ミックスでの注意</h2>
+<ul>
+<li><b>全パートで比率を揃えます。</b>ドラムだけ66％、ベースだけストレートだと、ノリが分離して聴こえます。</li>
+<li><b>裏拍の音量差でもノリは変わります。</b>裏拍を少し弱くすると跳ねが際立ちます。上のデモの「裏拍を弱くする」で確認できます。弱くする量は、ベロシティで10〜30％程度が出発点ですが、これは目安で、出典はありません。</li>
+<li><b>ストレートな楽器と混ぜるときは、跳ねの深さを譲ります。</b>ピアノやシンセのストレートな8分に、ドラムが深い跳ねだと、うねりが出ます。</li>
+<li><b>ディレイは跳ねを引き継ぎます。</b>ストレートな8分のディレイは、スイングしたドラムとずれます。ディレイをシャッフルに合わせるなら、付点8分や8分3連のタイムが近い値です。</li>
+</ul>
+
+<h2 id="src">8. 出典と確認状況</h2>
+<div class="tblwrap"><table>
+<tr><th>内容</th><th>状況</th></tr>
+<tr><td>スイング比の定義、1:1〜3:1の範囲、テンポで比率が変わること、2:1が「3連の目安」、ジャズは8分・ファンク等は16分で使う傾向</td><td>確認済み：<a href="https://en.wikipedia.org/wiki/Swing_(jazz_performance_style)">Wikipedia: Swing (jazz performance style)</a></td></tr>
+<tr><td>Swing％と遅れ時間の計算、tick値</td><td>定義からの計算（数式のみ）。DAWごとの％の定義は未確認</td></tr>
+<tr><td>シャッフルのジャンル、2つ目の音を休むことが多いという説明</td><td><b>出典未確認</b>（Wikipediaの該当ページを取得できず）。一般的な説明として整理</td></tr>
+<tr><td>ジャズドラマーの比率とテンポの数値</td><td><b>原論文を未確認</b>のため掲載せず</td></tr>
+<tr><td>ハーフタイム・シャッフル、Purdieの由来</td><td><b>出典未確認</b></td></tr>
+<tr><td>裏拍を弱くする量、テンポを上げたときの補正（2〜5％）</td><td>制作上の経験則。出典なし</td></tr>
+</table></div>
+<div class="nav2"><a href="./">← 資料コーナーへ戻る</a><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティへ戻る</a></div>
+<p class="foot">© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="drum.js"></script>
+<script>
+(function(){
+var ID='rock2',cx=null,bus=null,timer=null,playing=false,nextT=0,step=0;
+var st={sw:66,bp:100,g16:false,soft:false};
+var $=function(i){return document.getElementById(i)};
+var PRE=[['ストレート',50,100],['浅いスイング',58,100],['シャッフル',66,100],['深いスイング',75,90]];
+function info(){
+ var beat=60000/st.bp,pair=st.g16?beat/2:beat,d=pair*(st.sw-50)/100;
+ $('info').textContent='前：後 ＝ '+(st.sw/(100-st.sw)).toFixed(2)+' : 1　／　裏拍の遅れ '+d.toFixed(0)+' ms（'+(st.g16?'16分':'8分')+'の2つ組）';
+}
+PRE.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0]+' '+p[1]+'%';
+ b.addEventListener('click',function(){st.sw=p[1];st.bp=p[2];$('sw').value=p[1];$('bp').value=p[2];sync()});$('presets').appendChild(b)});
+function sync(){$('swo').textContent=st.sw+'%';$('bpo').textContent=st.bp;info()}
+$('sw').addEventListener('input',function(){st.sw=+this.value;sync()});
+$('bp').addEventListener('input',function(){st.bp=+this.value;sync()});
+function mode(g){st.g16=g;$('g8').setAttribute('aria-pressed',!g);$('g16').setAttribute('aria-pressed',g);info()}
+$('g8').addEventListener('click',function(){mode(false)});$('g16').addEventListener('click',function(){mode(true)});
+$('soft').addEventListener('click',function(){st.soft=!st.soft;this.setAttribute('aria-pressed',st.soft)});
+/* 1小節を、16分格子(i=0..15)に並べる。8分モード：ハイハットは0,4,8,12の表と、その後ろ(裏)に置く */
+function bar(t0){
+ var beat=60/st.bp,sd=beat/4,i,t,v;
+ if(!st.g16){
+  for(i=0;i<4;i++){
+   window.drumHit(cx,bus,t0+i*beat,'H',96,ID);
+   t=t0+i*beat+beat*st.sw/100;v=st.soft?66:96;window.drumHit(cx,bus,t,'H',v,ID);
+  }
+  window.drumHit(cx,bus,t0,'K',118,ID);window.drumHit(cx,bus,t0+2*beat,'K',118,ID);
+  window.drumHit(cx,bus,t0+beat,'S',118,ID);window.drumHit(cx,bus,t0+3*beat,'S',118,ID);
+ }else{
+  for(i=0;i<16;i++){
+   t=t0+i*sd+((i&1)?(st.sw/100*2-1)*sd:0);v=(i&1)?(st.soft?60:84):96;
+   window.drumHit(cx,bus,t,'H',v,ID);
+  }
+  [0,8,10].forEach(function(k){window.drumHit(cx,bus,t0+k*sd,'K',118,ID)});
+  [4,12].forEach(function(k){window.drumHit(cx,bus,t0+k*sd,'S',118,ID)});
+ }
+}
+function tick(){while(nextT<cx.currentTime+0.4){bar(nextT);nextT+=240/st.bp}}
+function stop(){playing=false;clearInterval(timer);$('go').textContent='▶ 再生'}
+$('go').addEventListener('click',function(){
+ if(playing){stop();return}
+ var A=window.AudioContext||window.webkitAudioContext;if(!cx)cx=new A();if(cx.state==='suspended')cx.resume();
+ if(!bus)bus=window.drumBus(cx,ID);
+ nextT=cx.currentTime+0.08;playing=true;this.textContent='■ 停止';tick();timer=setInterval(tick,100)});
+/* 最悪条件の音量確認用（画面には出さない） */
+window.swingLevelTest=function(bp,sw,g16){
+ var sr=44100,bars=4,n=Math.ceil(sr*240/bp*bars)+sr,c=new OfflineAudioContext(1,n,sr),b=window.drumBus(c,ID),saved=[cx,bus];
+ cx=c;bus=b;st.bp=bp;st.sw=sw;st.g16=g16;st.soft=false;
+ for(var k=0;k<bars;k++)bar(0.05+k*240/bp);
+ cx=saved[0];bus=saved[1];
+ return c.startRendering().then(function(buf){var d=buf.getChannelData(0),pk=0,ss=0,m=0,from=Math.floor(sr*(0.05+240/bp)),to=Math.floor(sr*(0.05+240/bp*bars));
+  for(var i=from;i<to;i++){var a=Math.abs(d[i]);if(a>pk)pk=a;ss+=d[i]*d[i];m++}
+  return {peakDb:20*Math.log10(pk),rmsDb:10*Math.log10(ss/m)}});
+};
+sync();
+})();
+</script>
+</body>
+</html>
