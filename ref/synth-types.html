@@ -20,7 +20,8 @@
 .demo .ctl{justify-content:flex-start}
 .hbars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 14px;font-size:12px}
 .hbars label{display:grid;grid-template-columns:3.2em 1fr;align-items:center}
-.eg{font-size:13px;color:var(--muted)}
+.uv{font-size:10.5px;color:var(--red);border:1px dashed var(--red);padding:0 3px;margin-left:3px;white-space:nowrap}
+.src li{font-size:13px}
 @media(max-width:560px){.demo .row{grid-template-columns:6em 1fr 4em}.hbars{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -32,9 +33,9 @@
 <p class="lede">アナログ（減算合成）以外にも、シンセサイザーには「音の波形をどう作るか」の違いで、いくつもの方式があります。FM、サンプル、ウェーブテーブル、加算、グラニュラー、物理モデリングの原理と得意・不得意を、代表的な実機とプラグインとともに整理します。</p>
 <nav class="toc" aria-label="目次"><b>目次</b><ol>
 <li><a href="#map">方式の地図</a></li><li><a href="#fm">FM合成</a></li><li><a href="#pcm">PCM／サンプリング</a></li><li><a href="#wt">ウェーブテーブル</a></li>
-<li><a href="#add">加算合成</a></li><li><a href="#gran">グラニュラー合成</a></li><li><a href="#pm">物理モデリング</a></li><li><a href="#other">その他とハイブリッド</a></li><li><a href="#pick">目的別の選び方</a></li></ol></nav>
+<li><a href="#add">加算合成</a></li><li><a href="#gran">グラニュラー合成</a></li><li><a href="#pm">物理モデリング</a></li><li><a href="#other">その他とハイブリッド</a></li><li><a href="#pick">目的別の選び方</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
 
-<div class="box"><b class="t">この資料の範囲</b>減算合成（アナログ方式、アナログモデリング）の基本は、<a href="./">資料コーナー</a>の別の資料でまとめています。ここでは、それ以外の方式の「原理と特徴」を紹介します。製品名・発売年は一般的な資料に基づく目安で、現行の仕様や価格はメーカーの情報を確認してください。</div>
+<div class="box"><b class="t">この資料の範囲</b>減算合成（アナログ方式、アナログモデリング）の基本は、<a href="./">資料コーナー</a>の別の資料でまとめています。ここでは、それ以外の方式の「原理と特徴」を紹介します。製品名・発売年は出典（10章）と照合したものだけを通常の表記にし、照合できていないものには<small class="uv">未確認</small>を付けています。現行の仕様や価格はメーカーの情報を確認してください。</div>
 
 <h2 id="map">1. 方式の地図</h2>
 <p>どの方式も、最終的には「波形を作る → フィルターで整える → エンベロープやLFOで時間変化させる」という流れは共通です。違いは<b>最初の「波形を作る」部分</b>にあります。</p>
@@ -47,7 +48,7 @@
 <tr><td><a href="#gran">グラニュラー</a></td><td>音を数十ミリ秒の粒に刻み、並べ直す</td><td>質感、テクスチャー、アンビエント、サウンドデザイン</td><td>正確な音程やアタックの再現</td></tr>
 <tr><td><a href="#pm">物理モデリング</a></td><td>弦・管・膜などの振る舞いを数式で再現する</td><td>演奏に応じた自然な反応、弦・管・ピアノ</td><td>計算が重い。音作りに楽器の知識が要る</td></tr>
 </table></div>
-<p class="cap">音が出る仕組みの違いなので、「どれが一番良い」ではありません。多くの現行機は、複数の方式を組み合わせたハイブリッドです（<a href="#other">7章</a>）。</p>
+<p class="cap">音が出る仕組みの違いなので、「どれが一番良い」ではありません。多くの現行機は、複数の方式を組み合わせたハイブリッドです（<a href="#other">8章</a>）。</p>
 
 <!-- ============ FM ============ -->
 <h2 id="fm">2. FM合成（Frequency Modulation）</h2>
@@ -78,15 +79,15 @@
 </ul>
 <h3>歴史と特徴</h3>
 <ul>
-<li>ジョン・チョウニング（スタンフォード大学）が1960年代後半に発見し、1970年代前半に論文で発表。ヤマハが特許を使用許諾し、<b>DX7（1983年）</b>で世界的に普及しました。DX7は6つのオペレーター（キャリアとモジュレーターを兼ねる波形発生器）と、その接続パターン32種類（アルゴリズム）を持ちます。</li>
-<li>実際のDX7などは、周波数ではなく<b>位相</b>を変調する「位相変調（PM）」方式です。数式上は、FMとほぼ同じ種類のスペクトルが得られます。</li>
+<li>ジョン・チョウニング（スタンフォード大学）が1967年に偶然発見したとされ、スタンフォード大が特許を取得。ヤマハは最初に1年間の試験的な使用許諾を受け、1975年に独占権を得ました。その成果の<b>DX7（1983年）</b>で世界的に普及しました。DX7は6つのオペレーター（キャリアとモジュレーターを兼ねる正弦波の発生器）、32種類の接続パターン（アルゴリズム）、16音ポリフォニーです。</li>
+<li>DX7系の実装は、周波数ではなく<b>位相</b>を変調する「位相変調（PM）」と説明されることが多く、数式上はFMとほぼ同じ種類のスペクトルが得られます。<small class="uv">未確認</small>（照合した資料にはDX7の仕様として「digital linear frequency modulation」とあり、PMとの記述は確認できていません）</li>
 <li>少ない演算で複雑な倍音が作れたので、初期のデジタル技術でも実現できました。エレピ、ベル、マリンバ、シンセベース、金属的なアタック音が定番です。</li>
 <li>弱点は、音作りが直感的でないこと。「フィルターを開ける」ような操作ではなく、比と指数を動かして結果を耳で確認する作業になります。</li>
 </ul>
 <h3>代表的な実機とプラグイン</h3>
 <ul>
-<li><b>実機：</b>Yamaha DX7、TX81Z、Montage／MODX（FM-X、8オペレーター）、Elektron Digitone、Korg opsix</li>
-<li><b>プラグイン：</b>Native Instruments FM8、Dexed（DX7のオープンソースエミュレーター）、Ableton Live の Operator、Arturia DX7 V</li>
+<li><b>実機：</b>Yamaha DX7、TX81Z<small class="uv">未確認</small>、Montage／MODX（MODXは2018年発売。FM-Xの8オペレーターは<small class="uv">未確認</small>）、Elektron Digitone<small class="uv">未確認</small>、Korg opsix<small class="uv">未確認</small></li>
+<li><b>プラグイン：</b>Native Instruments FM8<small class="uv">未確認</small>、Dexed（DX7のオープンソースエミュレーター）<small class="uv">未確認</small>、Ableton Live の Operator<small class="uv">未確認</small>、Arturia DX7 V<small class="uv">未確認</small></li>
 </ul>
 
 <!-- ============ PCM ============ -->
@@ -114,14 +115,14 @@
 <figcaption>マルチサンプルとベロシティーレイヤーのイメージ。実際のライブラリーは、数百〜数千の録音を割り当てる。</figcaption></figure>
 <h3>歴史と特徴</h3>
 <ul>
-<li>初期のサンプラー：Fairlight CMI（1979年）、E-mu Emulator（1981年）。その後のAkai MPC（1988年のMPC60）は、ヒップホップやダンスミュージックのドラム打ち込みの標準になりました。</li>
-<li><b>LA合成</b>（Roland D-50、1987年）のように、短い録音（アタック部分）と、シンセの持続部分を組み合わせる方式も登場。<b>Korg M1（1988年）</b>は、PCMとエフェクト、シーケンサーを一体にした「ワークステーション」の代表です。</li>
+<li>初期のサンプラー：Fairlight CMI（1979年。音楽で「サンプリング」という語を広めた機種とされる）、E-mu Emulator（1981年）。その後のAkai MPC（1988年12月のMPC60）は、ヒップホップやダンスミュージックのドラム打ち込みの標準になりました。</li>
+<li><b>LA合成</b>（Linear Arithmetic。Roland D-50、1987年）のように、短いPCMのアタックと、減算合成による持続部分を組み合わせる方式も登場（当時はメモリーが高価だったため）。<b>Korg M1（1988年）</b>は、PCM波形ROM（4 MB、16ビット）を使ったワークステーションの代表です。</li>
 <li>強みはリアルさと汎用性：録音できる音なら、何でも鍵盤で鳴らせます。弱みは、録音そのものの音に縛られること。音色を連続的に変えるのが難しく、ライブラリーは容量が大きくなります。</li>
 </ul>
 <h3>代表的な実機とプラグイン</h3>
 <ul>
-<li><b>実機：</b>Fairlight CMI、E-mu Emulator、Akai MPC、Roland D-50、Korg M1、Kurzweil K250</li>
-<li><b>プラグイン：</b>Native Instruments Kontakt（サンプラーの事実上の標準）、Ableton Live の Simpler／Sampler、Logic の Sampler、Spectrasonics Omnisphere／Keyscape（サンプルとシンセ処理の併用）</li>
+<li><b>実機：</b>Fairlight CMI、E-mu Emulator、Akai MPC、Roland D-50、Korg M1、Kurzweil K250<small class="uv">未確認</small></li>
+<li><b>プラグイン：</b>Native Instruments Kontakt（サンプラーの事実上の標準）<small class="uv">未確認</small>、Ableton Live の Simpler／Sampler<small class="uv">未確認</small>、Logic の Sampler<small class="uv">未確認</small>、Spectrasonics Omnisphere／Keyscape（サンプルとシンセ処理の併用）<small class="uv">未確認</small></li>
 </ul>
 
 <!-- ============ WT ============ -->
@@ -140,14 +141,14 @@
 </div>
 <h3>歴史と特徴</h3>
 <ul>
-<li>ヴォルフガング・パルムのPPG Wave（1981年）が、ウェーブテーブルシンセの出発点とされます。のちに Waldorf Microwave（1989年）などへ引き継がれました。</li>
-<li>2010年代にソフトウェアで再び注目されます。Serum（Xfer Records、2014年）は、波形を自分で描いたり読み込んだりでき、画面で波形の変化が見えるため、世界的に定番になりました。Vital（2020年頃）は、無料版のあるプラグインとして普及しました。</li>
+<li>ヴォルフガング・パルムのウェーブテーブル方式が、PPG Wave（Wave 2、1981年）で製品になりました（前身は1978年のWavecomputer 360）。のちに Waldorf Microwave（1989年）へ引き継がれました。波形間は補間して、切り替わりが飛ばないようにしています。</li>
+<li>2010年代にソフトウェアで再び注目されます。Serum（Xfer Records、2014年）は、EDMの制作者を中心に広く使われました。波形を描いたり読み込んだり、画面で変化を見られる点が特徴とされます<small class="uv">未確認</small>。Vital（2020年頃）は、無料版のあるプラグインとして普及しました<small class="uv">未確認</small>。</li>
 <li>強みは、デジタルで鮮明な、動きのある音が少ない操作で作れること。弱みは、素直な生楽器のような音には向かない点です。</li>
 </ul>
 <h3>代表的な実機とプラグイン</h3>
 <ul>
-<li><b>実機：</b>PPG Wave、Waldorf Microwave／Blofeld、Korg modwave</li>
-<li><b>プラグイン：</b>Serum、Vital、Surge XT（オープンソース）、Native Instruments Massive、Ableton Live の Wavetable、Arturia Pigments</li>
+<li><b>実機：</b>PPG Wave、Waldorf Microwave、Waldorf Blofeld<small class="uv">未確認</small>、Korg modwave<small class="uv">未確認</small></li>
+<li><b>プラグイン：</b>Serum、Vital<small class="uv">未確認</small>、Surge XT（オープンソース）<small class="uv">未確認</small>、Native Instruments Massive<small class="uv">未確認</small>、Ableton Live の Wavetable（Live 10〜）、Arturia Pigments<small class="uv">未確認</small></li>
 </ul>
 
 <!-- ============ ADD ============ -->
@@ -164,16 +165,16 @@
 </div>
 <h3>歴史と特徴</h3>
 <ul>
-<li>原型は、<b>ハモンドオルガン</b>（1935年〜）。ドローバーで倍音の量を足し合わせる「電気機械式の加算合成」です。</li>
-<li>デジタルでは、Kawai K5／K5000（1980年代後半〜）が代表的。コンピューターでは、録音を分析して倍音に分解し、編集して再合成する使い方もあります。</li>
+<li>原型は、<b>ハモンドオルガン</b>（1935年〜）。回転するトーンホイールが正弦波に近い信号を出し、ドローバーで各成分の量を混ぜる、電気機械式の加算合成と説明されます。</li>
+<li>デジタルでは、Kawai K5（1980年代半ば。正確な年は<small class="uv">未確認</small>）、K5000（1996年〜）が代表的。コンピューターでは、録音を分析して倍音に分解し、編集して再合成する使い方もあります。</li>
 <li>弱みは、数十〜数百の倍音を扱うため、パラメーターが爆発すること。だから多くの製品では、波形を描く、画像から変換する、などの補助機能と組み合わせます。</li>
 </ul>
-<p><b>代表例：</b>Hammond、Kawai K5000、Image-Line Harmor、NI Razor（Reaktor）、Alchemy（Logicに付属）。</p>
+<p><b>代表例：</b>Hammond、Kawai K5／K5000、Image-Line Harmor<small class="uv">未確認</small>、NI Razor（Reaktor）<small class="uv">未確認</small>、Alchemy（Logicに付属）<small class="uv">未確認</small>。</p>
 
 <!-- ============ GRAN ============ -->
 <h2 id="gran">6. グラニュラー合成</h2>
 <h3>原理</h3>
-<p>録音した音を、<b>グレイン（grain、粒）</b>と呼ばれる、数ミリ秒〜数百ミリ秒の小さな断片に刻み、大量に重ねて並べ直す方式です。各グレインには、プチッというノイズを避けるために、両端を小さくする窓（エンベロープ）をかけます。</p>
+<p>録音した音を、<b>グレイン（grain、粒）</b>と呼ばれる、およそ1〜100ミリ秒程度（典型値）の小さな断片に刻み、大量に重ねて並べ直す方式です。各グレインには、プチッというノイズを避けるために、両端を小さくする窓（エンベロープ）をかけます。</p>
 <figure class="fig">
 <svg viewBox="0 0 560 250" role="img" aria-label="グラニュラー合成の図">
 <g font-size="11.5" fill="#6f6455"><text x="10" y="18">元の録音</text><text x="10" y="150">出力（グレインを重ねる）</text></g>
@@ -191,18 +192,18 @@
 <div class="tblwrap"><table>
 <tr><th>パラメーター</th><th>意味</th><th>音への影響</th></tr>
 <tr><td>Position</td><td>録音のどこから切り出すか</td><td>動かすと、録音の中をスキャンする。止めると、1点の音が伸びる（フリーズ）</td></tr>
-<tr><td>Grain Size</td><td>粒の長さ（10〜100 ms程度が使いやすい範囲）</td><td>短い：ざらざら、音程が曖昧に。長い：元の音色が残る</td></tr>
+<tr><td>Grain Size</td><td>粒の長さ（典型値は1〜100 ms。10〜100 msは筆者の使用上の目安）</td><td>短い：ざらざら、音程が曖昧に。長い：元の音色が残る</td></tr>
 <tr><td>Density</td><td>1秒あたりのグレイン数</td><td>低い：粒が聞こえる。高い：滑らか</td></tr>
 <tr><td>Pitch</td><td>各グレインの再生速度</td><td>時間を変えずに音程だけ変える（タイムストレッチ／ピッチシフト）</td></tr>
 <tr><td>Spray／Random</td><td>位置・音程・タイミングのばらつき</td><td>大きくすると、雲のようなテクスチャーに</td></tr>
 </table></div>
 <h3>歴史と特徴</h3>
 <ul>
-<li>音を「粒」で捉える考えは、物理学者デニス・ガボールの1947年の論文までさかのぼります。作曲家イアニス・クセナキスがテープで実践し、1970年代にカーティス・ローズがコンピューターで実装、80年代にバリー・トラックスがリアルタイム化しました。</li>
+<li>音を「粒」で捉える考えは、物理学者デニス・ガボールの1947年の論文までさかのぼります。作曲家イアニス・クセナキスがテープ編集と音源で実践（1959年の Analogique A-B）、1974年にカーティス・ローズがコンピューターで初めて実装、1986年にバリー・トラックスがリアルタイム化しました。</li>
 <li>ポイントは、<b>時間と音程を別々に操作できる</b>こと。1つの音を数分に引き伸ばしたり、凍らせたり、壊したりできます。</li>
-<li>弱みは、正確な音程やアタックの再現が苦手なこと。楽器音を弾くより、<b>質感づくり・パッド・環境音・効果音</b>に向きます。Abletonの Simpler／ワープモードの「Texture」「Tones」なども、グラニュラー的な処理に基づいています。</li>
+<li>弱みは、正確な音程やアタックの再現が苦手なこと。楽器音を弾くより、<b>質感づくり・パッド・環境音・効果音</b>に向きます。Abletonのワープモード「Texture」「Tones」も、グラニュラー的な処理だとされます<small class="uv">未確認</small>。</li>
 </ul>
-<p><b>代表例：</b>Mutable Instruments Clouds（ユーロラック）、Make Noise Morphagene、Output Portal、Ableton Granulator II（Max for Live）、Arturia Pigments のグラニュラーエンジン。</p>
+<p><b>代表例：</b>Mutable Instruments Clouds（ユーロラック）、Make Noise Morphagene（ユーロラック）、Output Portal<small class="uv">未確認</small>、Ableton Granulator II（Max for Live）<small class="uv">未確認</small>、Arturia Pigments のグラニュラーエンジン<small class="uv">未確認</small>。</p>
 
 <!-- ============ PM ============ -->
 <h2 id="pm">7. 物理モデリング</h2>
@@ -220,23 +221,23 @@
 <figcaption>最も単純な物理モデリング、Karplus-Strong法（1983年）。ノイズを1周期分のディレイに入れ、フィルターを通して循環させると、弦のような減衰音になる。</figcaption></figure>
 <ul>
 <li>ディレイラインの長さが、そのまま音程を決めます（長さ＝1／周波数）。ローパスフィルターで、一周ごとに高域が減るため、「ブライトに始まり、徐々に丸くなる」弦の特徴が出ます。</li>
-<li>発展形が<b>ウェーブガイド合成</b>（ジュリアス・スミス、スタンフォード大学）。これをヤマハが製品化したのが VL1（1994年）です。</li>
+<li>発展形が<b>ウェーブガイド合成</b>（ジュリアス・スミス、スタンフォード大学）。スタンフォード大の関連特許をヤマハがライセンスし、のちに VL1 などの製品になりました（VL1の発売年は<small class="uv">未確認</small>。1994年とされることが多い）。</li>
 <li>強みは、<b>弾き方への反応</b>が自然なこと。強さ、ブレスの圧力、弓の速度などを滑らかに連続して変えられ、サンプルでは足りない「録音していない弾き方」も出せます。ピアノを物理モデルで作る Pianoteq のように、サンプル容量が極めて小さいのも利点です。</li>
 <li>弱みは、演算が重いことと、「欲しい音」へ向かう操作が、楽器の構造の理解を要すること。</li>
 </ul>
-<p><b>代表例：</b>Yamaha VL1、Korg Prophecy／Z1、Modartt Pianoteq、Applied Acoustics Systems の Chromaphone・String Studio、Ableton の Collision・Tension（Live Suite）。</p>
+<p><b>代表例：</b>Yamaha VL1<small class="uv">未確認</small>、Korg Prophecy／Z1<small class="uv">未確認</small>、Modartt Pianoteq（2006年〜）、Applied Acoustics Systems の Chromaphone・String Studio<small class="uv">未確認</small>、Ableton の Collision・Tension（Live Suite）<small class="uv">未確認</small>。</p>
 
 <!-- ============ OTHER ============ -->
 <h2 id="other">8. その他とハイブリッド</h2>
 <div class="tblwrap"><table>
 <tr><th>名前</th><th>概要</th><th>例</th></tr>
-<tr><td>位相歪み合成（PD）</td><td>サイン波を読み出す位相の進み方を曲げて、フィルターのような倍音を作る。FMより素直で、軽い</td><td>Casio CZ-101（1984年）</td></tr>
+<tr><td>位相歪み合成（PD）</td><td>サイン波を読み出す位相の進み方を曲げて、フィルターのような倍音を作る。FMより素直で、軽い</td><td>Casio CZ-101（1984年11月）</td></tr>
 <tr><td>LA合成</td><td>短いPCMのアタックと、合成した持続部を組み合わせる</td><td>Roland D-50（1987年）</td></tr>
-<tr><td>ベクトル合成</td><td>4つの音源の音量バランスを、ジョイスティックで二次元的に動かす</td><td>Sequential Prophet VS（1986年）、Korg Wavestation（1990年）</td></tr>
-<tr><td>スペクトル／リシンセシス</td><td>音を周波数成分に分解し、編集して作り直す。加算合成の応用</td><td>Harmor、Alchemy</td></tr>
-<tr><td>ニューラル（AI）音色生成</td><td>機械学習で、波形や音色空間を学習し、新しい音を生成する。仕組みや課題は、AI音楽生成の別の資料で整理する予定</td><td>研究：DDSP、RAVE など</td></tr>
+<tr><td>ベクトル合成</td><td>4つの音源の音量バランスを、ジョイスティックで二次元的に動かす</td><td>Sequential Prophet VS（1986年<small class="uv">未確認</small>）、Korg Wavestation（1990年）</td></tr>
+<tr><td>スペクトル／リシンセシス</td><td>音を周波数成分に分解し、編集して作り直す。加算合成の応用</td><td>Harmor<small class="uv">未確認</small>、Alchemy<small class="uv">未確認</small></td></tr>
+<tr><td>ニューラル（AI）音色生成</td><td>機械学習で、波形や音色空間を学習し、新しい音を生成する。仕組みや課題は、AI音楽生成の別の資料で整理する予定</td><td>研究：DDSP、RAVE など<small class="uv">未確認</small></td></tr>
 </table></div>
-<p>最近の製品の多くは、<b>複数の方式を同じ画面で組み合わせる</b>のが普通です。たとえば Arturia Pigments は、ウェーブテーブル、アナログモデリング、サンプル／グラニュラー、加算（ハーモニック）のエンジンを2つ載せ、フィルター・モジュレーション・エフェクトは共通で使えます。Ableton の Wavetable、Serum なども、ウェーブテーブルにFM的な変調やフィルターを併用しています。方式は「どれか1つを選ぶ」ものではなく、道具箱の中の別々の道具と考えると、使い分けが見えてきます。</p>
+<p>最近の製品の多くは、<b>複数の方式を同じ画面で組み合わせる</b>のが普通です。たとえば Arturia Pigments は、ウェーブテーブル、アナログモデリング、サンプル／グラニュラー、加算（ハーモニック）のエンジンを組み合わせられる、とされます<small class="uv">未確認</small>。Serum などのウェーブテーブルシンセも、フィルターや歪みなどの別の処理を併用します。方式は「どれか1つを選ぶ」ものではなく、道具箱の中の別々の道具と考えると、使い分けが見えてきます。</p>
 
 <h2 id="pick">9. 目的別の選び方</h2>
 <div class="tblwrap"><table>
@@ -250,8 +251,17 @@
 </table></div>
 <div class="box"><b class="t">耳で比べるコツ</b>同じフレーズを、方式の違うシンセ（例：Ableton の Operator、Wavetable、Simpler）で弾いて、スペクトラムアナライザーで倍音の出方を見比べてください。FMはサイドバンドが等間隔、ウェーブテーブルは位置とともに倍音がうねり、サンプルは録音ごとの揺らぎが見えるはずです。</div>
 
+<h2 id="src">10. 出典と確認状況</h2>
+<p>年号・仕様は、次の公開資料（主にWikipedia）の記述と照合しました（2026年12月に確認）。Wikipediaは一次資料ではないため、重要な数値は、メーカーの資料でも再確認してください。</p>
+<ul class="src">
+<li><b>照合できたもの：</b>DX7（1983年、6オペレーター、32アルゴリズム、16音）／FMの発見（1967年）とヤマハの独占権（1975年）／PPG Wave（1981年）・Wavecomputer 360（1978年）／Waldorf Microwave（1989年）／グラニュラー（Gabor 1947、Xenakis 1959、Roads 1974、Truax 1986、粒の長さ 1〜100 ms）／Karplus-Strong（1983年）とウェーブガイドの関係／Roland D-50（1987年、LA合成）／Fairlight CMI（1979年）／E-mu Emulator（1981年）／Korg M1（1988年）／Akai MPC60（1988年12月）／Korg Wavestation（1990年）／Casio CZ-101（1984年11月）／Kawai K5000（1996年）／Hammond（1935年、加算合成と説明）／Serum（2014年）／Pianoteq（2006年）／Mutable Clouds・Make Noise Morphagene（グラニュラー機材）／Ableton Live 10 の Wavetable。</li>
+<li><b>未確認（<small class="uv">未確認</small>）：</b>本文で印を付けた製品名・年号・機能。広く知られていますが、今回は出典と照合していません。</li>
+<li><b>確認できなかった点：</b>DX7が「位相変調」である旨（照合した資料はFMと記載）。Kawai K5の正確な発売年（K5000の資料に「約10年前」とだけある）。</li>
+</ul>
+<p class="cap">試聴音の音量：FM・ウェーブテーブル・加算合成のデモ音は、実測で平均RMS −20 dBFS以下、ピーク −17 dBFS以下です（ブラウザーのオフライン描画で、パラメーターを変えた全組み合わせの最大値を測定）。</p>
+
 <div class="nav2"><a href="./">← 資料コーナーへ</a><a href="./">資料コーナーへ →</a></div>
-<p class="foot">年号・製品情報は一般的な資料に基づく目安です。製品の現行仕様、価格、対応環境はメーカーの情報を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+<p class="foot">年号・製品情報は10章の出典との照合結果に基づきます（未確認は印付き）。製品の現行仕様、価格、対応環境はメーカーの情報を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
 </div>
 
 <script>
