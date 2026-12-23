@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>インピーダンスとケーブルの種類 — バランス・アンバランス・コネクター | 資料コーナー</title>
+<meta name="description" content="インピーダンスのブリッジング接続（10倍ルール）、ケーブル容量と高域の落ち、バランスとアンバランスの違い、TS・TRS・XLRなどのコネクター、楽器・マイク・スピーカーケーブルの種類とつなぎ方を、計算機と図で解説する資料ページ。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/impedance-cables.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>
+.demo{background:var(--page);border:1px solid var(--line);padding:12px 14px;margin:14px 0}
+.demo .row{display:grid;grid-template-columns:9.5em 1fr 8em;gap:8px;align-items:center;margin:4px 0;font-size:13.5px}
+.demo input[type=range]{width:100%}
+.demo output{font-family:var(--mono);font-size:12.5px;text-align:right}
+.demo .res{font-family:var(--mono);font-size:13px;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);line-height:1.9}
+.demo .res b{color:var(--red)}
+.demo .pre{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.demo .pre button{font:inherit;font-size:12.5px;padding:2px 10px;border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer}
+@media(max-width:560px){.demo .row{grid-template-columns:1fr 6.5em}.demo .row input{grid-column:1/3;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › インピーダンスとケーブル</p>
+<p class="eyebrow">Reference 30</p>
+<h1>インピーダンスとケーブルの種類</h1>
+<p class="lede">「ギターをオーディオインターフェースのライン入力につないだら音が細い」「マイクケーブルとギターケーブルは何が違う？」。その答えは、<b>インピーダンス</b>（つなぐ側と受ける側の関係）と、<b>バランス／アンバランス</b>（ノイズへの強さ）にあります。計算機と図で確かめます。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#what">インピーダンスとは</a></li><li><a href="#bridge">ブリッジング接続と10倍ルール</a></li><li><a href="#table">機器ごとの目安</a></li><li><a href="#cap">ケーブルの容量と高域</a></li>
+<li><a href="#bal">バランスとアンバランス</a></li><li><a href="#conn">コネクターの種類</a></li><li><a href="#cable">ケーブルの種類</a></li><li><a href="#mix">つなぎ方の組み合わせ</a></li>
+<li><a href="#level">信号レベルの違い</a></li><li><a href="#trouble">困ったときの早見表</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<h2 id="what">1. インピーダンスとは</h2>
+<p>インピーダンス（Z、単位Ω）は、交流の信号に対する「電気の流れにくさ」です。直流の抵抗と違い、<b>周波数によって値が変わります</b>（コイルは高域で大きく、コンデンサーは低域で大きくなる）。機器の仕様に1つの値（例：150 Ω）が書かれているのは、代表値です。</p>
+<p>音の機器では、信号をどう渡すかを2つの面で見ます。</p>
+<ul>
+<li><b>出力インピーダンス</b>：信号を送る側（マイク、ギター、アンプの出力）の内部の抵抗。<b>低いほど</b>、負荷が変わっても電圧が変わりにくい</li>
+<li><b>入力インピーダンス</b>：受ける側（マイクプリ、ライン入力）の負荷。<b>高いほど</b>、送る側から電流をあまり取らない</li>
+</ul>
+<div class="box"><b class="t">「ハイ・ロー」の意味</b>低インピーダンス（ロー・ゼット）は数百Ω以下、高インピーダンス（ハイ・ゼット）は数十kΩ以上、が一般的な使い分けです。境目の数値に厳密な定義はありません。</div>
+
+<h2 id="bridge">2. ブリッジング接続と10倍ルール</h2>
+<p>送る側の出力インピーダンス（Zs）と、受ける側の入力インピーダンス（Zl）は、直列に並んだ2つの抵抗として働き、信号の電圧を分け合います（電圧分割）。受ける側にかかる電圧は次のとおりです。</p>
+<pre class="math">Vout = Vin × Zl ÷ (Zs ＋ Zl)
+損失(dB) = 20 × log10( Zl ÷ (Zs ＋ Zl) )</pre>
+<p>昔の放送・電話の機器は、<b>送りと受けを同じ値（例：600 Ω）にそろえる「マッチング接続」</b>でした（このとき損失は6.02 dB）。現在のオーディオ機器は、<b>受ける側を送る側の10倍以上にする「ブリッジング接続」</b>が一般的です。10倍なら損失は0.83 dB、20倍なら0.42 dB、100倍なら0.09 dBに収まります。</p>
+<p>※ 資料06の「dBu」が「600 Ωに1 mWを加えたときの電圧」から決まっているのは、このマッチング接続の時代の名残です。現在のdBuは、負荷に関係なく電圧（0.7746 V）で決まります。</p>
+
+<h3>計算機：つなぎ方でどれだけ変わるか</h3>
+<div class="demo" id="calc">
+<div class="pre" role="group" aria-label="例">
+<button type="button" data-zs="150" data-zl="2400" data-len="5" data-cap="0">マイク → マイクプリ</button>
+<button type="button" data-zs="150" data-zl="150" data-len="5" data-cap="0">マイク → 150 Ωの入力（悪い例）</button>
+<button type="button" data-zs="10000" data-zl="1000000" data-len="5" data-cap="100">ギター → Hi-Z入力</button>
+<button type="button" data-zs="10000" data-zl="10000" data-len="5" data-cap="100">ギター → 10 kΩのライン入力</button>
+<button type="button" data-zs="50" data-zl="10000" data-len="2" data-cap="100">シンセ → ライン入力</button>
+</div>
+<div class="row"><label for="zs">送る側 Zs</label><input id="zs" type="range" min="0" max="1000" step="1" value="500" aria-label="出力インピーダンス"><output id="zsv"></output></div>
+<div class="row"><label for="zl">受ける側 Zl</label><input id="zl" type="range" min="0" max="1000" step="1" value="750" aria-label="入力インピーダンス"><output id="zlv"></output></div>
+<div class="row"><label for="len">ケーブル長</label><input id="len" type="range" min="1" max="200" step="1" value="50" aria-label="ケーブル長"><output id="lenv"></output></div>
+<div class="row"><label for="cap">ケーブル容量</label><input id="cap" type="range" min="20" max="200" step="1" value="100" aria-label="1 mあたりのケーブル容量"><output id="capv"></output></div>
+<p class="res" id="res" aria-live="polite"></p>
+</div>
+<p class="cap">スライダーは対数目盛り（Zs：10 Ω〜100 kΩ、Zl：100 Ω〜10 MΩ、ケーブル長：0.1〜20 m）。ケーブル容量はpF/m。高域のカットオフは、次の章の簡易式（送る側を純抵抗として計算）による目安で、実際のギターのピックアップのように、コイルが共振するものとは完全には一致しません。</p>
+
+<h2 id="table">3. 機器ごとの目安</h2>
+<div class="tblwrap"><table>
+<tr><th>機器</th><th>インピーダンス（目安）</th><th>備考</th></tr>
+<tr><th>ダイナミック・コンデンサーマイクの出力</th><td>約150〜600 Ω</td><td>資料01「スペックの読み方」と同じ。ロー・ゼット</td></tr>
+<tr><th>マイクプリの入力</th><td>約1〜10 kΩ（機種で異なる）。例：Apollo Twin Xのマイク入力は初期値5.4 kΩ</td><td>マイクの10倍以上が目安。機種によっては切り替えやUnisonで変えられる</td></tr>
+<tr><th>エレキギター・ベース（パッシブ）の出力</th><td>数kΩ〜数十kΩ以上（周波数とボリューム位置で変わる）</td><td>ハイ・ゼット。ボリュームを絞ると出力側の抵抗が変わり、高域が丸くなる</td></tr>
+<tr><th>Hi-Z（楽器）入力</th><td>約500 kΩ〜1 MΩ。例：Apollo Twin Xは初期値1 MΩ</td><td>ギターを直接つなぐ専用の入力。仕様書で確認</td></tr>
+<tr><th>ライン出力（インターフェース、ミキサー、シンセ）</th><td>約50〜600 Ω。例：Apollo Twin Xのライン／モニター出力は100 Ω</td><td>低い出力。多くのケーブルや入力に耐える</td></tr>
+<tr><th>ライン入力</th><td>約10 kΩ以上。例：Apollo Twin Xのライン入力は10 kΩ</td><td>機種で数kΩ〜数十kΩ。機器の仕様書を確認</td></tr>
+<tr><th>ヘッドフォン</th><td>約4〜800 Ω（資料03）</td><td>資料03参照。低い（16〜32 Ω）はスマホでも鳴らしやすい</td></tr>
+<tr><th>スピーカー（パッシブ）</th><td>4 Ω・8 Ω（公称）</td><td>信号の「受ける側」ではなく、アンプのパワーを受ける負荷。周波数で変わる</td></tr>
+</table></div>
+<p>スピーカーは、ほかとは別の考え方です。アンプは「低い負荷に大きな電流を流す」ことで音を出すので、アンプの仕様にある<b>対応インピーダンスの範囲</b>（例：4〜8 Ω）に収めます。ブリッジング（10倍ルール）の対象ではありません。</p>
+
+<h2 id="cap">4. ケーブルの容量と高域</h2>
+<p>ケーブルは、芯線とシールドの間に<b>容量（キャパシタンス）</b>を持ち、長いほど増えます。出力インピーダンスが高いと、この容量が高域を逃がし、ローパスフィルターのように働きます。</p>
+<pre class="math">fc ＝ 1 ÷ ( 2π × Zs × C )　　（C ＝ ケーブル容量 pF/m × 長さ m）</pre>
+<p>例として、容量を100 pF/mとすると（楽器用ケーブルで50〜150 pF/m程度が多い。製品による）、次のようになります。</p>
+<div class="tblwrap"><table>
+<tr><th>Zs</th><th>ケーブル</th><th>C</th><th>fc（−3 dB）</th></tr>
+<tr><td>10 kΩ</td><td>5 m</td><td>500 pF</td><td>約31.8 kHz（可聴域はほぼ影響なし）</td></tr>
+<tr><td>10 kΩ</td><td>10 m</td><td>1 nF</td><td>約15.9 kHz（高域が少し下がる）</td></tr>
+<tr><td>100 kΩ</td><td>10 m</td><td>1 nF</td><td>約1.6 kHz（はっきり暗くなる）</td></tr>
+<tr><td>150 Ω（マイク）</td><td>30 m</td><td>3 nF</td><td>約354 kHz（問題なし）</td></tr>
+</table></div>
+<p>低インピーダンスの出力なら、ケーブルが長くても高域は影響を受けません。<b>マイクケーブルは数十mでも使え、ギターケーブルは長くしにくい</b>のは、この差です。パッシブのギターは、ピックアップがコイルとして共振するため、高域の山の位置（共振周波数）もケーブル容量で動きます。「ケーブルで音が変わる」と言われる理由の1つがこれです。</p>
+<div class="box"><b class="t">対策</b>Hi-Z入力へ直接、短いケーブルでつなぐ。長く引くなら、手前にDI（次の章）かバッファー（高インピーダンスを低インピーダンスに変換する回路）を入れる。</div>
+
+<h2 id="bal">5. バランスとアンバランス</h2>
+<p><b>アンバランス</b>は、信号線1本とグラウンド（シールド）で信号を送ります。シールドが信号の戻り道を兼ねるため、外から入ったノイズ（ハムなど）が信号に直接乗ります。<b>バランス</b>は、同じ信号を<b>逆の極性</b>で2本の線（ホットとコールド）に流し、受ける側が2本の差を取ります。2本には同じノイズが乗るので、差を取ると消えます（同相ノイズの除去）。</p>
+<figure class="fig">
+<div class="ctl"><label for="nz" style="font-size:13px">ノイズの大きさ　</label><input id="nz" type="range" min="0" max="100" value="45" style="width:220px" aria-label="ノイズの大きさ"></div>
+<svg id="balsvg" viewBox="0 0 680 335" role="img" aria-label="アンバランスとバランスの波形比較" font-size="12"></svg>
+<figcaption>上：アンバランスは、信号にノイズがそのまま乗る。下：バランスは、ホットとコールドに同じノイズが乗り、差を取ると信号だけが残る（図は信号を2倍の電圧として、1/2にそろえて表示）。</figcaption>
+</figure>
+<ul>
+<li><b>効果が大きいのは</b>、長いケーブルと、微弱な信号（マイク）です。ノイズの影響は、信号が小さいほど、ケーブルが長いほど、目立つため</li>
+<li><b>除去できるのは同相ノイズ</b>です。除去の度合いは受ける側の回路の性能（CMRR）で、完全ではありません</li>
+<li><b>「バランス＝高音質」ではありません</b>。ノイズに強いだけで、音色そのものを良くするものではありません。短い接続なら、アンバランスで十分なことも多い</li>
+<li><b>バランスにも種類があります。</b>2本の線に逆極性の信号を出す「完全なバランス出力」と、片方にだけ信号を出し、もう片方にインピーダンスだけ合わせる「インピーダンス・バランス（擬似バランス）」。後者もノイズ除去の効果は得られますが、完全ではありません。仕様書の記載を確認</li>
+<li><b>ハム（50 Hz／60 Hz）</b>：電源由来のハムは、日本では東日本が50 Hz、西日本が60 Hzとその倍音です。グラウンドループ（機器どうしのアースが輪になって電流が流れる現象）でも出ます</li>
+</ul>
+
+<h2 id="conn">6. コネクターの種類</h2>
+<div class="tblwrap"><table>
+<tr><th>名前</th><th>形・端子</th><th>主な用途</th><th>バランス</th></tr>
+<tr><th>TS（モノラルフォーン）</th><td>6.3 mm（1/4インチ）。先端＝信号（Tip）、胴＝グラウンド（Sleeve）の2つ</td><td>ギター、ベース、シンセ、エフェクター、ライン</td><td>アンバランス</td></tr>
+<tr><th>TRS（ステレオフォーン）</th><td>6.3 mm。Tip・Ring・Sleeveの3つ。3.5 mm（ミニ）もある</td><td>ステレオ（ヘッドフォン）、またはバランスのモノラル</td><td>用途で決まる</td></tr>
+<tr><th>TRRS</th><td>3.5 mm。4つの端子</td><td>マイク付きイヤホン、スマホ</td><td>—</td></tr>
+<tr><th>XLR（キャノン）3ピン</th><td>3本ピン。1＝グラウンド（シールド）、2＝ホット（＋）、3＝コールド（−）</td><td>マイク、プロ用ライン、モニタースピーカー</td><td>バランス</td></tr>
+<tr><th>RCA（ピン）</th><td>同軸。中心＝信号、外側＝グラウンド</td><td>民生機器（CDプレーヤー、DJミキサー）、S/PDIF</td><td>アンバランス</td></tr>
+<tr><th>スピコン（Speakon）</th><td>ロック式。2〜8極</td><td>パワーアンプとスピーカーの接続（PA）</td><td>—</td></tr>
+<tr><th>MIDI（DIN 5ピン）</th><td>5ピン。信号は電流ループ</td><td>MIDI機器</td><td>—（音声ではない）</td></tr>
+</table></div>
+<p><b>TRSの見分け方</b>：同じ形の6.3 mm TRSプラグでも、使い方で意味が違います。ヘッドフォンなら左・右・グラウンド、バランスのライン接続ならホット・コールド・グラウンドです。ケーブルの見た目では区別できないので、機器の端子の表示（BALANCEDかSTEREOか）を確認します。</p>
+<div class="box"><b class="t">ファンタム電源（+48 V）</b>XLRの2番と3番の両方に、それぞれ抵抗（6.81 kΩ。規格はIEC 61938のP48）を通して約48 Vを流し、コンデンサーマイクに電力を送ります。バランス接続の2線と、シールドの3本を使うので、バランスのXLRケーブルが前提です。ダイナミックマイクは通常影響を受けませんが、機種によっては注意（資料01参照）。</div>
+
+<h2 id="cable">7. ケーブルの種類</h2>
+<div class="tblwrap"><table>
+<tr><th>種類</th><th>構造</th><th>用途</th><th>注意</th></tr>
+<tr><th>楽器ケーブル（ギターシールド）</th><td>芯線1本を、網線（または巻きシールド）が囲む同軸。TS</td><td>ギター、ベース、エフェクターの間</td><td>アンバランス。長さは数m〜、容量が高域に効く。シールドの種類で、タッチノイズ（ケーブルをこすった音）も変わる</td></tr>
+<tr><th>マイクケーブル</th><td>2本の芯線をより合わせ（ツイスト）、シールドで囲む。XLR</td><td>マイク、バランスのライン</td><td>バランス。数十mでも使える。楽器ケーブルよりしなやかなものが多い</td></tr>
+<tr><th>パッチケーブル</th><td>短い楽器ケーブル、またはTRSの短いケーブル</td><td>機材どうし、パッチベイ</td><td>極性（TS／TRS）と長さの組み合わせを確認</td></tr>
+<tr><th>スピーカーケーブル</th><td>太い2本の導体。シールドなし</td><td>パワーアンプ → パッシブスピーカー</td><td><b>楽器ケーブルで代用しない</b>。導体が細く、大電流で発熱し、アンプにも悪い。プラグで区別がつきにくいので、専用ケーブルに色や表示で印を付けるとよい</td></tr>
+<tr><th>インサート／Yケーブル</th><td>TRS 1本から、TS 2本（センド・リターン）に分岐</td><td>ミキサーのインサート端子</td><td>TRS端子のTipとRingが送りと戻りになる。機器ごとにどちらがセンドか確認</td></tr>
+<tr><th>デジタル（S/PDIF）</th><td>75 Ωの同軸（RCA）、または光（TOSLINK）</td><td>CDプレーヤー、オーディオ機器</td><td>特性インピーダンス（ケーブルの設計値）が合っていないと反射が起きる</td></tr>
+<tr><th>デジタル（AES/EBU）</th><td>110 Ωのバランス、XLR（75 Ω同軸のBNC版はAES3id）</td><td>プロ用デジタル機器</td><td>マイクケーブルでも短い距離なら動くが、110 Ω設計の専用品が望ましい</td></tr>
+<tr><th>光（ADAT）</th><td>TOSLINKと同じ光ファイバー</td><td>プリアンプやインターフェースの拡張（8ch）</td><td>電気的ノイズの影響がない。長さは数m〜</td></tr>
+<tr><th>USB／Thunderbolt</th><td>データ・電源の複合ケーブル</td><td>インターフェースとPC</td><td>音声の質はケーブルではなくインターフェースのコンバーターで決まる。長すぎると不安定になることがある（規格上の上限を確認）</td></tr>
+</table></div>
+<p>デジタルケーブルの「インピーダンス」は、これまでのアナログ（ブリッジング）の話とは別の概念です。高い周波数の信号を送るので、ケーブルの特性インピーダンスと、送る側・受ける側を合わせる（マッチングする）設計になっています。</p>
+
+<h2 id="mix">8. つなぎ方の組み合わせ</h2>
+<div class="tblwrap"><table>
+<tr><th>つなぎ方</th><th>結果</th><th>やり方・注意</th></tr>
+<tr><th>アンバランス出力 → アンバランス入力</th><td>そのままでOK</td><td>TSケーブルで接続。短く</td></tr>
+<tr><th>アンバランス出力 → バランス入力</th><td>つなげられる</td><td>TSプラグをTRSジャックに入れると、リングがグラウンドに落ちる。XLRへは、専用の変換ケーブルか、<b>DI</b>を使う</td></tr>
+<tr><th>バランス出力 → アンバランス入力</th><td>つなげられるが、機種による</td><td>TRSプラグをTS入力へ入れると、コールドがグラウンドへ落ちる。多くの機器は問題ないが、信号が6 dB低下したり、出力段に負担がかかる機種がある。取扱説明書を確認</td></tr>
+<tr><th>バランス出力 → バランス入力</th><td>理想的</td><td>XLR・TRSのバランスケーブルで</td></tr>
+<tr><th>ギター → ライン入力</th><td>音が細く、小さくなりがち</td><td>Hi-Z入力、またはDIを使う（前の「計算機」）</td></tr>
+<tr><th>ライン出力 → マイク入力</th><td>歪む（レベル過大）</td><td>パッド（減衰器）かラインレベル入力を使う。次の章を参照</td></tr>
+<tr><th>アンプのスピーカー出力 → ライン入力</th><td><b>壊れる</b></td><td>絶対につながない。スピーカー出力は数十ボルトに達する</td></tr>
+</table></div>
+<h3>DI（ダイレクトボックス）</h3>
+<p>DIは、<b>ハイ・ゼットのアンバランス信号を、ロー・ゼットのバランス信号に変える</b>箱です。ギター・ベース・キーボードをステージや、離れたコントロールルームへ長く引くときに使います。</p>
+<ul>
+<li><b>パッシブDI</b>：トランスで変換。電源不要。信号が小さい楽器（ギター）では、入力側のインピーダンスの高さとレベルに注意</li>
+<li><b>アクティブDI</b>：回路で変換。電源（電池・ファンタム）が必要。入力インピーダンスが高く、パッシブよりギターに向く機種が多い</li>
+<li><b>グラウンドリフト</b>：DIのスイッチ。シールドを切ってグラウンドループのハムを断つ。安全のため、機器側のアースは外さない</li>
+<li><b>リアンプ</b>：録音したDI音を、逆にバランス → アンバランスへ変換して、アンプへ再び送る方法（リアンプボックスを使う）</li>
+</ul>
+
+<h2 id="level">9. 信号レベルの違い</h2>
+<p>インピーダンスとは別に、信号の<b>電圧（レベル）</b>も用途で違います（dBuとdBVは資料06）。つなぐ入力を間違えると、小さすぎてノイズが目立つ、または歪む原因になります。</p>
+<div class="tblwrap"><table>
+<tr><th>種類</th><th>レベルの目安</th><th>入力</th></tr>
+<tr><th>マイクレベル</th><td>94 dB SPL（1 Pa）で、ダイナミック約1.5〜3 mV／コンデンサー約10〜30 mV。例：2 mV＝約−54 dBV（−51.8 dBu）、20 mV＝−34 dBV（−31.8 dBu）。大きな音源では、さらに数十dB上がる</td><td>マイク入力（プリアンプで約40〜60 dB増幅）</td></tr>
+<tr><th>楽器レベル</th><td>およそ数十mV〜1 V（ピックアップや弾き方で大きく変わる）</td><td>Hi-Z入力</td></tr>
+<tr><th>民生ライン</th><td>−10 dBV（0.316 V、約−7.8 dBu）</td><td>RCA、3.5 mm</td></tr>
+<tr><th>プロ用ライン</th><td>+4 dBu（1.228 V、約+1.8 dBV）</td><td>XLR、TRS</td></tr>
+<tr><th>スピーカーレベル</th><td>8 Ωへ100 Wで約28.3 V（約+31 dBu）。計算：V ＝ √(P×R)</td><td>スピーカー端子のみ</td></tr>
+</table></div>
+<p>民生ライン（−10 dBV）とプロ用ライン（+4 dBu）の差は、約11.8 dBです。多くのオーディオインターフェースは、入力ごとに切り替えスイッチ（+4／−10）を持ちます。</p>
+
+<h2 id="trouble">10. 困ったときの早見表</h2>
+<div class="tblwrap"><table>
+<tr><th>症状</th><th>疑う点</th><th>試すこと</th></tr>
+<tr><th>ギターが細く・暗く・小さい</th><td>Hi-Zではなくライン入力へつないでいる／ケーブルが長い</td><td>Hi-Z入力かDIへ。短いケーブルに</td></tr>
+<tr><th>「ブーン」というハム（50／60 Hz）</th><td>グラウンドループ／電源タップが別／シールド不良</td><td>電源を同じタップに。DIのグラウンドリフト。バランス接続に</td></tr>
+<tr><th>「ジー」「ガリ」と雑音（ケーブルを動かすと変わる）</th><td>プラグの接触・断線</td><td>ケーブルを替える。接点を清掃</td></tr>
+<tr><th>コンデンサーマイクが音を出さない</th><td>ファンタムがオフ／ケーブルが断線（2・3番）</td><td>+48Vを確認。別のXLRケーブルで</td></tr>
+<tr><th>音が小さい（ライン機器で）</th><td>+4／−10の設定違い／TRSをTSで受けた</td><td>入力の切り替えスイッチとケーブルを確認</td></tr>
+<tr><th>片側だけ、または音がモノになる</th><td>TRS・TSの取り違え</td><td>ステレオのつもりでTSを使っていないか</td></tr>
+<tr><th>高域がこもる（長いケーブル）</th><td>出力インピーダンスが高く、容量が高域を落としている</td><td>ケーブルを短く。バッファーかDIを入れる</td></tr>
+</table></div>
+
+<h2 id="src">11. 出典と確認状況</h2>
+<div class="tblwrap"><table>
+<tr><th>内容</th><th>状況</th></tr>
+<tr><td>電圧分割の式、損失のdB、カットオフ fc ＝ 1/(2πRC)、dBu・dBVと電圧の換算、スピーカーレベルの電圧</td><td>定義と計算で確認（本ページの数値は計算機で再現できる）。実機の特性とは一致しないことがある</td></tr>
+<tr><td>マイクの出力150〜600 Ω、感度（mV/Pa）、ファンタム+48 V</td><td>資料01と同じ値。一般的な目安</td></tr>
+<tr><td>ヘッドフォンのインピーダンスの幅</td><td>資料03と同じ。目安</td></tr>
+<tr><td>Apollo Twin Xの入力インピーダンス（マイク5.4 kΩ、Hi-Z 1 MΩ、ライン入力10 kΩ、ライン出力100 Ω）</td><td>確認済み：<a href="https://www.fullcompass.com/common/files/89177-ApolloTwinXUserGuide.pdf">Apollo Twin X User Guide</a>（仕様欄）。1機種の値で、他機種は仕様書で確認</td></tr>
+<tr><td>マイクプリ入力の1〜10 kΩ、ライン入力10 kΩ以上、Hi-Z入力500 kΩ〜1 MΩ、ライン出力50〜600 Ω の範囲、ギターの出力インピーダンスの数値</td><td><b>範囲は出典未確認</b>。上の1機種の値と矛盾はないが、一般的な説明として整理。ギターの出力は数値の出典なし（パッシブはコイルで、高い）</tr>
+<tr><td>楽器ケーブルの容量：約100 pF/m（約30 pF/ft）</td><td>確認済み（一例）：<a href="https://www.soundonsound.com/sound-advice/choosing-guitar-cables">Sound On Sound: Choosing Guitar Cables</a>。ただし「50〜150 pF/m」の幅は<b>出典未確認</b>で、製品により異なる</td></tr>
+<tr><td>XLRのピン配置（1＝シールド、2＝ホット、3＝コールド）</td><td>確認済み（解説）：<a href="https://en.wikipedia.org/wiki/XLR_connector">Wikipedia: XLR connector</a>（RS-297-A、極性はAES14-1992）。昔の米国機は3＝ホットの配線もあり、古い機材では逆のことがある。規格書そのものは未照合</td></tr>
+<tr><td>ファンタム電源：48 V、2番・3番に等しい抵抗（6.81 kΩ）、規格IEC 61938</td><td>確認済み（解説）：<a href="https://en.wikipedia.org/wiki/Phantom_power">Wikipedia: Phantom power</a>。規格書は未照合</td></tr>
+<tr><td>AES3＝110 Ωのバランス（XLR）、AES3id＝75 Ωの同軸（BNC）、S/PDIF＝75 Ω</td><td>確認済み（解説）：<a href="https://en.wikipedia.org/wiki/AES3">Wikipedia: AES3</a>、<a href="https://www.ranecommercial.com/legacy/note149.html">Rane Note 149</a>。規格書は未照合</td></tr>
+<tr><td>+4 dBuと−10 dBVの差11.8 dB</td><td>計算（+4 dBu ≒ +1.78 dBV）</td></tr>
+<tr><td>日本の電源周波数（東日本50 Hz・西日本60 Hz）</td><td>一般に知られた事実として記載。境界は静岡県の富士川、新潟県の糸魚川付近とされる（未照合）</td></tr>
+<tr><td>バランス出力をアンバランス入力へつなぐ影響（−6 dBなど）</td><td>機種による。<b>一般論</b>で、個別の確認なし</td></tr>
+</table></div>
+<div class="nav2"><a href="./">← 資料コーナーへ戻る</a><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティへ戻る</a></div>
+<p class="foot">数値は一般的な目安です。機種ごとの正確な値はメーカーの仕様書を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function lg(v,lo,hi){return lo*Math.pow(hi/lo,v/1000)}
+function fmtZ(z){return z>=1e6?(z/1e6).toFixed(z>=1e7?0:2).replace(/\.?0+$/,'')+' MΩ':z>=1000?(z/1000).toFixed(z>=1e5?0:1).replace(/\.0$/,'')+' kΩ':Math.round(z)+' Ω'}
+function fmtF(f){return f>=1e6?(f/1e6).toFixed(1)+' MHz':f>=1000?(f/1000).toFixed(1)+' kHz':Math.round(f)+' Hz'}
+var ov={};
+function calc(){
+ var zs=ov.zs||lg(+$('zs').value,10,1e5),zl=ov.zl||lg(+$('zl').value,100,1e7),len=ov.len||0.1*Math.pow(200,(+$('len').value-1)/199),cap=+$('cap').value;
+ if(!ov.zs)zs=Math.round(zs<1000?zs:zs/Math.pow(10,Math.floor(Math.log10(zs))-1))*(zs<1000?1:Math.pow(10,Math.floor(Math.log10(zs))-1));
+ if(!ov.zl)zl=Math.round(zl/Math.pow(10,Math.floor(Math.log10(zl))-1))*Math.pow(10,Math.floor(Math.log10(zl))-1);
+ $('zsv').textContent=fmtZ(zs);$('zlv').textContent=fmtZ(zl);$('lenv').textContent=len.toFixed(len<10?1:0)+' m';$('capv').textContent=cap+' pF/m';
+ var ratio=zl/zs,loss=20*Math.log10(zl/(zs+zl)),C=cap*1e-12*len,fc=1/(2*Math.PI*zs*C);
+ var judge=ratio>=10?'<b>10倍以上</b>：ブリッジング接続として十分':ratio>=3?'<b>3〜10倍</b>：損失は小さいが、機器によっては音色に差が出る':ratio>=1.5?'<b>2倍前後</b>：レベルが下がり、歪みや周波数の偏りが出やすい':'<b>ほぼ同じ値</b>：マッチング接続（損失約6 dB）';
+ var hf=fc>=30000?'可聴域にはほぼ影響なし':fc>=20000?'可聴域の上端がわずかに下がる':fc>=8000?'高域が少し下がる':fc>=3000?'高域がはっきり暗くなる':'こもって聞こえる';
+ $('res').innerHTML='受ける側 ÷ 送る側 ＝ <b>'+(ratio>=100?Math.round(ratio):ratio.toFixed(1))+' 倍</b>　→　'+judge+'<br>レベルの損失 ＝ <b>'+loss.toFixed(2).replace('-','−')+' dB</b><br>ケーブル容量 '+(C*1e12).toFixed(0)+' pF　→　高域の−3 dB点 ≒ <b>'+fmtF(fc)+'</b>（'+hf+'）';
+}
+function setLog(id,val,lo,hi){$(id).value=Math.round(1000*Math.log(val/lo)/Math.log(hi/lo))}
+['zs','zl','len','cap'].forEach(function(i){$(i).addEventListener('input',function(){delete ov[i];calc()})});
+document.querySelectorAll('#calc .pre button').forEach(function(b){b.addEventListener('click',function(){
+ setLog('zs',+b.dataset.zs,10,1e5);setLog('zl',+b.dataset.zl,100,1e7);
+ $('len').value=Math.round(1+199*Math.log(+b.dataset.len/0.1)/Math.log(200));
+ if(+b.dataset.cap)$('cap').value=b.dataset.cap;ov={zs:+b.dataset.zs,zl:+b.dataset.zl,len:+b.dataset.len};calc()})});
+document.querySelector('#calc .pre button:nth-child(3)').click();
+
+/* バランスの波形図 */
+function wave(fn,y0,amp,x0,w,col,sw){var p=[];for(var i=0;i<=200;i++){var t=i/200;p.push((x0+t*w).toFixed(1)+','+(y0-amp*fn(t)).toFixed(1))}return '<polyline fill="none" stroke="'+col+'" stroke-width="'+(sw||1.6)+'" points="'+p.join(' ')+'"/>'}
+function draw(){
+ var a=$('nz').value/100*0.7;
+ var sig=function(t){return Math.sin(2*Math.PI*2*t)};
+ var noi=function(t){return a*(Math.sin(2*Math.PI*17*t+0.6)*0.7+Math.sin(2*Math.PI*29*t)*0.3)};
+ var X=150,W=500,A=20,s='';
+ var rows=[
+  ['アンバランス','信号＋ノイズ',50,function(t){return sig(t)+noi(t)},'#9b3f24'],
+  ['ホット（＋）','信号＋ノイズ',150,function(t){return sig(t)+noi(t)},'#2c4a6e'],
+  ['コールド（−）','逆の信号＋同じノイズ',225,function(t){return -sig(t)+noi(t)},'#2c4a6e'],
+  ['差を取った出力','（ホット−コールド）÷2',300,function(t){return ((sig(t)+noi(t))-(-sig(t)+noi(t)))/2},'#2a6e3f']
+ ];
+ rows.forEach(function(r,i){
+  s+='<line x1="'+X+'" y1="'+r[2]+'" x2="'+(X+W)+'" y2="'+r[2]+'" stroke="#c9b994" stroke-dasharray="3 4"/>';
+  s+='<text x="10" y="'+(r[2]-3)+'" fill="#2a241d" font-weight="700">'+r[0]+'</text><text x="10" y="'+(r[2]+13)+'" fill="#6f6455" font-size="11">'+r[1]+'</text>';
+  s+=wave(r[3],r[2],A,X,W,r[4],1.5);
+ });
+ s+='<line x1="10" y1="104" x2="670" y2="104" stroke="#2a241d" stroke-width="1"/>';
+ s+='<text x="10" y="100" fill="#6f6455" font-size="11">▼ バランス（2本の線）</text>';
+ $('balsvg').innerHTML=s;
+}
+$('nz').addEventListener('input',draw);draw();
+})();
+</script>
+</body>
+</html>
