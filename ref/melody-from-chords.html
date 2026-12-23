@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>コードからメロディーを作る — 和声音・非和声音・モチーフの展開 | 資料コーナー</title>
+<meta name="description" content="コード進行の上にメロディーを作る手順。和声音とアヴォイドノート、経過音・倚音などの非和声音、モチーフのくり返しと変化、骨格からの組み立てを、譜例を鳴らしながら解説します。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/melody-from-chords.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › コードからメロディーを作る</p>
+<p class="eyebrow">Reference 11</p>
+<h1>コードからメロディーを作る</h1>
+<p class="lede">コード進行が先にあるとき、その上にどうメロディーを乗せるか。コードを「使ってよい音の地図」として読み、強い拍に置く音、拍の裏でつなぐ音、くり返しと変化の作り方を、鳴らしながら確かめます。逆の方向（メロディーに先にコードを付ける）は<a href="chord-basics.html">資料09</a>・<a href="chord-advanced.html">資料10</a>です。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#map">コードは音の地図</a></li><li><a href="#avoid">使いやすい音・避けたい音</a></li><li><a href="#steps">作り方の手順</a></li><li><a href="#build">実例：骨格から4小節を組み立てる</a></li>
+<li><a href="#nct">非和声音の種類</a></li><li><a href="#motif">モチーフのくり返しと変化</a></li><li><a href="#shape">輪郭・音域・息継ぎ</a></li><li><a href="#practice">練習と次の一歩</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>「▶」で鳴る音は確認用のシンプルな音色で、音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）です。譜面の色は、青＝その時点のコードの構成音、赤＝強い位置でコードから外れた音、黄土色＝弱い位置で外れた音です。非和声音には種類の略号（PT・NT・APP・SUS・ESC・ANT）を付けています。</div>
+
+<h2 id="map">1. コードは「音の地図」</h2>
+<p>コードが決まると、メロディーに使える音が3段階に分かれます。</p>
+<ol>
+<li><b>和声音</b>（コードの構成音）：いちばん安定。強い拍・長い音・フレーズの終わりの定位置</li>
+<li><b>スケール上のその他の音</b>：その時のコードに足すと「色」になる音（9度、13度など）。伸ばせるものと、避けたいものがある（次章）</li>
+<li><b>スケールの外の音</b>：半音で飾る音（クロマチック）。短く、次へ解決させる</li>
+</ol>
+<p>メロディーの作り方は、結局この3つを「どの拍に置くか」の問題です。基本は、<b>強い拍には和声音、弱い拍（裏）には他の音を滑らかにつなぐ音</b>。これだけでも、コードに自然に乗ったメロディーになります。</p>
+
+<h2 id="avoid">2. 使いやすい音・避けたい音</h2>
+<p>ハ長調のダイアトニックコード（7th付き）それぞれについて、鍵盤に分類を表示します。コードを選び、鍵盤を押すと、そのコードの上でその音が鳴ります。</p>
+<div class="staffbox" style="padding:10px 12px">
+<div class="ctl" id="avctl" role="group" aria-label="コードの選択"></div>
+<div class="pianobox" id="avpiano"></div>
+<div class="legend"><span><i style="background:#2c4a6e"></i>和声音</span><span><i style="background:#4f7a52"></i>伸ばしてよい音（テンション）</span><span><i style="background:#9b3f24"></i>避けたい音（和声音の半音上）</span><span><i style="background:#c9b994"></i>スケールの外</span></div>
+<p class="cap" id="avcap" style="margin-top:4px">コードを選んで、鍵盤を押してみてください。</p>
+</div>
+<div class="box"><b class="t">避けたい音の見つけ方</b>「<b>和音の構成音のすぐ上（半音上）にあるスケールの音</b>」は、その和音の上で伸ばすと、半音でぶつかって濁って聞こえます。たとえば Cmaj7（C E G B）の E の半音上の F。これが避けたい音（アヴォイドノート）です。弱い拍で通り過ぎるだけなら問題なく、あくまで「強い拍で伸ばさない」目安です。</div>
+<p>同じ規則で、各コードの音を分類した表です。</p>
+<div class="tblwrap"><table id="avtbl">
+<tr><th>コード</th><th>和声音</th><th>伸ばしてよい音</th><th>避けたい音</th></tr>
+</table></div>
+<p class="cap">ここでの分類は、ハ長調の7音だけで判定しています。ジャンルや曲調（ブルース、モード系など）によって、避けたい音が魅力になることもあります。</p>
+
+<h2 id="steps">3. 作り方の手順</h2>
+<div class="steps">
+<div class="step"><b class="h">コード進行と、変わる位置を決める</b>1小節1コードが基本。コードを変える拍の頭は、メロディーの強拍にもなります。</div>
+<div class="step"><b class="h">各コードの和声音を確かめる</b>3度と7度は、そのコードらしさを決める音。メロディーが3度に着地すると、コードの色がはっきり出ます。</div>
+<div class="step"><b class="h">小節ごとの「着地点」を決める</b>各小節の1拍目（または最も長い音）を和声音から選び、隣の小節と2度・3度の動きでつなぐ。これが骨格です。</div>
+<div class="step"><b class="h">リズム型を1つ決める</b>「タン・タタ・ター」のような短いリズムを作り、小節ごとに使い回します。音が違っても、リズムが同じだと同じ曲に聞こえます。</div>
+<div class="step"><b class="h">拍の裏に、つなぎの音を入れる</b>和声音の間を、経過音・刺繍音で埋める。強い拍に置かない。</div>
+<div class="step"><b class="h">くり返しと変化を決める</b>2小節目はそっくり同じ、3小節目は音を動かす、4小節目で形を変えて終止、のように。</div>
+<div class="step"><b class="h">歌って確かめる</b>声に出して歌えない跳躍や、息継ぎの場所がないフレーズは、楽器でも不自然になりがちです。</div>
+</div>
+
+<h2 id="build">4. 実例：骨格から4小節を組み立てる</h2>
+<p>コード進行 <b>C｜Am｜Dm7｜G7</b>（I – vi – ii – V）の上に、メロディーを作ります（この資料用の自作の例）。4つの段階を順に聴いてください。</p>
+<h3>段階1　骨格（1小節に1つ、和声音）</h3>
+<p>各小節の着地点だけを、全音符で置きます。E（C の3度）→ A（Am の根音）→ D（Dm7 の根音）→ B（G7 の3度）。</p>
+<div class="staffbox" id="b1"></div>
+<h3>段階2　リズム型を付ける（まだ和声音だけ）</h3>
+<p>「タン・タタ・タン・タン」（4分・8分・8分・4分・4分）のリズムを全小節に使います。音は和声音だけ。</p>
+<div class="staffbox" id="b2"></div>
+<h3>段階3　裏拍に経過音を入れる</h3>
+<p>各小節の3つ目の音（裏拍の8分音符）を、前後の和声音を結ぶ「隣の音」に替えます（C→D→E、C→B→A、F→E→D、D→C→B）。</p>
+<div class="staffbox" id="b3"></div>
+<h3>段階4　終わりに息継ぎを入れる</h3>
+<p>最後の小節の4拍目を休符にします。次のくり返し（最初の E）への準備になり、フレーズの切れ目も見えます。</p>
+<div class="staffbox" id="b4"></div>
+<div class="tblwrap"><table>
+<tr><th>小節</th><th>コード</th><th>強い音（和声音）</th><th>弱い音（つなぎ）</th></tr>
+<tr><th>1</th><td>C</td><td>E・C・E・C（すべて C の構成音）</td><td>D（C → D → E の経過音）</td></tr>
+<tr><th>2</th><td>Am</td><td>A・C・A・C（すべて Am の構成音）</td><td>B（C → B → A の経過音）</td></tr>
+<tr><th>3</th><td>Dm7</td><td>D・F・D・A（すべて Dm7 の構成音）</td><td>E（F → E → D の経過音）</td></tr>
+<tr><th>4</th><td>G7</td><td>B・D・B・D（すべて G7 の構成音）</td><td>C（D → C → B の経過音）</td></tr>
+</table></div>
+<p class="cap">段階2では全部の音が和声音（青）です。段階3で差し替えたのは、各小節の3つ目の音（裏拍の8分音符）だけで、その音が黄土色（弱い位置で外れた音）に変わります。</p>
+
+<h2 id="nct">5. 非和声音の種類</h2>
+<p>コードの構成音ではない音を、<b>非和声音</b>と呼びます。ただ「外れた音」ではなく、置き方によって名前と役割があります。各譜例は、ラベルのついた音が、定義どおりの位置にあります。</p>
+<div class="tblwrap"><table>
+<tr><th>名前</th><th>置く場所</th><th>動き</th><th>印象</th></tr>
+<tr><td>経過音（PT）</td><td>弱拍（裏）</td><td>和声音と和声音の間を、2度で順に進む</td><td>なめらかなつなぎ。いちばん使いやすい</td></tr>
+<tr><td>刺繍音（NT）</td><td>弱拍</td><td>和声音から2度離れて、同じ和声音に戻る</td><td>揺れ、装飾</td></tr>
+<tr><td>倚音（APP）</td><td>強拍</td><td>跳躍で入り、2度で和声音へ解決する</td><td>切なさ、ため息。強い表情</td></tr>
+<tr><td>掛留音（SUS）</td><td>強拍</td><td>前のコードの音を持ち越し（タイ）、2度下の和声音へ解決</td><td>宙づりから解ける、じんわりした解決</td></tr>
+<tr><td>逃し音（ESC）</td><td>弱拍</td><td>2度で入り、逆向きに跳躍して離れる</td><td>ちょっとした意外性</td></tr>
+<tr><td>先取音（ANT）</td><td>弱拍</td><td>次のコードの構成音を、拍の前にあらかじめ出す</td><td>推進力。ポップス・R&amp;Bで多い</td></tr>
+</table></div>
+<p>このほか、同じ音を長く保つ<b>保続音（ペダル）</b>もあります。コードが変わっても、メロディーが同じ音を持続すると、コードの響きだけが入れ替わるように聞こえます（例：C → F → Dm7 → C の上で、G をずっと鳴らす）。</p>
+
+<h3>経過音（PT）</h3>
+<p>左の小節は上行（C → D → E）、右は下行（E → D → C）。</p>
+<div class="staffbox" id="n-pt"></div>
+<h3>刺繍音（NT）</h3>
+<p>左は上の隣（E → F → E）、右は下の隣（E → D → E）。</p>
+<div class="staffbox" id="n-nt"></div>
+<h3>倚音（APP）</h3>
+<p>左：G のコードの上で、3拍目に C を跳躍で置き、B へ解決。右：C のコードの上で、3拍目に B を跳躍で置き、C へ解決。</p>
+<div class="staffbox" id="n-app"></div>
+<h3>掛留音（SUS）</h3>
+<p>C のコードの C を、G のコードに変わる瞬間までタイで持ち越すと、G の上では4度（C）になって宙づりになり、B へ下りて解決します。</p>
+<div class="staffbox" id="n-sus"></div>
+<h3>逃し音（ESC）</h3>
+<p>左：C → D と上がったあと、G へ大きく下りる。右：E → D と下がったあと、G へ大きく上がる。</p>
+<div class="staffbox" id="n-esc"></div>
+<h3>先取音（ANT）</h3>
+<p>1小節目の最後の8分音符 B は、2小節目の G のコードの構成音です。C のコードの途中で、次のコードの音を先に出しています。</p>
+<div class="staffbox" id="n-ant"></div>
+
+<h2 id="motif">6. モチーフのくり返しと変化</h2>
+<p>1小節（または2拍）ほどの短い音型を<b>モチーフ</b>と呼びます。メロディーは、モチーフを「くり返す」「少し変える」「ずらす」で伸ばします。下の4音のモチーフ（E → D → C → G）を使って、3つの方法を聴いてみましょう。</p>
+<h3>くり返し</h3>
+<p>同じ音型を、同じコードの上でくり返します。覚えやすさと安定感が出ます。</p>
+<div class="staffbox" id="m-rep"></div>
+<h3>シーケンス（音を動かす）</h3>
+<p>リズムは同じまま、音を2度下にずらします（E D C G → D C B G）。ずらした先のコード（G）の和声音に着地させるため、最後の音は G のまま。モチーフの形がはっきり残るので、新しさと一貫性の両方が出ます。</p>
+<div class="staffbox" id="m-seq"></div>
+<h3>簡素化（途中の音を抜く）</h3>
+<p>経過音を省いて、E → C → G と骨組みだけにします。曲の終わりや、くり返しの最後に使うと、落ち着きます。</p>
+<div class="staffbox" id="m-simp"></div>
+<p>実際の曲では、これらを組み合わせて8小節にします。作曲シリーズの<a href="https://kazufumi01.github.io/songcraft/call-response.html">Call &amp; Response</a>は、2小節の「問い」に2小節の「答え」を付けて8小節にするので、モチーフの展開の練習にそのまま使えます。短い音型をくり返す作り方は、<a href="https://kazufumi01.github.io/songcraft/riff-lab.html">Riff Lab</a>が向いています。</p>
+
+<h2 id="shape">7. 輪郭・音域・息継ぎ</h2>
+<p>音の高さの動きの形（輪郭）にも、傾向があります。下の4つは、よく使われる輪郭です。</p>
+<figure class="fig">
+<svg viewBox="0 0 640 170" role="img" aria-label="メロディーの輪郭の4タイプ。山型、波型、上行、下行">
+<g font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" text-anchor="middle">
+<g transform="translate(0 0)"><rect x="12" y="10" width="140" height="110" fill="#f6f0e1" stroke="#c9b994"/>
+<polyline points="24,100 52,70 80,38 108,62 140,98" fill="none" stroke="#2c4a6e" stroke-width="2.4"/><g fill="#2c4a6e"><circle cx="24" cy="100" r="3.2"/><circle cx="52" cy="70" r="3.2"/><circle cx="80" cy="38" r="3.2"/><circle cx="108" cy="62" r="3.2"/><circle cx="140" cy="98" r="3.2"/></g>
+<text x="82" y="142" font-weight="700" fill="#2a241d">山型</text><text x="82" y="160" font-size="11.5" fill="#6f6455">頂点が1つ。歌いやすい</text></g>
+<g transform="translate(160 0)"><rect x="12" y="10" width="140" height="110" fill="#f6f0e1" stroke="#c9b994"/>
+<polyline points="24,70 48,44 72,80 96,40 120,76 140,52" fill="none" stroke="#2c4a6e" stroke-width="2.4"/><g fill="#2c4a6e"><circle cx="24" cy="70" r="3.2"/><circle cx="48" cy="44" r="3.2"/><circle cx="72" cy="80" r="3.2"/><circle cx="96" cy="40" r="3.2"/><circle cx="120" cy="76" r="3.2"/><circle cx="140" cy="52" r="3.2"/></g>
+<text x="82" y="142" font-weight="700" fill="#2a241d">波型</text><text x="82" y="160" font-size="11.5" fill="#6f6455">リズミックで軽い</text></g>
+<g transform="translate(320 0)"><rect x="12" y="10" width="140" height="110" fill="#f6f0e1" stroke="#c9b994"/>
+<polyline points="24,104 52,92 80,68 108,48 140,26" fill="none" stroke="#2c4a6e" stroke-width="2.4"/><g fill="#2c4a6e"><circle cx="24" cy="104" r="3.2"/><circle cx="52" cy="92" r="3.2"/><circle cx="80" cy="68" r="3.2"/><circle cx="108" cy="48" r="3.2"/><circle cx="140" cy="26" r="3.2"/></g>
+<text x="82" y="142" font-weight="700" fill="#2a241d">上行</text><text x="82" y="160" font-size="11.5" fill="#6f6455">盛り上がる、高まる</text></g>
+<g transform="translate(480 0)"><rect x="12" y="10" width="140" height="110" fill="#f6f0e1" stroke="#c9b994"/>
+<polyline points="24,26 52,48 80,60 108,84 140,104" fill="none" stroke="#2c4a6e" stroke-width="2.4"/><g fill="#2c4a6e"><circle cx="24" cy="26" r="3.2"/><circle cx="52" cy="48" r="3.2"/><circle cx="80" cy="60" r="3.2"/><circle cx="108" cy="84" r="3.2"/><circle cx="140" cy="104" r="3.2"/></g>
+<text x="82" y="142" font-weight="700" fill="#2a241d">下行</text><text x="82" y="160" font-size="11.5" fill="#6f6455">落ち着く、終わる</text></g>
+</g></svg>
+<figcaption class="cap">横が時間、縦が音の高さ。実際のメロディーは、これらを組み合わせた形になります。</figcaption>
+</figure>
+<div class="tblwrap"><table>
+<tr><th>観点</th><th>傾向と目安</th><th>理由</th></tr>
+<tr><td>音域</td><td>1フレーズは1オクターブ前後に収める。サビで少し上へ</td><td>歌いやすく、声が裏返らない</td></tr>
+<tr><td>跳躍</td><td>大きく跳んだら、そのあとは逆向きに、順次進行で戻る</td><td>跳躍の勢いを受け止めると、安定して聞こえる</td></tr>
+<tr><td>同音のくり返し</td><td>3〜4回まで。それ以上は、コードやリズムに変化を</td><td>単調になりやすい</td></tr>
+<tr><td>三全音（増4度）の跳躍</td><td>F → B のような跳躍は、歌いにくい。避けるか、間に経過音を</td><td>不安定で音程が取りにくい</td></tr>
+<tr><td>息継ぎ</td><td>2小節〜4小節ごとに、休符か、長い音を置く</td><td>歌えること、フレーズの区切りが見えること</td></tr>
+<tr><td>終わりの音</td><td>最後の音は、そのコードの和声音（根音か3度）で、長めに</td><td>安定して終わった感じが出る</td></tr>
+</table></div>
+<p>これらは<b>絶対の規則ではなく、傾向</b>です。曲の雰囲気に合わせて、破ることにも意味があります。</p>
+<div class="box"><b class="t">ペンタトニックは万能？</b>ハ長調のペンタトニック（C D E G A）は、ほとんどのダイアトニックコードの上で使いやすい音階です。ただし、Em7・G7・Bm7♭5 の上の C は、2章で赤く表示される避けたい音です。「ほぼ安全」であって「完全に安全」ではありません。2章の鍵盤で確かめられます。</div>
+
+<h2 id="practice">8. 練習と次の一歩</h2>
+<ol>
+<li>C｜Am｜F｜G の上に、段階1（全音符の骨格）を作り、E → C → A → B のように変えて4通り聴く</li>
+<li>骨格にリズム型を付け、経過音を1つだけ入れる。そのあと、刺繍音と先取音に1つずつ替えてみる</li>
+<li>作ったメロディーを、資料09の手順で逆に分析し、強い音がすべて和声音になっているか確認する（作りながら確かめる習慣がつく）</li>
+</ol>
+<p>手を動かして試すなら、作曲シリーズの<a href="https://kazufumi01.github.io/songcraft/first-song.html">First Song</a>（コードを選んでメロディーを足す）、<a href="https://kazufumi01.github.io/songcraft/hum-to-song.html">Hum to Song</a>（鼻歌にコードを付ける）、<a href="https://kazufumi01.github.io/songcraft/key-finder.html">Key Finder</a>（キーを探す）が使えます。</p>
+
+<div class="nav2"><a href="chord-advanced.html">← 資料10　コード付けの発展</a><a href="./">資料コーナーへ →</a></div>
+<p class="foot">例のメロディーとコード進行は、この資料のために作成したものです。既存の楽曲の旋律・歌詞は掲載していません。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="theory.js"></script>
+<script>
+(function(){
+var T=Theory;
+var BLUE='#2c4a6e',GREEN='#4f7a52',RED='#9b3f24',OUT='#c9b994';
+/* ---- 2章：避けたい音の判定 ---- */
+var SCALE=[0,2,4,5,7,9,11];
+function classify(chordName){
+  var c=T.chord(chordName),out={};
+  for(var pc=0;pc<12;pc++){
+    if(c.pcs.indexOf(pc)>=0)out[pc]='ct';
+    else if(SCALE.indexOf(pc)<0)out[pc]='out';
+    else if(c.pcs.indexOf((pc+11)%12)>=0)out[pc]='av';
+    else out[pc]='tn';
+  }
+  return out;
+}
+var CH=['Cmaj7','Dm7','Em7','Fmaj7','G7','Am7','Bm7♭5'],RN=['Imaj7','iim7','iiim7','IVmaj7','V7','vim7','viim7♭5'];
+var pn,cur=0,ctl=document.getElementById('avctl');
+var COL={ct:BLUE,tn:GREEN,av:RED,out:OUT},TXT={ct:'和声音',tn:'伸ばしてよい音（テンション）',av:'避けたい音（和声音の半音上）',out:'スケールの外の音（短く、半音で飾る）'};
+var NM={0:'C',1:'C♯',2:'D',3:'E♭',4:'E',5:'F',6:'F♯',7:'G',8:'A♭',9:'A',10:'B♭',11:'B'};
+function paint(){
+  var cl=classify(CH[cur]),mk={};
+  for(var pc=0;pc<12;pc++)mk[pc]={c:COL[cl[pc]],t:NM[pc],tc:cl[pc]=='out'?'#2a241d':'#fffdf7'};
+  pn.set(null,mk);
+}
+pn=T.piano(document.getElementById('avpiano'),{lo:60,hi:83,w:26,h:92,alt:'選んだコードに対する各音の分類',
+  onKey:function(m){
+    var cl=classify(CH[cur])[m%12],v=T.voicing(CH[cur]);
+    var ev=[{b:0,d:3.6,m:v.bass,k:'bass'}];v.up.forEach(function(x){ev.push({b:0,d:3.6,m:x,k:'chord'})});
+    ev.push({b:0.1,d:3.2,m:m,k:'mel'});
+    T.play(ev,60,{});
+    document.getElementById('avcap').textContent=CH[cur]+' の上の '+NM[m%12]+'：'+TXT[cl];
+  }});
+CH.forEach(function(c,i){
+  var b=document.createElement('button');b.type='button';b.textContent=c+'（'+RN[i]+'）';b.setAttribute('aria-pressed',i===0);
+  b.addEventListener('click',function(){cur=i;[].forEach.call(ctl.children,function(x,j){x.setAttribute('aria-pressed',j===i)});paint();document.getElementById('avcap').textContent=c+' を選びました。鍵盤を押すと、この上で鳴ります。'});
+  ctl.appendChild(b);
+});
+paint();
+(function(){
+  var tb=document.getElementById('avtbl');
+  CH.forEach(function(c){
+    var cl=classify(c),sp=T.spell(c),ct=[],tn=[],av=[];
+    var order=[0,2,4,5,7,9,11];
+    order.forEach(function(pc){
+      var nm=NM[pc];
+      if(cl[pc]=='ct')ct.push(nm);else if(cl[pc]=='tn')tn.push(nm);else if(cl[pc]=='av')av.push(nm);
+    });
+    var tr=document.createElement('tr');
+    tr.innerHTML='<th></th><td class="ctn"></td><td class="ctn"></td><td class="avd"></td>';
+    tr.children[0].textContent=c;tr.children[1].textContent=ct.join(' ');tr.children[2].textContent=tn.join(' ')||'—';tr.children[3].textContent=av.join(' ')||'なし';
+    tb.appendChild(tr);
+  });
+})();
+
+/* ---- 譜例の共通ヘルパー ---- */
+function stf(id,bars,o){
+  o=o||{};
+  var S=T.staff(document.getElementById(id),{id:id,bars:bars,bpm:o.bpm||88,perRow:o.perRow||[2,4],alt:o.alt||'',cap:o.cap,buttons:false,labels:true});
+  S.addButtons(o.btn||[['メロディー','mel'],['コード','chord'],['メロディー＋コード','both']]);
+  S.setStates(T.fit(S).states);
+  return S;
+}
+function N(p,d,f){return f?[p,d,{f:f}]:[p,d]}
+var CT='CT';
+/* 4章：骨格から組み立てる（C｜Am｜Dm7｜G7） */
+var CC=[['C','I'],['Am','vi'],['Dm7','iim7'],['G7','V7']];
+function mk(notes){return notes.map(function(n,i){return {n:n,c:[{b:0,n:CC[i][0],rn:CC[i][1]}]}})}
+stf('b1',mk([[N('E5',4,CT)],[N('A4',4,CT)],[N('D5',4,CT)],[N('B4',4,CT)]]),{alt:'骨格。E、A、D、Bの全音符'});
+stf('b2',mk([
+ [N('E5',1,CT),N('C5',.5,CT),N('C5',.5,CT),N('E5',1,CT),N('C5',1,CT)],
+ [N('A4',1,CT),N('C5',.5,CT),N('C5',.5,CT),N('A4',1,CT),N('C5',1,CT)],
+ [N('D5',1,CT),N('F5',.5,CT),N('F5',.5,CT),N('D5',1,CT),N('A4',1,CT)],
+ [N('B4',1,CT),N('D5',.5,CT),N('D5',.5,CT),N('B4',1,CT),N('D5',1,CT)]]),{alt:'リズム型を付けた骨格'});
+var fin=[
+ [N('E5',1,CT),N('C5',.5,CT),N('D5',.5,'PT'),N('E5',1,CT),N('C5',1,CT)],
+ [N('A4',1,CT),N('C5',.5,CT),N('B4',.5,'PT'),N('A4',1,CT),N('C5',1,CT)],
+ [N('D5',1,CT),N('F5',.5,CT),N('E5',.5,'PT'),N('D5',1,CT),N('A4',1,CT)],
+ [N('B4',1,CT),N('D5',.5,CT),N('C5',.5,'PT'),N('B4',1,CT),N('D5',1,CT)]];
+stf('b3',mk(fin),{alt:'経過音を入れた4小節'});
+var fin4=fin.slice(0,3).concat([[N('B4',1,CT),N('D5',.5,CT),N('C5',.5,'PT'),N('B4',1,CT),['r',1]]]);
+stf('b4',mk(fin4),{alt:'最後に休符を置いた4小節'});
+
+/* 5章：非和声音の譜例 */
+var C1=[{b:0,n:'C',rn:'I'}];
+stf('n-pt',[
+ {n:[N('G4',1,CT),N('C5',.5,CT),N('D5',.5,'PT'),N('E5',1,CT),N('C5',1,CT)],c:C1},
+ {n:[N('C5',1,CT),N('E5',.5,CT),N('D5',.5,'PT'),N('C5',1,CT),N('G4',1,CT)],c:C1}],{alt:'経過音の譜例',cap:'D が PT（経過音）。コードは C のまま。'});
+stf('n-nt',[
+ {n:[N('E5',1,CT),N('E5',.5,CT),N('F5',.5,'NT'),N('E5',1,CT),N('C5',1,CT)],c:C1},
+ {n:[N('C5',1,CT),N('E5',.5,CT),N('D5',.5,'NT'),N('E5',1,CT),N('G4',1,CT)],c:C1}],{alt:'刺繍音の譜例',cap:'F と D が NT（刺繍音）。'});
+stf('n-app',[
+ {n:[N('D5',1,CT),N('G4',1,CT),N('C5',1,'APP'),N('B4',1,CT)],c:[{b:0,n:'G',rn:'V'}]},
+ {n:[N('C5',1,CT),N('E5',1,CT),N('B4',1,'APP'),N('C5',1,CT)],c:C1}],{alt:'倚音の譜例',cap:'3拍目の C（左）と B（右）が APP（倚音）。ともに、直後の和声音へ2度で解決。'});
+stf('n-sus',[
+ {n:[N('G4',1,CT),[ 'C5',1,{tie:true}],['C5',1,{f:'SUS'}],N('B4',1,CT)],c:[{b:0,n:'C',rn:'I'},{b:2,n:'G',rn:'V'}]},
+ {n:[N('D5',1,CT),N('B4',1,CT),N('C5',2,CT)],c:[{b:0,n:'G',rn:'V'},{b:2,n:'C',rn:'I'}]}],{alt:'掛留音の譜例',cap:'タイでつないだ C が、G のコードに変わった瞬間（3拍目）から SUS（掛留音）。4拍目で B へ解決。'});
+stf('n-esc',[
+ {n:[N('C5',1,CT),N('C5',.5,CT),N('D5',.5,'ESC'),N('G4',1,CT),N('E4',1,CT)],c:C1},
+ {n:[N('E5',1,CT),N('E5',.5,CT),N('D5',.5,'ESC'),N('G5',1,CT),N('E5',1,CT)],c:C1}],{alt:'逃し音の譜例',cap:'D が ESC（逃し音）。2度で入り、逆向きに大きく跳ぶ。'});
+stf('n-ant',[
+ {n:[N('C5',1,CT),N('E5',1,CT),N('G4',1,CT),N('G4',.5,CT),N('B4',.5,'ANT')],c:[{b:0,n:'C',rn:'I'}]},
+ {n:[N('B4',2,CT),N('D5',1,CT),N('G4',1,CT)],c:[{b:0,n:'G',rn:'V'}]}],{alt:'先取音の譜例',cap:'1小節目の最後の B が ANT（先取音）。次の小節の最初の B と同じ音。'});
+
+/* 6章：モチーフ */
+var m1=[N('E5',.5,CT),N('D5',.5,'PT'),N('C5',1,CT),N('G4',2,CT)];
+stf('m-rep',[{n:m1,c:C1},{n:m1.map(function(x){return x.slice()}),c:C1}],{alt:'モチーフのくり返し',cap:'1小節目と2小節目が同じ音型（E D C G）。'});
+stf('m-seq',[{n:m1,c:C1},{n:[N('D5',.5,CT),N('C5',.5,'PT'),N('B4',1,CT),N('G4',2,CT)],c:[{b:0,n:'G',rn:'V'}]}],{alt:'モチーフのシーケンス',cap:'2小節目は、2度下にずらした音型（D C B G）。G のコードの上で、D と B と G が和声音。'});
+stf('m-simp',[{n:m1,c:C1},{n:[N('E5',1,CT),N('C5',1,CT),N('G4',2,CT)],c:C1}],{alt:'モチーフの簡素化',cap:'2小節目は経過音の D を抜いて、E C G の骨組みだけ。'});
+})();
+</script>
+</body>
+</html>
