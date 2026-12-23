@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a></span></div>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a> · <a href="one-chorus.html" style="color:inherit">One Chorus</a></span></div>
 <title>First Song</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Songcraft Lab shared look: graphite + amber (VU meter) + teal (tonic). Layout: single working column, decks of panels like a channel strip */
 :root{
@@ -162,6 +162,7 @@ footer a{color:var(--muted)}
 .check .ng{color:var(--muted)}
 
 </style>
+<link rel="stylesheet" href="csn-ui.css">
 <div class="wrap">
   <header class="app">
     
@@ -320,9 +321,24 @@ SC.GENRES={
     bass:'sync',prog:{major:[[1,4,0,5],[3,2,1,4],[0,5,1,4]],minor:[[0,3,0,3],[0,5,3,4],[5,4,0,0]]}},
   synth:{name:'Synth Pop',bpm:112,swing:0.5,seventh:false,
     drums:{kick:P16('x...x...x...x...'),snare:P16('....x.......x...'),hat:P16('..x...x...x...x.')},
-    bass:'octave',prog:{major:[[5,3,0,4],[0,4,5,3],[3,0,4,5]],minor:[[0,5,2,6],[5,6,0,0],[0,6,5,4]]}}
+    bass:'octave',prog:{major:[[5,3,0,4],[0,4,5,3],[3,0,4,5]],minor:[[0,5,2,6],[5,6,0,0],[0,6,5,4]]}},
+  lofi:{name:'Lo-fi Hip Hop',bpm:76,swing:0.6,seventh:true,
+    drums:{kick:P16('x.....o...x.....'),snare:P16('....x.......x...'),hat:P16('-.o.-.o.-.o.-.o.')},
+    bass:'root',prog:{major:[[1,4,0,5],[0,5,1,4],[3,2,1,0]],minor:[[0,5,3,4],[1,4,0,5],[0,3,6,2]]}},
+  citypop:{name:'City Pop',bpm:108,swing:0.5,seventh:true,
+    drums:{kick:P16('x...x...x..ox...'),snare:P16('....x.......x...'),hat:P16('x.x.x.x.x.x.x.x.')},
+    bass:'sync',prog:{major:[[3,4,2,5],[3,2,1,4],[1,4,0,5]],minor:[[5,6,0,0],[3,6,2,5],[1,4,0,5]]}},
+  funk:{name:'Funk',bpm:102,swing:0.54,seventh:true,
+    drums:{kick:P16('x..x..x...x.x...'),snare:P16('....x..-.-..x...'),hat:P16('xoooxoooxoooxooo')},
+    bass:'sync',prog:{major:[[0,3,0,3],[0,3,0,4],[1,4,0,0]],minor:[[0,3,0,3],[0,6,0,6],[0,3,6,4]]}},
+  ballad:{name:'Ballad',bpm:68,swing:0.5,seventh:false,
+    drums:{kick:P16('x.......x.x.....'),snare:P16('........x.......'),hat:P16('o...o...o...o...')},
+    bass:'whole',prog:{major:[[0,4,5,2],[3,0,4,5],[0,2,3,4]],minor:[[0,5,3,4],[0,2,5,6],[5,3,0,4]]}},
+  house:{name:'House',bpm:124,swing:0.5,seventh:false,
+    drums:{kick:P16('x...x...x...x...'),snare:P16('....x.......x...'),hat:P16('..x.-.x...x.-.x.')},
+    bass:'eighth',prog:{major:[[5,3,0,4],[1,4,0,0],[0,5,3,4]],minor:[[0,6,5,6],[0,5,2,6],[0,3,0,4]]}}
 };
-SC.GENRE_ORDER=['bedroom','indie','rnb','boombap','synth'];
+SC.GENRE_ORDER=['bedroom','indie','rnb','boombap','synth','lofi','citypop','funk','ballad','house'];
 /* bass line for one bar given chord root pc, style; returns [{m,t,d,v}] with t relative to bar start (beats) */
 SC.bassBar=function(rootPc,style,next){
   const r=36+((rootPc+12-4)%12)+4; // E1..D#2 range around 40-51
@@ -342,7 +358,7 @@ A.init=function(){
     const C=window.AudioContext||window.webkitAudioContext; A.ctx=new C();
     const ctx=A.ctx; A.master=ctx.createGain(); A.master.gain.value=0.7;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.2;
-    A.master.connect(comp); comp.connect(ctx.destination);
+    A.master.connect(comp); const og=ctx.createGain();og.gain.value=0.457;/* 出力トリム -6.8 dB：デモ音量基準 平均RMS≤−18 / ピーク≤−6 dBFS */comp.connect(og);og.connect(ctx.destination);
     ['keys','bass','drums','lead','drone'].forEach(k=>{const g=ctx.createGain();g.gain.value=1;g.connect(A.master);A.buses[k]=g});
     const len=ctx.sampleRate*1, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=Math.random()*2-1; A.noise=buf;
@@ -597,12 +613,20 @@ window.SC=SC;
 })();
 
 </script>
+<script src="sc-roll.js"></script>
+<script src="csn-frame.js"></script>
+<script src="csn-explain.js"></script>
 <script>
 (function(){
 const {T,A,TR,GENRES,GENRE_ORDER,$,$$}=SC;
 const DRAFT='songcraft:first-song:draft';
-const COMP={bedroom:[[0,4]],indie:[[0,1.5],[1.5,1],[2.5,1.5]],rnb:[[0,1.5],[2.5,1.5]],boombap:[[0,2],[2.5,1.5]],synth:[[0,.5],[1,.5],[1.5,.5],[2.5,.5],[3,1]]};
-const GENERAL={major:[[0,4,5,3],[0,5,3,4],[3,4,2,5],[0,3,4,0]],minor:[[0,5,2,6],[0,3,4,0],[0,6,5,4],[5,6,0,0]]};
+const COMP={bedroom:[[0,4]],indie:[[0,1.5],[1.5,1],[2.5,1.5]],rnb:[[0,1.5],[2.5,1.5]],boombap:[[0,2],[2.5,1.5]],synth:[[0,.5],[1,.5],[1.5,.5],[2.5,.5],[3,1]],lofi:[[0,1.5],[2,.5],[2.5,1.5]],citypop:[[0,.75],[1.5,.5],[2,.75],[3.5,.5]],funk:[[0,.25],[.75,.25],[1.5,.25],[2.5,.25],[3,.5]],ballad:[[0,4]],house:[[0,.5],[1.5,.5],[2.5,.5],[3.5,.5]]};
+const GENERAL={
+  major:[[0,4,5,3],[0,5,3,4],[3,4,2,5],[0,3,4,0],[5,3,0,4],[0,5,1,4],[1,4,0,5],[0,3,0,4],[3,0,4,5],[0,2,3,4],[2,5,1,4],[0,4,3,4],[5,4,3,4],[0,3,5,4]],
+  minor:[[0,5,2,6],[0,3,4,0],[0,6,5,4],[5,6,0,0],[0,6,5,6],[0,3,6,2],[0,5,3,4],[0,2,6,3],[3,6,2,5],[0,4,5,3],[1,4,0,0],[5,6,0,4]]};
+/* well-known progressions get a name on the card (degrees 0-6 = I..vii) */
+const PROG_NAMES={major:{'0,4,5,3':'ポップパンク進行（I–V–vi–IV）','5,3,0,4':'vi始まりの循環（vi–IV–I–V）','3,4,2,5':'王道進行（IV–V–iii–vi）','0,5,1,4':'丸サ・ドゥーワップ進行（I–vi–ii–V）','1,4,0,5':'ツーファイブ進行（ii–V–I–vi）','0,3,0,4':'ブルース風（I–IV–I–V）','3,0,4,5':'IV始まり（IV–I–V–vi）','0,2,3,4':'上行進行（I–iii–IV–V）','2,5,1,4':'iii始まりの下行（iii–vi–ii–V）','0,3,5,4':'I–IV–vi–V','3,2,1,0':'下降ベース（IV–iii–ii–I）','0,5,3,4':'50年代進行（I–vi–IV–V）'},
+  minor:{'0,5,2,6':'マイナー循環（i–VI–III–VII）','0,6,5,4':'アンダルシア風（i–VII–VI–V）','0,6,5,6':'i–VII–VI–VII','0,3,6,2':'i–iv–VII–III','0,3,4,0':'マイナーのカデンス（i–iv–V–i）','5,6,0,0':'VI–VII–i（ロック系）','0,5,3,4':'i–VI–iv–V'}};
 const FN={major:['T','S','T','S','D','T','D'],minor:['T','S','T','S','D','S','D']};
 const FN_NAME={T:'トニック',S:'サブドミナント',D:'ドミナント'};
 const BASS_STYLES=[['whole','全音符'],['half','2分音符'],['eighth','8分刻み'],['octave','オクターブ'],['sync','シンコペーション']];
@@ -654,9 +678,9 @@ function buildEvents(parts){
   if(parts.lead)S.melody.forEach(n=>ev.push({part:'lead',m:n.m,t:n.t,d:n.d,v:n.v||.85}));
   return ev;
 }
-function play(parts,len){
+function play(parts,len,events){
   A.init(); PARTS.forEach(([k])=>A.mute(k==='drums'?'drums':k,muted.has(k)));
-  TR.play({events:buildEvents(parts),length:len||32,bpm:S.bpm,swing:GENRES[S.genre].swing,loop:$('#loop').checked,onBeat:onBeat});
+  TR.play({events:events||buildEvents(parts),length:len||32,bpm:S.bpm,swing:GENRES[S.genre].swing,loop:$('#loop').checked,onBeat:onBeat});
   $('#play').textContent='▶ 再生中';
 }
 function onBeat(b){
@@ -704,7 +728,7 @@ function renderStep(){
     const cur=S.prog.join(',');
     el.innerHTML=`<h3>コード進行を選ぶ</h3>
     <p>カードを押すと選択され、その進行が鳴ります。ジャンルに合う進行には印が付いています。下の4つの枠で自由に組み替えることもできます。</p>
-    <div class="cards">${list.map(({p,genre})=>`<button class="card${p.join(',')===cur?' on':''}" data-prog="${p.join(',')}"><span class="lbl">${genre?G.name+' でよく使う':'定番'}</span><b>${p.map(d=>cname(D[d])).join(' → ')}</b><span class="lbl mono">${p.map(d=>D[d].roman).join(' – ')}</span><span class="lbl">${p.map(d=>F[d]).join(' → ')}</span></button>`).join('')}</div>
+    <div class="cards">${list.map(({p,genre})=>`<button class="card${p.join(',')===cur?' on':''}" data-prog="${p.join(',')}"><span class="lbl">${genre?G.name+' でよく使う':'定番'}${(PROG_NAMES[S.key.mode]||{})[p.join(',')]?' ・'+PROG_NAMES[S.key.mode][p.join(',')]:''}</span><b>${p.map(d=>cname(D[d])).join(' → ')}</b><span class="lbl mono">${p.map(d=>D[d].roman).join(' – ')}</span><span class="lbl">${p.map(d=>F[d]).join(' → ')}</span></button>`).join('')}</div>
     <div class="sub"><span class="lbl">自分で組む（${term('ディグリー')}と機能）</span>
     <div class="slots">${S.prog.map((d,i)=>`<select data-slot="${i}" aria-label="${i+1}小節目">${D.map(c=>`<option value="${c.deg}" ${c.deg===d?'selected':''}>${c.roman}  ${cname(c)}  ${F[c.deg]}</option>`).join('')}</select>`).join('')}</div>
     <div class="row"><label class="row lbl"><input type="checkbox" id="sev" ${S.seventh?'checked':''}> ${term('7thコード')}にする</label>
@@ -760,7 +784,7 @@ function renderDone(){
   const el=$('#done');if(!el)return;
   const items=[['キーを決めた',true],['コード進行を選んだ',S.prog.length===4],['ベースを付けた',true],['メロディを8音以上置いた',S.melody.length>=8],['ドラムにキックとスネアがある',S.drums.kick.some(v=>v>0)&&S.drums.snare.some(v=>v>0)]];
   el.innerHTML=`<b>チェック</b>${items.map(([t,ok])=>`<div><span class="${ok?'ok':'ng'}">${ok?'✓':'○'}</span>${t}</div>`).join('')}
-  <p class="lbl">チャレンジ: 上のジャンルを5種類すべて切り替えて聴き比べてみてください。同じ進行とメロディでも、テンポ・ベース・ドラム・コードの響きでまったく違う曲になります。</p>`;
+  <p class="lbl">チャレンジ: 上のジャンルを切り替えて、いくつか聴き比べてみてください。同じ進行とメロディでも、テンポ・ベース・ドラム・コードの響きでまったく違う曲になります。</p>`;
 }
 
 /* ---------- melody draft ---------- */
@@ -832,7 +856,14 @@ document.addEventListener('click',e=>{
   if(act==='clear'){S.melody=[];S.melodyAuto=false;persist();renderStep()}
   if(act==='drum-reset'){S.drums=preset(S.genre).drums;persist();renderStep()}
 });
-function audition(){play({keys:1,bass:1},16);}
+/* audition: one chord per 2 beats (4 chords = 8 beats), plain block chords + root bass so only the progression is heard */
+function auditionEvents(){
+  const ev=[];chords().forEach((c,i)=>{const t=i*2;
+    T.voice(c.root,c.q,62).forEach(m=>ev.push({part:'keys',m,t,d:1.9,v:.75}));
+    SC.bassBar(c.root,'whole',c.root).forEach(n=>ev.push({part:'bass',m:n.m,t,d:1.9,v:n.v}))});
+  return ev;
+}
+function audition(){play({keys:1,bass:1},8,auditionEvents());}
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.slot!=null){S.prog[+t.dataset.slot]=+t.value;changed();return}

@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a></span></div>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a> · <a href="one-chorus.html" style="color:inherit">One Chorus</a></span></div>
 <title>Riff Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Songcraft Lab shared look: graphite + amber (VU meter) + teal (tonic). Layout: single working column, decks of panels like a channel strip */
 :root{
@@ -151,6 +151,7 @@ footer a{color:var(--muted)}
 .warn{color:var(--clash);font-weight:700}
 
 </style>
+<link rel="stylesheet" href="csn-ui.css">
 <div class="wrap">
   <header class="app">
     
@@ -371,7 +372,7 @@ A.init=function(){
     const C=window.AudioContext||window.webkitAudioContext; A.ctx=new C();
     const ctx=A.ctx; A.master=ctx.createGain(); A.master.gain.value=0.7;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.2;
-    A.master.connect(comp); comp.connect(ctx.destination);
+    A.master.connect(comp); const og=ctx.createGain();og.gain.value=0.531;/* 出力トリム -5.5 dB：デモ音量基準 平均RMS≤−18 / ピーク≤−6 dBFS */comp.connect(og);og.connect(ctx.destination);
     ['keys','bass','drums','lead','drone','vox'].forEach(k=>{const g=ctx.createGain();g.gain.value=1;g.connect(A.master);A.buses[k]=g});
     const len=ctx.sampleRate*1, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=Math.random()*2-1; A.noise=buf;
@@ -476,13 +477,22 @@ SC.A=A;
 const TR={playing:false,timer:null,raf:null,onBeat:null};
 TR.play=function(o){
   A.init(); TR.stop();
-  const ctx=A.ctx, spb=60/o.bpm, len=o.length, swing=o.swing||.5;
+  const ctx=A.ctx; let spb=60/o.bpm, len=o.length, swing=o.swing||.5;
   const sw=t=>{const s=t*4;return (Math.abs(s-Math.round(s))<1e-6&&Math.round(s)%2===1)?t+(swing-.5)*.5:t};
-  const evs=o.events.slice().sort((a,b)=>a.t-b.t);
+  let evs=o.events.slice().sort((a,b)=>a.t-b.t);
   TR.playing=true; TR.onBeat=o.onBeat||null; TR.onEnd=o.onEnd||null;
   let start=ctx.currentTime+.08, cycle=0, idx=0;
   TR.start=start; TR.spb=spb; TR.len=len; TR.loop=!!o.loop;
-  const ahead=.12;
+  const ahead=.12; let lastAt=-1;
+  /* live update: swap in new events/tempo while playing; keep the current position (no restart from bar 1) */
+  TR.update=function(n){
+    const now=ctx.currentTime, oldLen=len;
+    let pos=(now-start)/spb; pos=TR.loop?((pos%oldLen)+oldLen)%oldLen:Math.min(Math.max(pos,0),oldLen);
+    spb=60/n.bpm; len=n.length; swing=n.swing||.5; if(pos>len)pos=pos%len;
+    evs=n.events.slice().sort((a,b)=>a.t-b.t);
+    start=now-pos*spb; cycle=0; TR.start=start; TR.spb=spb; TR.len=len;
+    idx=0; while(idx<evs.length&&start+sw(evs[idx].t)*spb<=lastAt+1e-4)idx++;
+  };
   TR.timer=setInterval(()=>{
     const now=ctx.currentTime;
     while(true){
@@ -492,6 +502,7 @@ TR.play=function(o){
       }
       const e=evs[idx]; const at=start+(cycle*len+sw(e.t))*spb;
       if(at>now+ahead)break;
+      lastAt=at;
       if(at>=now-.05){
         const d=e.d*spb;
         if(e.part==='drum')A.drum(e.m,at,e.v); else A[e.part](e.m,at,d,e.v);
@@ -640,6 +651,9 @@ window.SC=SC;
 })();
 
 </script>
+<script src="sc-roll.js"></script>
+<script src="csn-frame.js"></script>
+<script src="csn-explain.js"></script>
 <script>
 (function(){
 const {T,A,TR,GENRES,GENRE_ORDER,$,$$}=SC;
@@ -670,7 +684,7 @@ const term=(w,l)=>`<abbr class="term" title="${GLOSSARY[w]}">${l||w}</abbr>`;
 function genreDrums(g){const G=GENRES[g].drums;return{kick:G.kick.slice(),snare:G.snare.slice(),hat:G.hat.slice()}}
 let S={genre:'indie',bpm:GENRES.indie.bpm,t:4,scale:'minPent',grid:.5,bars:1,len:.5,riff:[],bar4:'end',chorus:{octave:true,staccato:false,thin:false},bassMode:'follow',drums:genreDrums('indie'),limit:false,melody:[],melMode:'gap',mlen:1};
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d&&d.genre)S=Object.assign(S,d)}catch(e){}
-function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}}
+function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}try{refreshPlay()}catch(e){}}
 const muted=new Set(); let roll=null, mroll=null;
 const scalePcs=()=>(T.SCALES[S.scale]||T.SCALES.minPent).map(i=>(i+S.t)%12);
 const isMinorish=()=>['minPent','blues','dorian','minor'].includes(S.scale);
@@ -733,7 +747,14 @@ function buildEvents(parts,which){
   return {ev,len};
 }
 let loopCb=null;
+let cur=null;
+function refreshPlay(){ // edits while playing take effect on the next notes, without restarting
+  if(!cur||!TR.playing||!TR.update)return;
+  const {ev,len}=buildEvents(cur.parts,cur.which);
+  TR.update({events:ev,length:len,bpm:S.bpm,swing:GENRES[S.genre].swing});
+}
 function play(parts,which,opts){
+  cur={parts,which};
   A.init();PARTS.forEach(([k])=>A.mute(k,muted.has(k)));
   const {ev,len}=buildEvents(parts,which);
   TR.play({events:ev,length:len,bpm:S.bpm,swing:GENRES[S.genre].swing,loop:opts&&opts.loop!=null?opts.loop:$('#loop').checked,onBeat:b=>{

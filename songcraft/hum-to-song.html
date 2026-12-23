@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a></span></div>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a> · <a href="one-chorus.html" style="color:inherit">One Chorus</a></span></div>
 <title>Hum to Song</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Songcraft Lab shared look: graphite + amber (VU meter) + teal (tonic). Layout: single working column, decks of panels like a channel strip */
 :root{
@@ -164,6 +164,7 @@ footer a{color:var(--muted)}
 .ng{color:var(--clash);font-weight:700}
 
 </style>
+<link rel="stylesheet" href="csn-ui.css">
 <div class="wrap">
   <header class="app">
     
@@ -339,7 +340,7 @@ A.init=function(){
     const C=window.AudioContext||window.webkitAudioContext; A.ctx=new C();
     const ctx=A.ctx; A.master=ctx.createGain(); A.master.gain.value=0.7;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.2;
-    A.master.connect(comp); comp.connect(ctx.destination);
+    A.master.connect(comp); const og=ctx.createGain();og.gain.value=0.501;/* 出力トリム -6.0 dB：デモ音量基準 平均RMS≤−18 / ピーク≤−6 dBFS */comp.connect(og);og.connect(ctx.destination);
     ['keys','bass','drums','lead','drone'].forEach(k=>{const g=ctx.createGain();g.gain.value=1;g.connect(A.master);A.buses[k]=g});
     const len=ctx.sampleRate*1, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=Math.random()*2-1; A.noise=buf;
@@ -594,6 +595,9 @@ window.SC=SC;
 })();
 
 </script>
+<script src="sc-roll.js"></script>
+<script src="csn-frame.js"></script>
+<script src="csn-explain.js"></script>
 <script>
 (function(){
 const {T,A,TR,$,$$}=SC;
@@ -602,7 +606,7 @@ const PARTS=[['lead','メロディ'],['keys','コード'],['bass','ベース']];
 const STEPS=['録音','修正','キー','コード付け','歌詞と音節'];
 const GLOSSARY={
   'カウントイン':'録音前に鳴らす1小節分のクリック。テンポを体に入れるため。',
-  'ピッチ検出':'音声の基本周波数を推定して、音の高さ（音名）を求める処理。',
+  'ピッチ補正':'歌全体の音程のずれ（セント単位）を測り、全部の音を同じだけ動かして、半音の目盛りに合わせること。','ピッチ検出':'音声の基本周波数を推定して、音の高さ（音名）を求める処理。',
   'クオンタイズ':'音の位置や長さを、決めたグリッド（ここでは8分音符）にそろえること。',
   'トニック':'キーの中心音。メロディが最後に落ち着く音。',
   'ドローン':'持続させる低音。基準音として調性感を固定する。',
@@ -613,11 +617,11 @@ const GLOSSARY={
 };
 const term=(w,l)=>`<abbr class="term" title="${GLOSSARY[w]}">${l||w}</abbr>`;
 
-let S={bpm:92,bars:8,melody:[],key:null,chords:Array(8).fill(-1),seventh:false,harmV:true,lyrics:'',step:0,len:.5};
+let S={tune:null,snap:'off',bpm:92,bars:8,melody:[],key:null,chords:Array(8).fill(-1),seventh:false,harmV:true,lyrics:'',step:0,len:.5};
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d&&d.bars)S=Object.assign(S,d)}catch(e){}
 function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}}
 const muted=new Set();
-let roll=null, curve=null, recState=null;
+let roll=null, curve=null, recState=null, frames=null, voice=null, voiceSrc=null;
 const beats=()=>S.bars*4;
 const flats=()=>S.key?T.prefersFlat(S.key.t,S.key.mode):false;
 function diat(){return S.key?T.diatonic(S.key.t,S.key.mode,{seventh:S.seventh,harmonicV:S.key.mode==='minor'&&S.harmV}):[]}
@@ -649,24 +653,64 @@ function detect(x,sr){
   return frames.map(fr=>({sec:(fr.i+W/2)/sr2,midi:fr.f>0?69+12*Math.log2(fr.f/440):null,r:fr.r}));
 }
 function median(a){const s=a.slice().sort((p,q)=>p-q);return s[Math.floor(s.length/2)]}
-function framesToNotes(fr,bpm,bars){
+/* --- pitch correction helpers (no DOM) --- */
+/* whole-take tuning offset in cents (circular mean of each frame's distance from the nearest semitone). 0 if there is no consistent offset */
+function autoTuneCents(fr){
+  let sx=0,sy=0,n=0;
+  fr.forEach(f=>{if(f.midi==null)return;const a=2*Math.PI*(f.midi-Math.round(f.midi));sx+=Math.cos(a);sy+=Math.sin(a);n++});
+  if(n<8)return 0;
+  if(Math.hypot(sx,sy)/n<.25)return 0; // frames scatter evenly: there is no tuning to estimate
+  return Math.round(Math.atan2(sy,sx)/(2*Math.PI)*100);
+}
+/* nearest pitch to midi value m, limited to the scale pitch classes pcs (or any semitone if pcs is null) */
+function snapMidi(m,pcs){
+  if(!pcs)return Math.round(m);
+  let best=Math.round(m),bd=1e9;
+  for(let c=Math.floor(m)-3;c<=Math.ceil(m)+3;c++){if(!pcs.includes(((c%12)+12)%12))continue;const d=Math.abs(c-m);if(d<bd){bd=d;best=c}}
+  return best;
+}
+/* snap setting -> {t,mode}|null ('auto' estimates from the corrected frames) */
+function snapKey(fr){
+  if(!S.snap||S.snap==='off')return null;
+  if(S.snap==='auto'){
+    const notes=framesToNotes(fr,S.bpm,S.bars,{corr:0,pcs:null}).notes;
+    const R=notes.length?T.estimateKey(notes):[];return R.length?{t:R[0].t,mode:R[0].mode}:null;
+  }
+  const [t,mode]=S.snap.split(',');return {t:+t,mode};
+}
+function framesToNotes(fr,bpm,bars,opt){
+  opt=opt||{};
+  if(opt.corr)fr=fr.map(f=>f.midi==null?f:{...f,midi:f.midi+opt.corr/100});
   const spb=60/bpm, step=.5, n=Math.round(bars*4/step), slots=[];
   for(let s=0;s<n;s++)slots.push([]);
   fr.forEach(f=>{const b=f.sec/spb;const s=Math.floor(b/step);if(s>=0&&s<n)slots[s].push(f)});
   const voicedAll=fr.filter(f=>f.midi!=null).map(f=>f.midi);
   let shift=0; if(voicedAll.length){const md=median(voicedAll);if(md<55)shift=12;if(md>86)shift=-12}
-  const sp=slots.map(sl=>{const v=sl.filter(f=>f.midi!=null);if(!sl.length||v.length/sl.length<.45)return null;return Math.round(median(v.map(f=>f.midi)))+shift});
+  const sp=slots.map(sl=>{const v=sl.filter(f=>f.midi!=null);if(!sl.length||v.length/sl.length<.45)return null;return snapMidi(median(v.map(f=>f.midi)),opt.pcs)+shift});
   const notes=[];
   sp.forEach((m,s)=>{if(m==null)return;const t=s*step;const last=notes[notes.length-1];
     if(last&&last.m===m&&Math.abs(last.t+last.d-t)<1e-6)last.d+=step; else notes.push({m:Math.max(48,Math.min(88,m)),t,d:step,v:.85})});
   return {notes,shift};
 }
+/* frames -> notes with the current pitch correction (S.tune: null=auto, else cents to ADD) and scale snap (S.snap) */
+function analyse(){
+  const det=autoTuneCents(frames), corr=S.tune==null?-det:S.tune;
+  const fixed=corr?frames.map(f=>f.midi==null?f:{...f,midi:f.midi+corr/100}):frames;
+  curve=fixed;
+  const sk=snapKey(fixed), pcs=sk?T.scalePcs(sk.t,sk.mode):null;
+  const res=framesToNotes(fixed,S.bpm,S.bars,{corr:0,pcs});
+  return {...res,corr,det,sk};
+}
+function reanalyse(){
+  if(!frames)return;
+  S.melody=analyse().notes;S.chords=Array(S.bars).fill(-1);persist();renderStep();
+}
 function process(x,sr,msg){
-  const fr=detect(x,sr);
-  curve=fr;
-  const {notes,shift}=framesToNotes(fr,S.bpm,S.bars);
+  voice={x:Float32Array.from(x),sr};
+  frames=detect(x,sr);
+  const {notes,shift,corr,sk}=analyse();
   S.melody=notes;S.key=null;S.chords=Array(S.bars).fill(-1);persist();
-  SC.toast(notes.length?`${notes.length}音を検出しました${shift?'（オクターブを補正）':''}`:'音を検出できませんでした。もう少し大きく、はっきり歌ってみてください');
+  SC.toast(notes.length?`${notes.length}音を検出しました${shift?'（オクターブを補正）':''}${corr?`／全体を${corr>0?'+':''}${corr}セント補正`:''}${sk?`／${T.keyName(sk.t,sk.mode)}の音にそろえました`:''}`:'音を検出できませんでした。もう少し大きく、はっきり歌ってみてください');
   if(msg)$('#recmsg').textContent=msg;
   renderStep();
 }
@@ -791,12 +835,38 @@ function renderTabs(){
   $('#bpm').value=S.bpm;
   $('#mixer').innerHTML=PARTS.map(([k,n])=>`<button data-mute="${k}" class="${muted.has(k)?'muted':''}">${n}</button>`).join('');
 }
+function pitchPanel(){
+  const det=autoTuneCents(frames), corr=S.tune==null?-det:S.tune, sg=v=>(v>0?'+':'')+v;
+  const keys=[];for(let t=0;t<12;t++)['major','minor'].forEach(m=>keys.push(`${t},${m}`));
+  return `<div class="row" style="flex-wrap:wrap;gap:10px;align-items:center" id="pitchfix">
+    <span class="lbl">全体のピッチ補正</span>
+    <input type="range" id="tune" min="-50" max="50" step="1" value="${corr}" aria-label="全体のピッチ補正（セント）" style="width:180px">
+    <span class="mono" id="tunev">${sg(corr)} セント</span>
+    <button data-act="tune-auto" class="${S.tune==null?'on':''}">自動（検出: ${sg(det)}セント）</button>
+    <span class="lbl">スケールにそろえる</span>
+    <select id="snap" aria-label="スケールの音にクオンタイズ"><option value="off" ${S.snap==='off'?'selected':''}>しない（半音階）</option><option value="auto" ${S.snap==='auto'?'selected':''}>自動（推定したキー）</option>${keys.map(k=>{const [t,m]=k.split(',');return `<option value="${k}" ${S.snap===k?'selected':''}>${T.keyName(+t,m)}</option>`}).join('')}</select>
+  </div>
+  <p class="why">${term('ピッチ補正')}は、声が平均して半音からどれだけずれているか（例：全体が25セント低い）を測り、全部の音をまとめて動かします。1セント＝半音の100分の1です。そのあと、スケール外の音をいちばん近いスケールの音に寄せられます（マイナーは自然短音階。借用音は「しない」で残せます）。変えるとメロディを作り直すので、「修正」での手直しはやり直しになります。</p>`;
+}
+/* ---- 録音した声の再生（ノートと重ねて聴き比べる） ---- */
+function voiceStop(){ if(voiceSrc){try{voiceSrc.stop()}catch(e){} voiceSrc=null} }
+function voicePlay(withNotes){
+  if(!voice){SC.toast('先に録音するか、音声を読み込んでください');return}
+  A.init(); voiceStop(); TR.stop();
+  const ctx=A.ctx, buf=ctx.createBuffer(1,voice.x.length,voice.sr); buf.copyToChannel(voice.x,0);
+  const src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=buf; g.gain.value=0.55; src.connect(g); g.connect(ctx.destination); voiceSrc=src;
+  let at=ctx.currentTime+.08;
+  if(withNotes){ TR.play({events:buildEvents({lead:true}),length:beats(),bpm:S.bpm,loop:false,onBeat:b=>{if(roll)roll.setPlayhead(b)}}); at=TR.start }
+  src.start(at); src.onended=()=>{if(voiceSrc===src)voiceSrc=null};
+}
+function contourPts(){ if(!curve)return null; const spb=60/S.bpm; return curve.map(f=>({t:f.sec/spb,m:f.midi})) }
 function drawCurve(){
   const cv=$('#curve');if(!cv||!curve)return;const W=cv.clientWidth||600,H=120;cv.width=W*2;cv.height=H*2;
   const g=cv.getContext('2d');if(!g)return;g.scale(2,2);const cs=getComputedStyle(document.documentElement);
   const spb=60/S.bpm, total=S.bars*4*spb, lo=48, hi=84;
   g.strokeStyle=cs.getPropertyValue('--grid').trim();g.lineWidth=1;
   for(let b=0;b<=S.bars;b++){const x=b*4*spb/total*W;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+  if(voice){g.fillStyle=cs.getPropertyValue('--line').trim();const X=voice.x,pk=Math.max(1,Math.floor(X.length/W));for(let px=0;px<W;px++){let m=0;for(let j=px*pk;j<Math.min(X.length,(px+1)*pk);j++){const a=Math.abs(X[j]);if(a>m)m=a}const h=Math.min(H/2,m*H*1.2);g.fillRect(px,H/2-h/2,1,Math.max(1,h))}}
   g.fillStyle=cs.getPropertyValue('--amber').trim();
   S.melody.forEach(n=>{const x=n.t*spb/total*W,w=n.d*spb/total*W,y=H-(n.m-lo)/(hi-lo)*H;g.globalAlpha=.35;g.fillRect(x,y-3,w,6)});
   g.globalAlpha=1;g.fillStyle=cs.getPropertyValue('--teal').trim();
@@ -812,6 +882,7 @@ function renderStep(){
       <div class="row"><div class="bignote" id="bignote" aria-live="polite">—</div><div style="display:flex;flex-direction:column;gap:6px"><span class="countin" id="countin"></span><div class="meterbar" id="meter"><i></i></div></div></div></div>
     <div class="row"><label class="btnlike"><input type="file" id="audioin" accept="audio/*" hidden>音声ファイルを読み込む</label><button data-act="demo">デモの鼻歌で試す</button></div>
     <p class="lbl" id="recmsg"></p>
+    ${frames?pitchPanel():''}
     ${curve?`<div><span class="lbl">検出結果（緑：検出した音の高さ、オレンジ：${term('クオンタイズ')}後の音）</span><canvas class="curve" id="curve" aria-label="検出した音の高さのグラフ"></canvas></div>`:''}
     <p class="why">録音した声は、約12ミリ秒ごとに音の高さを推定し、8分音符のグリッドごとに代表の音を決めてMIDIにしています。ビブラートやしゃくりは平均化されるので、細かい音は次の「修正」で直します。</p>`;
     drawCurve();
@@ -820,11 +891,12 @@ function renderStep(){
     el.innerHTML=`<h3>検出したメロディを直す</h3>
     <p>クリックで音を置く・消すができます。全体がずれているときは、下のボタンでまとめて動かせます。</p>
     <div class="row spread"><div class="row"><span class="lbl">音価</span><div class="seg">${[[.5,'8分'],[1,'4分'],[2,'2分']].map(([v,n])=>`<button data-len="${v}" class="${S.len===v?'on':''}">${n}</button>`).join('')}</div></div>
-    <div class="row"><button data-shift="-12">1オクターブ下げる</button><button data-shift="12">1オクターブ上げる</button><button data-shift="-1">半音下げる</button><button data-shift="1">半音上げる</button><button data-move="-0.5">8分前へ</button><button data-move="0.5">8分後ろへ</button><button data-act="play-lead">メロディだけ鳴らす</button></div></div>
+    <div class="row"><button data-shift="-12">1オクターブ下げる</button><button data-shift="12">1オクターブ上げる</button><button data-shift="-1">半音下げる</button><button data-shift="1">半音上げる</button><button data-move="-0.5">8分前へ</button><button data-move="0.5">8分後ろへ</button><button data-act="snap-scale" title="キー未選択なら推定したキーを使います">スケールの音にそろえる</button><button data-act="play-lead">メロディだけ鳴らす</button></div></div>
+    <div class="row"><span class="lbl cap">Voice</span><button data-act="voice-only">♪ 声だけ</button><button data-act="voice-mix">♪ 声＋ノート</button><button data-act="voice-stop">■ Stop</button><span class="lbl">白い線＝録音した声の音程。ノートと線のずれを聴いて直せます。</span></div>
     <div class="roll-box"><div id="roll"></div></div>
     <p class="why">鼻歌は、音の出だしが低めになったり、長い音の終わりで下がったりしがちです。1音ずつ鍵盤で確かめながら直すと、耳の練習にもなります。</p>`;
     roll=new SC.Roll($('#roll'),{lo:52,hi:86,beats:beats(),step:.5,BW:26,RH:13,len:S.len,notes:S.melody,flats:flats(),
-      rowClass:m=>S.key&&m%12===S.key.t?'ct':'',onChange:ns=>{S.melody=ns.slice();persist()}});
+      rowClass:m=>S.key&&m%12===S.key.t?'ct':'',contour:contourPts(),onChange:ns=>{S.melody=ns.slice();persist()}});
   }
   if(S.step===2){
     const R=T.estimateKey(S.melody).slice(0,4), sel=S.key;
@@ -896,6 +968,15 @@ document.addEventListener('click',e=>{
   if(d.mute){A.init();muted.has(d.mute)?muted.delete(d.mute):muted.add(d.mute);A.mute(d.mute,muted.has(d.mute));renderTabs()}
   const act=d.act;
   if(act==='demo')demoHum();
+  if(act==='voice-only')voicePlay(false);
+  if(act==='voice-mix')voicePlay(true);
+  if(act==='voice-stop'){voiceStop();TR.stop()}
+  if(act==='tune-auto'){S.tune=null;reanalyse()}
+  if(act==='snap-scale'){
+    const k=S.key||(S.melody.length?T.estimateKey(S.melody)[0]:null);if(!k){SC.toast('先にメロディを入力してください');return}
+    const pcs=T.scalePcs(k.t,k.mode);let ch=0;
+    S.melody=S.melody.map(n=>{const m=snapMidi(n.m,pcs);if(m!==n.m)ch++;return {...n,m}});persist();renderStep();
+    SC.toast(ch?`${ch}音を${T.keyName(k.t,k.mode)}の音に寄せました`:`すべて${T.keyName(k.t,k.mode)}の音でした`)}
   if(act==='play-lead')play({lead:1});
   if(act==='play-all')play();
   if(act==='drone-stop'){A.droneStop();A.silence()}
@@ -905,12 +986,15 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='audioin'&&t.files[0]){loadFile(t.files[0]);t.value=''}
+  if(t.id==='tune'){S.tune=+t.value;reanalyse()}
+  if(t.id==='snap'){S.snap=t.value;reanalyse()}
   if(t.id==='bpm'){S.bpm=Math.max(60,Math.min(160,+t.value||S.bpm));persist()}
   if(t.id==='tonic'){S.key={t:+t.value,mode:S.key?S.key.mode:'major'};S.chords=Array(S.bars).fill(-1);persist();renderStep()}
   if(t.dataset.bar!=null){S.chords[+t.dataset.bar]=+t.value;persist();renderStep()}
   if(t.id==='sev'){S.seventh=t.checked;persist();renderStep()}
   if(t.id==='harmv'){S.harmV=t.checked;persist();renderStep()}
 });
+document.addEventListener('input',e=>{if(e.target.id==='tune'){const v=+e.target.value,o=$('#tunev');if(o)o.textContent=(v>0?'+':'')+v+' セント'}});
 let lyrT=null;
 document.addEventListener('input',e=>{if(e.target.id==='lyrics'){S.lyrics=e.target.value;persist();clearTimeout(lyrT);lyrT=setTimeout(()=>{const pos=e.target.selectionStart;renderStep();const ta=$('#lyrics');ta.focus();ta.setSelectionRange(pos,pos)},500)}});
 $('#play').addEventListener('click',()=>play());

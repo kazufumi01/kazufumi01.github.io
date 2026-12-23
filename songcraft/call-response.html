@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a></span></div>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a> · <a href="one-chorus.html" style="color:inherit">One Chorus</a></span></div>
 <title>Call & Response</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Songcraft Lab shared look: graphite + amber (VU meter) + teal (tonic). Layout: single working column, decks of panels like a channel strip */
 :root{
@@ -145,6 +145,19 @@ footer a{color:var(--muted)}
 @media (max-width:620px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .structure{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
 .structure b{font-family:var(--f-display);font-size:20px;letter-spacing:.08em}
+.task{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--teal-soft);border:1px solid var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:6px}
+.tstrip{display:flex;gap:3px}
+.tb{width:26px;height:26px;display:grid;place-items:center;font:600 11px/1 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.tb.done{background:var(--panel);color:var(--ink)}
+.tb.now{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.tb.res.now{background:var(--amber);border-color:var(--amber)}
+.ttxt{display:flex;flex-direction:column;gap:2px;flex:1 1 260px;min-width:0;font-size:14px}
+.ttxt b{font-size:16px}
+.vtray{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.vlist{display:flex;flex-wrap:wrap;gap:8px}
+.vcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:8px 10px;color:var(--teal)}
+.vcard.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.vmore{align-self:stretch}
 .tx{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .tx button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px}
 .tx button b{font-size:14px}
@@ -159,12 +172,13 @@ footer a{color:var(--muted)}
 .ov.playing{background:var(--teal-soft)}
 
 </style>
+<link rel="stylesheet" href="csn-ui.css">
 <div class="wrap">
   <header class="app">
     
     <div class="eyebrow">Songcraft Lab · Vol.3</div>
     <h1>Call &amp; <span>Response</span></h1>
-    <p class="lede">2小節の「問い」を書き、それに答える2小節を作る。これを2往復して8小節にします。断片とコードを交互に決めていく、実際の作曲に近い進め方の練習です。</p>
+    <p class="lede"><b>Call</b>（呼びかけ・2小節）を書き、<b>Response</b>（返事・2小節）を別に作る。これを2往復して8小節にします。Callの続きを書くのではなく、Callに「返事」する新しい2小節を作るのがResponseです。</p>
   </header>
 
   <section class="panel" aria-label="キーと再生">
@@ -335,7 +349,7 @@ A.init=function(){
     const C=window.AudioContext||window.webkitAudioContext; A.ctx=new C();
     const ctx=A.ctx; A.master=ctx.createGain(); A.master.gain.value=0.7;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.2;
-    A.master.connect(comp); comp.connect(ctx.destination);
+    A.master.connect(comp); const og=ctx.createGain();og.gain.value=0.692;/* 出力トリム -3.2 dB：デモ音量基準 平均RMS≤−18 / ピーク≤−6 dBFS */comp.connect(og);og.connect(ctx.destination);
     ['keys','bass','drums','lead','drone'].forEach(k=>{const g=ctx.createGain();g.gain.value=1;g.connect(A.master);A.buses[k]=g});
     const len=ctx.sampleRate*1, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=Math.random()*2-1; A.noise=buf;
@@ -590,14 +604,17 @@ window.SC=SC;
 })();
 
 </script>
+<script src="sc-roll.js"></script>
+<script src="csn-frame.js"></script>
+<script src="csn-explain.js"></script>
 <script>
 (function(){
 const {T,A,TR,$,$$}=SC;
 const DRAFT='songcraft:call-and-response:draft';
 const PARTS=[['lead','メロディ'],['keys','コード'],['bass','ベース']];
-const TURNS=[{name:'問い 1',role:'Q',short:'問1'},{name:'答え 1',role:'A1',short:'答1'},{name:'問い 2',role:'Q2',short:'問2'},{name:'答え 2',role:'A2',short:'答2'}];
+const TURNS=[{name:'Call 1',role:'Q',short:'C1'},{name:'Response 1',role:'A1',short:'R1'},{name:'Call 2',role:'Q2',short:'C2'},{name:'Response 2',role:'A2',short:'R2'}];
 const GLOSSARY={
-  'コール＆レスポンス':'問いかけのフレーズに、答えるフレーズを返す形。メロディ作りの基本の型。',
+  'コール＆レスポンス':'呼びかけのフレーズに、返事するフレーズを返す形。メロディ作りの基本の型。',
   'フレーズ':'ひと息で歌えるメロディのまとまり。ここでは2小節。',
   'モチーフ':'曲の材料になる短い音の形。リズムと音の上下の組み合わせ。',
   'ゼクエンツ':'同じ音型を、高さを変えてくり返すこと（反復進行）。',
@@ -639,25 +656,54 @@ function clampRange(notes){const ms=notes.map(n=>n.m);if(!ms.length)return notes
 
 /* ---------- transforms: build an answer from a source phrase ---------- */
 function endTarget(role){return role==='A2'?[0]:role==='A1'?[1,4,6]:null}
-function transform(kind,srcIdx,dstIdx){
+/* a fresh Call from scratch: 4-5 notes in bar 1 (+ an optional held note in bar 2), strong beats on chord tones, ends on a non-tonic (open) degree */
+const CALL_RHYTHMS=[[[0,1],[1,.5],[1.5,.5],[2,1.5]],[[0,.5],[.5,.5],[1,1],[2,1],[3,.5]],[[0,1.5],[1.5,.5],[2,1],[3,1]],[[.5,.5],[1,.5],[1.5,1],[2.5,.5],[3,1]],[[0,1],[1,1],[2,.5],[2.5,.5],[3,.5]],[[0,.5],[.5,.5],[1,.5],[1.5,.5],[2,2]],[[0,2],[2,.5],[2.5,.5],[3,1]],[[1,.5],[1.5,.5],[2,1],[3,1]]];
+function generateCall(dstIdx){
+  const bar0=dstIdx*2, rh=CALL_RHYTHMS[Math.floor(Math.random()*CALL_RHYTHMS.length)].map(([t,d])=>({t,d}));
+  if(Math.random()<.5)rh.push({t:4,d:[1.5,2,3][Math.floor(Math.random()*3)]});
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  let cur=nearestDeg(chordDegs(bar0),pick([2,3,4,5])), degs=[];
+  rh.forEach((r,i)=>{
+    const bar=bar0+(r.t>=4?1:0), strong=Math.abs(r.t%2)<1e-6;
+    if(i>0){const w=Math.random()<.25?pick([-4,-3,3,4]):pick([-2,-1,-1,1,1,2]);cur=Math.max(0,Math.min(8,cur+w))}
+    if(strong||i===0)cur=nearestDeg(chordDegs(bar),cur);
+    degs.push(cur)});
+  const li=degs.length-1;degs[li]=nearestDeg([1,2,4],degs[li]);
+  return clampRange(rh.map((r,i)=>({m:fromDeg(degs[i],bar0+(r.t>=4?1:0)),t:r.t+dstIdx*8,d:Math.min(r.d,8-r.t),v:.85})));
+}
+function transform(kind,srcIdx,dstIdx,vi){
+  vi=vi||0;
+  if(kind==='gen')return generateCall(dstIdx);
   const src=phrase(srcIdx).map(n=>({...n,t:n.t-srcIdx*8}));
   if(!src.length)return[];
   const role=TURNS[dstIdx].role, off=dstIdx*8;
   let degs=src.map(n=>toDeg(n.m)), rhythm=src.map(n=>({t:n.t,d:n.d}));
-  if(kind==='repeat'){}
+  if(kind==='repeat'){ // v0 as is / v1 last note steps away / v2 last two notes up a step / v3 first note moved to another chord tone
+    const L=degs.length;
+    if(vi%4===1&&L)degs[L-1]+=(vi%8<4?1:-1);
+    if(vi%4===2&&L>1){degs[L-1]+=1;degs[L-2]+=1}
+    if(vi%4===3&&L)degs[0]=nearestDeg(chordDegs(dstIdx*2).filter(c=>c!==((degs[0]%7)+7)%7),degs[0]);
+  }
   if(kind==='sequence'){
     const first=degs[0], tgt=chordDegs(dstIdx*2);let k=-1;
-    for(const c of [-1,1,-2,2,-3,3]){if(tgt.includes((((first+c)%7)+7)%7)){k=c;break}}
+    const ok=[-1,1,-2,2,-3,3,-4,4].filter(c=>tgt.includes((((first+c)%7)+7)%7));
+    k=ok.length?ok[vi%ok.length]:-1;
     degs=degs.map(d=>d+k);
   }
-  if(kind==='invert'){const p=degs[0];degs=degs.map(d=>p-(d-p))}
+  if(kind==='invert'){ // pivot: first note / average / last note / highest note
+    const pv=[degs[0],Math.round(degs.reduce((a,b)=>a+b,0)/degs.length),degs[degs.length-1],Math.max(...degs)][vi%4];
+    degs=degs.map(d=>pv-(d-pv))}
   if(kind==='rhythm'){ // same pitches, new rhythm: long-short swapped, starting on the beat after
-    const durs=rhythm.map(r=>r.d).reverse(); let t=rhythm[0].t; rhythm=durs.map(d=>{const r={t,d};t+=d;return r}).filter(r=>r.t<8);
+    const v=vi%4;
+    if(v===0||v===3){const durs=rhythm.map(r=>r.d).reverse(); let t=rhythm[0].t+(v===3?.5:0); rhythm=durs.map(d=>{const r={t,d};t+=d;return r}).filter(r=>r.t<8)}
+    if(v===1){rhythm=rhythm.map(r=>({t:r.t+.5,d:r.d})).filter(r=>r.t<8)} // pushed half a beat later
+    if(v===2){const h=rhythm.map(r=>({t:r.t/2,d:r.d/2}));rhythm=h.concat(h.map(r=>({t:r.t+4,d:r.d})));degs=degs.concat(degs)} // double time, twice
+    rhythm=rhythm.map(r=>({t:r.t,d:Math.min(r.d,8-r.t)}));
     degs=degs.slice(0,rhythm.length);
   }
   if(kind==='newpitch'){ // keep rhythm, write a new stepwise line toward the target
     const last=phrase(srcIdx).slice(-1)[0], startD=toDeg(last?last.m:60+S.key.t);
-    const tg=endTarget(role)||[0,2,4]; let cur=nearestDeg(chordDegs(dstIdx*2),startD+ (Math.random()<.5?2:-2));
+    const tg=endTarget(role)||[0,2,4]; let cur=nearestDeg(chordDegs(dstIdx*2),startD+ ((vi%2?-1:1)*(Math.random()<.5?2:3)));
     const end=nearestDeg(tg,cur), n=rhythm.length; degs=[];
     for(let i=0;i<n;i++){
       const bar=dstIdx*2+(rhythm[i].t>=4?1:0), strong=Math.abs(rhythm[i].t%2)<1e-6;
@@ -665,11 +711,33 @@ function transform(kind,srcIdx,dstIdx){
       degs.push(strong?nearestDeg(chordDegs(bar),want):want); cur=degs[i];
     }
   }
+  if(kind==='newpitch'?vi>=2:vi>=4){ // after the fixed variants: random wobble on inner notes, strong beats snapped back to chord tones
+    degs=degs.map((d,i)=>{if(i===0||i===degs.length-1)return d;const nd=d+[-1,0,0,1][Math.floor(Math.random()*4)];
+      return Math.abs((rhythm[i].t%2))<1e-6?nearestDeg(chordDegs(dstIdx*2+(rhythm[i].t>=4?1:0)),nd):nd})}
   // land the phrase end on the role's target degree
   const tg=endTarget(role);
   if(tg&&degs.length){const i=degs.length-1;degs[i]=nearestDeg(tg,degs[i])}
   let out=rhythm.map((r,i)=>({m:fromDeg(degs[i],dstIdx*2+(r.t>=4?1:0)),t:r.t+off,d:r.d,v:.85}));
   return clampRange(out);
+}
+
+/* ---------- variations: several candidates per method, shown as a tray (UI state only, not saved) ---------- */
+let VAR=null; // {turn,kind,src,list:[notes],next,sel}
+function makeVariants(kind,src,dst,n,from){
+  const out=[];let tries=0,i=from;
+  while(out.length<n&&tries<24){const nt=transform(kind,src,dst,i++);tries++;if(!nt.length)continue;
+    if(out.some(o=>same(o,nt))||(VAR&&VAR.list.some(o=>same(o,nt))))continue;out.push(nt)}
+  return {out,next:i};
+}
+function miniSvg(notes,dst){
+  if(!notes.length)return '';const ms=notes.map(n=>n.m),lo=Math.min(...ms),hi=Math.max(...ms),W=120,H=34,rng=Math.max(4,hi-lo);
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${notes.map(n=>{const x=(n.t-dst*8)/8*W,w=Math.max(2,n.d/8*W-1),y=H-3-((n.m-lo)/rng)*(H-8);return `<rect x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" width="${w.toFixed(1)}" height="4" rx="1" fill="currentColor"/>`}).join('')}</svg>`;
+}
+function varTray(){
+  if(!VAR||VAR.turn!==S.turn)return '';
+  const nm={repeat:'そのまま返す',sequence:'形を移す',invert:'上下を逆にする',rhythm:'リズムを変える',newpitch:'リズムを借りて新しい音',gen:'Callを自動で作る'}[VAR.kind]||'';
+  return `<div class="vtray"><span class="lbl">「${nm}」を押すたびに新しい案を作ります（今は案 ${VAR.sel+1}）。前の案はここから選び直せます。譜面で直すこともできます。</span>
+  <div class="vlist">${VAR.list.map((nt,k)=>`<button class="vcard${VAR.sel===k?' on':''}" data-vpick="${k}" aria-pressed="${VAR.sel===k}"><span class="lbl">案 ${k+1}</span>${miniSvg(nt,S.turn)}</button>`).join('')}</div></div>`;
 }
 
 /* ---------- structure analysis ---------- */
@@ -694,7 +762,7 @@ function structure(){
   });
   return labels;
 }
-const SHAPES={'ABAA':'ABAA：問いを軸に、途中で一度だけ別の答えを挟む。問いの印象が強く残る。','AABB':'AABB：前半と後半で別の形を2回ずつ。対比がはっきりする。','ABBA':'ABBA：外側を同じ形で挟む。始まりと終わりがそろう。','AABC':'AABC：くり返しで始めて、後半は新しい形で進む。','ABCA':'ABCA：最後に最初の形へ戻る。まとまりが出る。','AABA':'AABA：同じ形を2回聴かせて、3つ目で変化し、最後に戻る。','ABAB':'ABAB：問いと答えを2回くり返す。覚えやすい。','ABAC':'ABAC：2回目の答えだけを変えて、締めくくる。ポップスのサビに多い。','AAAB':'AAAB：くり返しで期待させ、最後に変化する。','ABCD':'ABCD：毎回違う形。自由だが覚えにくい。'};
+const SHAPES={'ABAA':'ABAA：Callを軸に、途中で一度だけ別のResponseを挟む。Callの印象が強く残る。','AABB':'AABB：前半と後半で別の形を2回ずつ。対比がはっきりする。','ABBA':'ABBA：外側を同じ形で挟む。始まりと終わりがそろう。','AABC':'AABC：くり返しで始めて、後半は新しい形で進む。','ABCA':'ABCA：最後に最初の形へ戻る。まとまりが出る。','AABA':'AABA：同じ形を2回聴かせて、3つ目で変化し、最後に戻る。','ABAB':'ABAB：CallとResponseを2回くり返す。覚えやすい。','ABAC':'ABAC：2回目のResponseだけを変えて、締めくくる。ポップスのサビに多い。','AAAB':'AAAB：くり返しで期待させ、最後に変化する。','ABCD':'ABCD：毎回違う形。自由だが覚えにくい。'};
 
 /* ---------- playback ---------- */
 function buildEvents(parts,from,len){
@@ -737,31 +805,42 @@ function renderTop(){
   const full=labels.every(l=>l!=='–');
   $('#structure').innerHTML=`<span class="lbl">${term('フレーズ構造')}</span><b>${labels.join(' ')}</b><span class="lbl">${full?(SHAPES[lab]||`${new Set(lab).size}種類の形を使った並び方です。同じ形のくり返しが多いほど覚えやすくなります。`):'4つのフレーズがそろうと判定します。'}</span>`;
 }
+/* "what do I do now" banner: which 2 bars of the 8 this phrase fills, and what kind of phrase it is (display only; no state) */
+const TASKS=[
+  ['いま作るもの','Call 1 ＝ 曲の最初の呼びかけ','1〜2小節目の2小節ぶんを、あなたが書きます。4〜5音の短い形で十分です（2小節目は休みや伸ばしで余白を残す）。'],
+  ['いま作るもの','Response 1 ＝ Call 1への返事','3〜4小節目に、Call 1とは別の2小節を新しく作ります（Call 1の続きではありません）。下の方法ボタンを押すたびに新しいフレーズが入るので、気に入るまで押して、直してください。'],
+  ['いま作るもの','Call 2 ＝ 2回目の呼びかけ','5〜6小節目の2小節ぶんです。Call 1と同じにするか、変えるかで曲の形が決まります。'],
+  ['いま作るもの','Response 2 ＝ 最後の返事','7〜8小節目の2小節ぶんです。最後の音はトニックで終わらせ、8小節を締めくくります。']];
+function taskBanner(i){
+  const t=TASKS[i], strip=Array.from({length:8},(_,b)=>{const ti=Math.floor(b/2);return `<span class="tb${ti===i?' now':phrase(ti).length?' done':''}${ti%2?' res':' call'}" title="${b+1}小節目">${b+1}</span>`}).join('');
+  return `<div class="task" role="note"><div class="tstrip" aria-label="8小節のうち、いま作る2小節">${strip}</div><div class="ttxt"><span class="lbl">${t[0]}（${i+1} / 4）</span><b>${t[1]}</b><span>${t[2]}</span></div></div>`;
+}
 function renderTurn(){
   roll=null;const i=S.turn, tn=TURNS[i], el=$('#turn'), p=phrase(i), D=diat(), fl=flats();
   $('#tabs').innerHTML=TURNS.map((t,k)=>`<button class="tab${k===i?' active':''}${phrase(k).length?' done':''}" role="tab" aria-selected="${k===i}" data-turn="${k}"><span class="num">${k+1}</span>${t.name}</button>`).join('');
   const nCount=p.length;
-  let guide='', tx='';
+  let guide='', tx='', tx0='';
   if(tn.role==='Q'){
-    guide=`<p>曲の${term('モチーフ')}になる「問い」を書きます。まずは<b>4〜5音</b>の短い形で十分です。1小節目に置き、2小節目は伸ばすか休むと、答えが入る余地が生まれます。</p>`;
+    tx0=`<div class="tx"><button data-tx="gen" data-src="0"><b>Callを自動で作る</b><span>押すたびに、違う短いフレーズ（4〜5音）が入ります。気に入るまで押して、譜面で直せます。</span></button></div>`;
+    guide=`<p>曲の${term('モチーフ')}になる「Call」を書きます。まずは<b>4〜5音</b>の短い形で十分です。1小節目に置き、2小節目は伸ばすか休むと、Responseが入る余地が生まれます。</p>`;
   }else{
     const src=tn.role==='Q2'?0:i-1;
-    const kinds=tn.role==='Q2'?[['repeat','問い1をそのまま','同じ問いをもう一度。AABA や ABAB の形になります。'],['sequence','問い1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
-      :[['newpitch','リズムを借りて新しい音','問いのリズムを使い、新しい音の流れで答えます。'],['sequence','形を移す','問いの形を高さを変えてくり返します（'+term('ゼクエンツ')+'）。'],['invert','上下を逆にする','問いの上下の動きを逆さにします（'+term('反行')+'）。'],['rhythm','リズムを変える','音は同じで、長さの並びを入れ替えます。'],['repeat','そのまま返す','同じ形で答えます。くり返しの安心感が出ます。']];
+    const kinds=tn.role==='Q2'?[['gen','新しいCallを作る','Call 1とは別の短いフレーズを自動で作ります。押すたびに変わります。'],['repeat','Call 1をそのまま','同じCallをもう一度。AABA や ABAB の形になります。'],['sequence','Call 1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
+      :[['newpitch','リズムを借りて新しい音','Callのリズムを使い、新しい音の流れで返事します。'],['sequence','形を移す','Callの形を高さを変えてくり返します（'+term('ゼクエンツ')+'）。'],['invert','上下を逆にする','Callの上下の動きを逆さにします（'+term('反行')+'）。'],['rhythm','リズムを変える','音は同じで、長さの並びを入れ替えます。'],['repeat','そのまま返す','同じ形で返事します。くり返しの安心感が出ます。']];
     const end=tn.role==='A1'?`最後の音は、まだ続く感じの音（2度・5度・7度）にそろえます（${term('半終止')}の感覚）。`:tn.role==='A2'?`最後の音は${term('トニック')}にそろえて、8小節を締めくくります（${term('全終止')}の感覚）。`:'';
-    guide=`<p>${tn.role==='Q2'?'2回目の問いです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に答えるフレーズを作ります。下の方法から選ぶと候補が入るので、そこから直してください。`} ${end}</p>`;
+    guide=`<p>${tn.role==='Q2'?'2回目のCallです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に返事するフレーズを作ります。下の方法ボタンを押すたびに新しいフレーズが入ります。気に入るまで押して、そこから直してください。`} ${end}</p>`;
     tx=phrase(src).length?`<div class="tx">${kinds.map(([k,n,dsc])=>`<button data-tx="${k}" data-src="${src}"><b>${n}</b><span>${dsc}</span></button>`).join('')}</div>`:`<p class="notice">先に「${TURNS[src].name}」を書いてください。</p>`;
   }
-  el.innerHTML=`<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}
+  el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx0}${tx}${varTray()}
   <div class="row spread"><div class="row"><span class="lbl">音価</span><div class="seg">${[[.5,'8分'],[1,'4分'],[2,'2分']].map(([v,n])=>`<button data-len="${v}" class="${S.len===v?'on':''}">${n}</button>`).join('')}</div>
   <span class="lbl">音の数 <span class="count${nCount>=4&&nCount<=8?' ok':''}">${nCount}</span></span></div>
-  <div class="row"><button data-act="play-turn">このフレーズを鳴らす</button><button data-act="play-pair">${i%2?'問いと答えを続けて鳴らす':'次の答えまで鳴らす'}</button><button data-act="clear-turn">このフレーズを消す</button></div></div>
+  <div class="row"><button data-act="play-turn">このフレーズを鳴らす</button><button data-act="play-pair">${i%2?'CallとResponseを続けて鳴らす':'次のResponseまで鳴らす'}</button><button data-act="clear-turn">このフレーズを消す</button></div></div>
   <div class="roll-box"><div id="roll"></div></div>
   <div class="legend"><span><i class="sw" style="background:var(--teal)"></i>${term('コードトーン')}</span><span><i class="sw" style="background:var(--amber)"></i>それ以外のスケール音</span></div>
   <div class="chordpick">${[i*2,i*2+1].map(b=>{const f=fits(b);return `<div class="sub"><span class="lbl">${b+1}小節目のコード</span>
     <select data-bar="${b}">${D.map(c=>`<option value="${c.deg}" ${S.chords[b]===c.deg?'selected':''}>${c.roman}  ${T.chordName(c.root,c.q,fl)}</option>`).join('')}</select>
     <div class="sug">${f[0].pct==null?'<span class="lbl">メロディを置くと候補が出ます</span>':f.slice(0,3).map(x=>`<button data-pick="${b},${x.deg}" class="${S.chords[b]===x.deg?'on':''}">${T.chordName(D[x.deg].root,D[x.deg].q,fl)} ${x.pct}%</button>`).join('')}</div></div>`}).join('')}</div>
-  <p class="why">${tn.role==='Q'?'問いは短いほど、答えとの対比がはっきりします。1小節目で言い切り、2小節目に余白を残すのがコツです。':tn.role==='A1'?'答えは問いと「似ている部分」と「違う部分」を両方持つと、つながりと変化が同時に出ます。':tn.role==='Q2'?'2回目の問いを1回目と同じにすると、聴き手は「次の答えはどうなる？」と期待します。':'最後の答えは、1回目の答えと少し変えると締めくくりの感じが強くなります（ABAC の C）。'}</p>`;
+  <p class="why">${tn.role==='Q'?'Callは短いほど、Responseとの対比がはっきりします。1小節目で言い切り、2小節目に余白を残すのがコツです。':tn.role==='A1'?'ResponseはCallと「似ている部分」と「違う部分」を両方持つと、つながりと変化が同時に出ます。':tn.role==='Q2'?'2回目のCallを1回目と同じにすると、聴き手は「次のResponseはどうなる？」と期待します。':'最後のResponseは、1回目のResponseと少し変えると締めくくりの感じが強くなります（ABAC の C）。'}</p>`;
   const sc=new Set(T.scalePcs(S.key.t,S.key.mode));if(S.key.mode==='minor')sc.add((S.key.t+11)%12);
   roll=new SC.Roll($('#roll'),{lo:55,hi:84,beats:8,step:.5,BW:56,RH:14,len:S.len,flats:fl,
     notes:p.map(n=>({...n,t:n.t-i*8})),
@@ -789,7 +868,13 @@ document.addEventListener('click',e=>{
   if(d.mode){S.key.mode=d.mode;S.chords=DEF_CH[d.mode].slice();S.melody=S.melody.map(n=>({...n,m:fromDeg(toDeg(n.m),Math.floor(n.t/4))}));persist();renderAll()}
   if(d.len){S.len=+d.len;renderTurn()}
   if(d.mute){A.init();muted.has(d.mute)?muted.delete(d.mute):muted.add(d.mute);A.mute(d.mute,muted.has(d.mute));renderTop()}
-  if(d.tx){const notes=transform(d.tx,+d.src,S.turn);setPhrase(S.turn,notes);renderAll();play(null,S.turn%2?(S.turn-1)*8:S.turn*8,16)}
+  const auditionTurn=()=>play(null,S.turn%2?(S.turn-1)*8:S.turn*8,16);
+  if(d.tx){ // every press makes a new, different phrase; earlier ones stay in the tray to go back to
+    if(!VAR||VAR.turn!==S.turn||VAR.kind!==d.tx)VAR={turn:S.turn,kind:d.tx,src:+d.src,list:[],next:0,sel:-1};
+    const g=makeVariants(d.tx,+d.src,S.turn,1,VAR.next);if(!g.out.length){SC.toast('新しい候補を作れませんでした');return}
+    VAR.next=g.next;VAR.list.push(g.out[0]);if(VAR.list.length>12)VAR.list.shift();VAR.sel=VAR.list.length-1;
+    setPhrase(S.turn,g.out[0]);renderAll();auditionTurn()}
+  if(d.vpick!=null&&VAR){VAR.sel=+d.vpick;setPhrase(S.turn,VAR.list[VAR.sel]);renderAll();auditionTurn()}
   if(d.pick){const [bar,deg]=d.pick.split(',').map(Number);S.chords[bar]=deg;persist();renderAll();const c=diat()[deg];A.chord(T.voice(c.root,c.q,58))}
   const act=d.act;
   if(act==='play-turn')play(null,S.turn*8,8);
