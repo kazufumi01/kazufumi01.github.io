@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>シンセサイザーの方式 — FM・サンプル・ウェーブテーブル・グラニュラーほか | 資料コーナー</title>
+<meta name="description" content="アナログ以外のシンセサイザーの方式（FM、PCM／サンプリング、ウェーブテーブル、加算合成、グラニュラー、物理モデリング）の原理と特徴、代表的な実機とプラグイン。FMとウェーブテーブルは音を出して試せます。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/synth-types.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>
+.demo{background:var(--page);border:1px solid var(--line);padding:12px 14px;margin:16px 0}
+.demo .row{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.demo .row output{font-family:var(--mono);font-size:12px;text-align:right}
+.demo input[type=range]{width:100%;accent-color:var(--red)}
+.demo svg{width:100%;height:auto;display:block;margin:6px 0}
+.demo .ctl{justify-content:flex-start}
+.hbars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 14px;font-size:12px}
+.hbars label{display:grid;grid-template-columns:3.2em 1fr;align-items:center}
+.uv{font-size:10.5px;color:var(--red);border:1px dashed var(--red);padding:0 3px;margin-left:3px;white-space:nowrap}
+.src li{font-size:13px}
+@media(max-width:560px){.demo .row{grid-template-columns:6em 1fr 4em}.hbars{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › シンセサイザーの方式</p>
+<p class="eyebrow">Reference 16</p>
+<h1>シンセサイザーの方式</h1>
+<p class="lede">アナログ（減算合成）以外にも、シンセサイザーには「音の波形をどう作るか」の違いで、いくつもの方式があります。FM、サンプル、ウェーブテーブル、加算、グラニュラー、物理モデリングの原理と得意・不得意を、代表的な実機とプラグインとともに整理します。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#map">方式の地図</a></li><li><a href="#fm">FM合成</a></li><li><a href="#pcm">PCM／サンプリング</a></li><li><a href="#wt">ウェーブテーブル</a></li>
+<li><a href="#add">加算合成</a></li><li><a href="#gran">グラニュラー合成</a></li><li><a href="#pm">物理モデリング</a></li><li><a href="#other">その他とハイブリッド</a></li><li><a href="#pick">目的別の選び方</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<div class="box"><b class="t">この資料の範囲</b>減算合成（アナログ方式、アナログモデリング）の基本は、<a href="./">資料コーナー</a>の別の資料でまとめています。ここでは、それ以外の方式の「原理と特徴」を紹介します。製品名・発売年は出典（10章）と照合したものだけを通常の表記にし、照合できていないものには<small class="uv">未確認</small>を付けています。現行の仕様や価格はメーカーの情報を確認してください。</div>
+
+<h2 id="map">1. 方式の地図</h2>
+<p>どの方式も、最終的には「波形を作る → フィルターで整える → エンベロープやLFOで時間変化させる」という流れは共通です。違いは<b>最初の「波形を作る」部分</b>にあります。</p>
+<div class="tblwrap"><table>
+<tr><th>方式</th><th>音の作り方</th><th>得意</th><th>苦手</th></tr>
+<tr><td><a href="#fm">FM</a></td><td>ある波形（モジュレーター）で、別の波形（キャリア）の周波数を揺らす</td><td>金属的・ベル・エレピ・ベース。少ないパラメーターで複雑な倍音</td><td>音作りが直感的でない。太い温かさ</td></tr>
+<tr><td><a href="#pcm">PCM／サンプリング</a></td><td>録音した音をそのまま再生し、音程・長さを変える</td><td>生楽器のリアルさ、ドラム、あらゆる素材</td><td>音色の滑らかな連続変化。容量</td></tr>
+<tr><td><a href="#wt">ウェーブテーブル</a></td><td>1周期分の波形を並べた表を読み出し、位置で波形を切り替え・補間</td><td>動きのあるデジタルなパッド・リード・ベース</td><td>ざらつきのない素直な生楽器</td></tr>
+<tr><td><a href="#add">加算</a></td><td>多数の正弦波（倍音）を足し合わせる</td><td>倍音の厳密な制御、オルガン、分析と再合成</td><td>パラメーター数が多く、操作が大変</td></tr>
+<tr><td><a href="#gran">グラニュラー</a></td><td>音を数十ミリ秒の粒に刻み、並べ直す</td><td>質感、テクスチャー、アンビエント、サウンドデザイン</td><td>正確な音程やアタックの再現</td></tr>
+<tr><td><a href="#pm">物理モデリング</a></td><td>弦・管・膜などの振る舞いを数式で再現する</td><td>演奏に応じた自然な反応、弦・管・ピアノ</td><td>計算が重い。音作りに楽器の知識が要る</td></tr>
+</table></div>
+<p class="cap">音が出る仕組みの違いなので、「どれが一番良い」ではありません。多くの現行機は、複数の方式を組み合わせたハイブリッドです（<a href="#other">8章</a>）。</p>
+
+<!-- ============ FM ============ -->
+<h2 id="fm">2. FM合成（Frequency Modulation）</h2>
+<h3>原理</h3>
+<p>FMでは、<b>キャリア</b>（実際に聞こえる波形）の周波数を、<b>モジュレーター</b>（揺らす側の波形）で、音声帯域の速さで揺らします。ビブラート（LFOで周波数を揺らす）と同じ仕組みですが、揺らす速さが可聴域にあるため、揺れが音程の変化ではなく<b>新しい倍音（サイドバンド）</b>として聞こえます。</p>
+<p>サイドバンドは、キャリア周波数 <i>f<sub>c</sub></i> の両側に、モジュレーター周波数 <i>f<sub>m</sub></i> の間隔で並びます。</p>
+<pre class="math">サイドバンドの位置 = fc ± n × fm   (n = 0, 1, 2, 3 …)
+変調指数 I = 周波数の揺れ幅 Δf ÷ fm
+各サイドバンドの大きさ = ベッセル関数 Jn(I)</pre>
+<ul>
+<li><b>fc : fm の比</b>が音色の骨格を決めます。整数比（1:1、1:2、2:1 など）なら、サイドバンドが倍音列に並んで<b>音程のある音</b>、2:1.41 のような整数でない比だと、倍音列からずれて<b>ベルや金属のような音</b>になります。</li>
+<li><b>変調指数 I</b>は、倍音の量（明るさ）を決めます。I が大きいほどサイドバンドが遠くまで広がり、音が明るく荒くなります。I をエンベロープで時間変化させると、アタックで明るく、減衰とともに丸くなる音が作れます（エレピやベルの表現）。</li>
+</ul>
+<h3>試してみる</h3>
+<div class="demo" id="fmdemo">
+<div class="row"><span>キャリア比 fc</span><input type="range" id="fcr" min="1" max="4" step="1" value="1"><output id="fcv"></output></div>
+<div class="row"><span>モジュレーター比 fm</span><input type="range" id="fmr" min="0.5" max="8" step="0.01" value="2"><output id="fmv"></output></div>
+<div class="row"><span>変調指数 I</span><input type="range" id="fi" min="0" max="10" step="0.1" value="2"><output id="fiv"></output></div>
+<svg id="fmsvg" viewBox="0 0 560 190" role="img" aria-label="FMのスペクトル図"></svg>
+<div class="ctl"><button id="fmplay" aria-pressed="false">▶ 音を出す</button><button id="fmenv" aria-pressed="false">変調指数を減衰させる（エレピ風）</button></div>
+<p class="cap" id="fmnote"></p>
+<p class="cap">基準周波数は 220 Hz（A3）。fc＝220×比、fm＝220×比 です。棒は各成分の大きさ（Jn(I) の絶対値）。負の周波数側に出た成分は反射して正側に重なります。音量は控えめにしてあります。</p>
+</div>
+<ul>
+<li>まず fc=1, fm=1 で I を 0 から上げると、サイン波が徐々にノコギリ波に近い明るい音に変わります。</li>
+<li>fc=1, fm=2 は奇数倍音が中心の、クラリネットのような芯の音になります（fm が fc の2倍だと、サイドバンドが奇数倍に並びます）。</li>
+<li>fm を 1.41 のように、キャリアと単純な整数比にならない値にすると、成分が倍音列から外れ、鐘のような音になります。</li>
+</ul>
+<h3>歴史と特徴</h3>
+<ul>
+<li>ジョン・チョウニング（スタンフォード大学）が1967年に偶然発見したとされ、スタンフォード大が特許を取得。ヤマハは最初に1年間の試験的な使用許諾を受け、1975年に独占権を得ました。その成果の<b>DX7（1983年）</b>で世界的に普及しました。DX7は6つのオペレーター（キャリアとモジュレーターを兼ねる正弦波の発生器）、32種類の接続パターン（アルゴリズム）、16音ポリフォニーです。</li>
+<li>DX7系の実装は、周波数ではなく<b>位相</b>を変調する「位相変調（PM）」と説明されることが多く、数式上はFMとほぼ同じ種類のスペクトルが得られます。<small class="uv">未確認</small>（照合した資料にはDX7の仕様として「digital linear frequency modulation」とあり、PMとの記述は確認できていません）</li>
+<li>少ない演算で複雑な倍音が作れたので、初期のデジタル技術でも実現できました。エレピ、ベル、マリンバ、シンセベース、金属的なアタック音が定番です。</li>
+<li>弱点は、音作りが直感的でないこと。「フィルターを開ける」ような操作ではなく、比と指数を動かして結果を耳で確認する作業になります。</li>
+</ul>
+<h3>代表的な実機とプラグイン</h3>
+<ul>
+<li><b>実機：</b>Yamaha DX7、TX81Z<small class="uv">未確認</small>、Montage／MODX（MODXは2018年発売。FM-Xの8オペレーターは<small class="uv">未確認</small>）、Elektron Digitone<small class="uv">未確認</small>、Korg opsix<small class="uv">未確認</small></li>
+<li><b>プラグイン：</b>Native Instruments FM8<small class="uv">未確認</small>、Dexed（DX7のオープンソースエミュレーター）<small class="uv">未確認</small>、Ableton Live の Operator<small class="uv">未確認</small>、Arturia DX7 V<small class="uv">未確認</small></li>
+</ul>
+
+<!-- ============ PCM ============ -->
+<h2 id="pcm">3. PCM／サンプリング</h2>
+<h3>原理</h3>
+<p>実際の楽器や音を録音（<a href="digital-audio.html">資料05</a>のPCM）し、<b>その録音を鍵盤で再生</b>する方式です。音程は、再生速度を変えて作ります。速く再生すれば高く、遅くすれば低くなります。</p>
+<ul>
+<li><b>マルチサンプル：</b>1つの録音を全音域に引き伸ばすと、離れた音程で不自然になります（再生速度とともに、声や楽器の胴の共鳴＝フォルマントも動くため）。そこで、数半音ごとに別々の録音を割り当てます。</li>
+<li><b>ベロシティーレイヤー：</b>弱く弾いた音と強く弾いた音は音色が違うので、強さごとに別の録音を切り替えます。</li>
+<li><b>ラウンドロビン：</b>同じ音を連打したとき、同じ録音の繰り返しだと機械的なので、複数の録音を順番に鳴らします。</li>
+<li><b>ループ：</b>持続音は、録音の一部を繰り返して、短い録音で長く伸ばします（サステインループ）。</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 560 230" role="img" aria-label="マルチサンプルの割り当て図">
+<g font-size="11" fill="#6f6455"><text x="6" y="22">ベロシティー</text><text x="6" y="36">（強さ）</text><text x="6" y="205">弱</text><text x="6" y="64">強</text></g>
+<g stroke="#2a241d" stroke-width="1">
+<rect x="70" y="46" width="120" height="68" fill="#e9dcb9"/><rect x="190" y="46" width="120" height="68" fill="#f6f0e1"/><rect x="310" y="46" width="120" height="68" fill="#e9dcb9"/><rect x="430" y="46" width="120" height="68" fill="#f6f0e1"/>
+<rect x="70" y="114" width="120" height="68" fill="#f6f0e1"/><rect x="190" y="114" width="120" height="68" fill="#e9dcb9"/><rect x="310" y="114" width="120" height="68" fill="#f6f0e1"/><rect x="430" y="114" width="120" height="68" fill="#e9dcb9"/></g>
+<g font-size="12" text-anchor="middle" fill="#2a241d"><text x="130" y="84">C2 強</text><text x="250" y="84">F2 強</text><text x="370" y="84">C3 強</text><text x="490" y="84">F3 強</text>
+<text x="130" y="152">C2 弱</text><text x="250" y="152">F2 弱</text><text x="370" y="152">C3 弱</text><text x="490" y="152">F3 弱</text></g>
+<g font-size="11" fill="#9b3f24" text-anchor="middle"><path d="M130 46v-6M250 46v-6M370 46v-6M490 46v-6" stroke="#9b3f24"/><text x="130" y="36">録音した音程</text></g>
+
+<text x="310" y="222" font-size="11.5" fill="#6f6455" text-anchor="middle">横：鍵盤の音域（箱ごとに別の録音）　縦：弾く強さ（箱ごとに別の録音）</text>
+</svg>
+<figcaption>マルチサンプルとベロシティーレイヤーのイメージ。実際のライブラリーは、数百〜数千の録音を割り当てる。</figcaption></figure>
+<h3>歴史と特徴</h3>
+<ul>
+<li>初期のサンプラー：Fairlight CMI（1979年。音楽で「サンプリング」という語を広めた機種とされる）、E-mu Emulator（1981年）。その後のAkai MPC（1988年12月のMPC60）は、ヒップホップやダンスミュージックのドラム打ち込みの標準になりました。</li>
+<li><b>LA合成</b>（Linear Arithmetic。Roland D-50、1987年）のように、短いPCMのアタックと、減算合成による持続部分を組み合わせる方式も登場（当時はメモリーが高価だったため）。<b>Korg M1（1988年）</b>は、PCM波形ROM（4 MB、16ビット）を使ったワークステーションの代表です。</li>
+<li>強みはリアルさと汎用性：録音できる音なら、何でも鍵盤で鳴らせます。弱みは、録音そのものの音に縛られること。音色を連続的に変えるのが難しく、ライブラリーは容量が大きくなります。</li>
+</ul>
+<h3>代表的な実機とプラグイン</h3>
+<ul>
+<li><b>実機：</b>Fairlight CMI、E-mu Emulator、Akai MPC、Roland D-50、Korg M1、Kurzweil K250<small class="uv">未確認</small></li>
+<li><b>プラグイン：</b>Native Instruments Kontakt（サンプラーの事実上の標準）<small class="uv">未確認</small>、Ableton Live の Simpler／Sampler<small class="uv">未確認</small>、Logic の Sampler<small class="uv">未確認</small>、Spectrasonics Omnisphere／Keyscape（サンプルとシンセ処理の併用）<small class="uv">未確認</small></li>
+</ul>
+
+<!-- ============ WT ============ -->
+<h2 id="wt">4. ウェーブテーブル</h2>
+<h3>原理</h3>
+<p>「1周期分の波形」を何十〜何百枚も並べた<b>表（テーブル）</b>を作り、<b>どの波形を読み出すかを「位置」で選ぶ</b>方式です。位置を動かすと、波形が別の形に変わるため、倍音の構成が時間とともに変化します。隣り合う波形の間は<b>補間</b>して滑らかにつなぎます。</p>
+<p>位置をLFOやエンベロープ、ベロシティー、モジュレーションホイールで動かせば、減算シンセのフィルターの動きとは違う、デジタルならではの動く音色が得られます。多くのシンセは、これにフィルターと歪みを組み合わせます。</p>
+<h3>試してみる</h3>
+<div class="demo" id="wtdemo">
+<div class="row"><span>位置（テーブル）</span><input type="range" id="wpos" min="0" max="1" step="0.01" value="0"><output id="wposv"></output></div>
+<div class="row"><span>LFOで位置を動かす</span><input type="range" id="wlfo" min="0" max="2" step="0.1" value="0"><output id="wlfov"></output></div>
+<svg id="wtsvg" viewBox="0 0 560 150" role="img" aria-label="ウェーブテーブルの波形"></svg>
+<div class="ctl"><button id="wtplay" aria-pressed="false">▶ 音を出す</button></div>
+<p class="cap" id="wtname"></p>
+<p class="cap">テーブルは「サイン → 三角 → ノコギリ → 矩形 → 細いパルス」の5枚。位置を動かすと、隣り合う2枚を補間します。LFOを上げると、位置が自動で往復します（単位は Hz）。基準周波数は 110 Hz。</p>
+</div>
+<h3>歴史と特徴</h3>
+<ul>
+<li>ヴォルフガング・パルムのウェーブテーブル方式が、PPG Wave（Wave 2、1981年）で製品になりました（前身は1978年のWavecomputer 360）。のちに Waldorf Microwave（1989年）へ引き継がれました。波形間は補間して、切り替わりが飛ばないようにしています。</li>
+<li>2010年代にソフトウェアで再び注目されます。Serum（Xfer Records、2014年）は、EDMの制作者を中心に広く使われました。波形を描いたり読み込んだり、画面で変化を見られる点が特徴とされます<small class="uv">未確認</small>。Vital（2020年頃）は、無料版のあるプラグインとして普及しました<small class="uv">未確認</small>。</li>
+<li>強みは、デジタルで鮮明な、動きのある音が少ない操作で作れること。弱みは、素直な生楽器のような音には向かない点です。</li>
+</ul>
+<h3>代表的な実機とプラグイン</h3>
+<ul>
+<li><b>実機：</b>PPG Wave、Waldorf Microwave、Waldorf Blofeld<small class="uv">未確認</small>、Korg modwave<small class="uv">未確認</small></li>
+<li><b>プラグイン：</b>Serum、Vital<small class="uv">未確認</small>、Surge XT（オープンソース）<small class="uv">未確認</small>、Native Instruments Massive<small class="uv">未確認</small>、Ableton Live の Wavetable（Live 10〜）、Arturia Pigments<small class="uv">未確認</small></li>
+</ul>
+
+<!-- ============ ADD ============ -->
+<h2 id="add">5. 加算合成（Additive）</h2>
+<h3>原理</h3>
+<p>あらゆる周期的な波形は、正弦波（倍音）の足し算で表せます（フーリエ）。加算合成は、これを逆に使い、<b>倍音を1本ずつ作って足し合わせ</b>て音色を作る方式です。倍音ごとに音量を、さらにはエンベロープを持たせられるため、時間とともに倍音構成が変わる音を、細かく設計できます。</p>
+<h3>試してみる</h3>
+<div class="demo" id="adddemo">
+<div class="ctl" id="addpre"><button data-p="sine">サイン</button><button data-p="saw">ノコギリ</button><button data-p="sq">矩形</button><button data-p="tri">三角</button><button data-p="org">オルガン風</button></div>
+<div class="hbars" id="addbars"></div>
+<svg id="addsvg" viewBox="0 0 560 130" role="img" aria-label="合成された波形"></svg>
+<div class="ctl"><button id="addplay" aria-pressed="false">▶ 音を出す</button></div>
+<p class="cap">1〜8倍音の大きさを動かして、波形がどう変わるかを見られます。ノコギリ波は 1/n、矩形波は奇数倍音だけの 1/n、三角波は奇数倍音の 1/n² で、本来は無限に倍音を足しますが、ここでは8倍音までです。基準周波数は 110 Hz。</p>
+</div>
+<h3>歴史と特徴</h3>
+<ul>
+<li>原型は、<b>ハモンドオルガン</b>（1935年〜）。回転するトーンホイールが正弦波に近い信号を出し、ドローバーで各成分の量を混ぜる、電気機械式の加算合成と説明されます。</li>
+<li>デジタルでは、Kawai K5（1980年代半ば。正確な年は<small class="uv">未確認</small>）、K5000（1996年〜）が代表的。コンピューターでは、録音を分析して倍音に分解し、編集して再合成する使い方もあります。</li>
+<li>弱みは、数十〜数百の倍音を扱うため、パラメーターが爆発すること。だから多くの製品では、波形を描く、画像から変換する、などの補助機能と組み合わせます。</li>
+</ul>
+<p><b>代表例：</b>Hammond、Kawai K5／K5000、Image-Line Harmor<small class="uv">未確認</small>、NI Razor（Reaktor）<small class="uv">未確認</small>、Alchemy（Logicに付属）<small class="uv">未確認</small>。</p>
+
+<!-- ============ GRAN ============ -->
+<h2 id="gran">6. グラニュラー合成</h2>
+<h3>原理</h3>
+<p>録音した音を、<b>グレイン（grain、粒）</b>と呼ばれる、およそ1〜100ミリ秒程度（典型値）の小さな断片に刻み、大量に重ねて並べ直す方式です。各グレインには、プチッというノイズを避けるために、両端を小さくする窓（エンベロープ）をかけます。</p>
+<figure class="fig">
+<svg viewBox="0 0 560 250" role="img" aria-label="グラニュラー合成の図">
+<g font-size="11.5" fill="#6f6455"><text x="10" y="18">元の録音</text><text x="10" y="150">出力（グレインを重ねる）</text></g>
+<rect x="10" y="26" width="540" height="64" fill="#f6f0e1" stroke="#c9b994"/>
+<path id="gsrc" d="" fill="none" stroke="#2c4a6e" stroke-width="1.2"/>
+<g fill="#9b3f24" fill-opacity=".18" stroke="#9b3f24"><rect x="130" y="26" width="70" height="64"/><rect x="170" y="26" width="70" height="64" stroke-dasharray="3 2"/></g>
+<text x="130" y="104" font-size="11" fill="#9b3f24">位置（Position）</text>
+<g id="ggr"></g>
+<path d="M165 90v52M205 90v52M360 90v52" stroke="#9b3f24" stroke-dasharray="3 3" fill="none"/>
+<line x1="10" y1="226" x2="550" y2="226" stroke="#6f6455"/>
+<text x="280" y="244" font-size="11.5" fill="#6f6455" text-anchor="middle">時間 →　　グレインの間隔が短い（密度が高い）ほど、重なって連続した音になる</text>
+</svg>
+<figcaption>録音の一部を窓で切り出し（赤い範囲）、出力側に、位置・音程・タイミングを少しずつ変えて、大量に並べる。</figcaption></figure>
+<h3>主なパラメーター</h3>
+<div class="tblwrap"><table>
+<tr><th>パラメーター</th><th>意味</th><th>音への影響</th></tr>
+<tr><td>Position</td><td>録音のどこから切り出すか</td><td>動かすと、録音の中をスキャンする。止めると、1点の音が伸びる（フリーズ）</td></tr>
+<tr><td>Grain Size</td><td>粒の長さ（典型値は1〜100 ms。10〜100 msは筆者の使用上の目安）</td><td>短い：ざらざら、音程が曖昧に。長い：元の音色が残る</td></tr>
+<tr><td>Density</td><td>1秒あたりのグレイン数</td><td>低い：粒が聞こえる。高い：滑らか</td></tr>
+<tr><td>Pitch</td><td>各グレインの再生速度</td><td>時間を変えずに音程だけ変える（タイムストレッチ／ピッチシフト）</td></tr>
+<tr><td>Spray／Random</td><td>位置・音程・タイミングのばらつき</td><td>大きくすると、雲のようなテクスチャーに</td></tr>
+</table></div>
+<h3>歴史と特徴</h3>
+<ul>
+<li>音を「粒」で捉える考えは、物理学者デニス・ガボールの1947年の論文までさかのぼります。作曲家イアニス・クセナキスがテープ編集と音源で実践（1959年の Analogique A-B）、1974年にカーティス・ローズがコンピューターで初めて実装、1986年にバリー・トラックスがリアルタイム化しました。</li>
+<li>ポイントは、<b>時間と音程を別々に操作できる</b>こと。1つの音を数分に引き伸ばしたり、凍らせたり、壊したりできます。</li>
+<li>弱みは、正確な音程やアタックの再現が苦手なこと。楽器音を弾くより、<b>質感づくり・パッド・環境音・効果音</b>に向きます。Abletonのワープモード「Texture」「Tones」も、グラニュラー的な処理だとされます<small class="uv">未確認</small>。</li>
+</ul>
+<p><b>代表例：</b>Mutable Instruments Clouds（ユーロラック）、Make Noise Morphagene（ユーロラック）、Output Portal<small class="uv">未確認</small>、Ableton Granulator II（Max for Live）<small class="uv">未確認</small>、Arturia Pigments のグラニュラーエンジン<small class="uv">未確認</small>。</p>
+
+<!-- ============ PM ============ -->
+<h2 id="pm">7. 物理モデリング</h2>
+<h3>原理</h3>
+<p>録音を使うのではなく、<b>楽器そのものの物理を数式で再現</b>する方式です。弦なら「弾く（励振）→ 弦が振動する → 胴が響く」を、管楽器なら「息 → 管の中の空気の共鳴 → ベルから出る」を、計算でシミュレートします。</p>
+<figure class="fig">
+<svg viewBox="0 0 560 150" role="img" aria-label="Karplus-Strongの図">
+<g stroke="#2a241d" fill="#f6f0e1"><rect x="14" y="52" width="100" height="44"/><rect x="190" y="30" width="190" height="44"/><rect x="190" y="90" width="190" height="40"/><circle cx="440" cy="52" r="18"/><rect x="470" y="52" width="0" height="0"/></g>
+<g font-size="12" text-anchor="middle" fill="#2a241d"><text x="64" y="72">励振</text><text x="64" y="88" font-size="10.5" fill="#6f6455">弾く・吹く・こする</text>
+<text x="285" y="50">ディレイライン</text><text x="285" y="66" font-size="10.5" fill="#6f6455">長さ ＝ 1周期（音程）</text>
+<text x="285" y="108">ローパスフィルター</text><text x="285" y="122" font-size="10.5" fill="#6f6455">高域から減衰（音が丸くなる）</text><text x="440" y="56" font-size="14">＋</text></g>
+<g stroke="#2c4a6e" fill="none" stroke-width="1.4"><path d="M114 74h30v-22h46M380 52h42M458 52h40"/><path d="M285 74v16M380 110h60V70M190 110h-46V74"/></g>
+<text x="520" y="56" font-size="12" fill="#9b3f24" text-anchor="middle">出力</text>
+</svg>
+<figcaption>最も単純な物理モデリング、Karplus-Strong法（1983年）。ノイズを1周期分のディレイに入れ、フィルターを通して循環させると、弦のような減衰音になる。</figcaption></figure>
+<ul>
+<li>ディレイラインの長さが、そのまま音程を決めます（長さ＝1／周波数）。ローパスフィルターで、一周ごとに高域が減るため、「ブライトに始まり、徐々に丸くなる」弦の特徴が出ます。</li>
+<li>発展形が<b>ウェーブガイド合成</b>（ジュリアス・スミス、スタンフォード大学）。スタンフォード大の関連特許をヤマハがライセンスし、のちに VL1 などの製品になりました（VL1の発売年は<small class="uv">未確認</small>。1994年とされることが多い）。</li>
+<li>強みは、<b>弾き方への反応</b>が自然なこと。強さ、ブレスの圧力、弓の速度などを滑らかに連続して変えられ、サンプルでは足りない「録音していない弾き方」も出せます。ピアノを物理モデルで作る Pianoteq のように、サンプル容量が極めて小さいのも利点です。</li>
+<li>弱みは、演算が重いことと、「欲しい音」へ向かう操作が、楽器の構造の理解を要すること。</li>
+</ul>
+<p><b>代表例：</b>Yamaha VL1<small class="uv">未確認</small>、Korg Prophecy／Z1<small class="uv">未確認</small>、Modartt Pianoteq（2006年〜）、Applied Acoustics Systems の Chromaphone・String Studio<small class="uv">未確認</small>、Ableton の Collision・Tension（Live Suite）<small class="uv">未確認</small>。</p>
+
+<!-- ============ OTHER ============ -->
+<h2 id="other">8. その他とハイブリッド</h2>
+<div class="tblwrap"><table>
+<tr><th>名前</th><th>概要</th><th>例</th></tr>
+<tr><td>位相歪み合成（PD）</td><td>サイン波を読み出す位相の進み方を曲げて、フィルターのような倍音を作る。FMより素直で、軽い</td><td>Casio CZ-101（1984年11月）</td></tr>
+<tr><td>LA合成</td><td>短いPCMのアタックと、合成した持続部を組み合わせる</td><td>Roland D-50（1987年）</td></tr>
+<tr><td>ベクトル合成</td><td>4つの音源の音量バランスを、ジョイスティックで二次元的に動かす</td><td>Sequential Prophet VS（1986年<small class="uv">未確認</small>）、Korg Wavestation（1990年）</td></tr>
+<tr><td>スペクトル／リシンセシス</td><td>音を周波数成分に分解し、編集して作り直す。加算合成の応用</td><td>Harmor<small class="uv">未確認</small>、Alchemy<small class="uv">未確認</small></td></tr>
+<tr><td>ニューラル（AI）音色生成</td><td>機械学習で、波形や音色空間を学習し、新しい音を生成する。仕組みや課題は、AI音楽生成の別の資料で整理する予定</td><td>研究：DDSP、RAVE など<small class="uv">未確認</small></td></tr>
+</table></div>
+<p>最近の製品の多くは、<b>複数の方式を同じ画面で組み合わせる</b>のが普通です。たとえば Arturia Pigments は、ウェーブテーブル、アナログモデリング、サンプル／グラニュラー、加算（ハーモニック）のエンジンを組み合わせられる、とされます<small class="uv">未確認</small>。Serum などのウェーブテーブルシンセも、フィルターや歪みなどの別の処理を併用します。方式は「どれか1つを選ぶ」ものではなく、道具箱の中の別々の道具と考えると、使い分けが見えてきます。</p>
+
+<h2 id="pick">9. 目的別の選び方</h2>
+<div class="tblwrap"><table>
+<tr><th>作りたい音</th><th>まず試す方式</th><th>理由</th></tr>
+<tr><td>エレピ、ベル、マリンバ</td><td>FM</td><td>少ない設定で、倍音がアタックから減衰へ変化する音が作れる</td></tr>
+<tr><td>生ピアノ、ストリングス、ブラス</td><td>サンプル（または物理モデリング）</td><td>録音のリアルさが最優先。物理モデリングは容量と弾き方への反応で有利</td></tr>
+<tr><td>動くパッド、リード、EDMのベース</td><td>ウェーブテーブル</td><td>位置のモジュレーションで、短時間に音色が変わる</td></tr>
+<tr><td>オルガン、倍音を厳密に設計した音</td><td>加算</td><td>倍音を直接指定できる</td></tr>
+<tr><td>アンビエント、質感、効果音</td><td>グラニュラー</td><td>時間と音程を別々に操作でき、録音から無限に音を作れる</td></tr>
+<tr><td>温かい太いベース、ブラス、パッド</td><td>アナログ／アナログモデリング</td><td>フィルターとオシレーターの組み合わせ（別資料）</td></tr>
+</table></div>
+<div class="box"><b class="t">耳で比べるコツ</b>同じフレーズを、方式の違うシンセ（例：Ableton の Operator、Wavetable、Simpler）で弾いて、スペクトラムアナライザーで倍音の出方を見比べてください。FMはサイドバンドが等間隔、ウェーブテーブルは位置とともに倍音がうねり、サンプルは録音ごとの揺らぎが見えるはずです。</div>
+
+<h2 id="src">10. 出典と確認状況</h2>
+<p>年号・仕様は、次の公開資料（主にWikipedia）の記述と照合しました（2026年12月に確認）。Wikipediaは一次資料ではないため、重要な数値は、メーカーの資料でも再確認してください。</p>
+<ul class="src">
+<li><b>照合できたもの：</b>DX7（1983年、6オペレーター、32アルゴリズム、16音）／FMの発見（1967年）とヤマハの独占権（1975年）／PPG Wave（1981年）・Wavecomputer 360（1978年）／Waldorf Microwave（1989年）／グラニュラー（Gabor 1947、Xenakis 1959、Roads 1974、Truax 1986、粒の長さ 1〜100 ms）／Karplus-Strong（1983年）とウェーブガイドの関係／Roland D-50（1987年、LA合成）／Fairlight CMI（1979年）／E-mu Emulator（1981年）／Korg M1（1988年）／Akai MPC60（1988年12月）／Korg Wavestation（1990年）／Casio CZ-101（1984年11月）／Kawai K5000（1996年）／Hammond（1935年、加算合成と説明）／Serum（2014年）／Pianoteq（2006年）／Mutable Clouds・Make Noise Morphagene（グラニュラー機材）／Ableton Live 10 の Wavetable。</li>
+<li><b>未確認（<small class="uv">未確認</small>）：</b>本文で印を付けた製品名・年号・機能。広く知られていますが、今回は出典と照合していません。</li>
+<li><b>確認できなかった点：</b>DX7が「位相変調」である旨（照合した資料はFMと記載）。Kawai K5の正確な発売年（K5000の資料に「約10年前」とだけある）。</li>
+</ul>
+<p class="cap">試聴音の音量：FM・ウェーブテーブル・加算合成のデモ音は、実測で平均RMS −20 dBFS以下、ピーク −17 dBFS以下です（ブラウザーのオフライン描画で、パラメーターを変えた全組み合わせの最大値を測定）。</p>
+
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="./">資料コーナーへ →</a></div>
+<p class="foot">年号・製品情報は10章の出典との照合結果に基づきます（未確認は印付き）。製品の現行仕様、価格、対応環境はメーカーの情報を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function E(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function $(i){return document.getElementById(i)}
+var ac=null,cur=null;
+function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;ac=new C()}if(ac.state==='suspended')ac.resume();return ac}
+function stopCur(){if(cur){try{cur.stop()}catch(e){}cur=null}}
+/* 1つの再生だけを保つ。stop関数と、ボタンの表示を戻す関数を登録 */
+var resetBtns=[];
+function resetAll(){stopCur();resetBtns.forEach(function(f){f()})}
+function bindPlay(btn,start,stop){
+  function reset(){btn.setAttribute('aria-pressed','false');btn.textContent='▶ 音を出す'}
+  resetBtns.push(reset);
+  btn.addEventListener('click',function(){
+    if(btn.getAttribute('aria-pressed')==='true'){stop();resetAll();return}
+    resetAll();start();btn.setAttribute('aria-pressed','true');btn.textContent='■ 止める'});
+}
+/* ---- FM ---- */
+function bessel(n,x){var s=0,h=x/2,t=Math.pow(h,n),k,f=1,i;for(i=2;i<=n;i++)f*=i;t/=f;
+  for(k=0;k<40;k++){s+=t;t*=-(h*h)/((k+1)*(k+1+n))}return s}
+function Jn(n,x){return n>=0?bessel(n,x):((-n)%2?-1:1)*bessel(-n,x)}
+var F0=220;
+function fmSpec(c,m,I){var o={},n,f,a;
+  for(n=-14;n<=14;n++){f=c+n*m;a=Jn(n,I);if(f<0){f=-f;a=-a}f=Math.round(f*1000)/1000;o[f]=(o[f]||0)+a}
+  var r=[];for(var k in o)r.push([parseFloat(k),Math.abs(o[k])]);return r}
+function drawFM(){
+  var c=+$('fcr').value,m=+$('fmr').value,I=+$('fi').value;
+  $('fcv').textContent=c+'×';$('fmv').textContent=m.toFixed(2)+'×';$('fiv').textContent=I.toFixed(1);
+  var sv=$('fmsvg');sv.innerHTML='';
+  var X0=30,W=520,Y0=160,H=130,max=14;
+  E('line',{x1:X0,y1:Y0,x2:X0+W,y2:Y0,stroke:'#6f6455'},sv);
+  for(var h=0;h<=max;h+=2){var x=X0+h/max*W;E('line',{x1:x,y1:Y0,x2:x,y2:Y0+4,stroke:'#6f6455'},sv);
+    E('text',{x:x,y:Y0+17,'text-anchor':'middle','font-size':10.5,fill:'#6f6455'},sv).textContent=(h*F0>=1000?(h*F0/1000)+'k':h*F0)}
+  E('text',{x:X0+W,y:186,'text-anchor':'end','font-size':10.5,fill:'#6f6455'},sv).textContent='周波数 (Hz)';
+  var sp=fmSpec(c,m,I);
+  sp.forEach(function(p){var f=p[0],a=p[1];if(a<0.01||f>max)return;
+    var x=X0+f/max*W,hh=Math.min(1,a)*H;
+    E('line',{x1:x,y1:Y0,x2:x,y2:Y0-hh,stroke:Math.abs(f-c)<1e-6?'#9b3f24':'#2c4a6e','stroke-width':4},sv)});
+  function gcd(a,b){return b?gcd(b,a%b):a}
+  var f0=0,k;for(k=1;k<=24&&!f0;k++){if(Math.abs(c*k-Math.round(c*k))<.012&&Math.abs(m*k-Math.round(m*k))<.012)f0=gcd(Math.round(c*k),Math.round(m*k))/k}
+  var msg;if(f0&&Math.max(c,m)/f0<=8)msg='成分はすべて約 '+Math.round(f0*F0)+' Hz の整数倍：音程のある音（倍音列）';
+  else msg='共通の基音が低いか、整数倍に並ばない：ベル・金属的な音';
+  $('fmnote').textContent=msg+'。赤い棒がキャリア。';
+  return {c:c,m:m,I:I};
+}
+['fcr','fmr','fi'].forEach(function(i){$(i).addEventListener('input',function(){drawFM();fmLive()})});
+var fmN=null;
+function fmLive(){if(!fmN||fmN.env)return;var p=drawFM();fmN.mg.gain.value=p.I*p.m*F0;fmN.car.frequency.value=p.c*F0;fmN.mod.frequency.value=p.m*F0}
+bindPlay($('fmplay'),function(){
+  var a=ctx(),p=drawFM(),car=a.createOscillator(),mod=a.createOscillator(),mg=a.createGain(),out=a.createGain();
+  car.frequency.value=p.c*F0;mod.frequency.value=p.m*F0;mg.gain.value=p.I*p.m*F0;out.gain.value=0.12;
+  mod.connect(mg);mg.connect(car.frequency);car.connect(out);out.connect(a.destination);
+  var env=$('fmenv').getAttribute('aria-pressed')==='true';
+  fmN={car:car,mod:mod,mg:mg,out:out,env:false};
+  car.start();mod.start();
+  cur={stop:function(){var t=a.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,0.03);car.stop(t+0.2);mod.stop(t+0.2);fmN=null;clearInterval(fmN&&fmN.iv)}};
+  if(env)fmPulse();
+},function(){});
+var fmIv=null;
+function fmPulse(){ /* 1.4秒ごとに鳴らし直し、指数と音量が減衰 */
+  var a=ctx();if(!fmN)return;fmN.env=true;clearInterval(fmIv);
+  function hit(){if(!fmN)return;var p=drawFM(),t=a.currentTime;
+    fmN.mg.gain.cancelScheduledValues(t);fmN.mg.gain.setValueAtTime(p.I*p.m*F0,t);fmN.mg.gain.exponentialRampToValueAtTime(Math.max(1,p.I*p.m*F0*0.04),t+1.2);
+    fmN.out.gain.cancelScheduledValues(t);fmN.out.gain.setValueAtTime(0.14,t);fmN.out.gain.exponentialRampToValueAtTime(0.0008,t+1.3)}
+  hit();fmIv=setInterval(hit,1500);
+}
+$('fmenv').addEventListener('click',function(){var b=this,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+  if($('fmplay').getAttribute('aria-pressed')==='true'){if(on)fmPulse();else{clearInterval(fmIv);if(fmN){fmN.env=false;fmN.out.gain.cancelScheduledValues(ac.currentTime);fmN.out.gain.value=0.12;fmLive()}}}});
+resetBtns.push(function(){clearInterval(fmIv);fmN=null});
+drawFM();
+
+/* ---- Wavetable ---- */
+var N=256,TB=[];
+function mk(f){var a=[],i;for(i=0;i<N;i++)a.push(f(i/N));return a}
+TB.push(['サイン',mk(function(t){return Math.sin(2*Math.PI*t)})]);
+TB.push(['三角',mk(function(t){return 1-4*Math.abs(((t+.25)%1)-.5)})]);
+TB.push(['ノコギリ',mk(function(t){return 2*t-1})]);
+TB.push(['矩形',mk(function(t){return t<.5?1:-1})]);
+TB.push(['細いパルス',mk(function(t){return t<.12?1:-1})]);
+function wtAt(pos){var x=pos*(TB.length-1),i=Math.min(TB.length-2,Math.floor(x)),f=x-i,A=TB[i][1],B=TB[i+1][1],r=[],k;
+  for(k=0;k<N;k++)r.push(A[k]*(1-f)+B[k]*f);return {s:r,i:i,f:f}}
+function drawWT(pos){
+  var w=wtAt(pos),sv=$('wtsvg');sv.innerHTML='';
+  E('line',{x1:10,y1:75,x2:550,y2:75,stroke:'#c9b994'},sv);
+  var d='';w.s.concat([w.s[0]]).forEach(function(v,k){d+=(k?'L':'M')+(10+k/N*540).toFixed(1)+' '+(75-v*58).toFixed(1)});
+  E('path',{d:d,fill:'none',stroke:'#2c4a6e','stroke-width':2},sv);
+  /* 位置バー */
+  TB.forEach(function(t,k){var x=10+k/(TB.length-1)*540;E('line',{x1:x,y1:142,x2:x,y2:148,stroke:'#6f6455'},sv);
+    E('text',{x:Math.min(520,Math.max(30,x)),y:140,'text-anchor':'middle','font-size':10,fill:'#6f6455'},sv).textContent=t[0]});
+  E('circle',{cx:10+pos*540,cy:145,r:4,fill:'#9b3f24'},sv);
+  var n=Math.round(pos*(TB.length-1));
+  $('wtname').textContent='位置 '+pos.toFixed(2)+'：「'+TB[w.i][0]+'」と「'+TB[w.i+1][0]+'」を '+Math.round((1-w.f)*100)+':'+Math.round(w.f*100)+' で補間';
+  return w;
+}
+function periodic(s){var re=new Float32Array(65),im=new Float32Array(65),k,n;
+  for(k=1;k<65;k++){var a=0,b=0;for(n=0;n<N;n++){var ph=2*Math.PI*k*n/N;a+=s[n]*Math.cos(ph);b+=s[n]*Math.sin(ph)}re[k]=2*a/N;im[k]=2*b/N}
+  return ac.createPeriodicWave(re,im)}
+var wtN=null,wtT=0,wtRaf=0;
+function wtPos(){var base=+$('wpos').value,l=+$('wlfo').value;
+  if(l>0){var t=(performance.now()/1000)*l;return 0.5-0.5*Math.cos(2*Math.PI*t)}return base}
+function wtUpdate(){var p=wtPos();$('wposv').textContent=(+$('wpos').value).toFixed(2);$('wlfov').textContent=(+$('wlfo').value).toFixed(1)+' Hz';
+  var w=drawWT(p);if(wtN)wtN.osc.setPeriodicWave(periodic(w.s))}
+$('wpos').addEventListener('input',wtUpdate);$('wlfo').addEventListener('input',function(){wtUpdate();wtLoop()});
+function wtLoop(){cancelAnimationFrame(wtRaf);if(+$('wlfo').value>0){(function f(){wtUpdate();wtRaf=requestAnimationFrame(f)})()}}
+bindPlay($('wtplay'),function(){var a=ctx(),o=a.createOscillator(),g=a.createGain();
+  o.frequency.value=110;g.gain.value=0.12;o.connect(g);g.connect(a.destination);wtN={osc:o,g:g};o.setPeriodicWave(periodic(wtAt(wtPos()).s));o.start();
+  cur={stop:function(){var t=a.currentTime;g.gain.setTargetAtTime(0,t,0.03);o.stop(t+0.2);wtN=null}}},function(){});
+resetBtns.push(function(){wtN=null});
+wtUpdate();wtLoop();
+
+/* ---- Additive ---- */
+var NH=8,hv=[1,0,0,0,0,0,0,0],bars=$('addbars'),sl=[];
+for(var i=1;i<=NH;i++){(function(i){var lb=document.createElement('label');lb.innerHTML='<span>'+i+'倍音</span>';
+  var r=document.createElement('input');r.type='range';r.min=-1;r.max=1;r.step=.01;r.value=hv[i-1];lb.appendChild(r);bars.appendChild(lb);
+  r.addEventListener('input',function(){hv[i-1]=+r.value;drawAdd()});sl.push(r)})(i)}
+var PRE={sine:function(n){return n==1?1:0},saw:function(n){return 1/n},sq:function(n){return n%2?1/n:0},tri:function(n){return n%2?(((n-1)/2)%2?-1:1)/(n*n):0},org:function(n){return [1,.7,.5,0,.4,0,0,.25][n-1]}};
+Array.prototype.forEach.call($('addpre').querySelectorAll('button'),function(b){b.addEventListener('click',function(){
+  var f=PRE[b.getAttribute('data-p')];for(var n=1;n<=NH;n++){hv[n-1]=f(n);sl[n-1].value=hv[n-1]}drawAdd()})});
+function addSamples(){var r=[],k,n;for(k=0;k<N;k++){var v=0;for(n=1;n<=NH;n++)v+=hv[n-1]*Math.sin(2*Math.PI*n*k/N);r.push(v)}
+  var m=Math.max.apply(null,r.map(Math.abs));if(m>1e-6)r=r.map(function(v){return v/m});return r}
+var addN=null;
+function drawAdd(){var s=addSamples(),sv=$('addsvg');sv.innerHTML='';
+  E('line',{x1:10,y1:65,x2:550,y2:65,stroke:'#c9b994'},sv);
+  var d='';s.concat([s[0]]).forEach(function(v,k){d+=(k?'L':'M')+(10+k/N*540).toFixed(1)+' '+(65-v*52).toFixed(1)});
+  E('path',{d:d,fill:'none',stroke:'#2c4a6e','stroke-width':2},sv);
+  if(addN&&ac)addN.setPeriodicWave(periodic(s))}
+bindPlay($('addplay'),function(){var a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=110;g.gain.value=0.12;
+  o.connect(g);g.connect(a.destination);o.setPeriodicWave(periodic(addSamples()));o.start();addN=o;
+  cur={stop:function(){var t=a.currentTime;g.gain.setTargetAtTime(0,t,0.03);o.stop(t+0.2);addN=null}}},function(){});
+resetBtns.push(function(){addN=null});
+drawAdd();
+
+/* ---- Granular figure ---- */
+(function(){var d='',i;for(i=0;i<=270;i++){var x=10+i*2,t=i/270,env=Math.sin(Math.PI*t)*(.5+.5*Math.sin(t*23)),y=58+Math.sin(i*.9)*22*env+Math.sin(i*.31)*6;d+=(i?'L':'M')+x+' '+y.toFixed(1)}
+  $('gsrc').setAttribute('d',d);
+  var g=$('ggr'),starts=[30,90,150,215,290,330,400,450],ys=[168,176,164,172,168,178,166,172];
+  var cols=['#2c4a6e','#6f6455'];
+  starts.forEach(function(x,k){var w=60+(k%3)*14,y=ys[k],p='M'+x+' 205';
+    for(var j=0;j<=20;j++){var u=j/20,h=0.5-0.5*Math.cos(2*Math.PI*u);p+='L'+(x+u*w).toFixed(1)+' '+(205-h*(34+(k%2)*8)).toFixed(1)}
+    E('path',{d:p,fill:cols[0],'fill-opacity':.15,stroke:cols[0],'stroke-width':1.2},g)});
+})();
+})();
+</script>
+</body>
+</html>
