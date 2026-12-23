@@ -30,16 +30,24 @@ PW.hz=function(m){return 440*Math.pow(2,(m-69)/12)};
 /* ---------- 音（Web Audio）。出力は平均RMS −18 dBFS 以下・ピーク −6 dBFS 以下 ---------- */
 var BUS=0.10;
 PW.BUS=BUS;
-PW.tone=function(ctx,dest,t,dur,midi,vi){
+PW.tone=function(ctx,dest,t,dur,midi,vi,art,gain){
   var f=PW.hz(midi),g=ctx.createGain(),lp=ctx.createBiquadFilter();
-  lp.type='lowpass';lp.frequency.value=Math.min(5500,f*5);lp.Q.value=0.3;
+  lp.type='lowpass';lp.frequency.value=Math.min(5500,f*(art=='sord'?2.2:art=='pont'?9:art=='pizz'?7:5));lp.Q.value=0.3;
   var o1=ctx.createOscillator(),o2=ctx.createOscillator(),g2=ctx.createGain();
-  o1.type='triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=0.22;
-  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(dest);
-  var pk=0.5,end=t+Math.max(dur,0.1);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+0.035);
-  g.gain.setTargetAtTime(pk*0.78,t+0.035,0.5);
-  g.gain.setTargetAtTime(0,end-0.02,0.07);
+  o1.type=art=='pont'?'sawtooth':'triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=0.22;
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);
+  var pk=(art=='pont'?0.3:0.5)*(gain||1),end=t+Math.max(dur,0.1);
+  if(art=='trem'){var tg=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();tg.gain.value=0.55;lg.gain.value=0.45;lfo.frequency.value=11;lfo.connect(lg);lg.connect(tg.gain);lfo.start(t);lfo.stop(end+0.5);lp.connect(tg);tg.connect(g)}
+  else lp.connect(g);
+  g.connect(dest);
+  g.gain.setValueAtTime(0,t);
+  if(art=='pizz'){
+    g.gain.linearRampToValueAtTime(pk*1.1,t+0.006);g.gain.setTargetAtTime(0,t+0.006,0.16);end=t+1.2;
+  }else{
+    g.gain.linearRampToValueAtTime(pk,t+0.035);
+    g.gain.setTargetAtTime(pk*0.78,t+0.035,0.5);
+    g.gain.setTargetAtTime(0,end-0.02,0.07);
+  }
   o1.start(t);o2.start(t);o1.stop(end+0.5);o2.stop(end+0.5);
 };
 PW.bus=function(ctx){
@@ -58,7 +66,7 @@ PW.play=function(events,bpm,opts){
   if(!AC)AC=new Ctor();
   if(AC.state==='suspended')AC.resume();
   var ctx=AC,bus=PW.bus(ctx),t0=ctx.currentTime+0.06,spb=60/bpm,total=0,raf=0,done=false;
-  events.forEach(function(e){total=Math.max(total,e.t+e.d);PW.tone(ctx,bus,t0+e.t*spb,e.d*spb,e.m,e.v)});
+  events.forEach(function(e){total=Math.max(total,e.t+e.d);PW.tone(ctx,bus,t0+e.t*spb,e.d*spb,e.m,e.v,e.a,e.g)});
   var h={stop:function(){
     if(done)return;done=true;cancelAnimationFrame(raf);
     try{bus.gain.cancelScheduledValues(ctx.currentTime);bus.gain.setTargetAtTime(0,ctx.currentTime,0.02)}catch(e){}
@@ -102,7 +110,7 @@ function eventsOf(spec,mask){
       var n=L[i];if(n.rest||n.tied)continue;
       var d=n.d,j=i;
       while(L[j].o.tie&&L[j+1]&&!L[j+1].rest&&L[j+1].midi==n.midi){j++;d+=L[j].d}
-      ev.push({t:n.t,d:d*0.98,m:n.midi,v:vi});
+      ev.push({t:n.t,d:d*0.98,m:n.midi,v:vi,a:n.o.art||v.art,g:spec.gain});
     }
   });
   return ev;
@@ -165,7 +173,7 @@ PW.score=function(host,spec){
     /* 譜表ごとの音符 */
     var heads=[];
     spec.staves.forEach(function(st,s){
-      st.voices.forEach(function(vi){spec.voices[vi].list.forEach(function(n){if(n.rest&&n.d==2){var p=xOf(n.t),y=rowTop(p.r,s)+2*G;el('rect',{x:p.x-5,y:y-4,width:11,height:4,fill:INK},noteG)}})});
+      st.voices.forEach(function(vi){spec.voices[vi].list.forEach(function(n){if(n.rest&&n.d==2){var p=xOf(n.t),y=rowTop(p.r,s)+2*G;el('rect',{x:p.x-5,y:y-4,width:11,height:4,fill:INK},noteG)}if(n.rest&&n.d==4){var p4=xOf(n.t),y4=rowTop(p4.r,s)+G;el('rect',{x:p4.x-5,y:y4,width:11,height:4,fill:INK},noteG)}})});
       var acc={};
       var onStaff=st.voices.map(function(vi){return spec.voices[vi]});
       var items=[];
