@@ -674,9 +674,9 @@ function buildEvents(parts){
   if(parts.lead)S.melody.forEach(n=>ev.push({part:'lead',m:n.m,t:n.t,d:n.d,v:n.v||.85}));
   return ev;
 }
-function play(parts,len){
+function play(parts,len,events){
   A.init(); PARTS.forEach(([k])=>A.mute(k==='drums'?'drums':k,muted.has(k)));
-  TR.play({events:buildEvents(parts),length:len||32,bpm:S.bpm,swing:GENRES[S.genre].swing,loop:$('#loop').checked,onBeat:onBeat});
+  TR.play({events:events||buildEvents(parts),length:len||32,bpm:S.bpm,swing:GENRES[S.genre].swing,loop:$('#loop').checked,onBeat:onBeat});
   $('#play').textContent='▶ 再生中';
 }
 function onBeat(b){
@@ -852,7 +852,14 @@ document.addEventListener('click',e=>{
   if(act==='clear'){S.melody=[];S.melodyAuto=false;persist();renderStep()}
   if(act==='drum-reset'){S.drums=preset(S.genre).drums;persist();renderStep()}
 });
-function audition(){play({keys:1,bass:1},16);}
+/* audition: one chord per 2 beats (4 chords = 8 beats), plain block chords + root bass so only the progression is heard */
+function auditionEvents(){
+  const ev=[];chords().forEach((c,i)=>{const t=i*2;
+    T.voice(c.root,c.q,62).forEach(m=>ev.push({part:'keys',m,t,d:1.9,v:.75}));
+    SC.bassBar(c.root,'whole',c.root).forEach(n=>ev.push({part:'bass',m:n.m,t,d:1.9,v:n.v}))});
+  return ev;
+}
+function audition(){play({keys:1,bass:1},8,auditionEvents());}
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.slot!=null){S.prog[+t.dataset.slot]=+t.value;changed();return}
