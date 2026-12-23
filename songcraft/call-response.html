@@ -153,6 +153,11 @@ footer a{color:var(--muted)}
 .tb.res.now{background:var(--amber);border-color:var(--amber)}
 .ttxt{display:flex;flex-direction:column;gap:2px;flex:1 1 260px;min-width:0;font-size:14px}
 .ttxt b{font-size:16px}
+.vtray{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.vlist{display:flex;flex-wrap:wrap;gap:8px}
+.vcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:8px 10px;color:var(--teal)}
+.vcard.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.vmore{align-self:stretch}
 .tx{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .tx button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px}
 .tx button b{font-size:14px}
@@ -647,25 +652,38 @@ function clampRange(notes){const ms=notes.map(n=>n.m);if(!ms.length)return notes
 
 /* ---------- transforms: build an answer from a source phrase ---------- */
 function endTarget(role){return role==='A2'?[0]:role==='A1'?[1,4,6]:null}
-function transform(kind,srcIdx,dstIdx){
+function transform(kind,srcIdx,dstIdx,vi){
+  vi=vi||0;
   const src=phrase(srcIdx).map(n=>({...n,t:n.t-srcIdx*8}));
   if(!src.length)return[];
   const role=TURNS[dstIdx].role, off=dstIdx*8;
   let degs=src.map(n=>toDeg(n.m)), rhythm=src.map(n=>({t:n.t,d:n.d}));
-  if(kind==='repeat'){}
+  if(kind==='repeat'){ // v0 as is / v1 last note steps away / v2 last two notes up a step / v3 first note moved to another chord tone
+    const L=degs.length;
+    if(vi%4===1&&L)degs[L-1]+=(vi%8<4?1:-1);
+    if(vi%4===2&&L>1){degs[L-1]+=1;degs[L-2]+=1}
+    if(vi%4===3&&L)degs[0]=nearestDeg(chordDegs(dstIdx*2).filter(c=>c!==((degs[0]%7)+7)%7),degs[0]);
+  }
   if(kind==='sequence'){
     const first=degs[0], tgt=chordDegs(dstIdx*2);let k=-1;
-    for(const c of [-1,1,-2,2,-3,3]){if(tgt.includes((((first+c)%7)+7)%7)){k=c;break}}
+    const ok=[-1,1,-2,2,-3,3,-4,4].filter(c=>tgt.includes((((first+c)%7)+7)%7));
+    k=ok.length?ok[vi%ok.length]:-1;
     degs=degs.map(d=>d+k);
   }
-  if(kind==='invert'){const p=degs[0];degs=degs.map(d=>p-(d-p))}
+  if(kind==='invert'){ // pivot: first note / average / last note / highest note
+    const pv=[degs[0],Math.round(degs.reduce((a,b)=>a+b,0)/degs.length),degs[degs.length-1],Math.max(...degs)][vi%4];
+    degs=degs.map(d=>pv-(d-pv))}
   if(kind==='rhythm'){ // same pitches, new rhythm: long-short swapped, starting on the beat after
-    const durs=rhythm.map(r=>r.d).reverse(); let t=rhythm[0].t; rhythm=durs.map(d=>{const r={t,d};t+=d;return r}).filter(r=>r.t<8);
+    const v=vi%4;
+    if(v===0||v===3){const durs=rhythm.map(r=>r.d).reverse(); let t=rhythm[0].t+(v===3?.5:0); rhythm=durs.map(d=>{const r={t,d};t+=d;return r}).filter(r=>r.t<8)}
+    if(v===1){rhythm=rhythm.map(r=>({t:r.t+.5,d:r.d})).filter(r=>r.t<8)} // pushed half a beat later
+    if(v===2){const h=rhythm.map(r=>({t:r.t/2,d:r.d/2}));rhythm=h.concat(h.map(r=>({t:r.t+4,d:r.d})));degs=degs.concat(degs)} // double time, twice
+    rhythm=rhythm.map(r=>({t:r.t,d:Math.min(r.d,8-r.t)}));
     degs=degs.slice(0,rhythm.length);
   }
   if(kind==='newpitch'){ // keep rhythm, write a new stepwise line toward the target
     const last=phrase(srcIdx).slice(-1)[0], startD=toDeg(last?last.m:60+S.key.t);
-    const tg=endTarget(role)||[0,2,4]; let cur=nearestDeg(chordDegs(dstIdx*2),startD+ (Math.random()<.5?2:-2));
+    const tg=endTarget(role)||[0,2,4]; let cur=nearestDeg(chordDegs(dstIdx*2),startD+ ((vi%2?-1:1)*(Math.random()<.5?2:3)));
     const end=nearestDeg(tg,cur), n=rhythm.length; degs=[];
     for(let i=0;i<n;i++){
       const bar=dstIdx*2+(rhythm[i].t>=4?1:0), strong=Math.abs(rhythm[i].t%2)<1e-6;
@@ -678,6 +696,26 @@ function transform(kind,srcIdx,dstIdx){
   if(tg&&degs.length){const i=degs.length-1;degs[i]=nearestDeg(tg,degs[i])}
   let out=rhythm.map((r,i)=>({m:fromDeg(degs[i],dstIdx*2+(r.t>=4?1:0)),t:r.t+off,d:r.d,v:.85}));
   return clampRange(out);
+}
+
+/* ---------- variations: several candidates per method, shown as a tray (UI state only, not saved) ---------- */
+let VAR=null; // {turn,kind,src,list:[notes],next,sel}
+function makeVariants(kind,src,dst,n,from){
+  const out=[];let tries=0,i=from;
+  while(out.length<n&&tries<24){const nt=transform(kind,src,dst,i++);tries++;if(!nt.length)continue;
+    if(out.some(o=>same(o,nt))||(VAR&&VAR.list.some(o=>same(o,nt))))continue;out.push(nt)}
+  return {out,next:i};
+}
+function miniSvg(notes,dst){
+  if(!notes.length)return '';const ms=notes.map(n=>n.m),lo=Math.min(...ms),hi=Math.max(...ms),W=120,H=34,rng=Math.max(4,hi-lo);
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${notes.map(n=>{const x=(n.t-dst*8)/8*W,w=Math.max(2,n.d/8*W-1),y=H-3-((n.m-lo)/rng)*(H-8);return `<rect x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" width="${w.toFixed(1)}" height="4" rx="1" fill="currentColor"/>`}).join('')}</svg>`;
+}
+function varTray(){
+  if(!VAR||VAR.turn!==S.turn)return '';
+  const nm={repeat:'そのまま返す',sequence:'形を移す',invert:'上下を逆にする',rhythm:'リズムを変える',newpitch:'リズムを借りて新しい音'}[VAR.kind]||'';
+  return `<div class="vtray"><span class="lbl">バリエーション（${nm}）：気に入ったものを選ぶと、下の譜面に入って鳴ります。譜面で直すこともできます。</span>
+  <div class="vlist">${VAR.list.map((nt,k)=>`<button class="vcard${VAR.sel===k?' on':''}" data-vpick="${k}" aria-pressed="${VAR.sel===k}"><span class="lbl">案 ${k+1}</span>${miniSvg(nt,S.turn)}</button>`).join('')}
+  <button class="vmore" data-vmore="1">＋ さらに作る</button></div></div>`;
 }
 
 /* ---------- structure analysis ---------- */
@@ -770,7 +808,7 @@ function renderTurn(){
     guide=`<p>${tn.role==='Q2'?'2回目のCallです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に返事するフレーズを作ります。下の方法から選ぶと候補が入るので、そこから直してください。`} ${end}</p>`;
     tx=phrase(src).length?`<div class="tx">${kinds.map(([k,n,dsc])=>`<button data-tx="${k}" data-src="${src}"><b>${n}</b><span>${dsc}</span></button>`).join('')}</div>`:`<p class="notice">先に「${TURNS[src].name}」を書いてください。</p>`;
   }
-  el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}
+  el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}${varTray()}
   <div class="row spread"><div class="row"><span class="lbl">音価</span><div class="seg">${[[.5,'8分'],[1,'4分'],[2,'2分']].map(([v,n])=>`<button data-len="${v}" class="${S.len===v?'on':''}">${n}</button>`).join('')}</div>
   <span class="lbl">音の数 <span class="count${nCount>=4&&nCount<=8?' ok':''}">${nCount}</span></span></div>
   <div class="row"><button data-act="play-turn">このフレーズを鳴らす</button><button data-act="play-pair">${i%2?'CallとResponseを続けて鳴らす':'次のResponseまで鳴らす'}</button><button data-act="clear-turn">このフレーズを消す</button></div></div>
@@ -807,7 +845,11 @@ document.addEventListener('click',e=>{
   if(d.mode){S.key.mode=d.mode;S.chords=DEF_CH[d.mode].slice();S.melody=S.melody.map(n=>({...n,m:fromDeg(toDeg(n.m),Math.floor(n.t/4))}));persist();renderAll()}
   if(d.len){S.len=+d.len;renderTurn()}
   if(d.mute){A.init();muted.has(d.mute)?muted.delete(d.mute):muted.add(d.mute);A.mute(d.mute,muted.has(d.mute));renderTop()}
-  if(d.tx){const notes=transform(d.tx,+d.src,S.turn);setPhrase(S.turn,notes);renderAll();play(null,S.turn%2?(S.turn-1)*8:S.turn*8,16)}
+  const auditionTurn=()=>play(null,S.turn%2?(S.turn-1)*8:S.turn*8,16);
+  if(d.tx){VAR=null;const g=makeVariants(d.tx,+d.src,S.turn,4,0);if(!g.out.length){SC.toast('候補を作れませんでした');return}
+    VAR={turn:S.turn,kind:d.tx,src:+d.src,list:g.out,next:g.next,sel:0};setPhrase(S.turn,g.out[0]);renderAll();auditionTurn()}
+  if(d.vpick!=null&&VAR){VAR.sel=+d.vpick;setPhrase(S.turn,VAR.list[VAR.sel]);renderAll();auditionTurn()}
+  if(d.vmore&&VAR){const g=makeVariants(VAR.kind,VAR.src,VAR.turn,4,VAR.next);VAR.next=g.next;if(!g.out.length)SC.toast('これ以上、違う候補は作れません');else{VAR.list=VAR.list.concat(g.out);renderTurn()}}
   if(d.pick){const [bar,deg]=d.pick.split(',').map(Number);S.chords[bar]=deg;persist();renderAll();const c=diat()[deg];A.chord(T.voice(c.root,c.q,58))}
   const act=d.act;
   if(act==='play-turn')play(null,S.turn*8,8);
