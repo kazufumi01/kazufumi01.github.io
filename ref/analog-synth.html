@@ -232,18 +232,18 @@ svg .grid line{stroke:#ddd0b2;stroke-width:1}
 <div class="btnrow" id="drumhits"></div>
 <div id="seqwrap"></div>
 <div class="btnrow"><button class="play" id="seqplay" style="font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--ink);background:var(--page);cursor:pointer">▶ 再生</button></div>
-<p class="cap">Kick と Snare のつまみで音を作り、下のグリッドに並べて鳴らせます。Hat は 6つのSquare波（205.3・304.4・369.6・522.7・540・800 Hz）、ClapはBand-passしたノイズで作っています。この周波数は、TR-808の回路解析として広く紹介されている数値ですが、出典は未確認です。</p></div>
+<p class="cap">Kick と Snare のつまみで音を作り、下のグリッドに並べて鳴らせます。Hat は 6つのSquare波（205.3・304.4・369.6・522.7・540・800 Hz）、ClapはBand-passしたノイズで作っています。この周波数は、TR-808の回路を解析した論文（ICMC/SMC 2014）にある数値です（6つの矩形波発振器。うち2つは調整用で、800 Hzと540 Hzに合わせた値）。実際の808ではこの6つの発振器をカウベル・シンバルとも共用します。</p></div>
 
 <h2 id="gear">11. 代表的な機種とプラグイン</h2>
-<p class="cap">年代・仕様は一般に知られる範囲の整理です。細かい仕様・発売年は、各メーカーの公式情報で確認してください。</p>
+<p class="cap">年代・仕様は、Wikipediaの各機種ページとReverbの解説記事で照合しました（909の構成と、アナログモデリング製品の説明は未照合）。厳密な仕様は各メーカーの公式情報で確認してください。</p>
 <div class="tblwrap"><table>
 <tr><th>機種（実機）</th><th>特徴</th><th>音作りで学べること</th></tr>
-<tr><th>Moog Minimoog Model D</th><td>モノフォニック。3 VCO＋ラダー型24 dB/octフィルター</td><td>太いベースとリード。フィルターとオシレーターの重ね方の基本形</td></tr>
-<tr><th>Sequential Prophet-5</th><td>5音ポリフォニック。Osc 2基＋フィルター＋2つのエンベロープ</td><td>ポリのパッド、ブラス、ストリングス。ポリフォニックシンセの基準</td></tr>
-<tr><th>Roland Juno-106</th><td>6音ポリ。DCO＋コーラス内蔵</td><td>コーラスによる広がりと簡素な操作。パッドの定番</td></tr>
-<tr><th>Roland SH-101</th><td>モノフォニック。小型でシーケンサー内蔵</td><td>ベースとリード。1台で完結するシンプルな構成</td></tr>
-<tr><th>Roland TB-303</th><td>ベース専用。独特のフィルターとアクセント</td><td>Resonance と Cutoff の動きで音を作る（アシッド）</td></tr>
-<tr><th>Roland TR-808／909</th><td>ドラムマシン。808はアナログ合成、909はアナログとサンプルの混在</td><td>前章のドラム合成の原型</td></tr>
+<tr><th>Moog Minimoog Model D</th><td>1970年発売。モノフォニック。3 VCO＋ノイズ、24 dB/oct（4ポール）のローパス（ラダー型）</td><td>太いベースとリード。フィルターとオシレーターの重ね方の基本形</td></tr>
+<tr><th>Sequential Prophet-5</th><td>1978年に出荷開始。5音ポリフォニック。1音につき2 VCO、24 dB/octのローパス</td><td>ポリのパッド、ブラス、ストリングス。ポリフォニックシンセの基準</td></tr>
+<tr><th>Roland Juno-106</th><td>1984年。6音ポリ。1音につき1 DCO、24 dB/octのローパス（レゾナンスあり）、コーラス内蔵</td><td>コーラスによる広がりと簡素な操作。パッドの定番</td></tr>
+<tr><th>Roland SH-101</th><td>1982年。モノフォニック。1 VCO（パルス・ノコギリ・サブ）、100ステップのシーケンサー内蔵</td><td>ベースとリード。1台で完結するシンプルな構成</td></tr>
+<tr><th>Roland TB-303</th><td>1981年。ベース用。ローパスフィルターは24 dB/oct（4ポールと公式に説明。3ポール／18 dBとする説もある）、内蔵シーケンサー</td><td>Resonance と Cutoff の動きで音を作る（アシッド）</td></tr>
+<tr><th>Roland TR-808／909</th><td>ドラムマシン。808はアナログ合成（Roland公式の仕様ページでは1981〜83年）、909はアナログとサンプルの混在</td><td>前章のドラム合成の原型</td></tr>
 </table></div>
 <div class="tblwrap"><table>
 <tr><th>アナログモデリング／プラグイン</th><th>特徴</th></tr>
@@ -294,9 +294,9 @@ var AC=null,master,lim;
 function ctx(){
   if(!AC){
     AC=new (window.AudioContext||window.webkitAudioContext)();
-    /* 目安：平均はおよそ−18 dBFS、ピークは−6 dBFS以下。マスター0.35＋リミッターで抑える */
+    /* 目安：平均はおよそ−18 dBFS、ピークは−6 dBFS以下。マスター0.3＋リミッターで抑える */
     lim=AC.createDynamicsCompressor();lim.threshold.value=-12;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
-    master=AC.createGain();master.gain.value=.35;master.connect(lim);lim.connect(AC.destination);
+    master=AC.createGain();master.gain.value=.3;master.connect(lim);lim.connect(AC.destination);
     initLFO();
   }
   if(AC.state==='suspended')AC.resume();
@@ -333,7 +333,7 @@ function drawWave(){
 (function(){var b=$('wavebtns');WAVES.forEach(function(w,i){var x=document.createElement('button');x.textContent=w.n;x.setAttribute('aria-pressed',i===curWave);x.onclick=function(){curWave=i;[].forEach.call(b.children,function(c,j){c.setAttribute('aria-pressed',j===i)});drawWave()};b.appendChild(x)});drawWave();
  $('wavelisten').onclick=function(){var a=ctx(),o=a.createOscillator(),g=a.createGain(),w=WAVES[curWave],t=a.currentTime;
   if(w.k==='pulse'){var re=new Float32Array(33),im=new Float32Array(33);for(var n=1;n<33;n++)im[n]=w.amp(n);o.setPeriodicWave(a.createPeriodicWave(re,im))}else o.type=w.k;
-  o.frequency.value=110;var lvl=w.k==='sine'?.5:w.k==='triangle'?.6:.28;
+  o.frequency.value=110;var lvl=w.k==='sine'?.17:w.k==='triangle'?.19:w.k==='sawtooth'?.28:w.k==='square'?.16:.2;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+.02);g.gain.setValueAtTime(lvl,t+1.1);g.gain.linearRampToValueAtTime(0,t+1.2);
   o.connect(g);g.connect(master);o.start(t);o.stop(t+1.25)};
 })();
@@ -494,23 +494,24 @@ var DCTL=[
   sp.textContent=c.l;vv.className='v';r.type='range';r.min=c.min;r.max=c.max;r.step=c.step;r.value=DP[c.id];vv.textContent=c.f(DP[c.id]);
   r.oninput=function(){DP[c.id]=+r.value;vv.textContent=c.f(DP[c.id])};lab.appendChild(sp);lab.appendChild(r);lab.appendChild(vv);box.appendChild(lab)})})();
 function env(g,t,peak,dec){g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(.0008,t+dec)}
+var dbusN=null;function dbus(){if(!dbusN){dbusN=ctx().createGain();dbusN.gain.value=.42;dbusN.connect(master)}return dbusN}
 var openHat=null;
 var DR={
  kick:function(t){var a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(DP.kst,t);o.frequency.exponentialRampToValueAtTime(DP.ken,t+DP.kpt);
-  env(g,t,.9,DP.kd);o.connect(g);g.connect(master);o.start(t);o.stop(t+DP.kd+.05);
-  var c=noise(),cg=a.createGain(),cf=a.createBiquadFilter();cf.type='lowpass';cf.frequency.value=2500;env(cg,t,.12,.01);c.connect(cf);cf.connect(cg);cg.connect(master);c.start(t);c.stop(t+.02)},
+  env(g,t,.62,DP.kd);o.connect(g);g.connect(dbus());o.start(t);o.stop(t+DP.kd+.05);
+  var c=noise(),cg=a.createGain(),cf=a.createBiquadFilter();cf.type='lowpass';cf.frequency.value=2500;env(cg,t,.12,.01);c.connect(cf);cf.connect(cg);cg.connect(dbus());c.start(t);c.stop(t+.02)},
  snare:function(t){var a=ctx(),tone=DP.sdt,nz=1-DP.sdt*.7;
-  [185,330].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f*1.15,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);env(g,t,(i?.28:.5)*(.35+tone*.65),.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.15)});
-  var n=noise(),h=a.createBiquadFilter(),g2=a.createGain();h.type='highpass';h.frequency.value=1500;env(g2,t,.55*nz+.1,DP.sd);n.connect(h);h.connect(g2);g2.connect(master);n.start(t);n.stop(t+DP.sd+.05)},
+  [185,330].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f*1.15,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);env(g,t,(i?.28:.5)*(.35+tone*.65),.12);o.connect(g);g.connect(dbus());o.start(t);o.stop(t+.15)});
+  var n=noise(),h=a.createBiquadFilter(),g2=a.createGain();h.type='highpass';h.frequency.value=1500;env(g2,t,.55*nz+.1,DP.sd);n.connect(h);h.connect(g2);g2.connect(dbus());n.start(t);n.stop(t+DP.sd+.05)},
  hat:function(t,open){var a=ctx(),sum=a.createGain(),bp=a.createBiquadFilter(),hp=a.createBiquadFilter(),g=a.createGain(),dec=open?.38:.05;
   if(!open&&openHat){try{openHat.gain.cancelScheduledValues(t);openHat.gain.setTargetAtTime(0,t,.005)}catch(e){}}
   [205.3,304.4,369.6,522.7,540,800].forEach(function(f){var o=a.createOscillator();o.type='square';o.frequency.value=f;o.connect(sum);o.start(t);o.stop(t+dec+.05)});
   sum.gain.value=.05;bp.type='bandpass';bp.frequency.value=10000;bp.Q.value=.7;hp.type='highpass';hp.frequency.value=7000;
-  env(g,t,1,dec);sum.connect(bp);bp.connect(hp);hp.connect(g);g.connect(master);if(open)openHat=g},
+  env(g,t,1,dec);sum.connect(bp);bp.connect(hp);hp.connect(g);g.connect(dbus());if(open)openHat=g},
  clap:function(t){var a=ctx(),n=noise(),bp=a.createBiquadFilter(),g=a.createGain();bp.type='bandpass';bp.frequency.value=1200;bp.Q.value=1.2;
   g.gain.setValueAtTime(0,t);[0,.011,.022].forEach(function(d){g.gain.setValueAtTime(.7,t+d);g.gain.exponentialRampToValueAtTime(.05,t+d+.009)});
-  g.gain.setValueAtTime(.7,t+.033);g.gain.exponentialRampToValueAtTime(.0008,t+.22);n.connect(bp);bp.connect(g);g.connect(master);n.start(t);n.stop(t+.25)},
- tom:function(t){var a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(100,t+.12);env(g,t,.7,.35);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
+  g.gain.setValueAtTime(.7,t+.033);g.gain.exponentialRampToValueAtTime(.0008,t+.22);n.connect(bp);bp.connect(g);g.connect(dbus());n.start(t);n.stop(t+.25)},
+ tom:function(t){var a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(100,t+.12);env(g,t,.7,.35);o.connect(g);g.connect(dbus());o.start(t);o.stop(t+.4)}
 };
 var ROWS=[['Kick','kick',[0,4,8,12]],['Snare','snare',[4,12]],['Clap','clap',[]],['C-Hat','hatc',[0,2,4,6,8,10,12]],['O-Hat','hato',[14]],['Tom','tom',[]]];
 var pat=ROWS.map(function(r){var a=[];for(var i=0;i<16;i++)a.push(r[2].indexOf(i)>=0);return a});
