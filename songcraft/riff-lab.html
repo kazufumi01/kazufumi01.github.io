@@ -476,13 +476,22 @@ SC.A=A;
 const TR={playing:false,timer:null,raf:null,onBeat:null};
 TR.play=function(o){
   A.init(); TR.stop();
-  const ctx=A.ctx, spb=60/o.bpm, len=o.length, swing=o.swing||.5;
+  const ctx=A.ctx; let spb=60/o.bpm, len=o.length, swing=o.swing||.5;
   const sw=t=>{const s=t*4;return (Math.abs(s-Math.round(s))<1e-6&&Math.round(s)%2===1)?t+(swing-.5)*.5:t};
-  const evs=o.events.slice().sort((a,b)=>a.t-b.t);
+  let evs=o.events.slice().sort((a,b)=>a.t-b.t);
   TR.playing=true; TR.onBeat=o.onBeat||null; TR.onEnd=o.onEnd||null;
   let start=ctx.currentTime+.08, cycle=0, idx=0;
   TR.start=start; TR.spb=spb; TR.len=len; TR.loop=!!o.loop;
-  const ahead=.12;
+  const ahead=.12; let lastAt=-1;
+  /* live update: swap in new events/tempo while playing; keep the current position (no restart from bar 1) */
+  TR.update=function(n){
+    const now=ctx.currentTime, oldLen=len;
+    let pos=(now-start)/spb; pos=TR.loop?((pos%oldLen)+oldLen)%oldLen:Math.min(Math.max(pos,0),oldLen);
+    spb=60/n.bpm; len=n.length; swing=n.swing||.5; if(pos>len)pos=pos%len;
+    evs=n.events.slice().sort((a,b)=>a.t-b.t);
+    start=now-pos*spb; cycle=0; TR.start=start; TR.spb=spb; TR.len=len;
+    idx=0; while(idx<evs.length&&start+sw(evs[idx].t)*spb<=lastAt+1e-4)idx++;
+  };
   TR.timer=setInterval(()=>{
     const now=ctx.currentTime;
     while(true){
@@ -492,6 +501,7 @@ TR.play=function(o){
       }
       const e=evs[idx]; const at=start+(cycle*len+sw(e.t))*spb;
       if(at>now+ahead)break;
+      lastAt=at;
       if(at>=now-.05){
         const d=e.d*spb;
         if(e.part==='drum')A.drum(e.m,at,e.v); else A[e.part](e.m,at,d,e.v);
@@ -670,7 +680,7 @@ const term=(w,l)=>`<abbr class="term" title="${GLOSSARY[w]}">${l||w}</abbr>`;
 function genreDrums(g){const G=GENRES[g].drums;return{kick:G.kick.slice(),snare:G.snare.slice(),hat:G.hat.slice()}}
 let S={genre:'indie',bpm:GENRES.indie.bpm,t:4,scale:'minPent',grid:.5,bars:1,len:.5,riff:[],bar4:'end',chorus:{octave:true,staccato:false,thin:false},bassMode:'follow',drums:genreDrums('indie'),limit:false,melody:[],melMode:'gap',mlen:1};
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d&&d.genre)S=Object.assign(S,d)}catch(e){}
-function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}}
+function persist(){try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}try{refreshPlay()}catch(e){}}
 const muted=new Set(); let roll=null, mroll=null;
 const scalePcs=()=>(T.SCALES[S.scale]||T.SCALES.minPent).map(i=>(i+S.t)%12);
 const isMinorish=()=>['minPent','blues','dorian','minor'].includes(S.scale);
@@ -733,7 +743,14 @@ function buildEvents(parts,which){
   return {ev,len};
 }
 let loopCb=null;
+let cur=null;
+function refreshPlay(){ // edits while playing take effect on the next notes, without restarting
+  if(!cur||!TR.playing||!TR.update)return;
+  const {ev,len}=buildEvents(cur.parts,cur.which);
+  TR.update({events:ev,length:len,bpm:S.bpm,swing:GENRES[S.genre].swing});
+}
 function play(parts,which,opts){
+  cur={parts,which};
   A.init();PARTS.forEach(([k])=>A.mute(k,muted.has(k)));
   const {ev,len}=buildEvents(parts,which);
   TR.play({events:ev,length:len,bpm:S.bpm,swing:GENRES[S.genre].swing,loop:opts&&opts.loop!=null?opts.loop:$('#loop').checked,onBeat:b=>{

@@ -145,6 +145,14 @@ footer a{color:var(--muted)}
 @media (max-width:620px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .structure{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
 .structure b{font-family:var(--f-display);font-size:20px;letter-spacing:.08em}
+.task{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--teal-soft);border:1px solid var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:6px}
+.tstrip{display:flex;gap:3px}
+.tb{width:26px;height:26px;display:grid;place-items:center;font:600 11px/1 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.tb.done{background:var(--panel);color:var(--ink)}
+.tb.now{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.tb.res.now{background:var(--amber);border-color:var(--amber)}
+.ttxt{display:flex;flex-direction:column;gap:2px;flex:1 1 260px;min-width:0;font-size:14px}
+.ttxt b{font-size:16px}
 .tx{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .tx button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px}
 .tx button b{font-size:14px}
@@ -164,7 +172,7 @@ footer a{color:var(--muted)}
     
     <div class="eyebrow">Songcraft Lab · Vol.3</div>
     <h1>Call &amp; <span>Response</span></h1>
-    <p class="lede">2小節の「問い」を書き、それに答える2小節を作る。これを2往復して8小節にします。断片とコードを交互に決めていく、実際の作曲に近い進め方の練習です。</p>
+    <p class="lede"><b>Call</b>（呼びかけ・2小節）を書き、<b>Response</b>（返事・2小節）を別に作る。これを2往復して8小節にします。Callの続きを書くのではなく、Callに「返事」する新しい2小節を作るのがResponseです。</p>
   </header>
 
   <section class="panel" aria-label="キーと再生">
@@ -595,9 +603,9 @@ window.SC=SC;
 const {T,A,TR,$,$$}=SC;
 const DRAFT='songcraft:call-and-response:draft';
 const PARTS=[['lead','メロディ'],['keys','コード'],['bass','ベース']];
-const TURNS=[{name:'問い 1',role:'Q',short:'問1'},{name:'答え 1',role:'A1',short:'答1'},{name:'問い 2',role:'Q2',short:'問2'},{name:'答え 2',role:'A2',short:'答2'}];
+const TURNS=[{name:'Call 1',role:'Q',short:'C1'},{name:'Response 1',role:'A1',short:'R1'},{name:'Call 2',role:'Q2',short:'C2'},{name:'Response 2',role:'A2',short:'R2'}];
 const GLOSSARY={
-  'コール＆レスポンス':'問いかけのフレーズに、答えるフレーズを返す形。メロディ作りの基本の型。',
+  'コール＆レスポンス':'呼びかけのフレーズに、返事するフレーズを返す形。メロディ作りの基本の型。',
   'フレーズ':'ひと息で歌えるメロディのまとまり。ここでは2小節。',
   'モチーフ':'曲の材料になる短い音の形。リズムと音の上下の組み合わせ。',
   'ゼクエンツ':'同じ音型を、高さを変えてくり返すこと（反復進行）。',
@@ -694,7 +702,7 @@ function structure(){
   });
   return labels;
 }
-const SHAPES={'ABAA':'ABAA：問いを軸に、途中で一度だけ別の答えを挟む。問いの印象が強く残る。','AABB':'AABB：前半と後半で別の形を2回ずつ。対比がはっきりする。','ABBA':'ABBA：外側を同じ形で挟む。始まりと終わりがそろう。','AABC':'AABC：くり返しで始めて、後半は新しい形で進む。','ABCA':'ABCA：最後に最初の形へ戻る。まとまりが出る。','AABA':'AABA：同じ形を2回聴かせて、3つ目で変化し、最後に戻る。','ABAB':'ABAB：問いと答えを2回くり返す。覚えやすい。','ABAC':'ABAC：2回目の答えだけを変えて、締めくくる。ポップスのサビに多い。','AAAB':'AAAB：くり返しで期待させ、最後に変化する。','ABCD':'ABCD：毎回違う形。自由だが覚えにくい。'};
+const SHAPES={'ABAA':'ABAA：Callを軸に、途中で一度だけ別のResponseを挟む。Callの印象が強く残る。','AABB':'AABB：前半と後半で別の形を2回ずつ。対比がはっきりする。','ABBA':'ABBA：外側を同じ形で挟む。始まりと終わりがそろう。','AABC':'AABC：くり返しで始めて、後半は新しい形で進む。','ABCA':'ABCA：最後に最初の形へ戻る。まとまりが出る。','AABA':'AABA：同じ形を2回聴かせて、3つ目で変化し、最後に戻る。','ABAB':'ABAB：CallとResponseを2回くり返す。覚えやすい。','ABAC':'ABAC：2回目のResponseだけを変えて、締めくくる。ポップスのサビに多い。','AAAB':'AAAB：くり返しで期待させ、最後に変化する。','ABCD':'ABCD：毎回違う形。自由だが覚えにくい。'};
 
 /* ---------- playback ---------- */
 function buildEvents(parts,from,len){
@@ -737,31 +745,41 @@ function renderTop(){
   const full=labels.every(l=>l!=='–');
   $('#structure').innerHTML=`<span class="lbl">${term('フレーズ構造')}</span><b>${labels.join(' ')}</b><span class="lbl">${full?(SHAPES[lab]||`${new Set(lab).size}種類の形を使った並び方です。同じ形のくり返しが多いほど覚えやすくなります。`):'4つのフレーズがそろうと判定します。'}</span>`;
 }
+/* "what do I do now" banner: which 2 bars of the 8 this phrase fills, and what kind of phrase it is (display only; no state) */
+const TASKS=[
+  ['いま作るもの','Call 1 ＝ 曲の最初の呼びかけ','1〜2小節目の2小節ぶんを、あなたが書きます。4〜5音の短い形で十分です（2小節目は休みや伸ばしで余白を残す）。'],
+  ['いま作るもの','Response 1 ＝ Call 1への返事','3〜4小節目に、Call 1とは別の2小節を新しく作ります（Call 1の続きではありません）。下の方法ボタンを押すと候補が入るので、直してください。'],
+  ['いま作るもの','Call 2 ＝ 2回目の呼びかけ','5〜6小節目の2小節ぶんです。Call 1と同じにするか、変えるかで曲の形が決まります。'],
+  ['いま作るもの','Response 2 ＝ 最後の返事','7〜8小節目の2小節ぶんです。最後の音はトニックで終わらせ、8小節を締めくくります。']];
+function taskBanner(i){
+  const t=TASKS[i], strip=Array.from({length:8},(_,b)=>{const ti=Math.floor(b/2);return `<span class="tb${ti===i?' now':phrase(ti).length?' done':''}${ti%2?' res':' call'}" title="${b+1}小節目">${b+1}</span>`}).join('');
+  return `<div class="task" role="note"><div class="tstrip" aria-label="8小節のうち、いま作る2小節">${strip}</div><div class="ttxt"><span class="lbl">${t[0]}（${i+1} / 4）</span><b>${t[1]}</b><span>${t[2]}</span></div></div>`;
+}
 function renderTurn(){
   roll=null;const i=S.turn, tn=TURNS[i], el=$('#turn'), p=phrase(i), D=diat(), fl=flats();
   $('#tabs').innerHTML=TURNS.map((t,k)=>`<button class="tab${k===i?' active':''}${phrase(k).length?' done':''}" role="tab" aria-selected="${k===i}" data-turn="${k}"><span class="num">${k+1}</span>${t.name}</button>`).join('');
   const nCount=p.length;
   let guide='', tx='';
   if(tn.role==='Q'){
-    guide=`<p>曲の${term('モチーフ')}になる「問い」を書きます。まずは<b>4〜5音</b>の短い形で十分です。1小節目に置き、2小節目は伸ばすか休むと、答えが入る余地が生まれます。</p>`;
+    guide=`<p>曲の${term('モチーフ')}になる「Call」を書きます。まずは<b>4〜5音</b>の短い形で十分です。1小節目に置き、2小節目は伸ばすか休むと、Responseが入る余地が生まれます。</p>`;
   }else{
     const src=tn.role==='Q2'?0:i-1;
-    const kinds=tn.role==='Q2'?[['repeat','問い1をそのまま','同じ問いをもう一度。AABA や ABAB の形になります。'],['sequence','問い1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
-      :[['newpitch','リズムを借りて新しい音','問いのリズムを使い、新しい音の流れで答えます。'],['sequence','形を移す','問いの形を高さを変えてくり返します（'+term('ゼクエンツ')+'）。'],['invert','上下を逆にする','問いの上下の動きを逆さにします（'+term('反行')+'）。'],['rhythm','リズムを変える','音は同じで、長さの並びを入れ替えます。'],['repeat','そのまま返す','同じ形で答えます。くり返しの安心感が出ます。']];
+    const kinds=tn.role==='Q2'?[['repeat','Call 1をそのまま','同じCallをもう一度。AABA や ABAB の形になります。'],['sequence','Call 1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
+      :[['newpitch','リズムを借りて新しい音','Callのリズムを使い、新しい音の流れで返事します。'],['sequence','形を移す','Callの形を高さを変えてくり返します（'+term('ゼクエンツ')+'）。'],['invert','上下を逆にする','Callの上下の動きを逆さにします（'+term('反行')+'）。'],['rhythm','リズムを変える','音は同じで、長さの並びを入れ替えます。'],['repeat','そのまま返す','同じ形で返事します。くり返しの安心感が出ます。']];
     const end=tn.role==='A1'?`最後の音は、まだ続く感じの音（2度・5度・7度）にそろえます（${term('半終止')}の感覚）。`:tn.role==='A2'?`最後の音は${term('トニック')}にそろえて、8小節を締めくくります（${term('全終止')}の感覚）。`:'';
-    guide=`<p>${tn.role==='Q2'?'2回目の問いです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に答えるフレーズを作ります。下の方法から選ぶと候補が入るので、そこから直してください。`} ${end}</p>`;
+    guide=`<p>${tn.role==='Q2'?'2回目のCallです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に返事するフレーズを作ります。下の方法から選ぶと候補が入るので、そこから直してください。`} ${end}</p>`;
     tx=phrase(src).length?`<div class="tx">${kinds.map(([k,n,dsc])=>`<button data-tx="${k}" data-src="${src}"><b>${n}</b><span>${dsc}</span></button>`).join('')}</div>`:`<p class="notice">先に「${TURNS[src].name}」を書いてください。</p>`;
   }
-  el.innerHTML=`<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}
+  el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}
   <div class="row spread"><div class="row"><span class="lbl">音価</span><div class="seg">${[[.5,'8分'],[1,'4分'],[2,'2分']].map(([v,n])=>`<button data-len="${v}" class="${S.len===v?'on':''}">${n}</button>`).join('')}</div>
   <span class="lbl">音の数 <span class="count${nCount>=4&&nCount<=8?' ok':''}">${nCount}</span></span></div>
-  <div class="row"><button data-act="play-turn">このフレーズを鳴らす</button><button data-act="play-pair">${i%2?'問いと答えを続けて鳴らす':'次の答えまで鳴らす'}</button><button data-act="clear-turn">このフレーズを消す</button></div></div>
+  <div class="row"><button data-act="play-turn">このフレーズを鳴らす</button><button data-act="play-pair">${i%2?'CallとResponseを続けて鳴らす':'次のResponseまで鳴らす'}</button><button data-act="clear-turn">このフレーズを消す</button></div></div>
   <div class="roll-box"><div id="roll"></div></div>
   <div class="legend"><span><i class="sw" style="background:var(--teal)"></i>${term('コードトーン')}</span><span><i class="sw" style="background:var(--amber)"></i>それ以外のスケール音</span></div>
   <div class="chordpick">${[i*2,i*2+1].map(b=>{const f=fits(b);return `<div class="sub"><span class="lbl">${b+1}小節目のコード</span>
     <select data-bar="${b}">${D.map(c=>`<option value="${c.deg}" ${S.chords[b]===c.deg?'selected':''}>${c.roman}  ${T.chordName(c.root,c.q,fl)}</option>`).join('')}</select>
     <div class="sug">${f[0].pct==null?'<span class="lbl">メロディを置くと候補が出ます</span>':f.slice(0,3).map(x=>`<button data-pick="${b},${x.deg}" class="${S.chords[b]===x.deg?'on':''}">${T.chordName(D[x.deg].root,D[x.deg].q,fl)} ${x.pct}%</button>`).join('')}</div></div>`}).join('')}</div>
-  <p class="why">${tn.role==='Q'?'問いは短いほど、答えとの対比がはっきりします。1小節目で言い切り、2小節目に余白を残すのがコツです。':tn.role==='A1'?'答えは問いと「似ている部分」と「違う部分」を両方持つと、つながりと変化が同時に出ます。':tn.role==='Q2'?'2回目の問いを1回目と同じにすると、聴き手は「次の答えはどうなる？」と期待します。':'最後の答えは、1回目の答えと少し変えると締めくくりの感じが強くなります（ABAC の C）。'}</p>`;
+  <p class="why">${tn.role==='Q'?'Callは短いほど、Responseとの対比がはっきりします。1小節目で言い切り、2小節目に余白を残すのがコツです。':tn.role==='A1'?'ResponseはCallと「似ている部分」と「違う部分」を両方持つと、つながりと変化が同時に出ます。':tn.role==='Q2'?'2回目のCallを1回目と同じにすると、聴き手は「次のResponseはどうなる？」と期待します。':'最後のResponseは、1回目のResponseと少し変えると締めくくりの感じが強くなります（ABAC の C）。'}</p>`;
   const sc=new Set(T.scalePcs(S.key.t,S.key.mode));if(S.key.mode==='minor')sc.add((S.key.t+11)%12);
   roll=new SC.Roll($('#roll'),{lo:55,hi:84,beats:8,step:.5,BW:56,RH:14,len:S.len,flats:fl,
     notes:p.map(n=>({...n,t:n.t-i*8})),
