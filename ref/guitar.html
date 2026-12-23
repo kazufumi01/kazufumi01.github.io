@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ギターの伴奏とリフ — コード・ストローク・リフとコードの関係 | 資料コーナー</title>
+<meta name="description" content="ギターの伴奏の基本（コードフォーム、ストローク、アルペジオ、パワーコード）と、リフとコードの関係（コード追従・ルート固定・ライン型）、リフの作り方を、鳴らせる譜例とタブ譜つきで解説します。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/guitar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>
+.demo{background:var(--page);border:1px solid var(--line);padding:12px 14px;margin:14px 0}
+.demo label{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:4px 12px 4px 0}
+.demo select{font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--ink);background:var(--page);color:var(--ink);max-width:100%}
+.demo input[type=range]{width:140px}
+.demo output{font-family:var(--mono);font-size:12px;min-width:2.6em}
+.demo button,.ctl button{font:inherit;font-size:13px;padding:3px 12px;border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer}
+.demo button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.demo button:disabled,.demo select:disabled{opacity:.45}
+.big{font-family:var(--mono);font-size:13px;color:var(--red);margin:6px 0 0}
+.chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:14px 0}
+.cb{display:flex;flex-direction:column;align-items:center;gap:0;background:var(--page);border:1px solid var(--line);padding:6px 4px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.cb:hover{border-color:var(--ink)}
+.cb span{font-family:var(--mono);font-size:12px;color:var(--red)}
+pre.tab{background:var(--page);border:1px solid var(--line);padding:10px 12px;margin:10px 0;font-family:var(--mono);font-size:12px;line-height:1.35;overflow-x:auto;white-space:pre}
+.pat{font-family:var(--mono);font-size:15px;letter-spacing:.12em;margin:6px 0 0}
+.pat.s{font-size:12px;color:var(--muted)}
+.steps{counter-reset:st}
+.step{counter-increment:st;margin:10px 0 14px;padding:8px 12px 8px 48px;background:var(--page);border:1px solid var(--line);position:relative}
+.step::before{content:counter(st);position:absolute;left:12px;top:6px;font-family:var(--serif);font-size:26px;color:var(--red);line-height:1.2}
+.step b.h{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › ギターの伴奏とリフ</p>
+<p class="eyebrow">Reference 32</p>
+<h1>ギターの伴奏とリフ</h1>
+<p class="lede">ギターには、コードを鳴らして曲を支える仕事と、短いフレーズ（リフ）をくり返して曲の顔をつくる仕事があります。この資料では、まず伴奏の基本（コードフォーム、ストローク、アルペジオ、パワーコード）を押さえ、そのうえで<b>リフとコードがどう関係するか</b>を、鳴らせる譜例とタブ譜で確かめます。コードの付け方は<a href="chord-basics.html">資料09</a>・<a href="chord-advanced.html">資料10</a>・<a href="chord-methods.html">資料14</a>、鍵盤での伴奏は<a href="piano-accompaniment.html">資料22</a>にあります。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#roles">ギターの3つの仕事</a></li><li><a href="#basic">ギターの基礎：調弦・音域・表記</a></li><li><a href="#forms">コードフォーム</a></li><li><a href="#comp">伴奏パターン（ストローク・分散）</a></li>
+<li><a href="#power">パワーコードと歪み</a></li><li><a href="#riff">リフとコードの関係</a></li><li><a href="#make">リフの作り方</a></li><li><a href="#parts">他のパートとの住み分け</a></li>
+<li><a href="#daw">DAW・打ち込み・ミックス</a></li><li><a href="#practice">練習と次の一歩</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<div class="box"><b class="t">音と譜例について</b>「▶」で鳴る音は、弦をはじいた音を計算で作った確認用の簡易な音色で、実際のギターやアンプの音とは違います。音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）に抑えています。リフとコード進行はすべてこの資料のために作ったもので、既存の曲のリフは使っていません。音名は中央のドを C4（MIDIノート60）と表します。<b>Ableton Live など DAW によっては中央のドを C3 と表示する</b>ので、打ち込むときは確認してください。「目安」と書いた数値は、一般に教えられる経験則で、規格や実験値ではありません。</div>
+
+<h2 id="roles">1. ギターの3つの仕事</h2>
+<div class="tblwrap"><table>
+<tr><th>仕事</th><th>内容</th><th>音の特徴</th><th>ジャンルの例</th></tr>
+<tr><th>コード伴奏</th><td>コードを弾いて、和声とリズムを示す（ストローク、分散和音）</td><td>複数の弦を同時に。中音域（E3〜E5あたり）に和音が集まる</td><td>弾き語り、ポップス、フォーク、ロックのAメロ</td></tr>
+<tr><th>リフ</th><td>短いフレーズ（数小節以内が多い）を、曲の中でくり返す</td><td>単音が中心。低音弦のパームミュートや、低〜中音域の動くフレーズ</td><td>ロック、ファンク、ポップスのイントロ、ダンスミュージックのギターループ</td></tr>
+<tr><th>リード・オブリガート</th><td>メロディーの合間や上に重ねる、歌うような旋律。ソロもここに入る</td><td>高音域の単音。ビブラートやチョーキングで歌わせる</td><td>イントロ・間奏・歌の合いの手</td></tr>
+</table></div>
+<p>この3つは、曲の中で入れ替わります。同じギターでも、Aメロはコード伴奏、イントロはリフ、サビの終わりはリード、と使い分けるのが普通です（曲の区切りは<a href="song-structure.html">資料13</a>）。この資料は、1つめと2つめ（伴奏とリフ）を扱います。</p>
+<p><b>リフとコード伴奏の違い</b>は、「和音を鳴らすか、旋律を鳴らすか」です。コード伴奏はコード記号があれば誰でも同じものを弾けますが、リフは音の並びそのものが曲の個性になるので、「作る」作業が必要です。</p>
+
+<h2 id="basic">2. ギターの基礎：調弦・音域・表記</h2>
+<p>標準チューニングでは、6本の弦を低い方から E・A・D・G・B・E に合わせます（6弦→1弦）。隣り合う弦は4度（5半音）で、3弦と2弦の間だけ長3度（4半音）です。</p>
+<div class="tblwrap"><table>
+<tr><th>弦</th><th>音名（実音）</th><th>MIDIノート</th><th>周波数</th><th>Live表記（C3＝中央のド）</th><th>譜面の記譜</th></tr>
+<tr><th>6弦</th><td>E2</td><td>40</td><td>82.4 Hz</td><td>E1</td><td>E3</td></tr>
+<tr><th>5弦</th><td>A2</td><td>45</td><td>110.0 Hz</td><td>A1</td><td>A3</td></tr>
+<tr><th>4弦</th><td>D3</td><td>50</td><td>146.8 Hz</td><td>D2</td><td>D4</td></tr>
+<tr><th>3弦</th><td>G3</td><td>55</td><td>196.0 Hz</td><td>G2</td><td>G4</td></tr>
+<tr><th>2弦</th><td>B3</td><td>59</td><td>246.9 Hz</td><td>B2</td><td>B4</td></tr>
+<tr><th>1弦</th><td>E4</td><td>64</td><td>329.6 Hz</td><td>E3</td><td>E5</td></tr>
+</table></div>
+<p class="cap">周波数は A4＝440 Hz の平均律で計算（<a href="temperament.html">資料08</a>）。</p>
+<ul>
+<li><b>譜面は実音より1オクターブ高く書きます</b>。低音部記号を使わず、五線を読みやすくするための約束です。DAWのピアノロールに打ち込むときは、実音（6弦の開放＝E2＝MIDI 40）で入れます。</li>
+<li><b>音域は、24フレットのギターで E2（40）〜E6（88）</b>までです。ピアノ（A0〜C8）よりずっと狭く、和音を弾く中心は E3〜E5 の範囲です。</li>
+<li><b>低い6弦の基音は82.4 Hz</b>です（ドロップDでは D2＝73.4 Hz）。これより低い帯域には、ギターの基音がありません（ミックスでの扱いは9章）。</li>
+<li><b>カポ（カポタスト）</b>は、全部の弦を押さえて、開放弦の高さを半音ずつ上げます。例えばC・Am・F・Gの形のままカポ2フレットにすると、実音はD・Bm・G・Aになります（半音2つ上）。歌いやすいキーに合わせながら、弾きやすい形を保てます。</li>
+</ul>
+
+<h2 id="forms">3. コードフォーム</h2>
+<p>開放弦を使うコード（開放コード）は、響きが豊かで、初心者が最初に覚える形です。図の○は開放弦、×は弾かない弦、丸い点は押さえる位置です。ボタンを押すと鳴ります。</p>
+<div class="chords" id="chords"></div>
+<p class="cap">下の数字は、6弦→1弦のフレット番号（x＝弾かない）。Fは1フレットを人さし指で全部押さえる「バレーコード」です。運指（どの指で押さえるか）は人によって変わるので載せていません。</p>
+<p>開放コードが弾きやすいのは、E・A・D・G・C の各キーです。キーごとに、ダイアトニックコード（<a href="chord-basics.html">資料09</a>）のうち開放コードで弾ける形は次のとおりです。</p>
+<div class="tblwrap"><table>
+<tr><th>キー</th><th>I</th><th>ii</th><th>iii</th><th>IV</th><th>V</th><th>vi</th><th>備考</th></tr>
+<tr><th>C</th><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>Fだけバレー（Fmaj7などで逃げる方法もある）</td></tr>
+<tr><th>G</th><td>G</td><td>Am</td><td>Bm</td><td>C</td><td>D</td><td>Em</td><td>Bmはバレー。ほかは開放コード</td></tr>
+<tr><th>D</th><td>D</td><td>Em</td><td>F#m</td><td>G</td><td>A</td><td>Bm</td><td>F#m・Bmはバレー</td></tr>
+<tr><th>A</th><td>A</td><td>Bm</td><td>C#m</td><td>D</td><td>E</td><td>F#m</td><td>Bm・C#m・F#mはバレー</td></tr>
+<tr><th>E</th><td>E</td><td>F#m</td><td>G#m</td><td>A</td><td>B</td><td>C#m</td><td>B・F#m・G#m・C#mはバレー</td></tr>
+</table></div>
+<p>バレーコードは、人さし指で全弦を押さえる形を移動させれば、どのキーでも使えます（Fの形を2フレット上げるとG）。ただし、開放弦が響かない分、開放コードより音が硬くなります。曲のキーが決まったら、カポで開放コードの形に合わせるかどうかも一緒に考えます。</p>
+
+<h2 id="comp">4. 伴奏パターン（ストローク・分散）</h2>
+<p>同じコード進行でも、右手の動かし方で曲の雰囲気が変わります。下のプレーヤーで、コード進行とパターンを切り替えて聴き比べてください。</p>
+<div class="demo" id="player">
+<div>
+<label>進行 <select id="pprog"></select></label>
+<label>パターン <select id="ppat"></select></label>
+</div>
+<div>
+<label>コードの形 <select id="pvoicing"><option value="open">開放コード</option><option value="power">パワーコード（5章）</option></select></label>
+<label>BPM <input type="range" id="pbpm" min="60" max="140" step="1" value="100"><output id="pbpmo">100</output></label>
+<label><input type="checkbox" id="pshuf">シャッフル（裏拍を66％に）</label>
+</div>
+<div class="ctl" style="justify-content:flex-start"><button type="button" id="pgo">▶ 再生</button></div>
+<p class="pat" id="pnote"></p><p class="pat s" id="pcount"></p>
+<p class="big" id="prn"></p>
+</div>
+<p class="cap">↓＝ダウン（低い弦から高い弦へ）、↑＝アップ（高い弦側の数本だけ）、・＝休み。分散和音の「低」＝低音、「交」＝交互ベース、「和」＝高い3弦、数字＝弦の番号。パワーコードを選ぶと、分散和音は開放コードのままになります。</p>
+<div class="tblwrap"><table>
+<tr><th>パターン</th><th>特徴</th><th>向く場面</th></tr>
+<tr><td>4分ダウン</td><td>音数が少なく、歌や他の楽器の邪魔をしない</td><td>バラード、静かな曲、歌が主役の部分</td></tr>
+<tr><td>8分ダウン・アップ</td><td>8分音符を休まず刻む。アップを弱くすると流れが出る</td><td>ポップス、フォーク、8ビートの曲</td></tr>
+<tr><td>定番（↓・↓↑・↑↓↑）</td><td>2拍目の頭を休み、アップが続く型。弾き語りでよく使われる</td><td>ポップス、弾き語り全般</td></tr>
+<tr><td>パームミュートの8分</td><td>手のひらの側面でブリッジ付近の弦に触れて、音を短く詰まらせる</td><td>ロックのAメロ、パワーコードの刻み</td></tr>
+<tr><td>分散和音</td><td>弦を1本ずつ順にはじく。余韻でつなぐ</td><td>バラード、イントロ、歌のうしろ</td></tr>
+<tr><td>親指ベース風</td><td>低音を交互に弾き（ルートと5度など）、その上で高い弦をはじく</td><td>フォーク、カントリー、弾き語り</td></tr>
+</table></div>
+<ul>
+<li><b>強弱が大切です</b>。全部同じ強さで弾くと機械的になります。拍の頭（ダウン）を強く、アップを弱くします（デモもそうしています）。</li>
+<li><b>シャッフル</b>にすると、8分の裏拍が遅れて跳ねます（長短比 約2:1）。ブルースやロックンロールの型で、考え方は<a href="swing-shuffle.html">資料29</a>と同じです。</li>
+<li><b>全弦を鳴らさなくてもよい</b>。歌や他の楽器が多いときは、高い3〜4弦だけ（アップの音）で十分です。</li>
+</ul>
+
+<h2 id="power">5. パワーコードと歪み</h2>
+<p><b>パワーコード</b>は、根音（ルート）と5度だけ（多くは1オクターブ上の根音を加える）の和音で、3度を含みません。コード記号では「E5」のように書きます。長調でも短調でもない、中立的な響きです。</p>
+<div class="tblwrap"><table>
+<tr><th>コード</th><th>6弦ルート</th><th>5弦ルート</th><th>構成音</th></tr>
+<tr><td>E5</td><td>0 2 2（6・5・4弦）</td><td>—</td><td>E・B・E</td></tr>
+<tr><td>G5</td><td>3 5 5</td><td>—</td><td>G・D・G</td></tr>
+<tr><td>A5</td><td>—</td><td>0 2 2（5・4・3弦）</td><td>A・E・A</td></tr>
+<tr><td>C5</td><td>—</td><td>3 5 5</td><td>C・G・C</td></tr>
+</table></div>
+<p>形は「根音の弦から、2フレット上に隣の2弦」と覚えます。ルートの弦を動かせば、どの音でも同じ形で弾けます。</p>
+<p><b>歪んだギターでは、パワーコードがよく使われます</b>。歪み（ディストーション）は波形を非線形に変えるので、複数の音を同時に入れると、それぞれの音の倍音どうしの和と差の周波数（相互変調成分）が新しく生まれます（倍音は<a href="harmonics.html">資料07</a>）。根音と5度は周波数比がほぼ3:2で、生まれる成分が元の倍音とそろいやすく、まとまった音に聞こえます。3度を含む和音（長3度は5:4）は、成分が多く、濁って聞こえやすい、と説明されます。さらに平均律の長3度は、純正律の長3度より約13.7セント広いので（400セント −386.3セント、<a href="temperament.html">資料08</a>）、その差も濁りに加わる、と一般には言われます（この点の出典は未確認）。</p>
+<div class="demo" id="pwdemo">
+<p style="margin:0 0 6px">E5（3度なし）とEメジャー（3度あり）を、クリーンと歪みで聴き比べます。歪みのかけ方（強さ・種類）で聞こえ方は変わるので、「このデモではどう聞こえるか」を耳で確かめてください。</p>
+<div class="ctl" id="pwbtn" style="justify-content:flex-start"></div>
+</div>
+<p class="cap">歪みは、波形を tanh で飽和させる簡易な計算です。実際のアンプや歪みペダルの音とは違います。</p>
+<p>クリーンな音（歪みなし）では、3度を含むコードのほうが、色がはっきりします。「歪ませるからパワーコード」というのは決まりではなく、歪みが深いほど3度が濁りやすいので、3度を抜く（または高い弦で薄く足す）という選び方が広まった、と考えると使い分けやすくなります。</p>
+
+<h2 id="riff">6. リフとコードの関係</h2>
+<p>リフは、短い単音のフレーズなので、コードを鳴らさなくても、<b>その下にあるコードを暗示します</b>。逆に、コードが変わるのにリフが変わらない場合もあります。リフとコードの関係は、大きく3つのタイプに分けられます。</p>
+<div class="tblwrap"><table>
+<tr><th>タイプ</th><th>リフの音</th><th>コードとの関係</th><th>向く場面</th></tr>
+<tr><th>①コード追従型</th><td>その小節のコードの構成音（ルート・3度・5度）が中心</td><td>コードが変わると、リフの音も変わる。コードを足さなくても進行が聞こえる</td><td>ポップスのイントロ、Aメロの下、アルペジオ的なリフ</td></tr>
+<tr><th>②ルート固定型（ペダル）</th><td>1つの低音（多くはキーの主音）を中心に、同じ形をくり返す</td><td>コードが変わってもリフは変わらない。同じ音でも、コードに対する度数が変わるので、響きの色が変わる</td><td>ロック、ファンク、ループ制作</td></tr>
+<tr><th>③ライン型</th><td>低音が階段のように動く、旋律的な線</td><td>線の動きそのものが、コード進行を示す（低音は<a href="chord-methods.html#bass">資料14のベース先</a>と同じ考え方）</td><td>イントロ、ブレイク、ゆったりしたロック</td></tr>
+</table></div>
+<p>下で、3つのタイプの自作リフを聴けます。「コードを重ねる」にチェックを入れると、リフの下にコードのストロークを足します。チェックを外して、リフだけでコードが聞こえるかを確かめてください。</p>
+<div class="demo" id="riffdemo">
+<div>
+<label>リフ <select id="rsel"></select></label>
+<label>BPM <input type="range" id="rbpm" min="60" max="140" step="1" value="96"><output id="rbpmo">96</output></label>
+<label><input type="checkbox" id="rlayer">コードを重ねる</label>
+</div>
+<div class="ctl" style="justify-content:flex-start"><button type="button" id="rgo">▶ 再生</button></div>
+<pre class="tab" id="rtab" aria-label="タブ譜"></pre>
+</div>
+<p class="cap">タブ譜は、上から1弦〜6弦、数字はフレット番号。1小節は8分音符8つ（下の「1 ＆ 2 ＆…」が拍）。PM＝パームミュート。</p>
+
+<h3>① コード追従型：リフがコードの構成音そのもの</h3>
+<p>Am・F・C・G（C調の vi–IV–I–V）の各小節で、そのコードのルート・5度・オクターブ・3度を単音でなぞります。コード記号を見なくても、リフの低音（A・F・C・G）を聞けば、コード進行がわかります。コードの構成音を拾うので、<a href="melody-from-chords.html">資料11</a>の「和声音」だけで作られたフレーズ、とも言えます。</p>
+<h3>② ルート固定型：同じリフで、コードだけが変わる</h3>
+<p>Em・C・D・Em の4小節に、同じリフ（E中心）を載せています。リフに使う音は E・B・D の3つだけです。コードが変わると、この3つの「役割」が変わります。</p>
+<div class="tblwrap"><table>
+<tr><th>リフの音</th><th>Em の上で</th><th>C の上で</th><th>D の上で</th></tr>
+<tr><th>E</th><td>根音（1度）</td><td>3度</td><td>9度（2度）</td></tr>
+<tr><th>B</th><td>5度</td><td>長7度</td><td>6度（13度）</td></tr>
+<tr><th>D</th><td>短7度</td><td>9度（2度）</td><td>根音（1度）</td></tr>
+</table></div>
+<p>同じ3音でも、C の上ではCmaj9のような明るい響き、D の上では D6 に近い響きになります。同じリフを使い回すだけで、コードの変化が「色の変化」として聞こえます。ただし、<b>リフの音とコードの3度がぶつかる</b>と濁ります。例えばリフに G（Emの短3度）を入れると、E（長調のコード）の上では、G と G♯（Eの長3度）が半音でぶつかります。ルート固定型のリフには、「3度の音を避ける（根音・5度・7度・9度を中心にする）」と、どのコードにも載せやすくなります（資料10の7th・テンションと同じ考え方）。</p>
+<h3>③ ライン型：低音の動きがコードを示す</h3>
+<p>Am → G → F → E と、各小節の根音が半音・全音で下っていきます（Am の i、♭VII、♭VI、V にあたる並び）。各小節のリフは、根音を中心に5度とコードの3度を加えた形で、最後の E 小節では、3度の G♯（E の長3度）が出てきます。G♯ は Am の主音 A へ半音で解決する導音なので、くり返しの頭に戻るとき、Am への「戻りたさ」が生まれます。コードの変わり目をベースラインから決める考え方は、<a href="chord-methods.html#bass">資料14</a>にもあります。</p>
+
+<h2 id="make">7. リフの作り方</h2>
+<p>リフは、「コードの上に載せる旋律」を、最小限の音数で作る作業です。次の順で考えると、迷いにくくなります。</p>
+<div class="steps">
+<div class="step"><b class="h">土台を決める</b>コード進行（1コードでもよい）、キー、テンポ。ここがあいまいだと、リフがコードとぶつかります。進行の決め方は<a href="chord-methods.html">資料14</a>。</div>
+<div class="step"><b class="h">リズムの骨格を先に決める</b>音の高さより先に、どの8分（または16分）に音を置くか、どこを休むかを決める。1小節に5〜7音で、休符を2〜3か所作る（目安）。「休み」がリフの跳ね方を決めます。</div>
+<div class="step"><b class="h">強い拍にコードの音を置く</b>1拍目や3拍目の頭に、ルート・5度などのコードの音を置く。弱い拍や短い音に、経過音やスケールの音を使う（<a href="melody-from-chords.html">資料11</a>の考え方と同じ）。</div>
+<div class="step"><b class="h">使う音の集まり（スケール）を絞る</b>マイナーキーなら、下で紹介するマイナー・ペンタトニックから始める。5音しかないので、どの音を弾いてもコードの上で大きく外れにくい。</div>
+<div class="step"><b class="h">音域を絞る</b>1〜2オクターブ以内に収める。低音弦のほうが、ロックの重さが出る。高い音域を使うと、歌や他の楽器とぶつかりやすい（8章）。</div>
+<div class="step"><b class="h">くり返して、1か所だけ変える</b>2回目は、最後の1〜2音だけ変える（上げる、止める、音を足すなど）。変えすぎると、リフに聞こえなくなります。</div>
+<div class="step"><b class="h">歌と入れ替わる位置に置く</b>歌のある部分では、歌の休符に入れる。リフが目立つのは、歌がないイントロや間奏。</div>
+</div>
+<h3>マイナー・ペンタトニック（Eの開放ポジション）</h3>
+<p>マイナー・ペンタトニックは、主音から数えて 1・♭3・4・5・♭7 の5音です。Eなら E・G・A・B・D。ロックやブルースのリフで最もよく使われる音の集まりです。下の図は、E（赤）を主音とする開放弦まわりの形です。同じ形が、12フレット上にもあります。</p>
+<figure class="fig" id="pentafig"><figcaption class="cap">赤＝E（主音）、青＝そのほかの構成音。左端の丸は開放弦。</figcaption></figure>
+<div class="ctl"><button type="button" id="scalego" data-label="▶ 低い音から順に鳴らす">▶ 低い音から順に鳴らす</button></div>
+<p>この5音は、Em の構成音（E・G・B）に、4度（A）と短7度（D）を足したものです。Em のコードの上では、どの音も「コードの音」か「コードの色の音」になるので、外れにくいのです。メジャーのコード（Eなど）の上で G を弾くと、前の章のとおり3度がぶつかります。長調の曲のリフは、メジャー・ペンタトニック（1・2・3・5・6）から始める方法もあります。</p>
+
+<h2 id="parts">8. 他のパートとの住み分け</h2>
+<ul>
+<li><b>ボーカル</b>：ギターのコード伴奏（E3〜E5あたり）は、男女どちらの声域（<a href="voice-types.html">資料27</a>）とも重なります。歌があるところでは、音数を減らす（4分ダウン、高い3〜4弦だけ）、リフは歌の休符に入れる、のが基本です。</li>
+<li><b>ベース</b>：ギターのコードの低音（6弦・5弦のルート）と、ベースの音がぶつからないかを確認します。ベースがルートを弾いているなら、ギターは低音弦を鳴らさずに高い弦だけにする、という選び方もあります。ベースがコードの根音以外（分数コード、<a href="chord-advanced.html#bass">資料10</a>）を弾くときは、ギターもその音をルートにしない（6弦を鳴らさない）ようにします。</li>
+<li><b>キーボード・ピアノ</b>：和音を弾く音域が、ギターと同じです。どちらかが和音、もう一方がリフ・単音、と役割を分けるのが基本です（鍵盤の伴奏は<a href="piano-accompaniment.html">資料22</a>）。</li>
+<li><b>ギターが2本あるとき</b>：片方は開放コード、もう片方は高い音域の3弦の和音（例えば Cなら 3弦5・2弦5・1弦3フレット＝C・E・G）にします。同じ形を同じ音域で重ねると、厚くなるより先に、うるさくなります。左右に振り分けて、役割（コード／リフ）も分けます。</li>
+</ul>
+
+<h2 id="daw">9. DAW・打ち込み・ミックス</h2>
+<h3>録音するとき</h3>
+<ul>
+<li><b>ライン録音（DI）とアンプシミュレーター</b>：ギターをオーディオインターフェースにそのまま入れて（DI）、DAW上でアンプシミュレーターを通す方法。DIの録音を残しておけば、あとから音色を変えられます。</li>
+<li><b>ダブルトラッキング</b>：同じパートを2回弾いて、左右に振り分けると、広がりと厚みが出ます。コピーを左右に置くだけでは、広がりが出ません（2回目は、わずかに演奏が違うことで、広がるため）。</li>
+</ul>
+<h3>MIDIで打ち込むとき</h3>
+<ul>
+<li><b>音域</b>：E2（MIDI 40、Liveの表記ではE1）〜E6（88）。それ以外の音を入れると、実際のギターでは弾けません。</li>
+<li><b>ストローク</b>：和音の6弦ぶんの音を同時に置くと、機械的になります。ダウンは低い弦から高い弦へ、1本ごとに10〜20 ms ほどずらすのが目安です（BPM120、480 PPQ のとき1 tick＝約1.04 ms なので、10〜20 ms ≒ 10〜19 tick）。アップは高い弦から低い弦へ、より短い間隔で。この数値は経験則で、出典はありません。</li>
+<li><b>ベロシティ</b>：ダウンを強く、アップを弱く。パームミュートの刻みは、少し弱くして揃える。</li>
+<li><b>長さ</b>：ギターは音が自然に減衰するので、コードの音は次のコードの直前まで長く置いても構いません。ただし、同じ弦の音が重ならないようにします（同じ弦で2つの音は同時に鳴りません）。</li>
+</ul>
+<h3>ミックスで</h3>
+<ul>
+<li><b>低域</b>：ギターの基音は82 Hz（標準チューニング）なので、80 Hz前後から下をハイパスフィルターで切っても、基音はほとんど失われません。ベースとの低域の重なりを減らせます（目安。ドロップチューニングなら調整）。</li>
+<li><b>中高域</b>：歪んだギターは、2〜4 kHz あたりで存在感が決まり、ボーカルの帯域（<a href="voice-types.html">資料27</a>）と重なります。ぶつかるときは、ギターの同じ帯域を少し下げます（目安）。</li>
+<li><b>音量</b>：歪んだギターは、波形がすでに潰れていて、ピークと平均の差が小さくなります。ピークで合わせると、ほかの楽器より大きく聞こえることがあります。dBFS・VUなどの単位は<a href="loudness-units.html">資料06</a>。</li>
+<li><b>左右</b>：ダブルトラッキングしたリフやコードは、左右に大きく振る。センターに残すのは、ボーカル・ベース・キック・スネアが基本です。</li>
+</ul>
+
+<h2 id="practice">10. 練習と次の一歩</h2>
+<ol>
+<li>4章のプレーヤーで、C調の進行に「4分ダウン」→「8分ダウン・アップ」→「定番」の順で合わせて弾く。いちばん楽に弾けるパターンを1つ決める。</li>
+<li>パワーコード（5章）で、E5・A5・C5・G5 を、パームミュートの8分で刻む。クリーンと歪みの両方で、音の違いを確かめる。</li>
+<li>6章のリフ（②ルート固定型）を弾き、コードを重ねるON／OFFで聞き比べる。リフの音が、コードごとに何度に当たっているかを、表で確認する。</li>
+<li>7章の手順で、自分のリフを作る。まず1コードで1小節、次にコード進行に載せて4小節に増やす。</li>
+<li>DAWに録音（または打ち込み）して、歌・ベースとぶつからないかを聴く。ぶつかるなら、音数を減らす・音域を変える・休符を足す。</li>
+</ol>
+<p>コード付けの発展は<a href="chord-advanced.html">資料10</a>・<a href="chord-methods.html">資料14</a>、ドラムとの組み合わせは<a href="drum-patterns.html">資料12</a>へ。</p>
+
+<h2 id="src">11. 出典と確認状況</h2>
+<div class="tblwrap"><table>
+<tr><th>内容</th><th>状況</th></tr>
+<tr><td>標準チューニングの音名・周波数・MIDIノート、カポの計算、tick数</td><td>平均律の計算（A4＝440 Hz）。「譜面は1オクターブ上に書く」は一般的な約束</td></tr>
+<tr><td>パワーコードの定義（根音と5度、3度なし）、歪みで相互変調成分が生まれること、5度の比が3:2に近いこと</td><td>確認済み：<a href="https://en.wikipedia.org/wiki/Power_chord">Wikipedia: Power chord</a>（保存コピーを2026-11-30に取得。原典は未照合）</td></tr>
+<tr><td>平均律の長3度が純正より約13.7セント広いこと</td><td>計算（400 − 1200×log₂(5/4)＝約13.7）。「歪みで3度の濁りが大きくなる」との関係は、<b>出典未確認</b>（上のWikipediaにも出典なし）</td></tr>
+<tr><td>コードフォーム、ペンタトニック、各リフの音の度数</td><td>全弦の構成音を計算して確認。運指（指番号）は載せていない</td></tr>
+<tr><td>ストロークの時間差（10〜20 ms）、リフの長さ・音数、ハイパスの周波数、歪みギターの存在感の帯域（2〜4 kHz）</td><td>制作・指導上の経験則。<b>出典なし</b></td></tr>
+<tr><td>リフ・コード進行・譜例</td><td>この資料のための自作。既存の曲のリフは使っていない</td></tr>
+</table></div>
+<div class="nav2"><a href="./">← 資料コーナーへ戻る</a><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティへ戻る</a></div>
+<p class="foot">リフ・コード進行はこの資料のために作成したものです。既存の楽曲の旋律・歌詞は掲載していません。数値は一般に教えられる目安を含みます。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="guitar.js"></script>
+</body>
+</html>
