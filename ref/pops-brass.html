@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POPSのブラスアレンジ — コードとトップラインから作る | 資料コーナー</title>
+<meta name="description" content="コードとトップライン（メロディー）から、POPSで使う簡単なブラス（ホーンセクション）のアレンジを作る手順。2管・3管・4管の編成、ヒットとパッドとラインの使い分け、ボイシング計算ツール、ミックスでの注意点を、聴ける実例でまとめました。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/pops-brass.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="arr.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › POPSのブラスアレンジ</p>
+<p class="eyebrow">Reference 25</p>
+<h1>POPSのブラスアレンジ</h1>
+<p class="lede">コード進行とトップライン（上のメロディー）が決まっている曲に、ホーン（ブラス）セクションを足す方法です。2〜4本の小さな編成で、ヒット（短い一撃）・パッド（伸ばし）・ライン（フレーズ）を使い分けます。ビッグバンドの考え方を、POPS用に小さく簡単にしたものと考えてください（ビッグバンド版は<a href="big-band.html">資料24</a>）。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#set">編成と役割</a></li><li><a href="#flow">作り方の手順</a></li><li><a href="#top">トップラインの作り方</a></li><li><a href="#voice">下の音の付け方</a></li>
+<li><a href="#tool">ボイシング計算ツール</a></li><li><a href="#ex">実例：ヒットとパッドの違い</a></li><li><a href="#art">ブラスの音型と奏法</a></li><li><a href="#mix">ミックスと注意点</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>「▶」で鳴る音は、配置を確かめるための簡易的な合成音で、実際のブラスの音色とは別物です。音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）に揃えています。音名は<b>実音（コンサートピッチ）</b>です。</div>
+
+<h2 id="set">1. 編成と役割</h2>
+<p>POPSのホーンは、ビッグバンドのようなセクション（各4人）ではなく、<b>全体で2〜5人</b>のことが多いです。まず、次のいずれかの編成を決めます。</p>
+<div class="tblwrap"><table>
+<tr><th>編成</th><th>よくある楽器の組み合わせ</th><th>特徴</th></tr>
+<tr><td>2管</td><td>トランペット＋テナーサックス</td><td>2本の掛け合い、またはオクターブ・3度・6度の平行。軽く、すっきり</td></tr>
+<tr><td>3管</td><td>トランペット＋アルトサックス＋テナーサックス／トランペット＋テナーサックス＋トロンボーン</td><td>3声で、和音の「3rd」と「7th」を出せる。POPSの定番</td></tr>
+<tr><td>4管</td><td>トランペット×2＋テナーサックス＋トロンボーン</td><td>厚みが出る。4声クローズやドロップ2も作れる</td></tr>
+<tr><td>5管</td><td>4管＋バリトンサックス（またはアルト）</td><td>低音が加わる。メロディーのオクターブ下を重ねられる</td></tr>
+</table></div>
+<p>楽器の音域と移調は<a href="big-band.html#band">資料24の第1・2章</a>、移調楽器の表は<a href="orchestration.html#transp">資料23の第4章</a>にあります。<b>DAWでは、実音で入力</b>すればかまいません（B♭のトランペットも、実音で書く）。</p>
+
+<h2 id="flow">2. 作り方の手順</h2>
+<div class="steps">
+<div class="step"><b class="h">どこで入れるかを決める</b>全部の小節に入れる必要はありません。入れる場所の候補：①サビ ②イントロ ③ボーカルの切れ目（フィルイン） ④ブレイクやエンディング。<b>ボーカルが歌っているところは、基本的に避ける</b>か、控えめにします。</div>
+<div class="step"><b class="h">役割を決める</b>ヒット（短く揃える）、パッド（伸ばす）、ライン（リフのフレーズ）のどれにするか。曲の場面ごとに使い分けます（<a href="#art">第7章</a>）。</div>
+<div class="step"><b class="h">トップラインを作る</b>ブラスの一番上の線を作ります。コードトーンを中心に、リズムは曲のキックやギターのカッティングに合わせる（<a href="#top">第3章</a>）。</div>
+<div class="step"><b class="h">下の音を付ける</b>トップラインの下に、コードの構成音を積みます。3管なら3声、4管なら4声（<a href="#voice">第4章</a>）。</div>
+<div class="step"><b class="h">長さとアーティキュレーションを決める</b>短く切るか、伸ばすか。終わりをフォールさせるか。</div>
+<div class="step"><b class="h">ボーカル・ギター・ベースと合わせて聴く</b>ぶつかっていたら、音域を変えるか、休符を増やします（<a href="#mix">第8章</a>）。</div>
+</div>
+
+<h2 id="top">3. トップラインの作り方</h2>
+<ul>
+<li><b>コードトーンを中心に</b>。強い拍には、その瞬間のコードの構成音（特に3rd・5th・7th）を置くと、そのまま和音が決まります。<a href="melody-from-chords.html">資料11</a>の考え方と同じです。</li>
+<li><b>リズムを他の楽器とそろえる</b>。ブラスのリズムが、ギターのカッティングやキックのリズムと合うと、バンド全体が一体で聞こえます。</li>
+<li><b>音域は、実音でおおよそ F4〜F5</b>（トランペットなら、記譜でG4〜G5）が書きやすい中心です。それ以上は、頂点だけ。</li>
+<li><b>ボーカルのメロディーとは、リズムとタイミングをずらす</b>。歌と同じタイミングで同じ高さを吹くと、ぶつかります。歌が休むところに、ブラスが入る形が基本です。</li>
+<li><b>動かしすぎない</b>。トップラインは、2〜4つの音で十分印象的になります。</li>
+</ul>
+
+<h2 id="voice">4. 下の音の付け方</h2>
+<h3>2管：3度・6度、またはオクターブ</h3>
+<p>2つの楽器の場合は、トップラインの<b>3度下</b>か<b>6度下</b>で動かすと、自然なハーモニーになります。ただし、どちらも、<b>下の音がその時のコードの構成音になる</b>ように、3度と6度を使い分けます（例：Cの和音でリードがEなら、3度下はC、6度下はG。どちらもCの構成音です）。力強くしたいところは、オクターブ（同じ音を1オクターブ離す）にすると、1本のラインのように聞こえます。</p>
+<h3>3管：3rdと7thを必ず入れる</h3>
+<p>3声のとき、和音の<b>色を決める音（3rd＝長短、7th＝ドミナント、メジャーなど）</b>を優先して入れ、ルートや5thは省きます。ルートはベースが弾いているので、ホーンで重ねる必要がありません。三和音（7thなし）のときは、3つの構成音をすべて使います。</p>
+<h3>4管：クローズかドロップ2</h3>
+<p>4声のとき、トップの下に、コードの構成音を近い順に積みます（クローズ）。低い音域で詰まりすぎるときは、2番目の音を1オクターブ下げます（ドロップ2。詳しくは<a href="big-band.html#voicing">資料24の第4章</a>）。三和音の場合は、トップを1オクターブ下で重ねます。</p>
+<div class="box warn"><b class="t">ルール</b>低い音域（おおよそC3より下）で、3度や2度のような狭い音程を重ねると、濁ります。トロンボーンを4声目に置くときは、1オクターブ離して書くのが安全です（目安）。</div>
+
+<h2 id="tool">5. ボイシング計算ツール</h2>
+<p>コードの根音と種類、トップの音（リード）を選ぶと、3管と4管のボイシングを、実音の譜面で表示します。下段の記号は、上から順の、和音の中での役割です。3管では、リード以外に3rdと7thを優先して入れています。</p>
+<div id="vc"></div>
+
+<h2 id="ex">6. 実例：ヒットとパッドの違い</h2>
+<p>F → G → Em → Am の4小節です。コードはシンプルな三和音で、トップは A → B → B → C と動きます。<b>ヒット版</b>は、短い音を、拍の頭と裏に打ち込みます（「ダッ、ダッダッ」）。<b>パッド版</b>は、1小節ずつ伸ばして、ゆっくり盛り上げます。同じ音でも、リズムが違うだけで、曲の中での役目が変わります。</p>
+<div id="ex1"></div>
+<ul>
+<li>ヒットは、ドラムのキックやギターのカッティングと同じリズムを打つと、バンドの一部になる。</li>
+<li>パッドは、ボーカルの後ろの「背景」。ボーカルが歌うAメロや、静かな場面に向いている。</li>
+<li>ヒットとパッドは、同じ音（ボイシング）を使い回せます。1回ボイシングを作ったら、リズムだけを変えて使い分けられます。</li>
+</ul>
+
+<h2 id="art">7. ブラスの音型と奏法</h2>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>内容</th><th>使いどころ</th></tr>
+<tr><td>ヒット（スタブ）</td><td>短く揃えて切る、1〜2拍以内の和音</td><td>サビのリズム強調、ブレイク。キックやギターと同じリズムで</td></tr>
+<tr><td>ライン（リフ）</td><td>短いメロディーのくり返し。ホーンのキャッチーなフレーズ</td><td>イントロ、間奏、サビの裏。1つの音型をくり返す</td></tr>
+<tr><td>パッド（ロングトーン）</td><td>1小節以上伸ばす和音</td><td>ボーカルの後ろ、静かな場面。息継ぎのために、複数人でずらして取る</td></tr>
+<tr><td>スウェル</td><td>小さい音から、だんだん大きくなる音</td><td>サビ前の盛り上げ、ブレイクの前</td></tr>
+<tr><td>フォール／ドゥイット</td><td>音の終わりで下へ滑り落とす／上へ跳ね上げる</td><td>ヒットの終わり、フレーズの切れ目の飾り</td></tr>
+<tr><td>ライプ（rip）</td><td>低い音から目的の音まで一気に駆け上がる</td><td>サビの入りや、ヒットの直前の飾り</td></tr>
+<tr><td>フィルイン</td><td>ボーカルの切れ目に入れる短いフレーズ</td><td>歌の合間。1〜2拍で十分</td></tr>
+</table></div>
+
+<h2 id="mix">8. ミックスと注意点</h2>
+<ul>
+<li><b>ボーカルと同じ帯域を使う</b>。ホーンの中心（目安：おおよそ1〜4 kHz）は、ボーカルの明瞭さの帯域と重なります。ボーカルが歌う間は、ホーンを少し下げるか、ホーンのその帯域を少し削ると、両立します。</li>
+<li><b>低域のカット</b>：ホーンは、100〜200 Hz以下を軽く削ると、ベースやキックとぶつかりにくい。</li>
+<li><b>ブラス全体のパンを広げすぎない</b>。セクションとして1つの塊に聞こえるように、中央寄りで、ステレオの幅を適度に取る（目安）。</li>
+<li><b>ヒットの揃い方</b>：DAWでは、全員のノートを同じタイミングで置き、クオンタイズしすぎない。サンプル音源の発音の遅れが、パートごとに違う場合は、数十ミリ秒、耳で合わせる。</li>
+<li><b>高音を長く保たない</b>。奏者の息と唇が持たないので、パッドは、人を交代させて、息継ぎのタイミングをずらす。</li>
+<li><b>入れすぎない</b>。ホーンは、曲の中で2〜3回登場するだけでも、十分に効きます。</li>
+</ul>
+<p>実在のホーン奏者に依頼する場合は、<b>移調したパート譜</b>とコード譜をセットで渡します。譜面ソフトの書き出しで、楽器ごとの移調は自動で行えます。</p>
+<div class="nav2"><a href="big-band.html">← 資料24 ビッグバンド編曲</a><a href="./">資料コーナーへ戻る</a></div>
+
+<h2 id="src">出典と確認状況</h2>
+<ul class="src">
+<li>楽器の編成・移調・音域は、<a href="big-band.html#src">資料24</a>と<a href="orchestration.html#src">資料23</a>の出典（Orchestral Libraryの音域表ほか）に準じます。</li>
+<li>ボイシングの考え方（リードの下に構成音を積む、3rdと7thを優先、ドロップ2）は、ビッグバンド編曲の教科書の定番内容を、小編成向けに簡略化したものです。</li>
+<li><b>確認が取れていないもの</b>：「F4〜F5が中心」「C3より下で3度を重ねない」「ホーンの中心帯域が1〜4 kHz」「低域は100〜200 Hz以下を削る」「発音の遅れは数十ミリ秒」などの数値は、実務で使われる一般的な目安で、規格や研究結果ではありません。曲、奏者、音源によって変わります。</li>
+</ul>
+<p class="foot">© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="arr.js"></script>
+<script>
+(function(){
+Arr.voicer(document.getElementById('vc'),{kind:'pops',near:71});
+(function(){
+ var ch=[['F','maj',3,69,41],['G','maj',3,71,43],['E','min',5,71,40],['A','min',3,72,45]];
+ var hit=[[],[],[]],pad=[[],[],[]],bass=[],keys=[];
+ var pat=[[0,.45],[1.5,.45],[3,.45]];
+ ch.forEach(function(c,i){
+  var v=Arr.closeDown(c[0],c[1],c[2],c[3],null,3),b0=i*4;
+  v.forEach(function(x,k){
+    pat.forEach(function(p){hit[k].push([b0+p[0],p[1],x.midi])});
+    pad[k].push([b0,3.9,x.midi]);
+  });
+  for(var k=0;k<8;k++)bass.push([b0+k*.5,.45,c[4]]);
+  var tri=Arr.closeDown(c[0],c[1],1,c[4]+24,null,3);
+  tri.forEach(function(x){keys.push([b0,1.9,x.midi]);keys.push([b0+2,1.9,x.midi])});
+ });
+ var flat=function(a){return a[0].concat(a[1],a[2])};
+ Arr.roll(document.getElementById('ex1'),{beats:16,bpb:4,bpm:100,lo:38,hi:80,marks:[[0,'F'],[4,'G'],[8,'Em'],[12,'Am']],
+  alt:'F・G・Em・Amの4小節。ヒット版とパッド版のブラス',
+  presets:[['ヒット版',['bs','ky','hit']],['パッド版',['bs','ky','pad']],['ブラスだけ（ヒット）',['hit']],['ブラスだけ（パッド）',['pad']]],
+  tracks:[
+   {id:'bs',name:'ベース',tb:'bass',col:'#6f6455',on:true,notes:bass},
+   {id:'ky',name:'コード（鍵盤）',tb:'pluck',col:'#b08a2a',on:true,notes:keys},
+   {id:'hit',name:'ブラス・ヒット（3管）',tb:'brass',col:'#9b3f24',on:true,notes:flat(hit)},
+   {id:'pad',name:'ブラス・パッド（3管）',tb:'brass',col:'#2c4a6e',on:false,notes:flat(pad)}
+  ],cap:'実音。3管はリードの下に三和音の構成音を積んだ形。ボタンで、ヒット版とパッド版を切り替えます。'});
+})();
+})();
+</script>
+</body>
+</html>
