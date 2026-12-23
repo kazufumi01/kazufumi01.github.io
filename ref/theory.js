@@ -212,6 +212,7 @@ var G=9;
 T.staff=function(host,spec){
   var S={spec:spec,states:{},host:host,wrap:null,svg:null,colorMode:spec.colorMode||'state',heads:[],playX:null};
   spec.bpm=spec.bpm||90;spec.bpb=spec.bpb||4;
+  function B0(){return spec.clef=='bass'?18:30}
   host.classList.add('staffbox');
   var cap=null;
   S.wrap=document.createElement('div');host.appendChild(S.wrap);
@@ -254,10 +255,10 @@ T.staff=function(host,spec){
         if(!n.pitches||skip[i])return;
         var d=n.d,j=i;
         while(S.notes[j].o.tie&&S.notes[j+1]&&S.notes[j+1].pitches&&S.notes[j+1].pitches[0].midi==n.pitches[0].midi){j++;skip[j]=1;d+=S.notes[j].d}
-        n.pitches.forEach(function(p){ev.push({b:n.at,d:d*0.97,m:p.midi,k:'mel'})});
+        n.pitches.forEach(function(p){ev.push({b:n.at,d:d*0.97,m:p.midi,k:spec.melKind||'mel'})});
       });
     }
-    if(which!='mel')S.chordList().forEach(function(c){ev=ev.concat(T.chordEvents(c.n,c.b,c.d*0.98))});
+    if(which!='mel')S.chordList().forEach(function(c){ev=ev.concat(T.chordEvents(c.n,c.b,c.d*0.98).filter(function(e){return !(spec.bassStaff&&e.k=='bass')}))});
     return ev;
   };
   function perRow(){var p=spec.perRow||[2,4];return window.innerWidth<640?p[0]:p[1]}
@@ -278,8 +279,15 @@ T.staff=function(host,spec){
       for(var i=0;i<5;i++)el('line',{x1:6,x2:clefW+rowBars.length*barW,y1:yTop+i*G,y2:yTop+i*G,stroke:INK,'stroke-width':.9},svg);
       el('line',{x1:6,x2:6,y1:yTop,y2:yBot,stroke:INK,'stroke-width':1.2},svg);
       /* ト音記号 */
+      if(spec.clef=='bass'){
+        var fg=el('g',{transform:'translate(20 '+(yTop+G)+') scale('+(G/8)+')'},svg);
+        el('circle',{cx:0,cy:0,r:3.6,fill:INK},fg);
+        el('path',{d:'M-3.2 -1 C-3 -10 11 -10 11 0 C11 11 3 18 -9 23',fill:'none',stroke:INK,'stroke-width':2.3,'stroke-linecap':'round'},fg);
+        el('circle',{cx:14,cy:-4,r:1.9,fill:INK},fg);el('circle',{cx:14,cy:4,r:1.9,fill:INK},fg);
+      }else{
       var cg=el('g',{transform:'translate(24 '+(yBot-G)+') scale('+(G/8*1.12)+')'},svg);
       el('path',{d:'M1.5 19 C1.5 25 -7 25 -7 19.5 C-7 15 -1 15 0 20 L3 -27 C9 -33 11 -22 4 -12 C-2 -4 -9 -2 -7 5 C-5 11 4 11 6 5 C8 -1 2 -5 -2 -1 C-4 1 -3 4 0 4',fill:'none',stroke:INK,'stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round'},cg);
+      }
       if(r==0){var ts=el('text',{x:clefW-9,y:yTop+G*1.9,'font-size':15,'font-weight':700,'text-anchor':'middle',fill:INK,'font-family':'Georgia,serif'},svg,'4');
         el('text',{x:clefW-9,y:yTop+G*3.9,'font-size':15,'font-weight':700,'text-anchor':'middle',fill:INK,'font-family':'Georgia,serif'},svg,'4');S.clefX=clefW;}
       rowBars.forEach(function(bar,k){
@@ -314,7 +322,7 @@ T.staff=function(host,spec){
         bn.forEach(function(n){
           if(!n.pitches){drawRest(svg,n.x||(bxs+n.bb*bwEff+4),yTop,n.d,bwEff,bxs+n.bb*bwEff);return}
           var steps=n.pitches.map(function(p){return p.step}),avg=steps.reduce(function(a,b){return a+b},0)/steps.length;
-          var up=n.beamWith?((avg+n.beamWith.pitches[0].step)/2<34):(n.beamed?n.upDir:avg<34);
+          var up=n.beamWith?((avg+n.beamWith.pitches[0].step)/2<B0()+4):(n.beamed?n.upDir:avg<B0()+4);
           if(n.beamWith)n.beamWith.upDir=up;
           n.up=up;
           drawNote(S,svg,n,yBot,r,accSeen);
@@ -335,7 +343,7 @@ T.staff=function(host,spec){
           if(n.pitches&&n.o.tie){
             var nx=S.notes[n.gi+1];
             if(nx&&nx.pitches){
-              var y=yBot-(n.pitches[0].step-30)*G/2+(n.up?5:-5),dir=n.up?1:-1;
+              var y=yBot-(n.pitches[0].step-B0())*G/2+(n.up?5:-5),dir=n.up?1:-1;
               var x1=n.x+3,x2=(nx.bar==n.bar?nx.x:(nx.bar>n.bar&&Math.floor(nx.bar/pr)==r?nx.x:xr-2))-3;
               el('path',{d:'M'+x1+' '+y+' Q'+((x1+x2)/2)+' '+(y+dir*8)+' '+x2+' '+y,fill:'none',stroke:INK,'stroke-width':1.2},svg);
             }
@@ -355,7 +363,7 @@ T.staff=function(host,spec){
     else{el('circle',{cx:cx,cy:yM-3,r:2,fill:INK},svg);el('path',{d:'M'+(cx+2)+' '+(yM-4)+' l-5 12',stroke:INK,'stroke-width':1.6,fill:'none'},svg)}
   }
   function drawNote(S,svg,n,yBot,row,accSeen){
-    var yTop=yBot-4*G,py=function(st){return yBot-(st-30)*G/2};
+    var yTop=yBot-4*G,py=function(st){return yBot-(st-B0())*G/2};
     var x=n.x,col=INK,hollow=n.d>=2;
     var st=S.states[n.gi];
     if(S.colorMode=='state'&&st)col=st=='ok'?BLUE:st=='ng'?RED:st=='mid'?'#8a6b1f':INK;
@@ -365,10 +373,9 @@ T.staff=function(host,spec){
     n.pitches.forEach(function(p,pi){
       var y=py(p.step);ys.push(y);
       /* 加線 */
-      for(var s=p.step;s<=28;s+=1)if(s%2==0&&s<=28&&s<=p.step+0){}
       var ls=[];
-      if(p.step<=28)for(var q=28;q>=p.step;q-=2)ls.push(q);
-      if(p.step>=40)for(var q2=40;q2<=p.step;q2+=2)ls.push(q2);
+      if(p.step<=B0()-2)for(var q=B0()-2;q>=p.step;q-=2)ls.push(q);
+      if(p.step>=B0()+10)for(var q2=B0()+10;q2<=p.step;q2+=2)ls.push(q2);
       ls.forEach(function(q){var yy=py(q);el('line',{x1:x-8,x2:x+8,y1:yy,y2:yy,stroke:INK,'stroke-width':1},svg)});
       /* 臨時記号 */
       if(p.acc){
@@ -444,7 +451,8 @@ T.verify=function(S){
     var f=n.o.f,c=S.chordAt(n.at),p=nb(i,-1),q=nb(i,1),inC=T.isChordTone(n.pitches[0].pc,c.n),ok=true,why='';
     var strong=Math.abs(n.at-Math.round(n.at))<1e-9;
     var stepP=p&&Math.abs(m(n)-m(p))<=2&&m(n)!=m(p),stepQ=q&&Math.abs(m(n)-m(q))<=2&&m(n)!=m(q);
-    if(f=='CT'){ok=inC;why='和声音であること'}
+    if(f=='BASS'){ok=n.pitches[0].pc==T.chord(c.n).bass;why='コードのベース音（スラッシュの右、なければ根音）であること'}
+    else if(f=='CT'){ok=inC;why='和声音であること'}
     else{
       if(inC){ok=false;why='和声音ではないはず'}
       else if(f=='PT'){ok=!!(stepP&&stepQ&&Math.sign(m(n)-m(p))==Math.sign(m(q)-m(n)));why='前後が順次進行で同方向（経過音）'}
