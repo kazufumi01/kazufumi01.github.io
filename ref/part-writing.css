@@ -1,0 +1,22 @@
+/* 資料20・21（和声・対位法）で使う共通スタイル。ref.css の上に重ねる */
+.pw{background:var(--page);border:1px solid var(--line);padding:8px 10px 8px;margin:14px 0}
+.pw svg{display:block;width:100%;height:auto;margin:0 auto}
+.pw .cap{margin:4px 0 0}
+.pwctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px}
+.pwlab{font-size:12.5px;color:var(--muted);margin-left:6px}
+.play{font:inherit;font-size:13px;padding:3px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--on);cursor:pointer}
+.play[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.chip{font:inherit;font-size:12.5px;padding:2px 9px;border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.chip.all{border-style:dashed}
+.play:focus-visible,.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.legend{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 8px}
+.legend i{display:inline-block;width:11px;height:8px;border-radius:50%;margin-right:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .pw{margin:8px 0}
+.two .pw .pwctl{display:none}
+.ok{color:var(--blue);font-weight:700}.ng{color:var(--red);font-weight:700}
+.bad{border-left:3px solid var(--red)}.good{border-left:3px solid var(--blue)}
+ul.src{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
