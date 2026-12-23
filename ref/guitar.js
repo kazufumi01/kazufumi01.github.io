@@ -94,7 +94,9 @@ var STRUM={
  q:{name:'4分ダウン',p:['D','.','D','.','D','.','D','.']},
  e:{name:'8分ダウン・アップ',p:['D','u','d','u','D','u','d','u']},
  pop:{name:'定番（ダウン・ダウン・アップ・アップ・ダウン・アップ）',p:['D','.','d','U','.','U','D','U']},
+ pmh:{name:'パームミュート＋開放ヒット（ロックの刻み）',p:['P','P','P','D','P','P','P','D']},
  pm:{name:'パームミュートの8分',p:['D','d','D','d','D','d','D','d'],pm:1},
+ rock:{name:'開放で響かせる8分',p:['D','.','d','d','D','.','d','D']},
  a1:{name:'分散和音（8分）',arp:1,p:['b','3','2','1','2','3','2','1']},
  a2:{name:'親指ベース風（交互ベース）',arp:1,p:['b','c','a','c','b','c','a','c']}
 };
@@ -112,9 +114,9 @@ function songEv(cfg){
    var t=b*bar+s*half+((s&1)?sw:0),i,low=-1;
    if(tok==='.')return;
    if(!P.arp){
-    var dir=(tok==='D'||tok==='d')?'D':'U',vel=(tok==='D'||tok==='U')?1:0.7;
+    var dir=(tok==='D'||tok==='d'||tok==='P')?'D':'U',vel=(tok==='D'||tok==='U')?1:(tok==='P'?0.85:0.7);
     if(dir==='U')vel*=0.75;
-    strum(ev,t,fr,dir,vel,!!P.pm);return;
+    strum(ev,t,fr,dir,vel,!!P.pm||tok==='P');return;
    }
    for(i=0;i<6;i++)if(d.f[i]!=null){low=i;break}
    if(tok==='b')ev.push({t:t,m:OPEN[low]+d.f[low],v:1,pm:false,s:low});
@@ -128,22 +130,25 @@ function songEv(cfg){
 }
 
 /* ---------- 自作リフ（[ステップ,弦,フレット,PM]。ステップ0〜7＝1小節の8分音符） ---------- */
+function pc(st,s,f,pm){var a=[[st,s,f,pm],[st,s-1,f+2,pm]];if(s>=3)a.push([st,s-2,f+2,pm]);return a}
+function cat(){return Array.prototype.concat.apply([],arguments)}
+function chugs(root,pms,opens){var o=[];pms.forEach(function(k){o=o.concat(pc(k,root[0],root[1],1))});opens.forEach(function(k){o=o.concat(pc(k,root[0],root[1],0))});return o}
 var RIFF={
- chord:{name:'コード追従型',bpm:96,bars:[
-  {c:'Am',n:[[0,5,0],[2,4,2],[3,3,2],[5,2,1],[6,3,2],[7,4,2]]},
-  {c:'F',n:[[0,6,1],[2,5,3],[3,4,3],[5,3,2],[6,4,3],[7,5,3]]},
-  {c:'C',n:[[0,5,3],[2,4,2],[3,3,0],[5,2,1],[6,3,0],[7,4,2]]},
-  {c:'G',n:[[0,6,3],[2,4,0],[3,3,0],[5,2,0],[6,3,0],[7,4,0]]}]},
- pedal:{name:'ルート固定型（ペダル）',bpm:100,bars:[
-  {c:'Em',n:[[0,6,0,1],[1,6,0,1],[3,5,2],[4,4,2],[6,4,0],[7,5,2]]},
-  {c:'C',n:[[0,6,0,1],[1,6,0,1],[3,5,2],[4,4,2],[6,4,0],[7,5,2]]},
-  {c:'D',n:[[0,6,0,1],[1,6,0,1],[3,5,2],[4,4,2],[6,4,0],[7,5,2]]},
-  {c:'Em',n:[[0,6,0,1],[1,6,0,1],[3,5,2],[4,4,2],[6,4,0],[7,5,2]]}]},
- line:{name:'ライン型（低音が下りる）',bpm:92,bars:[
-  {c:'Am',n:[[0,5,0],[2,5,0],[3,5,3],[4,5,0],[6,4,2],[7,5,3]]},
-  {c:'G',n:[[0,6,3],[2,6,3],[3,5,2],[4,6,3],[6,4,0],[7,5,2]]},
-  {c:'F',n:[[0,6,1],[2,6,1],[3,5,0],[4,6,1],[6,5,3],[7,5,0]]},
-  {c:'E',n:[[0,6,0],[2,6,0],[3,6,4],[4,6,0],[6,5,2],[7,6,4]]}]}
+ chord:{name:'①コード追従型（根音で刻む）',bpm:108,bars:[
+  {c:'Em',n:chugs([6,0],[0,1,4,5],[3,7])},
+  {c:'C',n:chugs([5,3],[0,1,4,5],[3,7])},
+  {c:'G',n:chugs([6,3],[0,1,4,5],[3,7])},
+  {c:'D',n:chugs([5,5],[0,1,4,5],[3,7])}]},
+ pedal:{name:'②ルート固定型（低いEのペダル）',bpm:104,bars:[
+  {c:'Em',n:cat([[0,6,0,1],[1,6,0,1],[3,6,0,1],[4,6,0,1],[5,6,0,1],[7,6,0,1]],pc(2,6,0,0),pc(6,6,0,0))},
+  {c:'C',n:cat([[0,6,0,1],[1,6,0,1],[3,6,0,1],[4,6,0,1],[5,6,0,1],[7,6,0,1]],pc(2,5,3,0),pc(6,5,3,0))},
+  {c:'D',n:cat([[0,6,0,1],[1,6,0,1],[3,6,0,1],[4,6,0,1],[5,6,0,1],[7,6,0,1]],pc(2,5,5,0),pc(6,5,5,0))},
+  {c:'Em',n:cat([[0,6,0,1],[1,6,0,1],[3,6,0,1],[4,6,0,1],[5,6,0,1],[7,6,0,1]],pc(2,6,0,0),pc(6,6,0,0))}]},
+ line:{name:'③ライン型（根音が下りる）',bpm:96,bars:[
+  {c:'Am',n:chugs([5,0],[0,2,3,6,7],[4])},
+  {c:'G',n:chugs([6,3],[0,2,3,6,7],[4])},
+  {c:'F',n:chugs([6,1],[0,2,3,6,7],[4])},
+  {c:'E',n:chugs([6,0],[0,2,3,6,7],[4])}]}
 };
 function riffEv(key,bpm,layer){
  var R=RIFF[key],beat=60/bpm,bar=4*beat,half=beat/2,ev=[];
@@ -236,13 +241,13 @@ function setupPenta(){
 }
 
 /* ---------- 伴奏プレーヤー ---------- */
-var P={prog:'c',pat:'pop',power:false,bpm:100,shuffle:false,playing:false};
+var P={prog:'am',pat:'pmh',power:true,bpm:100,shuffle:false,playing:false};
 var cache={};
 function loopBuf(ev,len,o){return render(ev,len,sr(),{wrap:true,drive:o&&o.drive})}
 function cfgKey(){return [P.prog,P.pat,P.power,P.bpm,P.shuffle].join('|')}
 function playerInfo(){
  var p=STRUM[P.pat],s='',i;
- if(!p.arp){s=p.p.map(function(t){return {D:'↓',d:'↓',U:'↑',u:'↑','.':'・'}[t]}).join(' ')}
+ if(!p.arp){s=p.p.map(function(t){return {D:'↓',d:'↓',P:'m↓',U:'↑',u:'↑','.':'・'}[t]}).join(' ')}
  else s=p.p.map(function(t){return {b:'低',a:'交',c:'和','1':'1','2':'2','3':'3'}[t]}).join(' ');
  $('pnote').textContent=s;
  $('pcount').textContent='1 ＆ 2 ＆ 3 ＆ 4 ＆';
@@ -258,7 +263,7 @@ function setupPlayer(){
  var g=$('pgo');if(!g)return;
  g.dataset.label='▶ 再生';
  function fill(sel,obj){var e=$(sel);Object.keys(obj).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=obj[k].name;e.appendChild(o)})}
- fill('pprog',PROG);fill('ppat',STRUM);$('ppat').value=P.pat;
+ fill('pprog',PROG);fill('ppat',STRUM);$('ppat').value=P.pat;$('pprog').value=P.prog;
  function upd(){playerInfo();if(cur&&curBtn===g)startPlayer(g)}
  $('pprog').addEventListener('change',function(){P.prog=this.value;upd()});
  $('ppat').addEventListener('change',function(){P.pat=this.value;upd()});
@@ -288,7 +293,7 @@ function setupPower(){
 }
 
 /* ---------- リフ・プレーヤー ---------- */
-var RP={key:'chord',layer:false,bpm:96};
+var RP={key:'chord',layer:false,bpm:108};
 function riffInfo(){
  $('rtab').textContent=tabHtml(RP.key);
  var R=RIFF[RP.key];$('rbpmo').textContent=RP.bpm;
