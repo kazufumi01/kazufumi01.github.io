@@ -652,8 +652,24 @@ function clampRange(notes){const ms=notes.map(n=>n.m);if(!ms.length)return notes
 
 /* ---------- transforms: build an answer from a source phrase ---------- */
 function endTarget(role){return role==='A2'?[0]:role==='A1'?[1,4,6]:null}
+/* a fresh Call from scratch: 4-5 notes in bar 1 (+ an optional held note in bar 2), strong beats on chord tones, ends on a non-tonic (open) degree */
+const CALL_RHYTHMS=[[[0,1],[1,.5],[1.5,.5],[2,1.5]],[[0,.5],[.5,.5],[1,1],[2,1],[3,.5]],[[0,1.5],[1.5,.5],[2,1],[3,1]],[[.5,.5],[1,.5],[1.5,1],[2.5,.5],[3,1]],[[0,1],[1,1],[2,.5],[2.5,.5],[3,.5]],[[0,.5],[.5,.5],[1,.5],[1.5,.5],[2,2]],[[0,2],[2,.5],[2.5,.5],[3,1]],[[1,.5],[1.5,.5],[2,1],[3,1]]];
+function generateCall(dstIdx){
+  const bar0=dstIdx*2, rh=CALL_RHYTHMS[Math.floor(Math.random()*CALL_RHYTHMS.length)].map(([t,d])=>({t,d}));
+  if(Math.random()<.5)rh.push({t:4,d:[1.5,2,3][Math.floor(Math.random()*3)]});
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  let cur=nearestDeg(chordDegs(bar0),pick([2,3,4,5])), degs=[];
+  rh.forEach((r,i)=>{
+    const bar=bar0+(r.t>=4?1:0), strong=Math.abs(r.t%2)<1e-6;
+    if(i>0){const w=Math.random()<.25?pick([-4,-3,3,4]):pick([-2,-1,-1,1,1,2]);cur=Math.max(0,Math.min(8,cur+w))}
+    if(strong||i===0)cur=nearestDeg(chordDegs(bar),cur);
+    degs.push(cur)});
+  const li=degs.length-1;degs[li]=nearestDeg([1,2,4],degs[li]);
+  return clampRange(rh.map((r,i)=>({m:fromDeg(degs[i],bar0+(r.t>=4?1:0)),t:r.t+dstIdx*8,d:Math.min(r.d,8-r.t),v:.85})));
+}
 function transform(kind,srcIdx,dstIdx,vi){
   vi=vi||0;
+  if(kind==='gen')return generateCall(dstIdx);
   const src=phrase(srcIdx).map(n=>({...n,t:n.t-srcIdx*8}));
   if(!src.length)return[];
   const role=TURNS[dstIdx].role, off=dstIdx*8;
@@ -715,7 +731,7 @@ function miniSvg(notes,dst){
 }
 function varTray(){
   if(!VAR||VAR.turn!==S.turn)return '';
-  const nm={repeat:'そのまま返す',sequence:'形を移す',invert:'上下を逆にする',rhythm:'リズムを変える',newpitch:'リズムを借りて新しい音'}[VAR.kind]||'';
+  const nm={repeat:'そのまま返す',sequence:'形を移す',invert:'上下を逆にする',rhythm:'リズムを変える',newpitch:'リズムを借りて新しい音',gen:'Callを自動で作る'}[VAR.kind]||'';
   return `<div class="vtray"><span class="lbl">「${nm}」を押すたびに新しい案を作ります（今は案 ${VAR.sel+1}）。前の案はここから選び直せます。譜面で直すこともできます。</span>
   <div class="vlist">${VAR.list.map((nt,k)=>`<button class="vcard${VAR.sel===k?' on':''}" data-vpick="${k}" aria-pressed="${VAR.sel===k}"><span class="lbl">案 ${k+1}</span>${miniSvg(nt,S.turn)}</button>`).join('')}</div></div>`;
 }
@@ -799,18 +815,19 @@ function renderTurn(){
   roll=null;const i=S.turn, tn=TURNS[i], el=$('#turn'), p=phrase(i), D=diat(), fl=flats();
   $('#tabs').innerHTML=TURNS.map((t,k)=>`<button class="tab${k===i?' active':''}${phrase(k).length?' done':''}" role="tab" aria-selected="${k===i}" data-turn="${k}"><span class="num">${k+1}</span>${t.name}</button>`).join('');
   const nCount=p.length;
-  let guide='', tx='';
+  let guide='', tx='', tx0='';
   if(tn.role==='Q'){
+    tx0=`<div class="tx"><button data-tx="gen" data-src="0"><b>Callを自動で作る</b><span>押すたびに、違う短いフレーズ（4〜5音）が入ります。気に入るまで押して、譜面で直せます。</span></button></div>`;
     guide=`<p>曲の${term('モチーフ')}になる「Call」を書きます。まずは<b>4〜5音</b>の短い形で十分です。1小節目に置き、2小節目は伸ばすか休むと、Responseが入る余地が生まれます。</p>`;
   }else{
     const src=tn.role==='Q2'?0:i-1;
-    const kinds=tn.role==='Q2'?[['repeat','Call 1をそのまま','同じCallをもう一度。AABA や ABAB の形になります。'],['sequence','Call 1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
+    const kinds=tn.role==='Q2'?[['gen','新しいCallを作る','Call 1とは別の短いフレーズを自動で作ります。押すたびに変わります。'],['repeat','Call 1をそのまま','同じCallをもう一度。AABA や ABAB の形になります。'],['sequence','Call 1を移す','同じ形を音の高さだけ変えます（'+term('ゼクエンツ')+'）。'],['rhythm','リズムだけ変える','音は同じで、長さの並びを入れ替えます。']]
       :[['newpitch','リズムを借りて新しい音','Callのリズムを使い、新しい音の流れで返事します。'],['sequence','形を移す','Callの形を高さを変えてくり返します（'+term('ゼクエンツ')+'）。'],['invert','上下を逆にする','Callの上下の動きを逆さにします（'+term('反行')+'）。'],['rhythm','リズムを変える','音は同じで、長さの並びを入れ替えます。'],['repeat','そのまま返す','同じ形で返事します。くり返しの安心感が出ます。']];
     const end=tn.role==='A1'?`最後の音は、まだ続く感じの音（2度・5度・7度）にそろえます（${term('半終止')}の感覚）。`:tn.role==='A2'?`最後の音は${term('トニック')}にそろえて、8小節を締めくくります（${term('全終止')}の感覚）。`:'';
     guide=`<p>${tn.role==='Q2'?'2回目のCallです。1回目と同じにするか、変えるかで、曲の形が決まります。':`「${TURNS[src].name}」に返事するフレーズを作ります。下の方法ボタンを押すたびに新しいフレーズが入ります。気に入るまで押して、そこから直してください。`} ${end}</p>`;
     tx=phrase(src).length?`<div class="tx">${kinds.map(([k,n,dsc])=>`<button data-tx="${k}" data-src="${src}"><b>${n}</b><span>${dsc}</span></button>`).join('')}</div>`:`<p class="notice">先に「${TURNS[src].name}」を書いてください。</p>`;
   }
-  el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx}${varTray()}
+  el.innerHTML=`${taskBanner(i)}<h3>${tn.name}（${i*2+1}〜${i*2+2}小節）</h3>${guide}${tx0}${tx}${varTray()}
   <div class="row spread"><div class="row"><span class="lbl">音価</span><div class="seg">${[[.5,'8分'],[1,'4分'],[2,'2分']].map(([v,n])=>`<button data-len="${v}" class="${S.len===v?'on':''}">${n}</button>`).join('')}</div>
   <span class="lbl">音の数 <span class="count${nCount>=4&&nCount<=8?' ok':''}">${nCount}</span></span></div>
   <div class="row"><button data-act="play-turn">このフレーズを鳴らす</button><button data-act="play-pair">${i%2?'CallとResponseを続けて鳴らす':'次のResponseまで鳴らす'}</button><button data-act="clear-turn">このフレーズを消す</button></div></div>
