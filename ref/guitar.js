@@ -24,25 +24,39 @@ var PW={C:[null,3,5,5,null,null],G:[3,5,5,null,null,null],D:[null,5,7,7,null,nul
 
 /* ---------- 発音：弦をはじいた音を計算で作る ---------- */
 function rng(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function pluck(out,L,sr,t,m,vel,pm,rnd,wrap){
+function pluck(out,L,sr,t,m,vel,pm,rnd,wrap,end){
  var f=hz(m),N=Math.max(2,Math.round(sr/f)),buf=new Float32Array(N),i,prev=0,
-  tau=pm?0.10:1.3,g=Math.exp(-N/(sr*tau)),dur=pm?0.45:2.4,n=Math.floor(sr*dur),s0=Math.floor(t*sr),idx=0,k,y,j;
+  tau=pm?0.10:1.3,g=Math.exp(-N/(sr*tau)),dur=pm?0.45:2.4,n=Math.floor(sr*dur),s0=Math.floor(t*sr),idx=0,k,y,j,fl=Math.floor(sr*0.025);
+ if(end!==undefined)n=Math.min(n,Math.max(fl,Math.floor((end-t)*sr)));
  vel*=0.9+0.2*rnd();
  for(i=0;i<N;i++){var w=rnd()*2-1;prev=prev*0.55+w*0.45;buf[i]=prev}
  for(k=0;k<n;k++){
   y=buf[idx];j=s0+k;
-  if(wrap)out[j%L]+=y*vel;else if(j<L)out[j]+=y*vel;
+  y*=vel;if(k>n-fl)y*=(n-k)/fl;
+  if(wrap)out[j%L]+=y;else if(j<L)out[j]+=y;
   buf[idx]=0.5*(y+buf[(idx+1)%N])*g;idx=(idx+1)%N;
  }
 }
 function peakRms(d){var pk=0,s=0,i;for(i=0;i<d.length;i++){var a=Math.abs(d[i]);if(a>pk)pk=a;s+=d[i]*d[i]}return {pk:pk,rms:Math.sqrt(s/d.length)}}
+/* 同じ弦の次の音、または小節の終わりで、前の音を止める（コードの響きが重ならないように） */
+function choke(ev){
+ var i,j,e,nx;
+ for(i=0;i<ev.length;i++){
+  e=ev[i];nx=e.b!==undefined?e.b+0.04:Infinity;
+  for(j=0;j<ev.length;j++)if(ev[j].s===e.s&&ev[j].t>e.t+0.003&&ev[j].t<nx)nx=ev[j].t+0.01;
+  if(nx<Infinity)e.end=nx;
+ }
+}
+function tag(ev,from,bend){for(var i=from;i<ev.length;i++)ev[i].b=bend}
 /* ev:[{t,m,v,pm}] → 音量調整済みの波形。drive>0 なら歪ませる */
 function render(ev,len,sr,o){
  o=o||{};var L=Math.floor(len*sr),out=new Float32Array(L),rnd=rng(12345),i;
- ev.forEach(function(e){pluck(out,L,sr,e.t,e.m,e.v,e.pm,rnd,o.wrap)});
- if(o.drive){
-  var p=peakRms(out).pk||1,y=0;
-  for(i=0;i<L;i++){var x=Math.tanh(o.drive*out[i]/p);y+=0.35*(x-y);out[i]=y}
+ choke(ev);
+ ev.forEach(function(e){pluck(out,L,sr,e.t,e.m,e.v,e.pm,rnd,o.wrap,e.end)});
+ var dr=o.drive===undefined?3:o.drive;
+ if(dr){
+  var p=peakRms(out).pk||1,y=0,a=dr>=10?0.35:0.5;
+  for(i=0;i<L;i++){var x=Math.tanh(dr*out[i]/p);y+=a*(x-y);out[i]=y}
  }
  var st=peakRms(out),rt=o.rmsDb!==undefined?Math.pow(10,o.rmsDb/20):RMS_T,sc=st.rms?Math.min(rt/st.rms,PK_T/st.pk):0;
  for(i=0;i<L;i++)out[i]*=sc;
@@ -73,9 +87,9 @@ function strum(ev,t,fr,dir,vel,pm){
  for(i=0;i<6;i++)if(fr[i]!=null)idx.push(i);
  list=dir==='D'?idx:idx.slice(-Math.min(4,idx.length)).reverse();
  var gap=dir==='D'?0.012:0.008;
- list.forEach(function(si,k){ev.push({t:t+k*gap,m:OPEN[si]+fr[si],v:vel,pm:pm})});
+ list.forEach(function(si,k){ev.push({t:t+k*gap,m:OPEN[si]+fr[si],v:vel,pm:pm,s:si})});
 }
-function one(ev,t,s,f,vel,pm){ev.push({t:t,m:OPEN[6-s]+f,v:vel,pm:pm})}
+function one(ev,t,s,f,vel,pm){ev.push({t:t,m:OPEN[6-s]+f,v:vel,pm:pm,s:6-s})}
 var STRUM={
  q:{name:'4分ダウン',p:['D','.','D','.','D','.','D','.']},
  e:{name:'8分ダウン・アップ',p:['D','u','d','u','D','u','d','u']},
@@ -93,7 +107,7 @@ var PROG={
 function songEv(cfg){
  var beat=60/cfg.bpm,bar=4*beat,half=beat/2,sw=cfg.shuffle?(0.66-0.5)*beat:0,P=STRUM[cfg.pat],ev=[];
  PROG[cfg.prog].ch.forEach(function(name,b){
-  var d=CH[name],fr=(cfg.power&&!P.arp)?PW[name]:d.f;
+  var d=CH[name],fr=(cfg.power&&!P.arp)?PW[name]:d.f,n0=ev.length;
   P.p.forEach(function(tok,s){
    var t=b*bar+s*half+((s&1)?sw:0),i,low=-1;
    if(tok==='.')return;
@@ -103,11 +117,12 @@ function songEv(cfg){
     strum(ev,t,fr,dir,vel,!!P.pm);return;
    }
    for(i=0;i<6;i++)if(d.f[i]!=null){low=i;break}
-   if(tok==='b')ev.push({t:t,m:OPEN[low]+d.f[low],v:1,pm:false});
+   if(tok==='b')ev.push({t:t,m:OPEN[low]+d.f[low],v:1,pm:false,s:low});
    else if(tok==='a')one(ev,t,d.alt[0],d.alt[1],0.85,false);
    else if(tok==='c'){[3,2,1].forEach(function(n,k){one(ev,t+k*0.008,n,d.f[6-n],0.7,false)})}
    else one(ev,t,+tok,d.f[6-(+tok)],0.8,false);
   });
+  tag(ev,n0,(b+1)*bar);
  });
  return {ev:ev,len:4*bar};
 }
@@ -133,8 +148,10 @@ var RIFF={
 function riffEv(key,bpm,layer){
  var R=RIFF[key],beat=60/bpm,bar=4*beat,half=beat/2,ev=[];
  R.bars.forEach(function(b,i){
+  var n0=ev.length;
   b.n.forEach(function(n){one(ev,i*bar+n[0]*half,n[1],n[2],n[3]?0.9:1,!!n[3])});
   if(layer)strum(ev,i*bar,CH[b.c].f,'D',0.55,false);
+  tag(ev,n0,(i+1)*bar);
  });
  return {ev:ev,len:4*bar};
 }
@@ -212,6 +229,7 @@ function setupPenta(){
  });
  f.insertAdjacentHTML('afterbegin',s+'</svg>');
  $('scalego').addEventListener('click',function(){
+  if(curBtn===this){stopCur();return}
   var ev=[],bt=this;PENTA.slice().sort(function(a,b){return (OPEN[6-a[0]]+a[1])-(OPEN[6-b[0]]+b[1])}).forEach(function(p,k){one(ev,k*0.3,p[0],p[1],1,false)});
   playBuf(render(ev,12*0.3+2.2,sr()),false,bt);
  });
@@ -256,7 +274,7 @@ function setupPlayer(){
 function setupPower(){
  var box=$('pwbtn');if(!box)return;
  var E5=[0,2,2,null,null,null],EM=CH.E.f,defs=[
-  ['E5（022）クリーン',E5,0],['E（022100）クリーン',EM,0],['E5（022）歪み',E5,14],['E（022100）歪み',EM,14]];
+  ['E5（022）クリーン',E5,1.2],['E（022100）クリーン',EM,1.2],['E5（022）歪み',E5,14],['E（022100）歪み',EM,14]];
  defs.forEach(function(d){
   var b=document.createElement('button');b.type='button';b.textContent='▶ '+d[0];b.dataset.label=b.textContent;
   b.addEventListener('click',function(){
@@ -302,7 +320,7 @@ window.guitarLevelTest=function(){
    var s=songEv({prog:p,pat:q,power:pw,bpm:100,shuffle:true});add('play '+p+' '+q+(pw?' power':''),render(s.ev,s.len,r,{wrap:true}))})})});
  Object.keys(RIFF).forEach(function(k){[false,true].forEach(function(l){var s=riffEv(k,RIFF[k].bpm,l);add('riff '+k+(l?' +chords':''),render(s.ev,s.len,r,{wrap:true}))})});
  ['C','G','D','Em','Am','F'].forEach(function(n){add('chord '+n,render(chordEv(n),2.6,r))});
- [0,14].forEach(function(dr){[[0,2,2,null,null,null],CH.E.f].forEach(function(f,i){var ev=[];strum(ev,0,f,'D',1,false);strum(ev,1.4,f,'D',1,false);add('pw '+i+' drive'+dr,render(ev,3.4,r,{drive:dr,rmsDb:-25}))})});
+ [1.2,14].forEach(function(dr){[[0,2,2,null,null,null],CH.E.f].forEach(function(f,i){var ev=[];strum(ev,0,f,'D',1,false);strum(ev,1.4,f,'D',1,false);add('pw '+i+' drive'+dr,render(ev,3.4,r,{drive:dr,rmsDb:-25}))})});
  return out;
 };
 
