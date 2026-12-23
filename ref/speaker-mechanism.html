@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スピーカーの仕組み — ドライバー・箱・クロスオーバー・音圧 | 資料コーナー</title>
+<meta name="description" content="スピーカーのコーンの動き（低音ほど大きく動く理由）、密閉型とバスレフの低域の違い、クロスオーバー（LR2・LR4）と逆相の影響、感度とパワーから音圧を求める計算機を、動く図と音のデモで解説する資料ページ。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/speaker-mechanism.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="mech.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › スピーカーの仕組み</p>
+<p class="eyebrow">Reference 39</p>
+<h1>スピーカーの仕組み</h1>
+<p class="lede">スピーカーは、マイクと逆に、電圧の変化を空気の圧力の変化に変えます。種類と置き方は資料04で扱いました。ここでは<b>中で何が起きているか</b>を、コーンの動き、箱の違い、クロスオーバー、音圧の計算で、動く図と音を使って確かめます。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#drv">ドライバーの動き</a></li><li><a href="#box">箱の違い：密閉とバスレフ</a></li><li><a href="#xo">クロスオーバー</a></li><li><a href="#spl">感度・パワー・音圧</a></li>
+<li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<h2 id="drv">1. ドライバーの動き</h2>
+<p>ダイナミック型のドライバーは、磁石の間に置いたボイスコイルに、アンプからの電流を流します。電流が変わるとコイルが力を受けて前後に動き、つながったコーン（振動板）が空気を押し引きします。マイクのダイナミック型（資料37）と、まったく逆の動きです。</p>
+<p>同じ音圧を出すには、<b>低い音ほど、コーンを大きく動かす</b>必要があります。小さなコーンで空気を押す量（体積）は、動く幅（振幅）×面積で決まります。音圧は、その体積の加速度に比例するため、<b>周波数が半分になると、必要な振幅は4倍</b>になります（振動板が全体で動く、低い周波数の範囲の考え方）。</p>
+<div class="demo" id="dv">
+<div class="row"><label for="fq">周波数</label><input id="fq" type="range" min="0" max="1000" value="333"><output id="fqv"></output></div>
+<svg id="dvsvg" viewBox="0 0 640 170" role="img" aria-label="コーンの動き" font-size="11"></svg>
+<div class="pre"><button type="button" id="dvp">聴く（その周波数の音）</button><button type="button" id="dvs">停止</button></div>
+<p class="res" id="dvres" aria-live="polite"></p>
+</div>
+<p class="cap">アニメーションは、同じ音圧を出すために必要な振幅を、100 Hzを基準にした比で誇張して見せています（実際の動きはもっと小さい）。見やすさのため、動きの速さは実際より大幅に遅くしています。音は、基準の音量（平均RMS −18 dBFS以下）で鳴ります。</p>
+<ul>
+<li>20 Hzを出すには、100 Hzの<b>25倍</b>動く。小さなスピーカーが低音を出せない理由の1つで、無理に出すと振幅が限界を超えて歪む</li>
+<li>だから<b>ウーファー（大きい・動ける）</b>と<b>ツイーター（小さい・軽い）</b>を分ける</li>
+<li>ツイーターに低音を入れると、小さな振動板が大きく動いて壊れる。<b>クロスオーバーが帯域を分ける</b>理由</li>
+</ul>
+
+<h2 id="box">2. 箱の違い：密閉とバスレフ</h2>
+<p>コーンの後ろからも、前と逆の位相の音が出ています。箱がないと、前後の音が回り込んで打ち消し合い、低音が出ません。箱は、この後ろの音を封じるために必要です。</p>
+<p><b>密閉型</b>は、箱の中の空気がバネとして働き、2次のハイパス（−12 dB/oct）の低域特性になります。箱の容積とドライバーの性質で、低域の下限（fc）と、落ち際の形（Q）が決まります。</p>
+<pre class="math">α ＝ Vas ÷ Vb（箱の容積に対する、ドライバーの空気バネの大きさ）
+fc ＝ Fs × √(1 ＋ α)　　　Qtc ＝ Qts × √(1 ＋ α)</pre>
+<div class="demo" id="bx">
+<div class="pre" role="group" aria-label="例">
+<button type="button" data-fs="45" data-q="0.4" data-vas="90" data-vb="70">大きい箱（Qtc≒0.60）</button>
+<button type="button" data-fs="45" data-q="0.4" data-vas="90" data-vb="18">小さい箱（Qtc≒0.98）</button>
+</div>
+<div class="row"><label for="fs">ドライバーの共振 Fs</label><input id="fs" type="range" min="20" max="100" value="45"><output id="fsv"></output></div>
+<div class="row"><label for="qt">ドライバーの Qts</label><input id="qt" type="range" min="20" max="90" value="40"><output id="qtv"></output></div>
+<div class="row"><label for="vas">空気バネ Vas（L）</label><input id="vas" type="range" min="10" max="300" value="90"><output id="vasv"></output></div>
+<div class="row"><label for="vb">箱の容積 Vb（L）</label><input id="vb" type="range" min="3" max="100" value="30"><output id="vbv"></output></div>
+<svg id="bxsvg" viewBox="0 0 640 210" role="img" aria-label="密閉型の低域特性" font-size="11"></svg>
+<p class="res" id="bxres" aria-live="polite"></p>
+<div class="pre" id="bxbtn" role="group" aria-label="聴き比べ">
+<button type="button" data-k="0">制限なし（元の音）</button>
+<button type="button" data-k="1">密閉型（上の設定）</button>
+<button type="button" data-k="2">バスレフ風（4次・急に落ちる）</button>
+<button type="button" id="bxs">停止</button>
+</div>
+<p class="cap">音源はキックとベースを含むドラムのパターン。「密閉型」は上の設定の2次ハイパス（fcとQtc）、「バスレフ風」は同じfcで4次（−24 dB/oct）に変えたものです。実際のバスレフの特性（ポートの共振で低域が持ち上がる）そのものではなく、低域の落ち方の違いを聴くためのモデルです。</p>
+</div>
+<div class="tblwrap"><table>
+<tr><th></th><th>密閉型</th><th>バスレフ（ポート付き）</th></tr>
+<tr><th>低域の落ち方</th><td>−12 dB/oct（2次）。ゆるやか</td><td>−24 dB/oct（4次）。ポートの共振の下で急に落ちる</td></tr>
+<tr><th>低域の量</th><td>同じ大きさなら控えめ。Qtcが0.7付近で素直</td><td>ポートの共振付近の出力が増え、同じ箱で低域が伸びる</td></tr>
+<tr><th>過渡応答（キックの切れ）</th><td>締まりやすい。Qtcが大きいとボワつく</td><td>ポートの共振で尾を引きやすい（設計と置き方で変わる）</td></tr>
+<tr><th>置き方</th><td>壁に近づけても変化が小さい</td><td>ポートの位置と壁との距離で、低域が変わる（資料04）</td></tr>
+</table></div>
+<div class="box"><b class="t">聴き方のポイント</b>Qtcが0.7付近（ゆるやかで素直）と、1以上（共振が目立つ、ボワつく）を聴き比べると、キックの「ドン」の後の尾が変わります。バスレフ風では、キックの低い成分が急に消え、ベースの音程感が変わります。</div>
+
+<h2 id="xo">3. クロスオーバー</h2>
+<p>2ウェイ以上のスピーカーは、信号を帯域で分けて、ウーファーとツイーターに送ります。この分割が<b>クロスオーバー</b>です。分けた2つの音を、空気中で足して、元の1つの音に戻します。足したときに<b>平らに戻る</b>設計が必要です。</p>
+<ul>
+<li><b>LR4（リンクウィッツ・ライリー、−24 dB/oct）</b>：2つの音が、クロスオーバー周波数で同位相になり、足すとちょうど平らになる。広く使われる</li>
+<li><b>LR2（−12 dB/oct）</b>：2つの音が、クロスオーバー周波数で逆位相になる。片方（多くはツイーター）の極性を反転して接続して、足すと平らになる</li>
+<li>極性を間違えると、クロスオーバー周波数に<b>深い谷（ノッチ）</b>ができ、その帯域が消える</li>
+</ul>
+<div class="demo" id="xv">
+<div class="pre" role="group" aria-label="方式">
+<button type="button" data-o="4" aria-pressed="true">LR4（24 dB/oct）</button>
+<button type="button" data-o="2" aria-pressed="false">LR2（12 dB/oct）</button>
+</div>
+<div class="row"><label for="xf">分割周波数</label><input id="xf" type="range" min="0" max="1000" value="480"><output id="xfv"></output></div>
+<div class="pre" role="group" aria-label="ツイーターの極性">
+<button type="button" data-pol="1" aria-pressed="true">ツイーター：正相</button>
+<button type="button" data-pol="-1" aria-pressed="false">ツイーター：逆相</button>
+</div>
+<svg id="xvsvg" viewBox="0 0 640 220" role="img" aria-label="クロスオーバーの周波数特性" font-size="11"></svg>
+<div class="pre" id="xvbtn" role="group" aria-label="聴く">
+<button type="button" data-p="w">ウーファーだけ</button>
+<button type="button" data-p="t">ツイーターだけ</button>
+<button type="button" data-p="s">合成（上の設定）</button>
+<button type="button" id="xvs">停止</button>
+</div>
+<p class="res" id="xvres" aria-live="polite"></p>
+</div>
+<p class="cap">図は、ウーファー（青）、ツイーター（黄）と、2つを足した結果（赤）の振幅。足し算は、振幅と位相の両方で計算しています。実際の部屋では、2つのドライバーの距離の差（時間差）や、ドライバー自身の位相も加わるため、ここまできれいには揃いません。音源は、キック・スネア・ハットとベースのパターンです。</p>
+<p>「ウーファーだけ」「ツイーターだけ」を交互に聴くと、帯域が分かれていることが分かります。「合成」で、LR4の正相は元の音と同じ（振幅は平ら、位相だけが変わる）に聞こえ、<b>逆相にすると、クロスオーバー付近の音がやせます</b>。LR2では、正相が谷になり、<b>逆相が正しい</b>接続です。</p>
+
+<h2 id="spl">4. 感度・パワー・音圧</h2>
+<p>スピーカーの感度は、<b>1 Wを入れて、1 m離れた場所で出る音圧（dB SPL）</b>です。パワーが2倍で+3 dB、距離が2倍で−6 dBです。</p>
+<pre class="math">SPL ＝ 感度 ＋ 10 × log10(電力 W) − 20 × log10(距離 m)</pre>
+<div class="demo" id="sp">
+<div class="pre" role="group" aria-label="例">
+<button type="button" data-s="85" data-w="20" data-d="1">ニアフィールド（85 dB・20 W・1 m）</button>
+<button type="button" data-s="90" data-w="100" data-d="3">リスニング（90 dB・100 W・3 m）</button>
+<button type="button" data-s="110" data-w="100" data-d="15">PAスピーカー（110 dB・100 W・15 m）</button>
+</div>
+<div class="row"><label for="ss">感度</label><input id="ss" type="range" min="75" max="115" value="87"><output id="ssv"></output></div>
+<div class="row"><label for="sw">アンプの出力</label><input id="sw" type="range" min="0" max="1000" value="450"><output id="swv"></output></div>
+<div class="row"><label for="sd">聴く距離</label><input id="sd" type="range" min="0" max="1000" value="300"><output id="sdv"></output></div>
+<div class="row"><label for="sc">音の余裕（ピーク）</label><input id="sc" type="range" min="6" max="24" value="12"><output id="scv"></output></div>
+<p class="res" id="spres" aria-live="polite"></p>
+</div>
+<p class="cap">「音の余裕」は、平均の音圧と、ピークの音圧の差（クレストファクター）。ポップスは約10〜15 dB、ダイナミックなクラシックや打楽器は20 dB近くになります。余裕を取らないと、アンプのピークがクリップします（資料38）。ピークまで出すための電力は、平均の電力に、この余裕のdBぶんを足して求めています。</p>
+<p>家庭のモニター環境では、1 mでの平均音圧が約75〜85 dB SPLで、ピークは+12 dB前後になります。この音圧なら、感度87 dBのスピーカーは、1 Wより小さい電力で足ります。アンプの出力が大きい（100 Wなど）のは、<b>ピークを歪ませないための余裕</b>です。部屋の壁の反射、スピーカー2台の合成（+3 dB程度）は、この計算に含まれていません。</p>
+
+<h2 id="src">5. 出典と確認状況</h2>
+<div class="tblwrap"><table>
+<tr><th>内容</th><th>状況</th></tr>
+<tr><td>密閉型の式（fc ＝ Fs√(1＋α)、Qtc ＝ Qts√(1＋α)）、2次ハイパス</td><td>Thiele–Small（シール・ボックス）の標準的な式。<b>出典は未確認</b>（一般的な知識として記載）。デモの音と図は、この2次ハイパスの計算</td></tr>
+<tr><td>バスレフの4次特性、ポートの共振、位置の影響</td><td>一般的な説明。デモの「バスレフ風」は4次ハイパスによる低域の落ち方のモデルで、実機の特性ではない</td></tr>
+<tr><td>LR4が同位相で平ら、LR2が逆位相で極性反転が必要</td><td>Linkwitz–Rileyの定義に基づく計算（デモ内で複素数で計算）。<b>解説の出典は未確認</b></td></tr>
+<tr><td>低音ほど大きな振幅が必要（周波数が半分で4倍）</td><td>音圧が体積加速度に比例する、という基本の関係（周波数の低い範囲）。数式からの計算</td></tr>
+<tr><td>感度（1 W・1 m）、パワー2倍で+3 dB、距離2倍で−6 dB</td><td>定義と計算。自由空間（部屋の反射なし）の前提</td></tr>
+<tr><td>モニターの平均音圧75〜85 dB SPL、ピークの余裕、ポップスのクレストファクター</td><td>一般的な目安。<b>出典は未確認</b></td></tr>
+</table></div>
+<div class="nav2"><a href="./">← 資料コーナーへ戻る</a><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティへ戻る</a></div>
+<p class="foot">数値は一般的な目安です。機種ごとの正確な値はメーカーの仕様書を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref-dsp.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function lg(v,lo,hi,m){return lo*Math.pow(hi/lo,v/(m||1000))}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a){var t=el('text',{x:x,y:y,fill:(a&&a.fill)||'#6f6455','text-anchor':(a&&a.anchor)||'start'},p);t.textContent=s;return t}
+var ink='#2a241d',red='#9b3f24',blue='#2c4a6e',gold='#c9a24a',line='#c9b994';
+function grid(s,x0,y0,w,h,fmin,fmax,dmin,dmax,dstep,labelDb){s.innerHTML='';
+ [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(f){if(f<fmin||f>fmax)return;var x=x0+w*Math.log(f/fmin)/Math.log(fmax/fmin);el('line',{x1:x,y1:y0,x2:x,y2:y0+h,stroke:line,'stroke-dasharray':'2 3'},s);txt(s,x,y0+h+14,f>=1000?(f/1000)+'k':f,{anchor:'middle'})});
+ for(var d=dmin;d<=dmax;d+=dstep){var y=y0+h*(dmax-d)/(dmax-dmin);el('line',{x1:x0,y1:y,x2:x0+w,y2:y,stroke:d===0?ink:line,'stroke-dasharray':d===0?'':'2 3'},s);txt(s,x0-6,y+4,(d>0?'+':'')+d,{anchor:'end'})}
+ txt(s,x0+w,y0-3,'dB',{anchor:'end'})}
+function curve(s,fn,x0,y0,w,h,fmin,fmax,dmin,dmax,col,sw,dash){var p=[],i,f,d;for(i=0;i<=200;i++){f=fmin*Math.pow(fmax/fmin,i/200);d=Math.max(dmin,Math.min(dmax,fn(f)));p.push((x0+w*i/200).toFixed(1)+','+(y0+h*(dmax-d)/(dmax-dmin)).toFixed(1))}
+ var e=el('polyline',{fill:'none',stroke:col,'stroke-width':sw||2,points:p.join(' ')},s);if(dash)e.setAttribute('stroke-dasharray',dash);return e}
+/* 1. コーン */
+var fq=100,ph=0,last=0;
+function fqSet(){fq=Math.round(lg(+$('fq').value,20,2000));$('fqv').textContent=fq+' Hz';var rel=Math.pow(100/fq,2);
+ $('dvres').innerHTML='同じ音圧に必要な振幅 ＝ 100 Hzの <b>'+(rel>=10?rel.toFixed(0):rel>=1?rel.toFixed(1):rel.toFixed(2))+' 倍</b>　（周波数が半分になるごとに4倍）'}
+$('fq').addEventListener('input',fqSet);fqSet();
+var s1=$('dvsvg');
+el('rect',{x:300,y:30,width:70,height:110,fill:'#8a8f9a',stroke:ink},s1);txt(s1,335,92,'磁石',{anchor:'middle',fill:'#fff'});
+var cone=el('g',{},s1),cp=el('polygon',{points:'',fill:'#d9d2c0',stroke:ink,'stroke-width':1.5},cone),coil=el('rect',{x:270,y:68,width:34,height:34,fill:'#d9b36a',stroke:ink},cone);
+var ax=el('line',{x1:60,y1:85,x2:260,y2:85,stroke:line,'stroke-dasharray':'3 3'},s1);txt(s1,20,160,'基準の位置（点線）。コーンは左右に動く');
+var run=true,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)run=false;
+function dvFrame(ts){if(run)ph+=(ts-last)/1000*2*Math.PI*1.0;last=ts;var rel=Math.pow(100/fq,2),a=Math.min(40,6*Math.log2(1+rel*1.0)*2.2+0.8),x=a*Math.sin(ph);
+ var cx=270+x;cp.setAttribute('points',[ (cx-120)+',20',(cx-120)+',150',(cx+0)+',100',(cx+0)+',70'].join(' '));coil.setAttribute('x',270+x);
+ /* ダストキャップ付近の形をそろえる */requestAnimationFrame(dvFrame)}
+requestAnimationFrame(dvFrame);
+$('dvp').addEventListener('click',function(){var N=Math.round(1.6*RD.SR),x=new Float32Array(N),i,w=2*Math.PI*fq/RD.SR;for(i=0;i<N;i++)x[i]=Math.sin(w*i);RD.play(RD.norm(x),false)});
+$('dvs').addEventListener('click',RD.stop);
+/* 2. 箱 */
+var BX={fs:45,qt:0.4,vas:90,vb:30};
+function bxRead(){BX.fs=+$('fs').value;BX.qt=+$('qt').value/100;BX.vas=+$('vas').value;BX.vb=+$('vb').value;
+ $('fsv').textContent=BX.fs+' Hz';$('qtv').textContent=BX.qt.toFixed(2);$('vasv').textContent=BX.vas+' L';$('vbv').textContent=BX.vb+' L'}
+function bxCalc(){var al=BX.vas/BX.vb,k=Math.sqrt(1+al);return{al:al,fc:BX.fs*k,q:BX.qt*k}}
+function f3(fc,q){/* 2次ハイパスの-3dB点 */var a=1/(q*q)-2,x=(-a+Math.sqrt(a*a+4))/2;/* (f3/fc)^2 の解 */return fc*Math.sqrt(x)}
+function bxShow(){bxRead();var r=bxCalc(),s=$('bxsvg');grid(s,40,10,570,160,20,500,-24,6,6);
+ curve(s,function(f){return RD.biqDb('hp',r.fc,r.q,f)},40,10,570,160,20,500,-24,6,red,2.6);
+ curve(s,function(f){return RD.biqDb('hp',r.fc,0.7071,f)},40,10,570,160,20,500,-24,6,'#9b8e78',1.3,'4 3');
+ curve(s,function(f){return RD.biqDb('hp',r.fc,0.7071,f)+RD.biqDb('hp',r.fc,0.7071,f)},40,10,570,160,20,500,-24,6,blue,1.6,'2 3');
+ txt(s,44,200,'赤＝いまの設定（密閉型）　灰の点線＝Qtc 0.71（素直）　青の点線＝4次（バスレフ風）');
+ var q=r.q;$('bxres').innerHTML='α ＝ <b>'+r.al.toFixed(2)+'</b>　→　fc ＝ <b>'+r.fc.toFixed(0)+' Hz</b>、Qtc ＝ <b>'+q.toFixed(2)+'</b>　（−3 dB点 ≒ '+f3(r.fc,q).toFixed(0)+' Hz）<br>'+(q<0.6?'Qtcが低め：低域がゆるやかに落ち、量感は少なめ':q<0.85?'Qtcが0.7付近：素直で締まった低域':q<1.1?'Qtcがやや高め：低域に山が出て、ボワつきはじめる':'Qtcが高い：共振が目立ち、尾を引く（ボワつく）')}
+['fs','qt','vas','vb'].forEach(function(i){$(i).addEventListener('input',bxShow)});
+document.querySelectorAll('#bx .pre button[data-fs]').forEach(function(b){b.addEventListener('click',function(){$('fs').value=b.dataset.fs;$('qt').value=Math.round(+b.dataset.q*100);$('vas').value=b.dataset.vas;$('vb').value=b.dataset.vb;bxShow()})});
+var grv=null;function groove(){return grv||(grv=RD.src.groove(2,100))}
+document.querySelectorAll('#bxbtn button[data-k]').forEach(function(b){b.addEventListener('click',function(){var r=bxCalc(),x=groove(),all=[x,RD.biq('hp',r.fc,r.q,x),RD.biq('hp',r.fc,0.7071,RD.biq('hp',r.fc,0.7071,x))],n=RD.normGroup(all);RD.play(n[+b.dataset.k],true)})});
+$('bxs').addEventListener('click',RD.stop);bxShow();
+/* 3. クロスオーバー */
+var XO={o:4,pol:1};
+function cmul(a,b){return[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]]}
+function cdiv(a,b){var d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]}
+function H(type,o,f0,f){/* アナログ原型。o=4：2次バターワース×2、o=2：1次×2 */var w=f/f0,s=[0,w],one=[1,0],h;
+ if(o===4){var q=Math.SQRT1_2,den=[1-w*w,w/q];/* s²+s/q+1 */ h=type==='lp'?cdiv(one,den):cdiv([-w*w,0],den);return cmul(h,h)}
+ var d1=[1,w];h=type==='lp'?cdiv(one,d1):cdiv([0,w],d1);return cmul(h,h)}
+function xFreq(){return Math.round(lg(+$('xf').value,150,6000))}
+function xoDb(c){return 20*Math.log10(Math.max(1e-6,Math.sqrt(c[0]*c[0]+c[1]*c[1])))}
+function xoShow(){var f0=xFreq(),s=$('xvsvg');$('xfv').textContent=f0+' Hz';grid(s,40,10,570,170,50,20000,-36,6,6);
+ curve(s,function(f){return xoDb(H('lp',XO.o,f0,f))},40,10,570,170,50,20000,-36,6,blue,1.8);
+ curve(s,function(f){return xoDb(H('hp',XO.o,f0,f))},40,10,570,170,50,20000,-36,6,gold,1.8);
+ curve(s,function(f){var a=H('lp',XO.o,f0,f),b=H('hp',XO.o,f0,f);return xoDb([a[0]+XO.pol*b[0],a[1]+XO.pol*b[1]])},40,10,570,170,50,20000,-36,6,red,2.8);
+ var x=40+570*Math.log(f0/50)/Math.log(400);el('line',{x1:x,y1:10,x2:x,y2:180,stroke:ink,'stroke-dasharray':'3 3'},s);
+ txt(s,44,208,'青＝ウーファー　黄＝ツイーター　赤＝合成（足した結果）');
+ var f=f0,a=H('lp',XO.o,f0,f),b=H('hp',XO.o,f0,f),m=xoDb([a[0]+XO.pol*b[0],a[1]+XO.pol*b[1]]);
+ $('xvres').innerHTML='クロスオーバー周波数 '+f0+' Hz のとき、合成の振幅は <b>'+(m<-60?'−60 dB以下（消える）':(m>=0?'＋':'')+m.toFixed(1).replace('-','−')+' dB')+'</b>'+(m<-6?'　→　<b>谷ができる</b>（極性が合っていない）':'　→　平ら')}
+$('xf').addEventListener('input',xoShow);
+document.querySelectorAll('#xv [data-o]').forEach(function(b){b.addEventListener('click',function(){XO.o=+b.dataset.o;document.querySelectorAll('#xv [data-o]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});xoShow()})});
+document.querySelectorAll('#xv [data-pol]').forEach(function(b){b.addEventListener('click',function(){XO.pol=+b.dataset.pol;document.querySelectorAll('#xv [data-pol]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});xoShow()})});
+/* 音：LR4は2次バターワースを2段、LR2は1次を2段（1次は2次の biquad で作れないため、LR2は1次を直接実装） */
+function one(type,f0,x){var K=Math.tan(Math.PI*f0/RD.SR),a=K/(1+K),b=(K-1)/(K+1),y=new Float32Array(x.length),x1=0,y1=0,i;
+ for(i=0;i<x.length;i++){if(type==='lp')y[i]=a*x[i]+a*x1-b*y1;else y[i]=(1/(1+K))*(x[i]-x1)-b*y1;x1=x[i];y1=y[i]}return y}
+function split(x,f0,o){var q=Math.SQRT1_2;if(o===4)return{w:RD.biq('lp',f0,q,RD.biq('lp',f0,q,x)),t:RD.biq('hp',f0,q,RD.biq('hp',f0,q,x))};return{w:one('lp',f0,one('lp',f0,x)),t:one('hp',f0,one('hp',f0,x))}}
+document.querySelectorAll('#xvbtn button[data-p]').forEach(function(b){b.addEventListener('click',function(){var f0=xFreq(),x=groove(),sp=split(x,f0,XO.o),sum=new Float32Array(x.length),i;
+ for(i=0;i<x.length;i++)sum[i]=sp.w[i]+XO.pol*sp.t[i];
+ var set=[sp.w,sp.t,sum,x],n=RD.normGroup(set),k=b.dataset.p;RD.play(n[k==='w'?0:k==='t'?1:2],true)})});
+$('xvs').addEventListener('click',RD.stop);xoShow();
+/* 4. 音圧 */
+var sov={};
+function spShow(){var S=+$('ss').value,W=sov.w||lg(+$('sw').value,1,1000),D=sov.d||lg(+$('sd').value,0.3,30),C=+$('sc').value;
+ W=W<10?Math.round(W*10)/10:Math.round(W);D=D<3?Math.round(D*10)/10:Math.round(D*10)/10;
+ $('ssv').textContent=S+' dB/W/m';$('swv').textContent=W+' W';$('sdv').textContent=D+' m';$('scv').textContent=C+' dB';
+ var spl=S+10*Math.log10(W)-20*Math.log10(D),pk=spl;/* 平均＝スライダーの電力で出る音圧、ピークはCを足す */
+ var wneed=Math.pow(10,(spl+C-S+20*Math.log10(D))/10);
+ var wavg=W;var peakSpl=spl+C;
+ $('spres').innerHTML='アンプの出力 '+W+' W で出る音圧（正弦波）＝ <b>'+spl.toFixed(1)+' dB SPL</b><br>この電力を<b>ピーク</b>として使うなら、平均の音圧 ＝ <b>'+(spl-C).toFixed(1)+' dB SPL</b>（余裕'+C+' dB）<br>平均'+(spl).toFixed(0)+' dB SPLで、ピークを歪ませないために必要な電力 ＝ <b>'+(wneed>=10?wneed.toFixed(0):wneed.toFixed(1))+' W</b>'}
+['ss','sc'].forEach(function(i){$(i).addEventListener('input',spShow)});$('sw').addEventListener('input',function(){delete sov.w;spShow()});$('sd').addEventListener('input',function(){delete sov.d;spShow()});
+document.querySelectorAll('#sp .pre button').forEach(function(b){b.addEventListener('click',function(){$('ss').value=b.dataset.s;sov.w=+b.dataset.w;sov.d=+b.dataset.d;$('sw').value=Math.round(1000*Math.log(sov.w)/Math.log(1000));$('sd').value=Math.round(1000*Math.log(sov.d/0.3)/Math.log(100));spShow()})});spShow();
+})();
+</script>
+</body>
+</html>

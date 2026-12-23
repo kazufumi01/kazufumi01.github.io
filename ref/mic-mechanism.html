@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マイクの仕組み — 音圧が電圧になるまで | 資料コーナー</title>
+<meta name="description" content="音圧(Pa)から電圧(mV)への変換、ダイナミック・コンデンサー・リボンの動作アニメーション、近接効果を距離で動かして聴くデモ、振動板の高域の伸びを聴き比べるデモで、マイクの仕組みを解説する資料ページ。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/mic-mechanism.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="mech.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › マイクの仕組み</p>
+<p class="eyebrow">Reference 37</p>
+<h1>マイクの仕組み</h1>
+<p class="lede">マイクは、空気の圧力の変化を電圧の変化に変える装置です。種類（資料01）ではなく、<b>何がどう動いて電圧になるのか</b>を、動く図と音で確かめます。出力が小さい理由、コンデンサーに電源が要る理由、近づくと低音が増える理由も、ここで分かります。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#level">音圧が電圧になる量</a></li><li><a href="#move">3方式の動き</a></li><li><a href="#buf">コンデンサーのインピーダンス変換</a></li><li><a href="#hf">振動板と高域</a></li>
+<li><a href="#prox">近接効果</a></li><li><a href="#pop">ポップノイズ</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<h2 id="level">1. 音圧が電圧になる量</h2>
+<p>音の大きさは音圧（Pa）で表します。1 Paは94 dB SPLです（資料06）。マイクの感度は「1 Paを入れたときの出力電圧」（mV/Pa）なので、音圧と感度の掛け算が、マイクの出力電圧です。</p>
+<pre class="math">Pa ＝ 10 ^ ((SPL − 94) ÷ 20)　　　V ＝ 感度(mV/Pa) × Pa
+dBV ＝ 20 × log10(V)　　　dBu ＝ dBV ＋ 2.21</pre>
+<div class="demo" id="lv">
+<div class="pre" role="group" aria-label="例">
+<button type="button" data-spl="94" data-sens="2">ダイナミック・94 dB SPL</button>
+<button type="button" data-spl="94" data-sens="20">コンデンサー・94 dB SPL</button>
+<button type="button" data-spl="120" data-sens="2">ダイナミック・スネア近く</button>
+<button type="button" data-spl="130" data-sens="20">コンデンサー・130 dB SPL</button>
+</div>
+<div class="row"><label for="spl">音圧</label><input id="spl" type="range" min="40" max="150" value="94"><output id="splv"></output></div>
+<div class="row"><label for="sens">感度</label><input id="sens" type="range" min="0" max="1000" value="300"><output id="sensv"></output></div>
+<p class="res" id="lvres" aria-live="polite"></p>
+</div>
+<p class="cap">感度のスライダーは対数目盛り（0.5〜50 mV/Pa）。資料01の目安（ダイナミック約1.5〜3、コンデンサー約10〜30 mV/Pa）の範囲を含みます。</p>
+<p>ダイナミックの出力は、普通の話し声でも数mVより小さく、ライン入力（+4 dBu＝1.228 V）の数百分の1です。そのため、マイクプリで<b>約40〜60 dB</b>も増幅します。逆に、大音量のドラムの近くにコンデンサーを置くと、出力が1 Vを超え、プリアンプの入力が歪みます。この対策が、マイクの<b>パッド</b>（−10〜−20 dB程度の減衰器）です。</p>
+
+<h2 id="move">2. 3方式の動き</h2>
+<p>どの方式も、<b>音で振動板が動く</b>ところまでは同じです。その動きを電圧にする方法が違います。下の図は、動きを大きく誇張して見せています。</p>
+<div class="ctl"><label for="amp" style="font-size:13px">音の大きさ　</label><input id="amp" type="range" min="0" max="100" value="55" style="width:200px"> <button type="button" id="pl" aria-pressed="true">動かす</button></div>
+<div class="tri">
+<figure class="fig"><svg id="mv1" viewBox="0 0 220 190" role="img" aria-label="ダイナミックマイクの動き"></svg><figcaption><b>ダイナミック</b><br>振動板に付いたコイルが磁石の間で動く。電圧は<b>動く速さ</b>に比例（電磁誘導）</figcaption></figure>
+<figure class="fig"><svg id="mv2" viewBox="0 0 220 190" role="img" aria-label="コンデンサーマイクの動き"></svg><figcaption><b>コンデンサー</b><br>振動板と背板の間隔で容量が変わる。電荷が一定なら、電圧は<b>間隔</b>に比例（V＝Q÷C）</figcaption></figure>
+<figure class="fig"><svg id="mv3" viewBox="0 0 220 190" role="img" aria-label="リボンマイクの動き"></svg><figcaption><b>リボン</b><br>薄い金属箔が磁石の間で動く。電圧は<b>動く速さ</b>に比例。出力はとても小さい</figcaption></figure>
+</div>
+<div class="tblwrap"><table>
+<tr><th></th><th>ダイナミック</th><th>コンデンサー</th><th>リボン</th></tr>
+<tr><th>電圧になる量</th><td>速度</td><td>変位（バイアス電圧が必要）</td><td>速度</td></tr>
+<tr><th>可動部</th><td>振動板＋コイル（重め）</td><td>極薄の振動板（軽い）</td><td>極薄の金属箔（軽い）</td></tr>
+<tr><th>出力インピーダンス</th><td>低い（コイル）</td><td>カプセルは非常に高い → 内蔵回路で下げる</td><td>非常に低い（箔のため）。トランスで電圧を上げる機種が多い</td></tr>
+<tr><th>電源</th><td>不要</td><td>必要（ファンタム／電池）</td><td>パッシブは不要</td></tr>
+</table></div>
+<p>電圧が「速度」に比例する方式（ダイナミックとリボン）は、そのままだと低音ほど動きが遅く出力が小さくなるため、振動板の共振などを使って全体を平らにする設計が行われます。メーカーが「聞こえる音の形」に合わせて作り込む部分です。</p>
+
+<h2 id="buf">3. コンデンサーに電源が要る理由</h2>
+<p>コンデンサーマイクのカプセルは、2枚の電極でできた<b>とても小さなコンデンサー</b>です。この電極に、バイアス電圧（ファンタム電源から作る）を加えて、電荷をためておきます。振動板が動くと容量が変わり、その分だけ電圧が動きます。</p>
+<p>ただし、この信号は<b>電流をほとんど取り出せません</b>（出力インピーダンスが非常に高い）。資料30のとおり、高い出力インピーダンスにケーブルをつなぐと、高域が落ち、ノイズも拾います。そこで、カプセルのすぐ後ろにインピーダンス変換の回路（FETなど）を置き、低インピーダンスにしてからXLRへ出します。この回路を動かすのにも、電源が必要です。</p>
+<div class="box"><b class="t">つながる話</b>資料30の「ギター → Hi-Z入力」と同じ考え方です。信号源が高インピーダンスなら、近くでバッファーを使って低インピーダンスに変える、という対策を、マイクは内部で行っています。</div>
+
+<h2 id="hf">4. 振動板と高域</h2>
+<p>振動板は、軽いほど高い周波数まで追従しやすくなります。重い振動板は、高域で追従しきれずに出力が下がったり、特定の周波数で共振して山ができたりします。下のデモは、これを<b>簡単なフィルターで真似たもの</b>です（実機の特性そのものではありません）。同じ音を、高域の伸びだけ変えて聴き比べます。</p>
+<div class="demo">
+<div class="pre" role="group" aria-label="音源">
+<button type="button" data-hs="groove" aria-pressed="true">ドラムとベース</button>
+<button type="button" data-hs="pluck" aria-pressed="false">弦（はじく音）</button>
+<button type="button" data-hs="hat" aria-pressed="false">ハイハット</button>
+</div>
+<div class="pre" id="hfbtn" role="group" aria-label="モデル">
+<button type="button" data-t="0">全帯域（フラット）</button>
+<button type="button" data-t="1">高域が緩やかに落ちる（−3 dB@10 kHz）</button>
+<button type="button" data-t="2">高域が早めに落ちる（−3 dB@5 kHz）</button>
+<button type="button" data-t="3">5 kHz付近に山（共振）</button>
+<button type="button" id="hfstop">停止</button>
+</div>
+<svg id="hfsvg" viewBox="0 0 640 170" role="img" aria-label="高域モデルの周波数特性" font-size="11"></svg>
+<p class="cap" id="hfcap">ボタンを押すと、そのモデルの特性（周波数特性）を図に出して鳴らします。音量は同じ基準にそろえています。</p>
+</div>
+<p>聞こえ方の目安：高域の山は、声や弦の「抜け」を強調し（プレゼンス）、耳に刺さることもあります。高域の落ちは、ハイハットや歯擦音（サ行）をまるくします。<b>どちらが良い悪いではなく、音源に合わせて選ぶ</b>のが、マイク選びの基本です。</p>
+
+<h2 id="prox">5. 近接効果</h2>
+<p>指向性のあるマイク（カーディオイド、双指向）は、振動板の前後の<b>圧力の差</b>で動きます（資料01）。音源が近いと、前後の距離の違いで<b>音圧が大きく変わる</b>ため、低域ほど出力が増えます。これが近接効果です。無指向のマイクは、圧力そのもので動くので、起きません。</p>
+<p>近い音源（球面波）の、前後の差を取る方式の応答を、距離 r とすると、簡略化した式は次のとおりです。</p>
+<pre class="math">カーディオイド（正面）： 増加量 ＝ √( 1 ＋ ( 0.5 × c ÷ (r × ω) )² )
+双指向（正面）　　　　 ： 増加量 ＝ √( 1 ＋ ( 1.0 × c ÷ (r × ω) )² )
+c ＝ 音速 343 m/s、ω ＝ 2π × 周波数</pre>
+<div class="demo" id="px">
+<div class="pre" role="group" aria-label="指向性">
+<button type="button" data-p="0.5" aria-pressed="true">カーディオイド</button>
+<button type="button" data-p="1" aria-pressed="false">双指向</button>
+<button type="button" data-p="0" aria-pressed="false">無指向（起きない）</button>
+</div>
+<div class="row"><label for="dist">マイクとの距離</label><input id="dist" type="range" min="0" max="1000" value="360"><output id="distv"></output></div>
+<div class="pre"><button type="button" id="pxplay">聴く（男声のような「あー」）</button><button type="button" id="pxstop">停止</button></div>
+<svg id="pxsvg" viewBox="0 0 640 220" role="img" aria-label="近接効果の周波数特性" font-size="11"></svg>
+<p class="res" id="pxres" aria-live="polite"></p>
+</div>
+<p class="cap">モデルは、点音源の近距離での圧力の差だけを考えた簡易版です。実際のマイクは、低域の補正（ロールオフ）や振動板の特性も加わるため、量は機種で変わります。音量は自動でそろえているため、低域の増加は「高域が相対的に小さくなる」形でも聞こえます。</p>
+<ul>
+<li><b>利点</b>：低音が太くなり、ナレーションやボーカルが温かく聞こえる。「ラジオ声」の理由</li>
+<li><b>欠点</b>：距離が変わると音色が変わる。ささやきから叫びまで動く歌では、音が不安定になる</li>
+<li><b>対処</b>：距離を一定に保つ。ローカット（ハイパス）を使う。無指向のマイクを選ぶ</li>
+</ul>
+
+<h2 id="pop">6. ポップノイズ</h2>
+<p>「パ」「バ」の破裂音は、息が風圧として振動板を直接押します。これは音波とは違う、<b>低周波の大きな圧力変化</b>で、ボワッという低音のノイズになります。指向性マイクは圧力の差で動くので、特に反応しやすくなります。対策は、ポップガード（布や金網で息を散らす）、マイクを口の正面から少し外す、マイクの内蔵ウィンドスクリーンを使う、などです。ローカットも、低い周波数の破裂音の成分を減らします。</p>
+
+<h2 id="src">7. 出典と確認状況</h2>
+<div class="tblwrap"><table>
+<tr><th>内容</th><th>状況</th></tr>
+<tr><td>音圧・感度・dBVとdBuの換算、V＝Pa×感度</td><td>定義と計算で確認。1 Pa＝94 dB SPLは資料06と同じ</td></tr>
+<tr><td>感度の目安（ダイナミック約1.5〜3、コンデンサー約10〜30 mV/Pa）、プリアンプのゲイン40〜60 dB、パッド−10〜−20 dB</td><td>資料01の目安と同じ。一般的な値で、機種ごとに異なる。出典なし</td></tr>
+<tr><td>動作原理（電磁誘導、V＝Q÷C、バイアス電圧、インピーダンス変換）</td><td>一般的な説明。個別の出典は未確認</td></tr>
+<tr><td>近接効果の式</td><td>球面波の圧力差を使った簡略式。係数0.5（カーディオイド＝無指向と双指向を等量で混ぜた形）と1.0（双指向）で計算。<b>出典は未確認</b>で、実機の測定値とは一致しない</td></tr>
+<tr><td>高域モデル（−3 dB@10 kHz、5 kHzなど）</td><td>デモ用の仮の値。実際のマイクの特性ではない</td></tr>
+</table></div>
+<div class="nav2"><a href="./">← 資料コーナーへ戻る</a><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティへ戻る</a></div>
+<p class="foot">数値は一般的な目安です。機種ごとの正確な値はメーカーの仕様書を確認してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref-dsp.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function lg(v,lo,hi,m){return lo*Math.pow(hi/lo,v/(m||1000))}
+/* 1. レベル */
+var ovS=null;
+function lv(){var spl=+$('spl').value,sens=ovS||lg(+$('sens').value,0.5,50),pa=Math.pow(10,(spl-94)/20),v=sens*pa/1000,dbv=20*Math.log10(v),dbu=dbv+2.21;
+ $('splv').textContent=spl+' dB SPL';$('sensv').textContent=sens.toFixed(sens<10?1:0)+' mV/Pa';
+ var gain=4-dbu,msg=gain>0?'+4 dBu（ライン）まで上げるのに必要なゲイン ≒ <b>'+gain.toFixed(0)+' dB</b>':'すでにライン（+4 dBu）より<b>'+(-gain).toFixed(0)+' dB大きい</b>（パッドが必要。プリアンプが歪む）';
+ $('lvres').innerHTML='音圧 ＝ <b>'+(pa>=1?pa.toFixed(1):pa.toFixed(3))+' Pa</b>　→　出力 ＝ <b>'+(v>=1?v.toFixed(2)+' V':(v*1000).toFixed(2)+' mV')+'</b>（'+dbv.toFixed(1).replace('-','−')+' dBV ／ '+dbu.toFixed(1).replace('-','−')+' dBu）<br>'+msg}
+$('spl').addEventListener('input',lv);$('sens').addEventListener('input',function(){ovS=null;lv()});
+document.querySelectorAll('#lv .pre button').forEach(function(b){b.addEventListener('click',function(){$('spl').value=b.dataset.spl;ovS=+b.dataset.sens;$('sens').value=Math.round(1000*Math.log(ovS/0.5)/Math.log(100));lv()})});
+lv();
+/* 2. 動き */
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var ink='#2a241d',red='#9b3f24',blue='#2c4a6e',line='#c9b994';
+function mic1(){var s=$('mv1');el('rect',{x:30,y:20,width:160,height:150,fill:'none',stroke:ink,'stroke-width':2},s);
+ el('rect',{x:110,y:62,width:60,height:22,fill:'#8a8f9a',stroke:ink},s);el('text',{x:140,y:78,'text-anchor':'middle','font-size':11,fill:'#fff'},s).textContent='N';
+ el('rect',{x:110,y:106,width:60,height:22,fill:'#8a8f9a',stroke:ink},s);el('text',{x:140,y:122,'text-anchor':'middle','font-size':11,fill:'#fff'},s).textContent='S';
+ var g=el('g',{},s);el('path',{d:'M40 30 Q60 95 40 160',fill:'none',stroke:blue,'stroke-width':4},g);
+ el('rect',{x:52,y:84,width:50,height:20,fill:'#d9b36a',stroke:ink},g);
+ for(var i=0;i<5;i++)el('line',{x1:57+i*9,y1:84,x2:57+i*9,y2:104,stroke:ink},g);
+ var t=el('text',{x:110,y:185,'text-anchor':'middle','font-size':11,fill:red},s);return{g:g,t:t}}
+function mic2(){var s=$('mv2');el('rect',{x:30,y:20,width:160,height:150,fill:'none',stroke:ink,'stroke-width':2},s);
+ el('rect',{x:120,y:40,width:8,height:110,fill:'#8a8f9a',stroke:ink},s);el('text',{x:124,y:34,'text-anchor':'middle','font-size':10,fill:ink},s).textContent='背板';
+ var g=el('g',{},s);el('path',{d:'M40 40 L40 150',fill:'none',stroke:blue,'stroke-width':4},g);
+ var gap=el('line',{x1:44,y1:170,x2:120,y2:170,stroke:red,'stroke-width':2,'marker-end':''},s);
+ var t=el('text',{x:110,y:187,'text-anchor':'middle','font-size':11,fill:red},s);
+ el('text',{x:60,y:34,'font-size':10,fill:ink},s).textContent='振動板';return{g:g,gap:gap,t:t}}
+function mic3(){var s=$('mv3');el('rect',{x:30,y:20,width:160,height:150,fill:'none',stroke:ink,'stroke-width':2},s);
+ el('rect',{x:80,y:40,width:18,height:110,fill:'#8a8f9a',stroke:ink},s);el('rect',{x:140,y:40,width:18,height:110,fill:'#8a8f9a',stroke:ink},s);
+ el('text',{x:89,y:34,'text-anchor':'middle','font-size':10,fill:ink},s).textContent='N';el('text',{x:149,y:34,'text-anchor':'middle','font-size':10,fill:ink},s).textContent='S';
+ var g=el('g',{},s);el('path',{d:'M119 45 L119 145',fill:'none',stroke:'#c9a24a','stroke-width':3},g);
+ var t=el('text',{x:110,y:185,'text-anchor':'middle','font-size':11,fill:red},s);return{g:g,t:t}}
+var M1=mic1(),M2=mic2(),M3=mic3(),run=true,ph=0,last=0;
+function frame(ts){if(run){ph+=(ts-last)/1000*2*Math.PI*0.7}last=ts;
+ var a=+$('amp').value/100*18,x=a*Math.sin(ph),v=a*Math.cos(ph);
+ M1.g.setAttribute('transform','translate('+(x*0.8)+',0)');M1.t.textContent='電圧 ∝ 速さ：'+(v/18*100).toFixed(0)+' %';
+ M2.g.setAttribute('transform','translate('+x+',0)');var gp=(120-(44+x)),C=76/gp*100;M2.gap.setAttribute('x1',44+x);M2.t.textContent='間隔 '+gp.toFixed(0)+' → 容量 '+C.toFixed(0)+' %';
+ M3.g.setAttribute('transform','translate('+(x*0.8)+',0)');M3.t.textContent='電圧 ∝ 速さ：'+(v/18*100).toFixed(0)+' %';
+ requestAnimationFrame(frame)}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){run=false;$('pl').setAttribute('aria-pressed','false');$('pl').textContent='動かす'}
+$('pl').addEventListener('click',function(){run=!run;this.setAttribute('aria-pressed',run);this.textContent=run?'止める':'動かす'});
+$('pl').textContent=run?'止める':'動かす';requestAnimationFrame(frame);
+/* 4. 高域 */
+var HS='groove',hsCache={};
+function hsrc(k){if(hsCache[k])return hsCache[k];var x;
+ if(k==='groove')x=RD.src.groove(2,100);else if(k==='pluck'){x=RD.src.sec(3);RD.src.add(x,RD.src.pluck(196,1.4,2),0,1);RD.src.add(x,RD.src.pluck(247,1.4,5),1.5,1)}else{x=RD.src.sec(3);for(var i=0;i<12;i++)RD.src.add(x,RD.src.hat(0.09,i+1),i*0.25,i%2?0.5:1)}
+ return hsCache[k]=x}
+var models=[null,['lp',10000,0.5],['lp',5000,0.5],['pk',5000]];
+function peakF(x){/* 5 kHz付近に約+8 dBの山：バンドパスを足す */var b=RD.biq('bp',5000,2.2,x),y=new Float32Array(x.length);for(var i=0;i<x.length;i++)y[i]=x[i]+b[i]*1.5;return y}
+function mresp(t,f){if(t===0)return 0;if(t===3){var q=2.2,r=f/5000,bp=1/Math.sqrt(1+q*q*Math.pow(r-1/r,2));/* 振幅の足し算（同位相） */var re=1+1.5*bp;return 20*Math.log10(re)}var m=models[t];return RD.biqDb('lp',m[1],m[2],f)}
+function plot(svgid,fn,x0,y0,w,h,fmin,fmax,dmin,dmax,col,sw,add){var s=$(svgid),p=[],i,f,d;for(i=0;i<=160;i++){f=fmin*Math.pow(fmax/fmin,i/160);d=Math.max(dmin,Math.min(dmax,fn(f)));p.push((x0+w*i/160).toFixed(1)+','+(y0+h*(dmax-d)/(dmax-dmin)).toFixed(1))}
+ var e=el('polyline',{fill:'none',stroke:col,'stroke-width':sw||2,points:p.join(' ')},s);return e}
+function grid(svgid,x0,y0,w,h,fmin,fmax,dmin,dmax,dstep){var s=$(svgid);s.innerHTML='';
+ [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(f){if(f<fmin||f>fmax)return;var x=x0+w*Math.log(f/fmin)/Math.log(fmax/fmin);el('line',{x1:x,y1:y0,x2:x,y2:y0+h,stroke:line,'stroke-dasharray':'2 3'},s);el('text',{x:x,y:y0+h+14,'text-anchor':'middle',fill:'#6f6455'},s).textContent=f>=1000?(f/1000)+'k':f});
+ for(var d=dmin;d<=dmax;d+=dstep){var y=y0+h*(dmax-d)/(dmax-dmin);el('line',{x1:x0,y1:y,x2:x0+w,y2:y,stroke:d===0?ink:line,'stroke-dasharray':d===0?'':'2 3'},s);el('text',{x:x0-6,y:y+4,'text-anchor':'end',fill:'#6f6455'},s).textContent=(d>0?'+':'')+d}
+ el('text',{x:x0+w,y:y0-4,'text-anchor':'end',fill:'#6f6455'},s).textContent='dB'}
+function hfShow(t){grid('hfsvg',40,10,570,130,50,20000,-24,12,12);plot('hfsvg',function(f){return mresp(t,f)},40,10,570,130,50,20000,-24,12,red,2.2)}
+function hfPlay(t){var x=hsrc(HS),y=t===0?x:t===3?peakF(x):RD.biq('lp',models[t][1],models[t][2],x);
+ /* 4つの比較で同じゲインにそろえる */
+ var all=[x,RD.biq('lp',10000,0.5,x),RD.biq('lp',5000,0.5,x),peakF(x)],n=RD.normGroup(all);hfShow(t);RD.play(n[t],true)}
+document.querySelectorAll('[data-hs]').forEach(function(b){b.addEventListener('click',function(){HS=b.dataset.hs;document.querySelectorAll('[data-hs]').forEach(function(o){o.setAttribute('aria-pressed',o===b)})})});
+document.querySelectorAll('#hfbtn button[data-t]').forEach(function(b){b.addEventListener('click',function(){hfPlay(+b.dataset.t)})});
+$('hfstop').addEventListener('click',RD.stop);hfShow(0);
+/* 5. 近接効果 */
+var P=0.5;
+function distOf(){var v=lg(+$('dist').value,0.02,1.0);return Math.round(v*100)/100}
+function pxgain(f,r,p){var k=p*343/(r*2*Math.PI*f);return 10*Math.log10(1+k*k)}
+function voice(){if(voice.c)return voice.c;var N=Math.round(2.4*RD.SR),x=new Float32Array(N),f0=110,i,k,ph,env;
+ for(k=1;k<=40;k++){var a=1/k;for(i=0;i<N;i++){x[i]+=a*Math.sin(2*Math.PI*f0*k*i/RD.SR)}}
+ var f1=RD.biq('bp',700,4,x),f2=RD.biq('bp',1150,5,x),f3=RD.biq('bp',2600,6,x),y=new Float32Array(N);
+ for(i=0;i<N;i++){env=Math.min(1,i/2000,(N-i)/4000);y[i]=env*(f1[i]*1.0+f2[i]*0.7+f3[i]*0.3+x[i]*0.08)}return voice.c=y}
+function proxProc(x,r,p){if(p===0)return x;var a=p*343/r,wc=2*Math.PI*20,g=a/wc;
+ /* 1次ローパス（20 Hz）を直接実装 */var y=new Float32Array(x.length),c=Math.exp(-wc/RD.SR),s=0,i;
+ for(i=0;i<x.length;i++){s=c*s+(1-c)*x[i];y[i]=x[i]+g*s}return y}
+function pxShow(){var r=distOf();grid('pxsvg',40,10,570,170,40,10000,-6,30,6);
+ [[1.0,'#c9a24a',1.4],[0.3,'#2c4a6e',1.4],[0.05,'#9b3f24',1.4]].forEach(function(d){plot('pxsvg',function(f){return P===0?0:pxgain(f,d[0],P)},40,10,570,170,40,10000,-6,30,d[1],1.2).setAttribute('stroke-dasharray','4 3')});
+ plot('pxsvg',function(f){return P===0?0:pxgain(f,r,P)},40,10,570,170,40,10000,-6,30,'#2a241d',2.6);
+ var s=$('pxsvg');el('text',{x:44,y:214,fill:'#6f6455'},s).textContent='点線：1 m（黄）・30 cm（青）・5 cm（赤）　実線：いまの距離';
+ var g100=P===0?0:pxgain(100,r,P);$('distv').textContent=(r>=1?r.toFixed(0)+' m':(r*100).toFixed(0)+' cm');
+ $('pxres').innerHTML='距離 <b>'+(r*100).toFixed(0)+' cm</b>：100 Hzで <b>＋'+g100.toFixed(1)+' dB</b>、200 Hzで ＋'+(P===0?0:pxgain(200,r,P)).toFixed(1)+' dB、1 kHzで ＋'+(P===0?0:pxgain(1000,r,P)).toFixed(1)+' dB'}
+$('dist').addEventListener('input',pxShow);
+document.querySelectorAll('#px [data-p]').forEach(function(b){b.addEventListener('click',function(){P=+b.dataset.p;document.querySelectorAll('#px [data-p]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});pxShow()})});
+$('pxplay').addEventListener('click',function(){var r=distOf(),y=proxProc(voice(),r,P);RD.play(RD.norm(y),true)});
+$('pxstop').addEventListener('click',RD.stop);pxShow();
+})();
+</script>
+</body>
+</html>
