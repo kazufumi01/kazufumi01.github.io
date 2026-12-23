@@ -1,9 +1,9 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a></span></div>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:12px/1.6 system-ui,sans-serif;padding:6px max(12px,env(safe-area-inset-left));display:flex;gap:14px;flex-wrap:wrap"><a href="https://kazufumi01.github.io/ja/#tools" style="color:inherit;opacity:.75">← Audio Anatomy Labs 目次</a><span style="opacity:.6">Songcraft Lab：<a href="key-finder.html" style="color:inherit">Key Finder</a> · <a href="first-song.html" style="color:inherit">First Song</a> · <a href="hum-to-song.html" style="color:inherit">Hum to Song</a> · <a href="call-response.html" style="color:inherit">Call &amp; Response</a> · <a href="riff-lab.html" style="color:inherit">Riff Lab</a> · <a href="one-chorus.html" style="color:inherit">One Chorus</a></span></div>
 <title>Songcraft Key Finder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one working column like a channel strip — question deck and input on top, verdict strip, six-step analysis rack below */
 :root{
@@ -155,84 +155,64 @@ footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:
 footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="csn-ui.css">
 
 <div class="wrap">
-  <header>
-    <div class="eyebrow">Songcraft Lab · Vol.2 module</div>
-    <h1>Key <span>Finder</span></h1>
-    <p class="lede">出題されたメロディのキーを、6つの方法で順番に探します。トニックと長調・短調を決めたら答え合わせ。正解とアルゴリズムの推定はそれまで表示されません。</p>
-  </header>
+  <nav class="csn-top" aria-label="Songcraft">
+    <span class="brand">Songcraft</span>
+    <span class="apps"><a class="cur" href="key-finder.html">Key Finder</a><a href="first-song.html">First Song</a><a href="hum-to-song.html">Hum to Song</a><a href="call-response.html">Call &amp; Response</a><a href="riff-lab.html">Riff Lab</a><a href="one-chorus.html">One Chorus</a></span>
+    <span class="sp"></span><span class="source" id="source"></span>
+  </nav>
+  <div class="csn-task"><span class="no">1</span><span><b>TASK</b>　このメロディのキー（TONIC と MODE）を答えます。わからなければ右の HINT、下では解き方が自動で流れます。</span></div>
 
-  <section class="panel" aria-labelledby="h-mel">
-    <div class="row spread">
-      <h2 id="h-mel">出題とメロディ</h2>
-      <div class="source" id="source"></div>
-    </div>
-    <div class="deck">
-      <div class="deck-cell">
-        <h3>サンプル問題</h3>
+  <div class="csn-grid">
+    <section class="csn-pn" aria-label="Answer">
+      <span class="lab">Answer</span>
+      <span class="lab cap">Tonic</span><div class="tonicgrid" id="tonicgrid"></div>
+      <span class="lab cap">Mode</span><div class="modegrid"><button data-ans-mode="major">Major</button><button data-ans-mode="minor">Minor</button></div>
+      <div class="tools"><button class="hot" id="btn-reveal">Check</button><button id="btn-giveup">Reveal</button></div>
+      <div class="csn-res" id="verdict" aria-label="判定と答え合わせ"></div>
+    </section>
+
+    <section class="csn-pn" aria-labelledby="h-mel">
+      <div class="tools"><span class="lab" id="h-mel">Melody</span>
         <select id="sample" aria-label="サンプル問題"></select>
+        <select id="g-diff" aria-label="難易度"><option value="E">やさしい</option><option value="N" selected>ふつう</option><option value="H">むずかしい</option></select>
+        <select id="g-mode" aria-label="長調・短調"><option value="B" selected>メジャー・マイナー両方</option><option value="M">メジャーのみ</option><option value="N">マイナーのみ</option></select>
+        <select id="g-bars" aria-label="長さ"><option value="4">4小節</option><option value="8" selected>8小節</option></select>
+        <button class="primary" id="g-new">New</button>
+        <input type="text" id="g-code" placeholder="NB8-48213" spellcheck="false" autocomplete="off" style="width:110px" aria-label="問題番号"><button id="g-load">Load</button><span class="lbl" id="g-msg"></span>
       </div>
-      <div class="deck-cell">
-        <h3>自動出題</h3>
-        <div class="row">
-          <select id="g-diff" aria-label="難易度">
-            <option value="E">やさしい</option>
-            <option value="N" selected>ふつう</option>
-            <option value="H">むずかしい</option>
-          </select>
-          <select id="g-mode" aria-label="長調・短調">
-            <option value="B" selected>メジャー・マイナー両方</option>
-            <option value="M">メジャーのみ</option>
-            <option value="N">マイナーのみ</option>
-          </select>
-          <select id="g-bars" aria-label="長さ">
-            <option value="4">4小節</option>
-            <option value="8" selected>8小節</option>
-          </select>
-          <button class="primary" id="g-new">新しい問題を生成</button>
-        </div>
-        <div class="row">
-          <label class="lbl" for="g-code">問題番号</label>
-          <input type="text" id="g-code" placeholder="NB8-48213" spellcheck="false" autocomplete="off">
-          <button id="g-load">読み込み</button>
-          <span class="lbl" id="g-msg"></span>
-        </div>
+      <div class="roll-box" id="roll"></div>
+      <div class="tools">
+        <button class="primary" id="btn-play" title="再生／停止（スペースキー）" aria-keyshortcuts="Space">▶ Play</button><button id="btn-stop">■ Stop</button>
+        <span class="lab" style="margin-left:6px">Tempo</span><input type="range" id="bpm" min="60" max="140" value="92" aria-label="テンポ"><span class="mono lbl" id="bpm-val">92</span>
       </div>
-    </div>
-    <div class="roll-box" id="roll"></div>
-    <div class="row spread">
-      <div class="row">
-        <button class="primary" id="btn-play" title="再生／停止（スペースキー）" aria-keyshortcuts="Space">▶ 再生</button>
-        <button id="btn-stop">■ 停止</button>
-        <span class="lbl">テンポ</span>
-        <input type="range" id="bpm" min="60" max="140" value="92" aria-label="テンポ">
-        <span class="mono lbl" id="bpm-val">92</span>
-      </div>
-      <div class="row">
-        <span class="lbl">音価</span>
-        <button data-dur="0.5" class="dur">8分</button>
-        <button data-dur="1" class="dur on">4分</button>
-        <button data-dur="2" class="dur">2分</button>
-        <button id="btn-undo">1音戻す</button>
-        <button id="btn-clear">クリア</button>
-      </div>
-    </div>
-    <div class="kb-wrap"><div class="kb" id="kb"></div></div>
-    <p class="lbl" style="margin:0">鍵盤クリック、またはPCキー A W S E D F T G Y H U J K（C4〜C5）で入力できます。出題中のメロディを編集すると「自作メロディ」扱いになり、正解は表示されません。オレンジの点はメロディで使っている音、緑の点は現在のトニック候補です。</p>
-  </section>
+      <details><summary>Input — 自作メロディを鍵盤で入力</summary>
+        <div class="tools" style="margin:8px 0"><span class="lab">Length</span><button data-dur="0.5" class="dur">1/8</button><button data-dur="1" class="dur on">1/4</button><button data-dur="2" class="dur">1/2</button><button id="btn-undo">Undo note</button><button id="btn-clear">Clear</button></div>
+        <div class="kb-wrap"><div class="kb" id="kb"></div></div>
+        <p class="lbl" style="margin:6px 0 0">鍵盤クリック、またはPCキー A W S E D F T G Y H U J K（C4〜C5）で入力できます。出題中のメロディを編集すると「自作メロディ」扱いになり、正解は表示されません。</p>
+      </details>
+    </section>
 
-  <section class="verdict" id="verdict" aria-label="判定と答え合わせ"></section>
+    <section class="csn-pn" aria-labelledby="h-steps">
+      <span class="lab" id="h-steps">Hint — 6 steps</span>
+      <div class="steplist" id="tabs" role="tablist"></div>
+      <p class="lbl" style="margin:4px 0 0">選ぶと、この問題で確かめる操作が下に出ます。</p>
+    </section>
+  </div>
 
-  <section class="panel" aria-labelledby="h-steps">
-    <h2 id="h-steps">判別ステップ</h2>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div id="panel" class="step" role="tabpanel"></div>
+  <section class="csn-try" aria-label="Try on this melody"><div id="panel" class="step" role="tabpanel"></div></section>
+
+  <section class="csn-dock" aria-label="Explain">
+    <div><span class="lab">Explain <span id="dk-no"></span></span><h4 id="dk-title"></h4><div id="dk-sent"></div><div class="csn-prog"><i id="dk-prog"></i></div>
+      <div class="csn-ctl"><button id="dk-auto" class="on">Auto</button><button id="dk-prev">◂</button><button id="dk-next">▸</button><button id="dk-snd">Sound off</button><button id="dk-play">▶ Listen example</button></div></div>
+    <div><span class="lab">Example（出題とは別の曲：ハ長調）</span><canvas id="dk-cv"></canvas><div class="exp" id="dk-exp"></div></div>
   </section>
 
   <details class="panel" id="gloss-box"><summary style="cursor:pointer;font-weight:700">用語集</summary><dl class="gloss" id="glossary"></dl></details>
 
-  <footer>
+  <footer class="csn-foot">
     <div>鼻歌の録音とMIDI化はVol.2「Hum to Song」で追加予定です。ここでは鍵盤入力と出題で判別の考え方を体験します。</div>
     <div>判別法の出典: <a href="https://chordlookup.com/learn/lessons/transcribing-music-by-ear" target="_blank" rel="noopener">ChordLookup</a> · <a href="https://violetrecording.com/how-to-find-the-key-of-a-song" target="_blank" rel="noopener">Violet Recording</a> · <a href="https://www.mazmazika.com/blog/how-to-find-the-key-of-a-song" target="_blank" rel="noopener">Mazmazika</a> · <a href="https://sonid.app/en/blog/post/how-to-know-which-key-you-re-in" target="_blank" rel="noopener">Sonid</a>。自動推定はKrumhansl–Kesslerのキープロファイル相関を使っています。</div>
   </footer>
@@ -272,7 +252,7 @@ const SAMPLES=[
   [0,'major','5度で終わる長調（最後の音がトニックではない）',[[64,1],[67,1],[72,2],[71,1],[69,1],[67,1],[65,1],[64,1],[62,1],[60,2],[62,1],[64,1],[65,1],[62,1],[67,2]]]
 ];
 
-const state={melody:[],dur:1,bpm:92,tonic:null,mode:null,tab:1,playIdx:-1,revealed:false,
+const state={melody:[],dur:1,bpm:92,tonic:null,mode:null,tab:0,playIdx:-1,revealed:false,
   source:{type:'sample',label:'',name:'',answer:null}};
 let useFlats=false, A=null;
 
@@ -447,7 +427,7 @@ function setPlayIdx(i){
 }
 
 /* ---------- melody state ---------- */
-function resetJudgement(){state.tonic=null;state.mode=null;state.revealed=false;state.tab=1}
+function resetJudgement(){state.tonic=null;state.mode=null;state.revealed=false;state.tab=0}
 function toCustom(){
   if(state.source.type!=='custom'){
     const was=state.source.type==='empty'?'':'（出題を編集）';
@@ -504,43 +484,44 @@ function relation(a,b){
 function renderVerdict(){
   const v=document.getElementById('verdict'), top=A.ranking[0], ans=state.source.answer;
   const judged=state.tonic!==null&&state.mode!==null;
-  const mine=state.tonic===null?'未判定':(pcName(state.tonic)+(state.mode?(state.mode==='major'?' メジャー':' マイナー'):' ・長短は未判定'));
+  const mine=state.tonic===null?'未判定':(pcName(state.tonic)+(state.mode?(state.mode==='major'?' メジャー':' マイナー'):' ・MODE未選択'));
   const me=judged?{t:state.tonic,mode:state.mode}:null;
   const rev=state.revealed&&state.melody.length;
   let okMine='', note='';
   if(rev&&me&&ans){okMine=relation(me,ans)==='same'?'ok':'ng'}
-  const ansCell=!rev?`<div class="vcell locked"><span class="lbl">正解</span><span class="big">？？？</span></div>`
-    :ans?`<div class="vcell ${okMine}"><span class="lbl">正解</span><span class="big">${keyName(ans.t,ans.mode)}</span><span class="lbl">${sigOf(ans.t,ans.mode)}</span></div>`
-    :`<div class="vcell"><span class="lbl">正解</span><span class="big" style="font-size:15px">自作メロディのため正解はありません</span></div>`;
+  const ansCell=!rev?`<div class="vcell"><span class="lab">正解</span><span class="big" style="color:var(--muted)">？？？</span></div>`
+    :ans?`<div class="vcell ${okMine}"><span class="lab">正解</span><span class="big">${keyName(ans.t,ans.mode)}</span><span class="lbl">${sigOf(ans.t,ans.mode)}</span></div>`
+    :`<div class="vcell"><span class="lab">正解</span><span class="lbl">自作メロディのため正解はありません</span></div>`;
   const algoOk=rev&&ans&&top?(relation(top,ans)==='same'?'ok':'ng'):'';
-  const algoCell=!rev?`<div class="vcell locked"><span class="lbl">アルゴリズムの推定</span><span class="big">？？？</span></div>`
-    :`<div class="vcell ${algoOk}"><span class="lbl">アルゴリズムの推定</span><span class="big">${top?keyName(top.t,top.mode):'—'}</span>${top?`<span class="lbl">${sigOf(top.t,top.mode)}</span>`:''}</div>`;
+  const algoCell=!rev?`<div class="vcell"><span class="lab">アルゴリズムの推定</span><span class="big" style="color:var(--muted)">？？？</span></div>`
+    :`<div class="vcell ${algoOk}"><span class="lab">アルゴリズムの推定</span><span class="big">${top?keyName(top.t,top.mode):'—'}</span>${top?`<span class="lbl">${sigOf(top.t,top.mode)}</span>`:''}</div>`;
   if(!state.melody.length) note='メロディを読み込むか入力してください。';
-  else if(!judged&&!rev) note='ステップ1でトニック、ステップ5で長調・短調を決めると答え合わせできます。';
-  else if(!rev) note='判定がそろいました。答え合わせをすると、正解・出題名・アルゴリズムの推定が表示されます。';
+  else if(!judged&&!rev) note='TONIC と MODE を選んで CHECK。';
+  else if(!rev) note='CHECK で答え合わせ。';
   else if(ans&&me){
     const r=relation(me,ans);
     note=r==='same'?'<b>正解です。</b>':
-      r==='relative'?'<b>平行調と取り違えています。</b>構成音が同じ長調と短調です。どの音に落ち着くか（ステップ1・2）を聴き直してください。':
-      r==='parallel'?'<b>同主調と取り違えています。</b>トニックは合っています。ステップ5で第3音を聴き比べてください。':
-      r==='fifth'?'<b>属調または下属調と取り違えています。</b>構成音が1音だけ違うキーです。ステップ4で、その1音が出てくるか確認してください。':
-      '<b>不正解です。</b>ステップ3のドローンテストで、長い音がトニックの1度・3度・5度に収まるキーを探してみてください。';
+      r==='relative'?'<b>平行調と取り違えています。</b>構成音が同じ長調と短調です。どの音に落ち着くか（HINT 1・2）を聴き直してください。':
+      r==='parallel'?'<b>同主調と取り違えています。</b>トニックは合っています。HINT 5 で第3音を聴き比べてください。':
+      r==='fifth'?'<b>属調または下属調と取り違えています。</b>構成音が1音だけ違うキーです。HINT 4 で、その1音が出てくるか確認してください。':
+      '<b>不正解です。</b>HINT 3 のドローンテストで、長い音がトニックの1度・3度・5度に収まるキーを探してみてください。';
     note+=` <span class="lbl">出題: ${state.source.name}</span>`;
   } else if(rev&&!ans) note='自作メロディなので、アルゴリズムの推定と比べてみてください。';
-  else if(rev&&!me) note=`<span class="lbl">出題: ${state.source.name}</span>`;
+  v.innerHTML=`<div class="vgrid"><div class="vcell ${rev?okMine:''}"><span class="lab">あなたの判定</span><span class="big">${mine}</span></div>${ansCell}${algoCell}</div><p class="vnote">${note}</p>`;
   const canReveal=state.melody.length&&judged&&!state.revealed;
-  v.innerHTML=`<div class="vgrid">
-    <div class="vcell ${rev?okMine:''}"><span class="lbl">あなたの判定</span><span class="big">${mine}</span></div>
-    ${ansCell}${algoCell}</div>
-    <div class="row spread"><p class="vnote">${note}</p>
-    <div class="row">${state.revealed?'':`<button class="primary" id="btn-reveal" ${canReveal?'':'disabled'}>答え合わせ</button>`}
-    ${state.revealed&&!state.melody.length?'':''}<button id="btn-giveup" ${state.revealed||!state.melody.length?'disabled':''}>判定せずに答えを見る</button></div></div>`;
+  document.getElementById('btn-reveal').disabled=!canReveal;
+  document.getElementById('btn-giveup').disabled=state.revealed||!state.melody.length;
+  document.querySelectorAll('#tonicgrid button').forEach(b=>{b.classList.toggle('on',+b.dataset.pc===state.tonic);b.disabled=state.revealed});
+  document.querySelectorAll('[data-ans-mode]').forEach(b=>{b.classList.toggle('on',b.dataset.ansMode===state.mode);b.disabled=state.revealed});
 }
+const NAMES_B=['','D♭','','E♭','','','G♭','','A♭','','B♭',''];
+document.getElementById('tonicgrid').innerHTML=[...Array(12).keys()].map(pc=>`<button data-pc="${pc}" title="${PC_SHARP[pc]}${NAMES_B[pc]?' / '+NAMES_B[pc]:''}">${PC_SHARP[pc]}${NAMES_B[pc]?`<small>${NAMES_B[pc]}</small>`:''}</button>`).join('');
 
 /* ---------- steps ---------- */
 const STEPS=['ホームノート','最後の音','ドローンテスト','スケール特定','長調か短調か','間違えやすいキー'];
+const STEP_HINT=['終わりの音を探す','最後の音を確かめる','ドローンで聴き比べる','使われている音を集める','3度が長いか短いか','平行調と間違えない'];
 function renderTabs(){
-  document.getElementById('tabs').innerHTML=STEPS.map((s,i)=>`<button class="tab${state.tab===i+1?' active':''}" role="tab" aria-selected="${state.tab===i+1}" data-tab="${i+1}"><span class="num">${i+1}</span>${s}</button>`).join('');
+  document.getElementById('tabs').innerHTML=STEPS.map((s,i)=>`<button class="tab${state.tab===i+1?' active':''}" role="tab" aria-selected="${state.tab===i+1}" data-tab="${i+1}"><span class="num">${i+1}</span><span>${s}<small>${STEP_HINT[i]}</small></span></button>`).join('');
 }
 function tonicPicker(){
   const pcs=A.used.length?A.used:[...Array(12).keys()];
@@ -557,28 +538,25 @@ function renderPanel(){
   const p=document.getElementById('panel'), mel=state.melody;
   if(!mel.length){p.innerHTML='<p class="lbl">先にメロディを読み込むか入力してください。</p>';return}
   let h='';
+  if(state.tab===0){p.innerHTML='<p class="lbl">右の HINT のステップを選ぶと、この問題で確かめる操作（候補の音を鳴らす・ドローン・使用音の集計など）がここに出ます。</p>';return}
   if(state.tab===1){
     const ends=mel.filter((n,i)=>n.d>=2||i===mel.length-1).map(n=>n.m%12);
     const freq=A.count.map((c,pc)=>({pc,c})).filter(x=>x.c>0).sort((a,b)=>b.c-a.c).slice(0,3);
     h=`<h3>フレーズの終わりで「落ち着く」音を探す</h3>
-    <p>メロディを再生して、フレーズの切れ目で「ここで解決した」と感じた音を選んでください。選ぶとその音が単音で鳴ります。何度もメロディが戻ってくる音、休符や長い音の直前に置かれる音が有力です。</p>
     <div class="row"><button class="primary" data-act="play">▶ メロディを再生</button></div>
     ${tonicPicker()}
     <details><summary class="lbl" style="cursor:pointer">ヒントを見る</summary>
       <div class="stat" style="margin-top:10px">
         <div><span class="lbl">長く伸ばす音・最後の音</span><b>${[...new Set(ends)].map(pcName).join(' ')}</b></div>
         <div><span class="lbl">登場回数が多い音</span><b>${freq.map(x=>pcName(x.pc)+'×'+x.c).join(' ')}</b></div>
-      </div></details>
-    <p class="why">なぜ: トニックは調の重心です。メロディは緊張と解決を繰り返すので、解決する場所に置かれる音がトニックである確率が高くなります。</p>`;
+      </div></details>`;
   }
   if(state.tab===2){
     const lastM=mel[mel.length-1].m, firstM=mel[0].m;
     h=`<h3>最後の音を確かめる</h3>
-    <p>曲やフレーズの最後の音は、かなりの割合でトニックです。最初の音よりも最後の音のほうが信頼できます。ただし、最後がトニックの3度や5度で終わる曲もあります。</p>
     <div class="stat"><div><span class="lbl">最初の音</span><b>${noteName(firstM)}</b></div><div><span class="lbl">最後の音</span><b>${noteName(lastM)}</b></div></div>
     <div class="row"><button data-act="note" data-m="${lastM}">最後の音を鳴らす</button><button data-act="note" data-m="${firstM}">最初の音を鳴らす</button>
-    <button data-act="tonic" data-pc="${lastM%12}" class="${state.tonic===lastM%12?'tonic-on':''}">最後の音をトニック候補にする</button></div>
-    <p class="why">なぜ: 終止は「家に帰る」動きです。作曲者の多くは最後にトニックへ戻して曲を閉じます。ステップ1で選んだ音と一致するかを確認してください。一致しないときは、ステップ3で両方の候補を試します。</p>`;
+    <button data-act="tonic" data-pc="${lastM%12}" class="${state.tonic===lastM%12?'tonic-on':''}">最後の音をトニック候補にする</button></div>`;
   }
   if(state.tab===3){
     const t=state.tonic;
@@ -586,14 +564,12 @@ function renderPanel(){
     if(t!==null){chips=mel.map((n,i)=>{const iv=((n.m%12)-t+12)%12;const [c,l]=intervalClass(iv);if(c==='c-clash')clash+=n.d;return `<span class="chip ${c}${i===state.playIdx?' playing':''}" data-ni="${i}" title="${l}">${pcName(n.m%12)}<span class="lbl"> ${l}</span></span>`}).join('')}
     const total=mel.reduce((s,n)=>s+n.d,0);
     h=`<h3>トニックを鳴らしたままメロディを再生する</h3>
-    <p>候補の音を低音で持続させながらメロディを聴きます。全体が自然に響けば正解に近く、所々で濁るなら別のキーか転調の可能性があります。</p>
     ${tonicPicker()}
     ${t===null?'<p class="lbl">トニック候補を選ぶとドローンテストができます。</p>':`
     <div class="row"><button class="primary" data-act="play-drone">▶ ドローン付きで再生</button><button data-act="drone">ドローンだけ鳴らす</button><button data-act="stop">■ 停止</button></div>
     <div class="chips">${chips}</div>
     <div class="legend"><span><i class="sw c-stable"></i>安定（1度・5度）</span><span><i class="sw c-third"></i>3度（長短を決める音）</span><span><i class="sw"></i>経過音</span><span><i class="sw c-tension" style="border-style:dashed"></i>緊張（6度・7度）</span><span><i class="sw c-clash"></i>ぶつかりやすい（短2度・増4度）</span></div>
-    <p class="lbl">ぶつかりやすい音の割合: <b class="${clash/total>0.15?'bad':''}">${Math.round(clash/total*100)}%</b>（長く伸ばす音で多いほど、別のトニックを疑います）</p>`}
-    <p class="why">なぜ: ドローンは「調の基準」を耳に固定します。トニックが正しければ、メロディの長い音はほとんど1度・3度・5度に収まります。</p>`;
+    <p class="lbl">ぶつかりやすい音の割合: <b class="${clash/total>0.15?'bad':''}">${Math.round(clash/total*100)}%</b>（長く伸ばす音で多いほど、別のトニックを疑います）</p>`}`;
   }
   if(state.tab===4){
     const max=Math.max(...A.hist);
@@ -607,8 +583,7 @@ function renderPanel(){
     <div class="pcs">${pcsHtml}</div>
     <div class="stat"><div><span class="lbl">使用音</span><b>${A.used.map(pcName).join(' ')}</b></div><div><span class="lbl">音の種類</span><b>${A.used.length} / 12</b></div></div>
     <div><span class="lbl">全部の音を含むキー（長調／${term('自然短音階')}）</span><div class="keylist">${strict.length?strict.map(btn).join(''):'<span class="lbl">該当なし</span>'}</div></div>
-    ${minorOnly.length?`<div><span class="lbl">${term('和声的短音階')}・${term('旋律的短音階')}なら含むキー</span><div class="keylist">${minorOnly.map(btn).join('')}</div></div>`:''}
-    <p class="why">なぜ: 7音すべてが揃っていなくても候補はかなり絞れます。長調とその${term('平行調')}（短調）は同じ音を使うので、ここで2つ以上残るのが普通です。どれかはステップ1・2・5で決めます。短調で7番目の音が半音上がっていれば（Aマイナーなら G♯）、短調の強い手がかりです。</p>`;
+    ${minorOnly.length?`<div><span class="lbl">${term('和声的短音階')}・${term('旋律的短音階')}なら含むキー</span><div class="keylist">${minorOnly.map(btn).join('')}</div></div>`:''}`;
   }
   if(state.tab===5){
     const t=state.tonic;
@@ -619,13 +594,11 @@ function renderPanel(){
       <div><span class="lbl">短3度（${pcName((t+3)%12)}）</span><b class="${rel.has(3)?'yes':'no'}">${rel.has(3)?'あり':'なし'}</b></div>
       <div><span class="lbl">導音（${pcName((t+11)%12)}）</span><b class="${rel.has(11)?'yes':'no'}">${rel.has(11)?'あり':'なし'}</b></div></div>`}
     h=`<h3>トニックから3度上を聴き比べる</h3>
-    <p>トニックの4半音上（長3度）なら長調、3半音上（短3度）なら短調です。両方を鳴らして、メロディの印象に近いほうを選んでください。</p>
     ${tonicPicker()}
     ${t===null?'<p class="lbl">トニック候補を選んでください。</p>':`
     <div class="row"><button data-act="chord" data-q="4">長3度で鳴らす（${pcName(t)}・${pcName((t+4)%12)}・${pcName((t+7)%12)}）</button><button data-act="chord" data-q="3">短3度で鳴らす（${pcName(t)}・${pcName((t+3)%12)}・${pcName((t+7)%12)}）</button></div>
     ${ev}
-    <div class="row"><span class="lbl">判定</span><button data-act="mode" data-mode="major" class="${state.mode==='major'?'on':''}">メジャー</button><button data-act="mode" data-mode="minor" class="${state.mode==='minor'?'on':''}">マイナー</button></div>`}
-    <p class="why">なぜ: 3度の音が調の明暗を決めます。「明るい曲だから長調」という印象は外れることがあるので、実際に3度の音を当てて確かめます。短調では${term('導音')}がよく使われ、${term('終止')}感を強めます。</p>`;
+    <div class="row"><span class="lbl">判定</span><button data-act="mode" data-mode="major" class="${state.mode==='major'?'on':''}">メジャー</button><button data-act="mode" data-mode="minor" class="${state.mode==='minor'?'on':''}">マイナー</button></div>`}`;
   }
   if(state.tab===6){
     if(!state.revealed){
@@ -773,11 +746,11 @@ bpm.addEventListener('input',()=>{state.bpm=+bpm.value;document.getElementById('
 document.querySelectorAll('.dur').forEach(b=>b.addEventListener('click',()=>{state.dur=+b.dataset.dur;document.querySelectorAll('.dur').forEach(x=>x.classList.toggle('on',x===b))}));
 document.getElementById('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-key]');if(!k)return;e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);addNote(+k.dataset.key)});
 document.getElementById('roll').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r)playNote(+r.dataset.m,0.5)});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;state.tab=+b.dataset.tab;renderTabs();renderPanel()});
-document.getElementById('verdict').addEventListener('click',e=>{
-  if(e.target.closest('#btn-reveal'))reveal();
-  if(e.target.closest('#btn-giveup'))reveal();
-});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;state.tab=+b.dataset.tab;renderTabs();renderPanel();dockSelect(state.tab-1)});
+document.getElementById('btn-reveal').addEventListener('click',reveal);
+document.getElementById('btn-giveup').addEventListener('click',reveal);
+document.getElementById('tonicgrid').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b||state.revealed)return;state.tonic=+b.dataset.pc;playNote(60+state.tonic,0.7);update()});
+document.querySelectorAll('[data-ans-mode]').forEach(b=>b.addEventListener('click',()=>{if(state.revealed)return;state.mode=b.dataset.ansMode;update()}));
 document.getElementById('panel').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled)return; const act=b.dataset.act;
   if(act==='play')playMelody(false);
@@ -799,6 +772,51 @@ document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
   const m=PCKEYS[e.key.toLowerCase()]; if(m!==undefined){e.preventDefault();addNote(m)}
 });
+
+
+/* ---------- EXPLAIN dock: 例題で解き方を自動進行（出題の答えは出さない） ---------- */
+const DK=[
+ {t:'フレーズの終わりで「落ち着く」音を探す',s:['メロディの区切れ目で「ここで解決した」と感じる音を探します。','例では、長く伸ばしている音（ド）に何度も戻ってきます。','長い音・何度も戻る音・休符の直前の音が、トニックの有力候補です。'],hl:n=>n[1]>=2,pcs:[0]},
+ {t:'最後の音を確かめる',s:['多くの曲は、トニック（主音）で終わります。','例の最後の音はド。ここがトニックの第一候補になります。','ただし、わざと別の音で終わる曲もあるので、次のステップで確かめます。'],hl:(n,i,a)=>i===a.length-1,pcs:[0]},
+ {t:'トニックを鳴らしたままメロディを再生する',s:['候補の音を低く伸ばしながら（ドローン）メロディを聴きます。','主音が合っていると、メロディが落ち着いて聞こえます。','ずれていると、ぶつかる・落ち着かない感じが残ります。'],drone:true,pcs:[0]},
+ {t:'使われている音を集めてスケールを絞る',s:['メロディに出てくる音を、12音の中から拾います。','例はド・レ・ミ・ファ・ソ・シの6音。Cメジャーの音と一致します。','使われている音の組み合わせから、候補は長調とその平行調の2つに絞れます。'],hl:()=>true,pcs:[0,2,4,5,7,11]},
+ {t:'トニックから3度上を聴き比べる',s:['トニックの3度上の音が、長調か短調かを決めます。','ドから4半音上のミなら長調（長3度）。3半音上のミ♭なら短調（短3度）。','メロディの中でどちらの3度が使われているかを確認します。'],hl:n=>n[2]%12===4,pcs:[0,4],tgt:4},
+ {t:'間違えやすいキー',s:['同じ音を使う長調と短調（平行調）は混同しやすい組み合わせです。','例：Cメジャーとラのマイナーは、使う音がまったく同じです。','迷ったら、終わりの音とドローンの聴こえ方で、どちらが「ホーム」かを決めます。'],hl:n=>n[2]%12===9||(n[2]%12===0&&n[1]>=2),pcs:[0,9],tgt:9}];
+const DEX=[[0,1,72],[1,1,74],[2,1,76],[3,1,79],[4,1,76],[5,1,74],[6,2,72],[8,1,77],[9,1,76],[10,1,74],[11,1,71],[12,1,74],[13,1,72],[14,2,72]];
+const dk={i:0,auto:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,t0:performance.now(),dur:7500,snd:false};
+document.getElementById('dk-exp').innerHTML=PC_SHARP.map(n=>`<span>${n.replace('♯','#')}</span>`).join('');
+function dockDraw(){
+  const cv=document.getElementById('dk-cv'),W=cv.clientWidth,H=cv.clientHeight; if(!W)return; const dpr=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); const cs=getComputedStyle(document.documentElement),C=n=>cs.getPropertyValue(n).trim(); const d=DK[dk.i];
+  g.fillStyle=C('--grid');g.fillRect(0,0,W,H); const lo=58,hi=81,rh=H/(hi-lo+1),bw=(W-4)/16;
+  for(let p=lo;p<=hi;p++){ if([1,3,6,8,10].includes(p%12)){g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,(hi-p)*rh,W,rh)} }
+  for(let b=0;b<=16;b+=4){g.fillStyle=C('--line');g.fillRect(2+b*bw,0,1,H)}
+  if(d.drone){g.fillStyle=C('--amber');g.globalAlpha=.55;g.fillRect(2,(hi-48+12)*rh,16*bw,rh);g.globalAlpha=1}
+  DEX.forEach((n,i,a)=>{const h=d.hl&&d.hl(n,i,a); g.globalAlpha=d.hl&&!h?.35:1; g.fillStyle=h&&d.hl!==DK[3].hl?C('--amber'):C('--teal'); if(h&&d.hl===DK[3].hl)g.fillStyle=C('--teal'); g.fillRect(2+n[0]*bw,(hi-n[2])*rh+1,n[1]*bw-1,rh-1); g.globalAlpha=1});
+}
+function dockRender(){
+  const d=DK[dk.i]; document.getElementById('dk-no').textContent=(dk.i+1)+' / 6'; document.getElementById('dk-title').textContent=d.t;
+  document.getElementById('dk-sent').innerHTML=d.s.map(x=>`<span class="sent">${x}</span>`).join('');
+  [...document.getElementById('dk-exp').children].forEach((e,j)=>{e.className=d.pcs.includes(j)?(d.tgt===j?'t':'lit'):''}); if(d.tgt!=null)document.getElementById('dk-exp').children[0].className='lit';
+  dockDraw();
+}
+function dockPlay(){
+  ensureCtx(); stopAll(); const spb=60/(dk.i>=3?72:96), t0=ctx.currentTime+.08; let ns=DEX;
+  if(dk.i===1)ns=[[0,2,72]]; if(dk.i===3)ns=[[0,1,72],[1,1,74],[2,1,76],[3,1,77],[4,1,79],[5,1,71]]; if(dk.i===4)ns=[[0,2,72],[2,2,76],[4,2,72],[6,2,75]]; if(dk.i===5)ns=[[0,2,72],[2,2,76],[4,2,79],[6,2,69],[8,2,72],[10,2,76]];
+  if(dk.i===2)startDrone(0);
+  let end=0; ns.forEach(n=>{tone(n[2],t0+n[0]*spb,n[1]*spb*.92);end=Math.max(end,n[0]+n[1])});
+  timers.push(setTimeout(()=>stopDrone(),(t0-ctx.currentTime+end*spb+.4)*1000));
+}
+function dockSelect(i,keepAuto){ dk.i=((i%6)+6)%6; dk.t0=performance.now(); if(!keepAuto){dk.auto=false;document.getElementById('dk-auto').classList.remove('on')} dockRender(); if(dk.snd&&keepAuto)dockPlay(); }
+document.getElementById('dk-auto').addEventListener('click',e=>{dk.auto=!dk.auto;e.currentTarget.classList.toggle('on',dk.auto);dk.t0=performance.now()});
+document.getElementById('dk-prev').addEventListener('click',()=>dockSelect(dk.i-1));
+document.getElementById('dk-next').addEventListener('click',()=>dockSelect(dk.i+1));
+document.getElementById('dk-snd').addEventListener('click',e=>{dk.snd=!dk.snd;e.currentTarget.textContent=dk.snd?'Sound on':'Sound off';e.currentTarget.classList.toggle('on',dk.snd);if(dk.snd){ensureCtx()}else stopAll()});
+document.getElementById('dk-play').addEventListener('click',()=>dockPlay());
+setInterval(()=>{ const el=performance.now()-dk.t0,ss=[...document.querySelectorAll('#dk-sent .sent')]; const idx=Math.min(ss.length-1,Math.floor(el/(dk.dur/ss.length))); ss.forEach((e,j)=>e.classList.toggle('now',dk.auto&&j===idx)); document.getElementById('dk-prog').style.width=(dk.auto?Math.min(100,el/dk.dur*100):0)+'%'; if(dk.auto&&el>=dk.dur&&!document.hidden)dockSelect(dk.i+1,true); },120);
+window.addEventListener('resize',dockDraw);
+dockRender();
 
 /* open on a generated question so the first view is a real exercise */
 renderGlossary();
