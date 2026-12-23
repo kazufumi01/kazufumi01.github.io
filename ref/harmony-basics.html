@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>和声の基本 — 4部合唱と弦楽四重奏から | 資料コーナー</title>
+<meta name="description" content="和声を4つの声部（混声4部合唱・弦楽四重奏）で考える初歩の解説。音域、配置、声部の動き、連続5度・8度の禁則、I–IV–V–Iの付け方を、声部ごとに聴ける譜例で確かめます。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/harmony-basics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="part-writing.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › 和声の基本</p>
+<p class="eyebrow">Reference 20</p>
+<h1>和声の基本 — 4部合唱と弦楽四重奏から</h1>
+<p class="lede">和音は「縦の積み重ね」であると同時に、4本の旋律が同時に動いた結果でもあります。クラシックの和声は、この4本（混声4部合唱、または弦楽四重奏）を基準に、声部をなめらかに、かつ独立して動かす作法を整えたものです。ポップスのコード付けやストリングスのアレンジにも、そのまま役立ちます。横の線を主役にした話は<a href="counterpoint-basics.html">資料21（対位法）</a>へ。</p>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#voices">4つの声部と音域</a></li><li><a href="#spacing">和音の配置</a></li><li><a href="#motion">声部の動き方</a></li><li><a href="#rules">連続5度・8度と基本の作法</a></li>
+<li><a href="#example">実践：I–IV–V–I</a></li><li><a href="#dom7">V7とIの終止</a></li><li><a href="#quartet">弦楽四重奏で同じ曲を書く</a></li><li><a href="#inv">転回形でベースをなめらかに</a></li>
+<li><a href="#pop">ポップス・DAWで使う</a></li><li><a href="#practice">練習</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<div class="box"><b class="t">音について</b>譜例の「▶ 聴く」で鳴る音は、確認用のシンプルな音色です。音量は控えめ（平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下）にしてあります。「鳴らす声部」で声部を絞ると、各声部が1本の旋律として歌えるかを確かめられます。</div>
+
+<h2 id="voices">1. 4つの声部と音域</h2>
+<p>混声4部合唱は高い方から<b>ソプラノ（S）・アルト（A）・テノール（T）・バス（B）</b>。弦楽四重奏は<b>第1ヴァイオリン・第2ヴァイオリン・ヴィオラ・チェロ</b>で、役割はほぼ1対1に対応します。</p>
+<div class="tblwrap"><table>
+<tr><th>声部</th><th>合唱</th><th>弦楽四重奏</th><th>音域の目安（和声課題）</th><th>主な役割</th></tr>
+<tr><td>最上声</td><td>ソプラノ</td><td>第1ヴァイオリン</td><td>C4〜G5</td><td>旋律。いちばん目立つ</td></tr>
+<tr><td>内声</td><td>アルト</td><td>第2ヴァイオリン</td><td>G3〜D5</td><td>和音を満たす。動きは小さめ</td></tr>
+<tr><td>内声</td><td>テノール</td><td>ヴィオラ</td><td>C3〜G4</td><td>和音を満たす。動きは小さめ</td></tr>
+<tr><td>最低声</td><td>バス</td><td>チェロ</td><td>E2〜C4</td><td>根音・低音の線。外声として旋律と対をなす</td></tr>
+</table></div>
+<p class="cap">音域は、和声の教科書でよく使われる目安です（教科書により上下1〜2音ずつ違います）。弦楽器の実際の音域はもっと広く、開放弦の最低音はヴァイオリンG3、ヴィオラC3、チェロC2です。上限は奏者や曲で大きく変わるため、ここでは示していません。</p>
+<p>声部を<b>外声</b>（SとB）と<b>内声</b>（AとT）に分けて考えるのが基本です。耳に届くのは外声、和音の厚みを作るのは内声。外声の関係をまず整え、そのあと内声を埋めます。</p>
+
+<h2 id="spacing">2. 和音の配置</h2>
+<p>三和音は3つの音、声部は4つなので、<b>どれか1音を重ねます</b>（重複）。基本は<b>根音の重複</b>。根音が最も安定していて、バスと上の声部で自然に響くからです。第3音を重ねるのは構わないものの、導音（ハ長調のB）は重ねません。導音は主音へ進みたがる音で、2声で同じ向きに進むと響きが濁るためです。</p>
+<p>上3声（S・A・T）の並べ方は2通りです。</p>
+<ul><li><b>密集位置</b>：SとTの間が1オクターブ以内。まとまった響き</li><li><b>開離位置</b>：SとTの間が1オクターブより広い。ゆったり広がる響き</li></ul>
+<div class="two">
+<div id="sp1"></div><div id="sp2"></div>
+</div>
+<p class="cap">左：密集位置（C–E–G–C）。右：開離位置。どちらもハ長調のI。バスを除いた上3声の幅が違います。</p>
+<p>配置の約束は3つだけ覚えれば十分です。</p>
+<ol><li>SとA、AとTの間隔は<b>1オクターブ以内</b>（TとBの間は広くてよい）</li><li>上の声部が下の声部を<b>追い越さない</b>（声部交差の禁止）</li><li>各声部は<b>音域の中</b>に収める</li></ol>
+
+<h2 id="motion">3. 声部の動き方</h2>
+<p>2つの声部の動き方は4種類です。進行を考えるときの共通言語になります。</p>
+<div class="two">
+<div id="m1"></div><div id="m2"></div><div id="m3"></div><div id="m4"></div>
+</div>
+<ul>
+<li><b>平行進行</b>：同じ音程を保って同じ向きに進む（1つ目の図）。3度・6度なら響きがきれいで、よく使います。5度・8度は禁則（次節）</li>
+<li><b>同進行</b>：同じ向きに進むが音程は変わる（2つ目の図）</li>
+<li><b>反進行</b>：逆向きに進む（3つ目の図）。声部が独立して聞こえ、最も安全で効果的</li>
+<li><b>斜進行</b>：一方が動かず、もう一方が動く（4つ目の図）。共通音の保留はこれ</li>
+</ul>
+
+<h2 id="rules">4. 連続5度・8度と基本の作法</h2>
+<h3>連続5度・連続8度の禁止</h3>
+<p>2つの声部が<b>完全5度または完全8度（同度を含む）を保ったまま平行進行</b>することを禁じます。完全5度・8度は2つの音がよく溶け合うため、続くと2本の線が1本に聞こえ、声部の独立が失われるからです。次の2つの譜例は、同じ I → ii（C → Dm）を、全声部を同じ向きに動かした悪い例と、反進行を使った良い例です。</p>
+<div class="two">
+<div id="bad" class="bad"></div><div id="good" class="good"></div>
+</div>
+<p class="cap"><span class="ng">左（悪い例）</span>：全声部が1つ上へ。S–T、S–B が5度、T–B が8度のまま平行しています。<span class="ok">右（良い例）</span>：バスだけ上へ、ほかの3声は下へ（反進行）。同じDmでも声部が独立して聞こえます。</p>
+<p>声部の組み合わせは6通り（S–A、S–T、S–B、A–T、A–B、T–B）あり、そのすべてで確認します。なお<b>隠伏5度・8度</b>（同じ向きに進んで完全5度・8度に着地する）は、外声（SとB）では特に避けます。上声が順次進行（2度）で着地する場合は許されることが多い、というのが一般的な扱いです。</p>
+
+<h3>声部連結の3原則</h3>
+<ol>
+<li><b>共通音は保留する</b>：前後のコードに共通する音は、同じ声部でそのまま伸ばす（斜進行）</li>
+<li><b>ほかの声部は最も近い音へ</b>：なるべく2度や3度の小さな動きで進む</li>
+<li><b>根音が2度で進むコード（IV→V、V→viなど）は共通音がない</b>：バスが上がるなら、上3声は下がる（反進行）</li>
+</ol>
+<p>そのほか、<b>導音は主音へ上行</b>（V→I）、<b>7th（V7の第7音）は2度下行して解決</b>、増2度のような不自然な跳躍は避ける、が基本です。</p>
+
+<h2 id="example">5. 実践：I–IV–V–I を4声で付ける</h2>
+<p>手順は「バスを決める → 共通音を探す → 残りを最短で動かす → 禁則を確認する」です。ハ長調で、I（C）→IV（F）→V（G）→I（C）を付けます。</p>
+<ol>
+<li><b>バス</b>：各コードの根音。C → F → G → C</li>
+<li><b>I→IV</b>：共通音Cをテノールで保留。ソプラノとアルトは近い音（G→A、E→F）へ</li>
+<li><b>IV→V</b>：共通音がありません。バスがF→Gと上がるので、上3声は下へ（A→G、F→D、C→B）</li>
+<li><b>V→I</b>：導音B（テノール）は主音Cへ上行。ソプラノのGは共通音なので保留、アルトはD→E</li>
+</ol>
+<div id="ex1"></div>
+<p class="cap">線は各声部の動き。ソプラノは G–A–G–G と小さく動き、旋律として歌えます。「鳴らす声部」でバスだけ、ソプラノだけを聴いてみてください。</p>
+<div class="tblwrap"><table>
+<tr><th>連結</th><th>バス</th><th>上3声</th><th>理由</th></tr>
+<tr><td>I→IV</td><td>C→F（4度上）</td><td>T保留、S・Aは順次上行</td><td>共通音保留＋最短進行</td></tr>
+<tr><td>IV→V</td><td>F→G（2度上）</td><td>3声とも下行（反進行）</td><td>共通音なし。連続5度・8度を避ける</td></tr>
+<tr><td>V→I</td><td>G→C（5度下）</td><td>S保留、T：B→C、A：D→E</td><td>導音は主音へ。共通音保留</td></tr>
+</table></div>
+<div class="box"><b class="t">確認済み</b>この譜例は、音域・声部間隔・声部交差・連続5度／8度（全6組）・外声の隠伏5度／8度を、スクリプトで機械的に点検しています。以降の譜例も同様です。</div>
+
+<h2 id="dom7">6. V7とIの終止</h2>
+<p>V（G）に第7音（F）を足したV7は、「Iへ進みたい」力が強くなります。4つの音が、それぞれ決まった方向へ解決します。</p>
+<ul><li>導音B → 主音C（上行）</li><li>第7音F → E（2度下行）</li><li>根音G → C（バスは4度上行または5度下行）</li><li>第5音D → C（下行）</li></ul>
+<p>この解決をそのまま行うと、Iは<b>根音が3つ、第3音が1つで第5音がない</b>形になります。V7が4音すべてそろっているとき、このように「Iの第5音を省く」のは標準的な処理です。</p>
+<div id="ex2"></div>
+<p class="cap">V7（G–B–D–F）→ I（C–C–C–E）。声部の動きは合計9半音と、とても小さくなります。</p>
+
+<h2 id="quartet">7. 弦楽四重奏で同じ曲を書く</h2>
+<p>先ほどの I–IV–V–I を、4人の奏者に割り当てると下の譜面になります。音は同じです。違うのは記譜で、<b>ヴィオラはアルト記号</b>（中央の線がC4）で書きます。</p>
+<div id="ex3"></div>
+<p>合唱と弦楽四重奏の違いで、書くときに効いてくるのは次の点です。</p>
+<ul>
+<li><b>息継ぎがない</b>：長いフレーズを保てる反面、4声がすべて同じタイミングで止まると単調。内声が先に動いてつなぐと流れが生まれる</li>
+<li><b>音域が広い</b>：合唱の範囲を超えて高く、低く書ける。ただし声部の間隔と交差の作法は同じ</li>
+<li><b>内声も1人の奏者</b>：ヴィオラや第2ヴァイオリンに退屈な反復だけを渡すと演奏がつらい。「歌える線」を心がける</li>
+</ul>
+
+<h2 id="inv">8. 転回形でベースをなめらかにする</h2>
+<p>バスを根音以外にしたコードを<b>転回形</b>と呼びます。第3音がバスなら<b>第1転回形</b>（記号は6）、第5音がバスなら<b>第2転回形</b>（6/4）。ベースを順次進行にでき、旋律的なバスライン（C–B–C）が作れます。</p>
+<div id="ex4"></div>
+<p class="cap">I → V6（G/B）→ I。バスがC–B–Cと動く。V6は導音Bがバスなので<b>重複しません</b>（上の3声はG・D・G）。最後のIは、第5音Gが重なる形になります。</p>
+
+<h2 id="pop">9. ポップス・DAWで使う</h2>
+<p>ポップスのキーボードやストリングスのボイシングにも、同じ考え方が使えます。コードを押さえ直すたびにすべての音が平行移動すると、のっぺりして聞こえます。共通音を残し、動く声部を最短にすると、なめらかになります。例は定番の I–vi–IV–V（C–Am–F–G）です。</p>
+<div id="ex5"></div>
+<p class="cap">声部ごとの動き：S は G→A→A→G、A は E→E→F→D、T は C→C→C→B。バスだけが大きく動きます。</p>
+<ul>
+<li><b>声部ごとにトラックを分ける</b>：同じストリングス音源を4トラックに割り当て、1声部＝1トラックにすると、ピアノロールで各ラインの動きと禁則（平行する線）が見える</li>
+<li><b>外声を先に決める</b>：バスとトップラインが反進行になっているかを確認する</li>
+<li><b>禁則は様式の約束</b>：ロックのパワーコードやギターのオクターブ重ねは、意図して5度・8度を平行させています。「禁止」ではなく「声部を独立させたいときの作法」と理解してください</li>
+</ul>
+
+<h2 id="practice">10. 練習</h2>
+<ol>
+<li>ハ長調で I–vi–ii–V–I（C–Am–Dm–G–C）を4声で書く。バスを先に決める</li>
+<li>書けたら、声部を1本ずつ歌って（弾いて）、歌える旋律になっているか確かめる</li>
+<li>6組の声部すべてで、連続5度・8度がないか点検する</li>
+<li>同じ進行を、別の開離・密集配置で書き直し、響きの違いを聴き比べる</li>
+</ol>
+<p>次に読む：横の線を主役にした <a href="counterpoint-basics.html">資料21 対位法の基本</a>。メロディーにコードを付ける実践は、コード付けの資料（資料09以降）へ。</p>
+
+<h2 id="src">出典と確認状況</h2>
+<ul class="src">
+<li>SATBの音域、連続5度・8度の禁止、共通音保留、導音・第7音の解決：和声学の標準的な教え（例：音楽之友社『和声 理論と実習』など一般的な和声教本）に基づく。個々のページ番号の照合はしていません</li>
+<li>弦楽器の開放弦（ヴァイオリンG3、ヴィオラC3、チェロC2）：標準調弦（確認済み）。弦楽器の音域の上限：記載せず</li>
+<li>各譜例の声部連結：スクリプトで機械的に点検済み（上記）</li>
+<li>ポップスでの運用（トラック分け、パワーコード）：一般的な制作手法としての解説（出典照合なし）</li>
+</ul>
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="counterpoint-basics.html">資料21 対位法の基本 →</a></div>
+<p class="foot">音域などの数値は一般的な目安です。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="part-writing.js"></script>
+<script>
+(function(){
+var N=['S','A','T','B'];
+function vs(P,d){return N.map(function(x,i){return {n:x,notes:P[i].map(function(p){return [p,d]})}})}
+var GR=[{clef:'treble',voices:[0,1]},{clef:'bass',voices:[2,3]}];
+function grand(id,P,o){var spec={staves:GR,voices:vs(P,o.d||2),bpb:o.bpb||4,beatW:o.beatW||30,time:o.time===false?null:[4,4],play:o.play!==false,chips:o.chips!==false,perRow:o.perRow||[2,4],trace:o.trace,chords:o.chords,cap:o.cap,alt:o.alt,bpm:o.bpm||60,gap:o.gap||42,maxScale:o.maxScale};
+  PW.score(document.getElementById(id),spec)}
+var CH4=[{t:0,txt:'C',rn:'I'},{t:2,txt:'F',rn:'IV'},{t:4,txt:'G',rn:'V'},{t:6,txt:'C',rn:'I'}];
+/* 配置 */
+grand('sp1',[['G4'],['E4'],['C4'],['C3']],{d:4,bpb:4,time:false,chips:false,perRow:[1,1],beatW:22,alt:'密集位置のC',chords:[{t:0,txt:'密集'}],maxScale:1.1});
+grand('sp2',[['E5'],['G4'],['C4'],['C3']],{d:4,bpb:4,time:false,chips:false,perRow:[1,1],beatW:22,alt:'開離位置のC',chords:[{t:0,txt:'開離'}],maxScale:1.1});
+/* 動き：2声（上の声部が先） */
+function two(id,up,lo,label){PW.score(document.getElementById(id),{staves:[{clef:'treble',voices:[0,1]}],voices:[{n:'上',col:'#9b3f24',notes:up.map(function(p){return [p,2]})},{n:'下',col:'#2c4a6e',notes:lo.map(function(p){return [p,2]})}],bpb:4,beatW:26,perRow:[1,1],play:false,chords:[{t:0,txt:label}],alt:label,maxScale:1.0})}
+two('m1',['E4','F4'],['C4','D4'],'平行進行');
+two('m2',['E4','A4'],['C4','D4'],'同進行');
+two('m3',['G4','E4'],['C4','D4'],'反進行');
+two('m4',['E4','G4'],['C4','C4'],'斜進行');
+/* 禁則 */
+grand('bad',[['G4','A4'],['E4','F4'],['C4','D4'],['C3','D3']],{d:2,bpb:4,beatW:30,time:false,perRow:[1,1],chips:false,trace:true,chords:[{t:0,txt:'C',rn:'I'},{t:2,txt:'Dm',rn:'ii'}],alt:'全声部が平行する悪い例',maxScale:1.1});
+grand('good',[['G4','F4'],['E4','D4'],['C4','A3'],['C3','D3']],{d:2,bpb:4,beatW:30,time:false,perRow:[1,1],chips:false,trace:true,chords:[{t:0,txt:'C',rn:'I'},{t:2,txt:'Dm',rn:'ii'}],alt:'反進行を使った良い例',maxScale:1.1});
+var P1=[['G4','A4','G4','G4'],['E4','F4','D4','E4'],['C4','C4','B3','C4'],['C3','F3','G3','C3']];
+grand('ex1',P1,{trace:true,chords:CH4,perRow:[2,2],alt:'I–IV–V–Iの4声',maxScale:1.3});
+grand('ex2',[['D5','C5'],['F4','E4'],['B3','C4'],['G2','C3']],{trace:true,chords:[{t:0,txt:'G7',rn:'V7'},{t:2,txt:'C',rn:'I'}],perRow:[1,2],alt:'V7からI',maxScale:1.1});
+/* 弦楽四重奏 */
+(function(){var names=['Vn. I','Vn. II','Va.','Vc.'];
+PW.score(document.getElementById('ex3'),{staves:[{clef:'treble',voices:[0]},{clef:'treble',voices:[1]},{clef:'alto',voices:[2]},{clef:'bass',voices:[3]}],voices:vs(P1,2).map(function(v,i){v.n=names[i];return v}),bpb:4,beatW:30,time:[4,4],perRow:[2,2],gap:30,bpm:60,chords:CH4,alt:'弦楽四重奏の譜表で書いたI–IV–V–I',maxScale:1.3})})();
+grand('ex4',[['G4','G4','G4'],['E4','D4','E4'],['C4','G3','G3'],['C3','B2','C3']],{d:2,perRow:[2,2],trace:true,chords:[{t:0,txt:'C',rn:'I'},{t:2,txt:'G/B',rn:'V6'},{t:4,txt:'C',rn:'I'}],alt:'I–V6–I',maxScale:1.2});
+grand('ex5',[['G4','A4','A4','G4'],['E4','E4','F4','D4'],['C4','C4','C4','B3'],['C3','A2','F2','G2']],{trace:true,perRow:[2,2],chords:[{t:0,txt:'C',rn:'I'},{t:2,txt:'Am',rn:'vi'},{t:4,txt:'F',rn:'IV'},{t:6,txt:'G',rn:'V'}],alt:'I–vi–IV–Vをなめらかに',maxScale:1.3});
+})();
+</script>
+</body>
+</html>
