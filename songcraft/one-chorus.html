@@ -347,7 +347,7 @@ A.init=function(){
     const C=window.AudioContext||window.webkitAudioContext; A.ctx=new C();
     const ctx=A.ctx; A.master=ctx.createGain(); A.master.gain.value=0.7;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.2;
-    A.master.connect(comp); comp.connect(ctx.destination);
+    A.master.connect(comp); const og=ctx.createGain();og.gain.value=1.585;/* 出力トリム +4.0 dB：デモ音量基準 平均RMS≤−18 / ピーク≤−6 dBFS */comp.connect(og);og.connect(ctx.destination);
     ['keys','bass','drums','lead','drone'].forEach(k=>{const g=ctx.createGain();g.gain.value=1;g.connect(A.master);A.buses[k]=g});
     const len=ctx.sampleRate*1, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=Math.random()*2-1; A.noise=buf;

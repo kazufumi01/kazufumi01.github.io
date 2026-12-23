@@ -340,7 +340,7 @@ A.init=function(){
     const C=window.AudioContext||window.webkitAudioContext; A.ctx=new C();
     const ctx=A.ctx; A.master=ctx.createGain(); A.master.gain.value=0.7;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.2;
-    A.master.connect(comp); comp.connect(ctx.destination);
+    A.master.connect(comp); const og=ctx.createGain();og.gain.value=0.501;/* 出力トリム -6.0 dB：デモ音量基準 平均RMS≤−18 / ピーク≤−6 dBFS */comp.connect(og);og.connect(ctx.destination);
     ['keys','bass','drums','lead','drone'].forEach(k=>{const g=ctx.createGain();g.gain.value=1;g.connect(A.master);A.buses[k]=g});
     const len=ctx.sampleRate*1, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=Math.random()*2-1; A.noise=buf;
@@ -597,6 +597,7 @@ window.SC=SC;
 </script>
 <script src="sc-roll.js"></script>
 <script src="csn-frame.js"></script>
+<script src="csn-explain.js"></script>
 <script>
 (function(){
 const {T,A,TR,$,$$}=SC;
@@ -853,7 +854,7 @@ function voicePlay(withNotes){
   if(!voice){SC.toast('先に録音するか、音声を読み込んでください');return}
   A.init(); voiceStop(); TR.stop();
   const ctx=A.ctx, buf=ctx.createBuffer(1,voice.x.length,voice.sr); buf.copyToChannel(voice.x,0);
-  const src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=buf; g.gain.value=1; src.connect(g); g.connect(ctx.destination); voiceSrc=src;
+  const src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=buf; g.gain.value=0.55; src.connect(g); g.connect(ctx.destination); voiceSrc=src;
   let at=ctx.currentTime+.08;
   if(withNotes){ TR.play({events:buildEvents({lead:true}),length:beats(),bpm:S.bpm,loop:false,onBeat:b=>{if(roll)roll.setPlayhead(b)}}); at=TR.start }
   src.start(at); src.onended=()=>{if(voiceSrc===src)voiceSrc=null};
