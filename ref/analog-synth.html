@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アナログシンセの音作り — オシレーター・フィルター・エンベロープ・LFO・ドラム | 資料コーナー</title>
+<meta name="description" content="アナログシンセ／アナログモデリングシンセの基本を、オシレーター、フィルター、エンベロープ、LFOの順に解説。音の出る試作シンセと、キック・スネア・ハットの作り方、音色レシピつき。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/analog-synth.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>
+.panel{background:var(--page);border:1px solid var(--line);padding:12px 14px;margin:16px 0}
+.panel h3{margin:0 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:500}
+.ctls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px}
+.ctls label{display:grid;grid-template-columns:104px 1fr 56px;align-items:center;gap:6px;font-size:12.5px;line-height:1.3}
+.ctls label span.v{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.ctls select{font:inherit;font-size:12.5px;grid-column:2/4;padding:1px 2px;background:#fff;border:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:#9b3f24;min-width:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btnrow button,.kbd button,.seq button.play{font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer}
+.btnrow button:hover{background:var(--hl)}
+.btnrow button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.kbd{display:flex;gap:3px;flex-wrap:wrap;margin:10px 0 2px}
+.kbd button{width:44px;height:64px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 5px;font-size:11px;touch-action:none;user-select:none;-webkit-user-select:none}
+.kbd button.blk{background:#2a241d;color:#f6f0e1}
+.kbd button.on{background:#9b3f24;color:#fff;border-color:#9b3f24}
+.kbd button small{font-family:var(--mono);color:inherit;opacity:.7;font-size:10px}
+.seq{overflow-x:auto}
+.seq table{width:auto;border:0;background:none;margin:6px 0}
+.seq td,.seq th{border:0;padding:1px;text-align:center;font-size:12px}
+.seq th{background:none;text-align:right;padding-right:8px;font-family:var(--mono);font-weight:500}
+.seq td button{width:26px;height:26px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.seq td button.on{background:var(--ink);border-color:var(--ink)}
+.seq td button.beat{border-color:var(--muted)}
+.seq td button.now{outline:2px solid #9b3f24;outline-offset:0}
+.ctl button{margin:0}
+svg .grid line{stroke:#ddd0b2;stroke-width:1}
+@media(max-width:560px){.ctls label{grid-template-columns:96px 1fr 50px}.kbd button{width:36px;height:56px}.seq td button{width:21px;height:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › アナログシンセの音作り</p>
+<p class="eyebrow">Reference 15</p>
+<h1>アナログシンセの音作り</h1>
+<p class="lede">アナログシンセ（およびそれを模したアナログモデリングシンセ）の音作りを、オシレーター → フィルター → アンプの流れと、エンベロープ・LFOによる時間変化の順に整理します。ページ内の図とシンセは、触って音を確かめられます。最後に、シンセでドラムを作る方法も扱います。</p>
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#what">アナログシンセとは</a></li><li><a href="#flow">信号の流れ（減算合成）</a></li><li><a href="#vco">オシレーター（VCO）</a></li><li><a href="#vcf">フィルター（VCF）</a></li>
+<li><a href="#env">アンプとエンベロープ</a></li><li><a href="#lfo">LFO</a></li><li><a href="#mod">モジュレーションの配線</a></li><li><a href="#synth">試せるシンセ</a></li>
+<li><a href="#recipe">音色レシピ</a></li><li><a href="#drums">ドラムを作る</a></li><li><a href="#gear">代表的な機種とプラグイン</a></li><li><a href="#steps">練習の進め方</a></li></ol></nav>
+<p class="cap">音の出る部品は、ブラウザの音声機能（Web Audio）で作った簡易版です。音量は小さめにしてあります。再生ボタンを押すまで音は出ません。</p>
+
+<h2 id="what">1. アナログシンセとは</h2>
+<p>アナログシンセは、電圧で制御する回路（オシレーター、フィルター、アンプ）で音を作る楽器です。基本の発想は<b>「倍音の多い音を作り、不要な成分を削って、時間とともに変化させる」</b>。この方式を<b>減算合成（サブトラクティブ・シンセシス）</b>と呼びます。</p>
+<div class="tblwrap"><table>
+<tr><th>呼び方</th><th>内容</th></tr>
+<tr><th>アナログシンセ</th><td>音の回路が実際のアナログ電子回路。温度などで音程や音色がわずかに揺れ、これが「太さ」と言われる</td></tr>
+<tr><th>アナログモデリング（バーチャルアナログ）</th><td>アナログ回路の振る舞いをデジタル信号処理（DSP）で再現したもの。ハードウェアもソフトウェア（プラグイン）もある。操作はアナログと同じ考え方で、安定していて、ポリフォニー（同時発音数）やプリセット保存も得意</td></tr>
+</table></div>
+<p>この2つは<b>操作する部品とパラメーターがほぼ共通</b>なので、本ページの内容はどちらにも当てはまります。違いが出る点（揺れ、フィルターの飽和など）は<a href="#gear">11章</a>で触れます。</p>
+<div class="box"><b class="t">用語について</b>パラメーター名は、実機やプラグインの表示に合わせて英語（Cutoff、Resonance、Attack など）で書きます。</div>
+
+<h2 id="flow">2. 信号の流れ（減算合成）</h2>
+<p>音は左から右へ、<b>OSC → MIXER → FILTER → AMP</b> と流れます。下のエンベロープとLFOは、それ自体は音ではなく、上の部品のつまみを<b>自動で動かす</b>制御信号です。</p>
+<figure class="fig"><svg viewBox="0 0 720 270" role="img" aria-label="シンセの信号の流れ図" style="max-width:720px">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2a241d"/></marker><marker id="ard" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9b3f24"/></marker></defs>
+<g font-size="13" text-anchor="middle" fill="#2a241d">
+<g fill="#f6f0e1" stroke="#2a241d" stroke-width="1.4">
+<rect x="20" y="45" width="90" height="40"/><rect x="20" y="95" width="90" height="40"/><rect x="20" y="145" width="90" height="40"/>
+<rect x="170" y="95" width="90" height="40"/><rect x="310" y="95" width="90" height="40"/><rect x="450" y="95" width="90" height="40"/><rect x="590" y="95" width="90" height="40" fill="#e9dcb9"/></g>
+<g fill="#e9dcb9" stroke="#9b3f24" stroke-width="1.4"><rect x="310" y="205" width="90" height="40"/><rect x="450" y="205" width="90" height="40"/><rect x="310" y="2" width="90" height="36" stroke-dasharray="4 3"/></g>
+<text x="65" y="70">OSC 1</text><text x="65" y="120">OSC 2</text><text x="65" y="170">NOISE</text>
+<text x="215" y="120">MIXER</text><text x="355" y="120">FILTER</text><text x="495" y="120">AMP</text><text x="635" y="120">OUT</text>
+<text x="355" y="229" fill="#9b3f24">ENV（Filter）</text><text x="495" y="229" fill="#9b3f24">ENV（Amp）</text><text x="355" y="25" fill="#9b3f24">LFO</text>
+<g fill="none" stroke="#2a241d" stroke-width="1.5"><path d="M110 65H140V165M110 115H140M110 165H140M140 115H168" marker-end="url(#ar)"/><path d="M260 115H308" marker-end="url(#ar)"/><path d="M400 115H448" marker-end="url(#ar)"/><path d="M540 115H588" marker-end="url(#ar)"/></g>
+<g fill="none" stroke="#9b3f24" stroke-width="1.5"><path d="M355 205V137" marker-end="url(#ard)"/><path d="M495 205V137" marker-end="url(#ard)"/>
+<path d="M355 38V93" stroke-dasharray="4 3" marker-end="url(#ard)"/><path d="M310 20H65V43" stroke-dasharray="4 3" marker-end="url(#ard)"/><path d="M400 20H495V93" stroke-dasharray="4 3" marker-end="url(#ard)"/></g>
+<g font-size="11" fill="#9b3f24"><text x="130" y="14">Pitch（ビブラート）</text><text x="503" y="62" text-anchor="start">Amp（トレモロ）</text><text x="360" y="68" text-anchor="start">Cutoff（ワウ）</text><text x="360" y="178" text-anchor="start">Cutoff を開閉</text><text x="500" y="178" text-anchor="start">音量の形</text></g>
+</g></svg><figcaption>黒＝音の信号、赤＝制御信号（点線＝周期的に動くLFO、実線＝鍵盤を押したときに動くエンベロープ）。</figcaption></figure>
+<ul>
+<li><b>OSC（オシレーター）</b>：音程と波形（倍音の多さ）を決める</li>
+<li><b>FILTER（フィルター）</b>：倍音を削って音色（明るさ）を決める</li>
+<li><b>AMP（アンプ）</b>：音量を決める。ここをエンベロープで動かすと、音の出だしと消え方（ピアノ的／ストリングス的）が決まる</li>
+</ul>
+
+<h2 id="vco">3. オシレーター（VCO）</h2>
+<p>VCO（電圧制御オシレーター）は、周期的な波を出して音程を決めます。波形ごとに含まれる倍音（整数倍の周波数成分）が違い、これが音色の出発点です。</p>
+<div class="panel" id="wavepanel"><h3>WAVEFORM</h3>
+<div class="btnrow" id="wavebtns"></div>
+<svg id="wavesvg" viewBox="0 0 640 210" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto" role="img" aria-label="波形と倍音の図"></svg>
+<div class="btnrow"><button id="wavelisten">▶ 聴く（110 Hz・1.2秒）</button></div>
+<p class="cap" id="wavedesc"></p></div>
+<div class="tblwrap"><table>
+<tr><th>波形</th><th>倍音</th><th>音の印象と使いどころ</th></tr>
+<tr><th>Sine（正弦波）</th><td>基音のみ</td><td>純粋で丸い。サブベース、キック、フィルターの自己発振で使う</td></tr>
+<tr><th>Triangle（三角波）</th><td>奇数次のみ。振幅は 1/n²</td><td>柔らかく、こもる。フルート的、サブベース</td></tr>
+<tr><th>Sawtooth（ノコギリ波）</th><td>全ての整数次。振幅は 1/n</td><td>明るく、倍音が最も多い。ブラス、ストリングス、リード、ベース。フィルターで削る素材として最も使われる</td></tr>
+<tr><th>Square／Pulse（矩形波）</th><td>Squareは奇数次のみ。振幅は 1/n</td><td>中空で鼻にかかる（クラリネット的）。幅（PW）を変えると音色が変わる</td></tr>
+<tr><th>Noise</th><td>全周波数帯</td><td>息、風、スネアやハイハット、効果音</td></tr>
+</table></div>
+<h3>基本パラメーター</h3>
+<ul>
+<li><b>Octave／Range</b>：オクターブ単位の音域。実機では 32′・16′・8′・4′ と書く（8′が標準のピアノの音域、16′は1オクターブ下）。オルガンのパイプの長さに由来する表記です</li>
+<li><b>Semitone／Fine（Detune）</b>：半音（100 cent）単位／cent単位の音程調整。<b>2つのオシレーターを数cent〜十数centずらす</b>とうなり（コーラスのような揺れ）が出て、音が太くなる。5セントのずれは、220 Hzで約0.64 Hz、毎秒約0.6回のうなり</li>
+<li><b>Pulse Width（PW）</b>：矩形波のオン時間の割合。50%が正方形。25%付近は細く鼻にかかり、10%付近はさらに細い。LFOで動かすのがPWM（パルス幅変調）で、2つのオシレーターをずらしたような動く厚みが出る</li>
+<li><b>Sub Oscillator</b>：1〜2オクターブ下の矩形波などを加える機能。ベースを太くする</li>
+<li><b>Sync（ハードシンク）</b>：Osc 2の波形を、Osc 1の周期ごとに頭へ戻す。Osc 2の音程を動かすと、鋭くうねる音（リード、ソロ）になる</li>
+<li><b>Ring Mod／FM</b>：2つのオシレーターを掛け合わせ、金属的・鐘のような、元の倍音とは別の成分を作る。金属音や効果音向き</li>
+</ul>
+<p class="cap">計算：周波数 f ＝ 440 × 2^((ノート番号 − 69) / 12)。1オクターブ＝周波数2倍＝1200 cent、1半音＝100 cent。アナログシンセの多くは「1 V/オクターブ」（1ボルト上がるごとに1オクターブ上がる）で音程を制御します。</p>
+
+<h2 id="vcf">4. フィルター（VCF）</h2>
+<p>VCF（電圧制御フィルター）は、オシレーターの倍音のうち、一定より高い（または低い）成分を削ります。<b>音色の「明るさ」を作る部品</b>で、シンセの音作りの中心です。</p>
+<div class="panel" id="filtpanel"><h3>FILTER RESPONSE</h3>
+<div class="btnrow" id="filttype"></div>
+<div class="ctls"><label>Cutoff<input type="range" id="fcut" min="0" max="1000" value="500"><span class="v" id="fcutv"></span></label>
+<label>Resonance<input type="range" id="fres" min="0" max="1000" value="300"><span class="v" id="fresv"></span></label>
+<label>Slope<select id="fslope"><option value="1">12 dB/oct（2ポール）</option><option value="2" selected>24 dB/oct（4ポール）</option></select><span></span></label></div>
+<svg id="filtsvg" viewBox="0 0 640 230" style="width:100%;height:auto;max-width:640px;display:block;margin:8px auto 0" role="img" aria-label="フィルターの周波数特性"></svg>
+<p class="cap">理想化した計算による周波数特性の図です。実機では回路ごとに形が少し違います。</p></div>
+<div class="tblwrap"><table>
+<tr><th>種類</th><th>通す成分</th><th>よく使う場面</th></tr>
+<tr><th>Low-pass（LP）</th><td>Cutoffより低い成分</td><td>アナログシンセの標準。ベース、パッド、リード全般</td></tr>
+<tr><th>High-pass（HP）</th><td>Cutoffより高い成分</td><td>低域を削る。薄くしたいパッド、ハイハット、ライザー</td></tr>
+<tr><th>Band-pass（BP）</th><td>Cutoff付近のみ</td><td>電話のような音、声っぽい音、スネアのノイズ成分</td></tr>
+<tr><th>Notch</th><td>Cutoff付近だけ削る</td><td>フェイザー的な動き、独特の「空洞」</td></tr>
+</table></div>
+<h3>基本パラメーター</h3>
+<ul>
+<li><b>Cutoff</b>：成分を削り始める周波数（−3 dBになる点）。下げるほど暗く、上げるほど明るい</li>
+<li><b>Resonance（Q）</b>：Cutoff付近を持ち上げて強調する量。上げると「ビヨッ」とクセのある音色になり、最大付近では<b>自己発振</b>して、フィルター自身がサイン波を鳴らす（Cutoffをキーボードに連動させると、サイン波のオシレーターとして使える）。ラダー型（Moog系）では、Resonanceを上げると低域も痩せる傾向がある</li>
+<li><b>Slope</b>：Cutoffを超えたあとの減衰の急さ。12 dB/oct（2ポール）は穏やか、24 dB/oct（4ポール）は急。Moog系のラダーフィルターは24 dB/oct</li>
+<li><b>Key Tracking（Key Follow）</b>：弾く音程に応じてCutoffを動かす。100%なら高い音ほど明るく、音程が変わっても音色の印象が一定になる。0%だと、高い音ほど暗く聞こえる</li>
+<li><b>Env Amount</b>：フィルターエンベロープでCutoffを動かす量（次章）</li>
+<li><b>Drive</b>：フィルターの前後で信号を歪ませる量。実機の「太さ」の一因</li>
+</ul>
+<p>Cutoffは、耳の感覚に合わせて<b>対数（オクターブ単位）</b>で考えます。たとえば、Cutoff 500 Hz → 1 kHz は「1オクターブ開く」。Env Amount 3.0 なら、3オクターブ分（×8）開きます。</p>
+
+<h2 id="env">5. アンプとエンベロープ</h2>
+<p>鍵盤を押してから離すまでの<b>時間変化の形</b>を決めるのがエンベロープ（EG）です。最も一般的な形が<b>ADSR</b>。</p>
+<ul>
+<li><b>Attack（A）</b>：押してから最大に達するまでの時間</li>
+<li><b>Decay（D）</b>：最大からSustainの値まで下がる時間</li>
+<li><b>Sustain（S）</b>：押し続けている間の<b>レベル</b>（時間ではない）</li>
+<li><b>Release（R）</b>：離してから消えるまでの時間</li>
+</ul>
+<div class="panel"><h3>ADSR（下の「試せるシンセ」と連動）</h3>
+<svg id="adsrsvg" viewBox="0 0 640 170" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto" role="img" aria-label="ADSRの図"></svg>
+<p class="cap">下のシンセ（8章）の A・D・S・R のつまみを動かすと、この図の形が変わります。点線は、鍵盤を離した位置です。</p></div>
+<div class="tblwrap"><table>
+<tr><th>形</th><th>A</th><th>D</th><th>S</th><th>R</th><th>聞こえ方</th></tr>
+<tr><th>オルガン</th><td>最短</td><td>—</td><td>最大</td><td>最短</td><td>押すと鳴り、離すと切れる</td></tr>
+<tr><th>ピアノ・プラック</th><td>最短</td><td>中</td><td>0</td><td>短〜中</td><td>叩いて減衰する。鍵盤を押し続けても消える</td></tr>
+<tr><th>ブラス</th><td>やや遅い（50〜100 ms）</td><td>中</td><td>高め</td><td>短</td><td>立ち上がりが少しゆるい</td></tr>
+<tr><th>ストリングス・パッド</th><td>長い（0.3〜2 s）</td><td>長い</td><td>高い</td><td>長い</td><td>ふわっと入って、ゆっくり消える</td></tr>
+</table></div>
+<p><b>2つのエンベロープを使い分ける</b>のが基本です。<b>Amp Envelope</b>は音量、<b>Filter Envelope</b>はCutoffを動かします。たとえばフィルターエンベロープを「A最短・D短め・S低め」にして Env Amount を上げると、出だしだけ明るく、すぐ暗くなる<b>「ワウ」「ブーン」</b>という、シンセベースの典型的な動きになります。</p>
+<p class="cap">注：実機のADSRの時間は、機種ごとに最短は数ms、最長は10秒以上と幅があります。ここでの数値は目安です。</p>
+
+<h2 id="lfo">6. LFO</h2>
+<p>LFO（低周波オシレーター）は、<b>人間に聞こえない遅い周期（およそ0.1〜20 Hz）で揺れる制御用の波</b>です。音を出すのではなく、他のつまみを周期的に動かします。</p>
+<ul>
+<li><b>Rate</b>：揺れの速さ（Hz）。BPM同期（テンポに合わせて1/4、1/8など）できる機種も多い</li>
+<li><b>Depth（Amount）</b>：揺れの大きさ</li>
+<li><b>Shape</b>：Sine（滑らか）、Triangle、Square（2つの値を交互に往復）、Saw、Sample &amp; Hold（ランダム階段）</li>
+<li><b>Destination</b>：どこを揺らすか（下の表）</li>
+<li><b>Delay／Fade In</b>：鍵盤を押してから、LFOが効き始めるまでの時間。ビブラートを後からかけるのに使う</li>
+</ul>
+<div class="tblwrap"><table>
+<tr><th>揺らす先</th><th>名前</th><th>目安の設定</th><th>用途</th></tr>
+<tr><th>Pitch</th><td>ビブラート</td><td>Rate 5〜6 Hz、Depth ±10〜30 cent</td><td>リード、弦、声のような表情</td></tr>
+<tr><th>Cutoff</th><td>ワウ／ウォブル</td><td>Rate 0.2〜1 Hzでパッドの呼吸、2〜8 Hzまたはテンポ同期でウォブルベース</td><td>パッドの動き、ダブステップのベース</td></tr>
+<tr><th>Amp</th><td>トレモロ</td><td>Rate 4〜8 Hz、Depth 中</td><td>エレピ的な揺れ、リズミカルなゲート</td></tr>
+<tr><th>Pulse Width</th><td>PWM</td><td>Rate 0.3〜2 Hz、Depth 中</td><td>厚みのある動くパッド、ブラス</td></tr>
+<tr><th>Pan</th><td>オートパン</td><td>Rate 0.5〜4 Hz</td><td>ステレオの動き</td></tr>
+</table></div>
+
+<h2 id="mod">7. モジュレーションの配線（まとめ）</h2>
+<p>「何で何を動かすか」を、<b>ソース（動かすもの）→デスティネーション（動かされるもの）</b>で整理すると、どのシンセも同じ考え方で使えます。</p>
+<div class="tblwrap"><table>
+<tr><th>ソース</th><th>動き方</th><th>主な行き先</th></tr>
+<tr><th>Envelope</th><td>鍵盤を押すたびに、1回だけ形を描く</td><td>Amp、Cutoff、Pitch（ドラムのピッチ下降）、PW</td></tr>
+<tr><th>LFO</th><td>一定の周期で繰り返す</td><td>Pitch、Cutoff、Amp、PW、Pan</td></tr>
+<tr><th>Velocity</th><td>鍵盤を押す強さ</td><td>Amp（音量）、Cutoff（強く弾くと明るく）、Env Amount</td></tr>
+<tr><th>Key（音程）</th><td>弾いた音の高さ</td><td>Cutoff（Key Tracking）、エンベロープの長さ</td></tr>
+<tr><th>Mod Wheel／Aftertouch</th><td>演奏中に手で動かす</td><td>LFO Depth（ビブラートを後からかける）、Cutoff</td></tr>
+<tr><th>Random／S&amp;H</th><td>ランダムな値</td><td>Pitch、Cutoff（効果音、ランダムな味付け）</td></tr>
+</table></div>
+<p>プラグインやモジュラー風のシンセでは、これらを<b>モジュレーション・マトリクス</b>（ソース、デスティネーション、量の表）で自由に結びます。</p>
+
+<h2 id="synth">8. 試せるシンセ</h2>
+<p>ここまでの部品をすべて入れた、1音鳴らせる簡易シンセです。<b>プリセットを選んで鍵盤を押し、つまみを1つずつ動かして</b>、何が変わるかを確かめてください。パソコンでは、キーボードの <code>A W S E D F T G Y H U J K</code> でも弾けます。</p>
+<div class="panel" id="synthpanel"><h3>MINI SYNTH（Mono・減算合成）</h3>
+<div class="btnrow" id="presets"></div>
+<div class="ctls" id="synthctls"></div>
+<div class="btnrow" style="margin-top:10px"><button id="octdn">Oct −</button><button id="octup">Oct +</button><span id="octv" style="align-self:center;font-family:var(--mono);font-size:12px"></span></div>
+<div class="kbd" id="kbd" aria-label="鍵盤"></div>
+<p class="cap">仕組み：Osc 1＋Osc 2 → Low-pass（12 dB/oct）→ Amp。Amp EnvelopeとFilter Envelopeは同じADSRを共用（簡易化のため）。LFOは1つで、行き先を1つ選びます。出力には安全のためリミッターを入れています。</p></div>
+
+<h2 id="recipe">9. 音色レシピ</h2>
+<p>上のシンセのプリセットは、下の表に対応しています。最初の出発点として使い、<b>1つずつ動かして変化を確認する</b>のが上達の近道です。</p>
+<div class="tblwrap"><table>
+<tr><th>音色</th><th>オシレーター</th><th>フィルター</th><th>エンベロープ</th><th>LFO・その他</th></tr>
+<tr><th>Bass</th><td>Sawtooth＋Sawtooth（−1 oct）。または Square</td><td>LP 24 dB。Cutoff 300 Hz付近、Resonance 低〜中、Env Amount 3 oct</td><td>A 最短、D 0.25 s、S 低め、R 短い</td><td>低域を締めるなら Key Tracking 50%前後。Sub Osc で太く</td></tr>
+<tr><th>Lead</th><td>Sawtooth×2、Detune 5〜10 cent</td><td>LP。Cutoff 中〜高、Env Amount 1〜2 oct</td><td>A 短い、S 高い、R 中</td><td>Pitch LFO 5〜6 Hz（Delay つき）、Mod Wheel で量を調整。Glide（ポルタメント）も定番</td></tr>
+<tr><th>Pad</th><td>Sawtooth×2〜3、Detune 10〜15 cent。またはPWM</td><td>LP。Cutoff 低め、Resonance 低</td><td>A 0.5〜2 s、R 1〜3 s</td><td>Cutoff LFO 0.2〜0.5 Hz、Pan LFO。リバーブとコーラスでさらに広げる</td></tr>
+<tr><th>Pluck</th><td>Square＋Sawtooth</td><td>LP。Cutoff 低め、Env Amount 大（3〜4 oct）</td><td>A 最短、D 0.1〜0.3 s、S 0</td><td>フィルターの動きだけで「撥弦」感が出る</td></tr>
+<tr><th>Brass</th><td>Sawtooth×2、Detune 少し</td><td>LP。Cutoff 低め、Env Amount 2〜3 oct</td><td>A 50〜100 ms、D 中、S 高め</td><td>Attackでフィルターが開いてから、少し戻るのが「ブワッ」の正体</td></tr>
+<tr><th>Wobble Bass</th><td>Sawtooth＋Sawtooth（−1 oct）</td><td>LP 24 dB。Resonance 中〜高</td><td>S 最大（持続音）</td><td>Cutoff LFO 2〜8 Hz（テンポ同期。1/4・1/8・1/8T など）</td></tr>
+</table></div>
+
+<h2 id="drums">10. ドラムを作る</h2>
+<p>アナログのドラムマシン（Roland TR-808など）は、<b>ドラム音を専用の回路で合成</b>しています。基本の考え方は、<b>「キックは、ピッチが急速に下がるサイン波」「スネアは、トーン（胴）とノイズ（スナッピー）の足し算」「ハットは、金属的な高域ノイズに短いエンベロープ」</b>です。これは、上のシンセでも同じ部品で作れます。</p>
+<div class="tblwrap"><table>
+<tr><th>音</th><th>オシレーター／ノイズ</th><th>ピッチ・フィルター</th><th>エンベロープ</th></tr>
+<tr><th>Kick</th><td>Sine（または Triangle）</td><td>開始 約150〜250 Hz → 終了 約40〜60 Hz。Pitch Envelope の Decay は 30〜100 ms</td><td>Amp：A 最短、D 150〜500 ms（長いと808の「ブーン」）、S 0。出だしに短いノイズやクリックを足すとビーターの音になる</td></tr>
+<tr><th>Snare</th><td>トーン：Triangle を2つ（約180 Hzと330 Hz前後）＋ Noise</td><td>NoiseをHigh-pass（1〜2 kHz〜）またはBand-pass</td><td>トーン：D 80〜150 ms。Noise：D 150〜300 ms（長いほど「スナッピー」が強い）</td></tr>
+<tr><th>Closed Hat</th><td>Square を複数（非整数倍の周波数）または白色ノイズ</td><td>High-pass 6〜8 kHz付近＋ Band-pass 10 kHz付近</td><td>D 30〜80 ms、S 0</td></tr>
+<tr><th>Open Hat</th><td>同上</td><td>同上</td><td>D 250〜500 ms。Closed Hat が鳴ると途切れる設定（チョーク）が自然</td></tr>
+<tr><th>Clap</th><td>Noise</td><td>Band-pass 1〜1.5 kHz付近</td><td>短いバースト（約10 ms間隔の3〜4回）の連続のあとに、長めの減衰を足す</td></tr>
+<tr><th>Tom</th><td>Sine／Triangle</td><td>ピッチは音程ごとに変え、Pitch Envelope は小さく</td><td>D 200〜400 ms</td></tr>
+</table></div>
+<div class="box"><b class="t">ポイント</b>
+<ul style="margin:4px 0 0"><li><b>キックの「パンチ」</b>は最初の数十msのピッチ下降、<b>「低さ」</b>は終了周波数、<b>「長さ」</b>はAmpのDecay。3つを別々に調整する</li>
+<li>金属音（ハット、シンバル）は、サイン波では作れない。<b>周波数が整数倍にならない複数のオシレーター</b>（または Noise）が必要</li>
+<li>キックとベースが同じ低域で重なるときは、片方を短くするか、キックのピッチを避ける（ミックスの話）</li></ul></div>
+<div class="panel seq" id="drumpanel"><h3>DRUM MACHINE（合成ドラム）</h3>
+<div class="ctls" id="drumctls"></div>
+<div class="btnrow" id="drumhits"></div>
+<div id="seqwrap"></div>
+<div class="btnrow"><button class="play" id="seqplay" style="font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--ink);background:var(--page);cursor:pointer">▶ 再生</button></div>
+<p class="cap">Kick と Snare のつまみで音を作り、下のグリッドに並べて鳴らせます。Hat は 6つのSquare波（205.3・304.4・369.6・522.7・540・800 Hz）、ClapはBand-passしたノイズで作っています。この周波数は、TR-808の回路解析として広く紹介されている数値ですが、出典は未確認です。</p></div>
+
+<h2 id="gear">11. 代表的な機種とプラグイン</h2>
+<p class="cap">年代・仕様は一般に知られる範囲の整理です。細かい仕様・発売年は、各メーカーの公式情報で確認してください。</p>
+<div class="tblwrap"><table>
+<tr><th>機種（実機）</th><th>特徴</th><th>音作りで学べること</th></tr>
+<tr><th>Moog Minimoog Model D</th><td>モノフォニック。3 VCO＋ラダー型24 dB/octフィルター</td><td>太いベースとリード。フィルターとオシレーターの重ね方の基本形</td></tr>
+<tr><th>Sequential Prophet-5</th><td>5音ポリフォニック。Osc 2基＋フィルター＋2つのエンベロープ</td><td>ポリのパッド、ブラス、ストリングス。ポリフォニックシンセの基準</td></tr>
+<tr><th>Roland Juno-106</th><td>6音ポリ。DCO＋コーラス内蔵</td><td>コーラスによる広がりと簡素な操作。パッドの定番</td></tr>
+<tr><th>Roland SH-101</th><td>モノフォニック。小型でシーケンサー内蔵</td><td>ベースとリード。1台で完結するシンプルな構成</td></tr>
+<tr><th>Roland TB-303</th><td>ベース専用。独特のフィルターとアクセント</td><td>Resonance と Cutoff の動きで音を作る（アシッド）</td></tr>
+<tr><th>Roland TR-808／909</th><td>ドラムマシン。808はアナログ合成、909はアナログとサンプルの混在</td><td>前章のドラム合成の原型</td></tr>
+</table></div>
+<div class="tblwrap"><table>
+<tr><th>アナログモデリング／プラグイン</th><th>特徴</th></tr>
+<tr><th>Ableton Live の Analog</th><td>Live（Suiteなど、エディションによる）付属のアナログモデリングシンセ。2オシレーター＋ノイズ、2フィルター、2エンベロープ、2LFO。減算合成の練習に向く</td></tr>
+<tr><th>u-he Diva</th><td>複数の実機の回路部品（オシレーター、フィルター、エンベロープなど）をモデリングして自由に組み合わせられる</td></tr>
+<tr><th>Arturia V Collection ／ Softube／Native Instruments ほか</th><td>Minimoog、Prophet、Juno などの有名機を個別にモデリングした製品が各社から出ている</td></tr>
+<tr><th>Roland Cloud ほか</th><td>メーカー自身が過去の機種をソフトウェア化した例</td></tr>
+</table></div>
+<h3>アナログとアナログモデリングの違い（おおまかな目安）</h3>
+<ul>
+<li><b>揺れ（ドリフト）</b>：実機は温度や個体差で音程と音色が揺れる。モデリングは、揺れを再現したものと、安定した初期設定のものがある</li>
+<li><b>歪みとフィルターの飽和</b>：実機は回路の飽和が音を太くする。良いモデリングは、これを計算で再現している</li>
+<li><b>エイリアシング</b>：デジタルでノコギリ波を素直に作ると、高域に折り返しノイズが出る。多くの製品は、帯域制限した波形などで対策している（Oversampling設定が用意された製品もある）</li>
+<li><b>実用上の違い</b>：モデリングは、同時発音数、保存、ほかの機器との同期、価格で有利。実機は、手触りと、操作が1対1で並ぶ利点がある</li>
+</ul>
+
+<h2 id="steps">12. 練習の進め方</h2>
+<ol>
+<li><b>Sawtoothを1つだけ</b>鳴らし、Cutoffを動かして、倍音が削れる音を聞く</li>
+<li><b>Resonanceを上げながら</b>Cutoffを動かす（「ビヨッ」の正体）</li>
+<li><b>Amp Envelope</b>のADSRを、オルガン → ピアノ → パッドの形に変える</li>
+<li><b>Filter Envelope</b>を足して、ベースを作る（Env Amount と Decay の組み合わせ）</li>
+<li><b>Osc 2を足し</b>、Detuneで太さを作る</li>
+<li><b>LFO</b>をPitch、Cutoff、Ampに順に向け、揺れの種類の違いを聞き分ける</li>
+<li>ドラム：<b>キックのPitch Envelope</b>を、開始・終了・時間の順に1つずつ動かす</li>
+<li>好きな曲のシンセ音を1つ選び、<b>この順番で再現</b>してみる（オシレーター → フィルター → エンベロープ → LFO）</li>
+</ol>
+<div class="box"><b class="t">ミックスで使うときの注意</b>
+<ul style="margin:4px 0 0"><li>ResonanceとEnv Amountが大きい音は、一瞬だけ音量が跳ねる。コンプレッサーやリミッターの前に、ピークを確認する</li>
+<li>Detuneで厚くしたパッドは、<b>モノラルに合算すると薄くなる（位相の打ち消し）</b>ことがある。モノ互換性を確認する</li>
+<li>低域（ベース、キック）はモノラルに寄せ、広がりは中高域のパッドやリードで作る</li></ul></div>
+
+<div class="nav2"><a href="./">← 資料コーナーへ戻る</a></div>
+<p class="foot">© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id)}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,o){o=o||{};var t=el('text',{x:x,y:y,'font-size':o.size||11,fill:o.fill||'#6f6455','text-anchor':o.anchor||'middle'},p);t.textContent=s;return t}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
+
+/* ============ Audio core ============ */
+var AC=null,master,lim;
+function ctx(){
+  if(!AC){
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    /* 目安：平均はおよそ−18 dBFS、ピークは−6 dBFS以下。マスター0.35＋リミッターで抑える */
+    lim=AC.createDynamicsCompressor();lim.threshold.value=-12;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
+    master=AC.createGain();master.gain.value=.35;master.connect(lim);lim.connect(AC.destination);
+    initLFO();
+  }
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+var noiseBuf=null;
+function noise(){var a=ctx();if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*1.5,a.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  var s=a.createBufferSource();s.buffer=noiseBuf;return s}
+
+/* ============ 波形図 ============ */
+var WAVES=[
+ {k:'sine',n:'Sine',d:'基音だけ。倍音はありません。',amp:function(n){return n===1?1:0},y:function(p){return Math.sin(2*Math.PI*p)}},
+ {k:'triangle',n:'Triangle',d:'奇数次の倍音のみで、1/n²と急に減ります。サインに近く、柔らかい音です。',amp:function(n){return n%2?8/(n*n*Math.PI*Math.PI):0},y:function(p){p=p%1;return p<.25?4*p:p<.75?2-4*p:4*p-4}},
+ {k:'sawtooth',n:'Sawtooth',d:'全ての整数次の倍音があり、1/nで減ります。最も明るく、フィルターで削る素材に向きます。',amp:function(n){return 2/(n*Math.PI)},y:function(p){p=p%1;return 2*p-1}},
+ {k:'square',n:'Square（PW 50%）',d:'奇数次の倍音のみで、1/nで減ります。中空で、クラリネットのような音です。',amp:function(n){return n%2?4/(n*Math.PI):0},y:function(p){return (p%1)<.5?1:-1}},
+ {k:'pulse',n:'Pulse（PW 25%）',d:'PW 25%では、4の倍数の倍音が消えます（4次、8次…）。細く鼻にかかる音です。PWを変えると倍音の構成が変わります。',amp:function(n){return 4/(n*Math.PI)*Math.abs(Math.sin(n*Math.PI*.25))},y:function(p){return (p%1)<.25?1:-1}}
+];
+var curWave=2;
+function drawWave(){
+  var s=$('wavesvg');clear(s);var w=WAVES[curWave],i;
+  el('rect',{x:0,y:0,width:640,height:210,fill:'none'},s);
+  txt(s,160,14,'時間波形（2.5周期）',{size:11});txt(s,480,14,'倍音の強さ（1〜16次）',{size:11});
+  var x0=20,y0=110,W=280,H=70;
+  el('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:'#c9b994'},s);
+  var d='';for(i=0;i<=280;i++){var p=i/280*2.5;d+=(i?'L':'M')+(x0+i).toFixed(1)+' '+(y0-w.y(p)*H*.9).toFixed(1)}
+  el('path',{d:d,fill:'none',stroke:'#2c4a6e','stroke-width':2},s);
+  var bx=340,bw=280,by=190,bh=150,mx=1.3;
+  el('line',{x1:bx,y1:by,x2:bx+bw,y2:by,stroke:'#c9b994'},s);
+  for(i=1;i<=16;i++){var a=w.amp(i),h=a/mx*bh,x=bx+(i-1)*bw/16+3;
+    if(h>0)el('rect',{x:x,y:by-h,width:bw/16-6,height:h,fill:'#9b3f24','fill-opacity':.75},s);
+    txt(s,x+(bw/16-6)/2,by+13,i,{size:9.5})}
+  $('wavedesc').textContent=w.d;
+}
+(function(){var b=$('wavebtns');WAVES.forEach(function(w,i){var x=document.createElement('button');x.textContent=w.n;x.setAttribute('aria-pressed',i===curWave);x.onclick=function(){curWave=i;[].forEach.call(b.children,function(c,j){c.setAttribute('aria-pressed',j===i)});drawWave()};b.appendChild(x)});drawWave();
+ $('wavelisten').onclick=function(){var a=ctx(),o=a.createOscillator(),g=a.createGain(),w=WAVES[curWave],t=a.currentTime;
+  if(w.k==='pulse'){var re=new Float32Array(33),im=new Float32Array(33);for(var n=1;n<33;n++)im[n]=w.amp(n);o.setPeriodicWave(a.createPeriodicWave(re,im))}else o.type=w.k;
+  o.frequency.value=110;var lvl=w.k==='sine'?.5:w.k==='triangle'?.6:.28;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+.02);g.gain.setValueAtTime(lvl,t+1.1);g.gain.linearRampToValueAtTime(0,t+1.2);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+1.25)};
+})();
+
+/* ============ フィルター図 ============ */
+var ftype='lp';
+function fq(){return .5+19.5*Math.pow($('fres').value/1000,2)}
+function fcut(){return 20*Math.pow(1000,$('fcut').value/1000)}
+function mag(f,fc,Q,t){var x=f/fc,den=Math.sqrt(Math.pow(1-x*x,2)+Math.pow(x/Q,2)),m;
+  if(t==='lp')m=1/den;else if(t==='hp')m=x*x/den;else if(t==='bp')m=(x/Q)/den;else m=Math.abs(1-x*x)/den;return m}
+function drawFilt(){
+  var s=$('filtsvg');clear(s);var fc=fcut(),Q=fq(),sl=+$('fslope').value,i;
+  $('fcutv').textContent=fc<1000?fc.toFixed(0)+' Hz':(fc/1000).toFixed(1)+' kHz';
+  $('fresv').textContent='Q '+Q.toFixed(1);
+  var x0=44,y0=12,W=580,H=190,dbMax=24,dbMin=-48;
+  function X(f){return x0+Math.log(f/20)/Math.log(1000)*W}
+  function Y(db){return y0+(dbMax-Math.max(dbMin,Math.min(dbMax,db)))/(dbMax-dbMin)*H}
+  [-48,-36,-24,-12,0,12,24].forEach(function(db){el('line',{x1:x0,y1:Y(db),x2:x0+W,y2:Y(db),stroke:db===0?'#9a8c70':'#ddd0b2'},s);txt(s,x0-6,Y(db)+3.5,db,{anchor:'end',size:10})});
+  [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(f){el('line',{x1:X(f),y1:y0,x2:X(f),y2:y0+H,stroke:'#ddd0b2'},s);txt(s,X(f),y0+H+14,f>=1000?(f/1000)+'k':f,{size:10})});
+  txt(s,x0+W/2,y0+H+28,'周波数（Hz）',{size:10.5});txt(s,10,y0+H/2,'dB',{size:10.5});
+  el('line',{x1:X(fc),y1:y0,x2:X(fc),y2:y0+H,stroke:'#9b3f24','stroke-dasharray':'4 3'},s);txt(s,X(fc),y0-1,'Cutoff',{fill:'#9b3f24',size:10});
+  var d='';for(i=0;i<=300;i++){var f=20*Math.pow(1000,i/300),m=Math.pow(mag(f,fc,Q,ftype),sl),db=20*Math.log10(Math.max(m,1e-6));d+=(i?'L':'M')+X(f).toFixed(1)+' '+Y(db).toFixed(1)}
+  el('path',{d:d,fill:'none',stroke:'#2c4a6e','stroke-width':2.2},s);
+}
+(function(){var b=$('filttype'),T=[['lp','Low-pass'],['hp','High-pass'],['bp','Band-pass'],['nt','Notch']];
+ T.forEach(function(t){var x=document.createElement('button');x.textContent=t[1];x.setAttribute('aria-pressed',t[0]===ftype);x.onclick=function(){ftype=t[0];[].forEach.call(b.children,function(c,j){c.setAttribute('aria-pressed',T[j][0]===ftype)});drawFilt()};b.appendChild(x)});
+ ['fcut','fres','fslope'].forEach(function(id){$(id).addEventListener('input',drawFilt)});drawFilt()})();
+
+/* ============ シンセ ============ */
+var CTL=[
+ {id:'w1',t:'sel',l:'Osc 1 Wave',o:['sine','triangle','sawtooth','square']},
+ {id:'w2',t:'sel',l:'Osc 2 Wave',o:['sine','triangle','sawtooth','square']},
+ {id:'oct2',t:'lin',l:'Osc 2 Octave',min:-2,max:1,step:1,f:function(v){return (v>0?'+':'')+v}},
+ {id:'det',t:'lin',l:'Osc 2 Detune',min:-50,max:50,step:1,f:function(v){return v+' ct'}},
+ {id:'cut',t:'log',l:'Cutoff',min:40,max:12000,f:function(v){return v<1000?Math.round(v)+' Hz':(v/1000).toFixed(1)+' k'}},
+ {id:'res',t:'lin',l:'Resonance',min:0,max:24,step:.5,f:function(v){return v.toFixed(1)+' dB'}},
+ {id:'amt',t:'lin',l:'Env Amount',min:0,max:6,step:.1,f:function(v){return v.toFixed(1)+' oct'}},
+ {id:'a',t:'time',l:'Attack',f:ft},{id:'d',t:'time',l:'Decay',f:ft},
+ {id:'s',t:'lin',l:'Sustain',min:0,max:1,step:.01,f:function(v){return Math.round(v*100)+'%'}},
+ {id:'r',t:'time',l:'Release',f:ft},
+ {id:'lr',t:'log',l:'LFO Rate',min:.1,max:20,f:function(v){return v.toFixed(1)+' Hz'}},
+ {id:'ld',t:'lin',l:'LFO Depth',min:0,max:1,step:.01,f:function(v){return Math.round(v*100)+'%'}},
+ {id:'ls',t:'sel',l:'LFO Shape',o:['sine','triangle','square','sawtooth']},
+ {id:'lt',t:'sel',l:'LFO Target',o:['off','pitch','cutoff','amp']}
+];
+function ft(v){return v<1?Math.round(v*1000)+' ms':v.toFixed(2)+' s'}
+function toRaw(c,v){if(c.t==='lin')return (v-c.min)/(c.max-c.min)*1000;if(c.t==='log')return Math.log(v/c.min)/Math.log(c.max/c.min)*1000;return Math.sqrt(Math.max(0,(v-.002)/3))*1000}
+function fromRaw(c,r){r=r/1000;if(c.t==='lin'){var v=c.min+r*(c.max-c.min);return Math.round(v/c.step)*c.step}if(c.t==='log')return c.min*Math.pow(c.max/c.min,r);return .002+r*r*3}
+var PRE={
+ Bass:{w1:'sawtooth',w2:'square',oct2:-1,det:0,cut:300,res:4,amt:3,a:.005,d:.25,s:.3,r:.1,lr:5,ld:0,ls:'sine',lt:'off'},
+ Lead:{w1:'sawtooth',w2:'sawtooth',oct2:0,det:8,cut:2500,res:3,amt:1.5,a:.01,d:.3,s:.7,r:.25,lr:5.5,ld:.15,ls:'sine',lt:'pitch'},
+ Pad:{w1:'sawtooth',w2:'sawtooth',oct2:0,det:12,cut:900,res:1.5,amt:2,a:.8,d:1,s:.7,r:1.5,lr:.3,ld:.4,ls:'sine',lt:'cutoff'},
+ Pluck:{w1:'square',w2:'sawtooth',oct2:0,det:5,cut:600,res:2,amt:4,a:.002,d:.2,s:0,r:.15,lr:5,ld:0,ls:'sine',lt:'off'},
+ Brass:{w1:'sawtooth',w2:'sawtooth',oct2:0,det:6,cut:700,res:1,amt:2.5,a:.08,d:.2,s:.8,r:.15,lr:5,ld:0,ls:'sine',lt:'off'},
+ Wobble:{w1:'sawtooth',w2:'sawtooth',oct2:-1,det:6,cut:400,res:8,amt:1,a:.01,d:.1,s:1,r:.1,lr:4,ld:.6,ls:'sine',lt:'cutoff'}
+};
+var P={},baseOct=3,inputs={};
+(function(){
+  var box=$('synthctls');
+  CTL.forEach(function(c){
+    var lab=document.createElement('label'),sp=document.createElement('span'),vv=document.createElement('span');sp.textContent=c.l;vv.className='v';lab.appendChild(sp);
+    if(c.t==='sel'){var s=document.createElement('select');c.o.forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent=o;s.appendChild(op)});
+      s.onchange=function(){P[c.id]=s.value;applyLive(c.id)};lab.appendChild(s);inputs[c.id]={e:s,c:c};}
+    else{var r=document.createElement('input');r.type='range';r.min=0;r.max=1000;r.step=1;
+      r.oninput=function(){P[c.id]=fromRaw(c,+r.value);vv.textContent=c.f(P[c.id]);applyLive(c.id);if('adsr'.indexOf(c.id)>=0&&c.id.length===1)drawADSR()};
+      lab.appendChild(r);lab.appendChild(vv);inputs[c.id]={e:r,v:vv,c:c}}
+    box.appendChild(lab)});
+  var pb=$('presets');
+  Object.keys(PRE).forEach(function(k){var b=document.createElement('button');b.textContent=k;b.onclick=function(){setPreset(PRE[k])};pb.appendChild(b)});
+  setPreset(PRE.Lead);
+})();
+function setPreset(p){
+  for(var k in p){P[k]=p[k];var i=inputs[k];if(!i)continue;
+    if(i.c.t==='sel')i.e.value=p[k];else{i.e.value=toRaw(i.c,p[k]);i.v.textContent=i.c.f(p[k])}}
+  drawADSR();applyLive('lt');
+}
+function drawADSR(){
+  var s=$('adsrsvg');clear(s);var A=P.a,D=P.d,S=P.s,R=P.r,hold=Math.max(.3,(A+D+R)*.25),T=A+D+hold+R,x0=30,W=590,y0=15,H=120;
+  function X(t){return x0+t/T*W}function Y(v){return y0+(1-v)*H}
+  el('line',{x1:x0,y1:Y(0),x2:x0+W,y2:Y(0),stroke:'#c9b994'},s);el('line',{x1:x0,y1:y0,x2:x0,y2:Y(0),stroke:'#c9b994'},s);
+  var d='M'+X(0)+' '+Y(0)+'L'+X(A)+' '+Y(1)+'L'+X(A+D)+' '+Y(S)+'L'+X(A+D+hold)+' '+Y(S)+'L'+X(T)+' '+Y(0);
+  el('path',{d:d+'L'+X(T)+' '+Y(0)+'Z',fill:'#9b3f24','fill-opacity':.12},s);
+  el('path',{d:d,fill:'none',stroke:'#9b3f24','stroke-width':2.2},s);
+  el('line',{x1:X(A+D+hold),y1:y0,x2:X(A+D+hold),y2:Y(0),stroke:'#6f6455','stroke-dasharray':'3 3'},s);
+  [[A/2,'A'],[A+D/2,'D'],[A+D+hold/2,'S '+Math.round(S*100)+'%'],[A+D+hold+R/2,'R']].forEach(function(l){txt(s,X(l[0]),Y(0)+16,l[1],{size:11.5,fill:'#2a241d'})});
+  txt(s,x0+W,Y(0)+32,'時間 →',{anchor:'end',size:10});txt(s,x0+4,y0+8,'レベル',{anchor:'start',size:10});
+}
+
+var lfo,lfoP,lfoC,lfoA,voice=null;
+function initLFO(){
+  lfo=AC.createOscillator();lfoP=AC.createGain();lfoC=AC.createGain();lfoA=AC.createGain();
+  lfo.connect(lfoP);lfo.connect(lfoC);lfo.connect(lfoA);lfo.start();applyLive('lt')}
+function applyLive(id){
+  if(!AC||!lfo)return;
+  lfo.type=P.ls;lfo.frequency.value=P.lr;
+  lfoP.gain.value=P.lt==='pitch'?P.ld*100:0;     /* 最大 ±100 cent */
+  lfoC.gain.value=P.lt==='cutoff'?P.ld*2400:0;   /* 最大 ±2 oct */
+  lfoA.gain.value=P.lt==='amp'?P.ld*.5:0;        /* 音量が 1−depth 〜 1 の間を往復 */
+  if(voice){voice.trem.gain.value=P.lt==='amp'?1-P.ld*.5:1;
+    voice.f.frequency.value=P.cut;voice.f.Q.value=P.res;
+    voice.o1.type=P.w1;voice.o2.type=P.w2;voice.o2.detune.value=P.det}
+}
+function hz(n){return 440*Math.pow(2,(n-69)/12)}
+function noteOn(n){
+  var a=ctx(),t=a.currentTime;if(voice)kill(voice,t);
+  applyLive();
+  var v={n:n},f=a.createBiquadFilter(),amp=a.createGain(),trem=a.createGain(),o1=a.createOscillator(),o2=a.createOscillator(),g1=a.createGain(),g2=a.createGain();
+  f.type='lowpass';f.frequency.value=P.cut;f.Q.value=P.res;
+  o1.type=P.w1;o2.type=P.w2;var fr=hz(n);o1.frequency.value=fr;o2.frequency.value=fr*Math.pow(2,P.oct2);o2.detune.value=P.det;
+  g1.gain.value=.22;g2.gain.value=.22;
+  o1.connect(g1);o2.connect(g2);g1.connect(f);g2.connect(f);f.connect(amp);amp.connect(trem);trem.connect(master);
+  trem.gain.value=P.lt==='amp'?1-P.ld*.5:1;
+  lfoP.connect(o1.detune);lfoP.connect(o2.detune);lfoC.connect(f.detune);lfoA.connect(trem.gain);
+  var A=P.a,D=P.d,S=P.s,top=P.amt*1200;
+  amp.gain.setValueAtTime(0,t);amp.gain.linearRampToValueAtTime(1,t+A);amp.gain.setTargetAtTime(Math.max(S,0.0001),t+A,D/3);
+  f.detune.setValueAtTime(0,t);f.detune.linearRampToValueAtTime(top,t+A);f.detune.setTargetAtTime(top*S,t+A,D/3);
+  o1.start(t);o2.start(t);v.f=f;v.amp=amp;v.trem=trem;v.o1=o1;v.o2=o2;v.g=[g1,g2];voice=v;return v;
+}
+function kill(v,t){try{v.amp.gain.cancelScheduledValues(t);v.amp.gain.setTargetAtTime(0,t,.008);v.o1.stop(t+.06);v.o2.stop(t+.06)}catch(e){}
+  try{lfoP.disconnect(v.o1.detune);lfoP.disconnect(v.o2.detune);lfoC.disconnect(v.f.detune);lfoA.disconnect(v.trem.gain)}catch(e){}
+  if(voice===v)voice=null}
+function noteOff(n){
+  var v=voice;if(!v||v.n!==n||v.rel)return;v.rel=1;var a=AC,t=a.currentTime,R=P.r;
+  v.amp.gain.cancelScheduledValues(t);v.amp.gain.setValueAtTime(v.amp.gain.value,t);v.amp.gain.setTargetAtTime(0,t,R/3);
+  v.f.detune.cancelScheduledValues(t);v.f.detune.setValueAtTime(v.f.detune.value,t);v.f.detune.setTargetAtTime(0,t,R/3);
+  v.o1.stop(t+R*1.8+.1);v.o2.stop(t+R*1.8+.1);
+  setTimeout(function(){try{lfoP.disconnect(v.o1.detune);lfoP.disconnect(v.o2.detune);lfoC.disconnect(v.f.detune);lfoA.disconnect(v.trem.gain)}catch(e){}if(voice===v)voice=null},(R*1.8+.2)*1000);
+}
+/* 鍵盤 */
+var KEYS=[['C',0,'a'],['C#',1,'w'],['D',2,'s'],['D#',3,'e'],['E',4,'d'],['F',5,'f'],['F#',6,'t'],['G',7,'g'],['G#',8,'y'],['A',9,'h'],['A#',10,'u'],['B',11,'j'],['C',12,'k']];
+var keyBtn={};
+function curNote(k){return 12*(baseOct+1)+k}
+(function(){var kb=$('kbd');
+ KEYS.forEach(function(k){var b=document.createElement('button');b.className=k[0].length>1?'blk':'';b.innerHTML=k[0]+'<small>'+k[2].toUpperCase()+'</small>';b.setAttribute('aria-label',k[0]);
+  var held=null;
+  b.addEventListener('pointerdown',function(e){e.preventDefault();b.setPointerCapture&&b.setPointerCapture(e.pointerId);held=curNote(k[1]);b.classList.add('on');noteOn(held)});
+  var up=function(){if(held!==null){noteOff(held);held=null}b.classList.remove('on')};
+  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);keyBtn[k[2]]={b:b,k:k[1]};kb.appendChild(b)});
+ function octv(){$('octv').textContent='C'+baseOct+'〜'}
+ $('octdn').onclick=function(){baseOct=Math.max(1,baseOct-1);octv()};$('octup').onclick=function(){baseOct=Math.min(6,baseOct+1);octv()};octv();
+ var down={};
+ document.addEventListener('keydown',function(e){if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;
+  var k=keyBtn[e.key.toLowerCase()];if(!k||down[e.key])return;down[e.key]=curNote(k.k);k.b.classList.add('on');noteOn(down[e.key])});
+ document.addEventListener('keyup',function(e){var k=keyBtn[e.key.toLowerCase()];if(!k||down[e.key]===undefined)return;noteOff(down[e.key]);delete down[e.key];k.b.classList.remove('on')});
+})();
+
+/* ============ ドラム ============ */
+var DP={kst:180,ken:50,kpt:.06,kd:.35,sd:.18,sdt:1};
+var DCTL=[
+ {id:'kst',l:'Kick Start',min:80,max:400,step:1,f:function(v){return v+' Hz'}},
+ {id:'ken',l:'Kick End',min:30,max:100,step:1,f:function(v){return v+' Hz'}},
+ {id:'kpt',l:'Kick Pitch Time',min:.01,max:.2,step:.005,f:function(v){return Math.round(v*1000)+' ms'}},
+ {id:'kd',l:'Kick Decay',min:.1,max:1,step:.01,f:function(v){return Math.round(v*1000)+' ms'}},
+ {id:'sd',l:'Snare Noise Decay',min:.05,max:.5,step:.01,f:function(v){return Math.round(v*1000)+' ms'}},
+ {id:'sdt',l:'Snare Tone',min:0,max:1,step:.01,f:function(v){return Math.round(v*100)+'%'}}
+];
+(function(){var box=$('drumctls');DCTL.forEach(function(c){var lab=document.createElement('label'),sp=document.createElement('span'),vv=document.createElement('span'),r=document.createElement('input');
+  sp.textContent=c.l;vv.className='v';r.type='range';r.min=c.min;r.max=c.max;r.step=c.step;r.value=DP[c.id];vv.textContent=c.f(DP[c.id]);
+  r.oninput=function(){DP[c.id]=+r.value;vv.textContent=c.f(DP[c.id])};lab.appendChild(sp);lab.appendChild(r);lab.appendChild(vv);box.appendChild(lab)})})();
+function env(g,t,peak,dec){g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(.0008,t+dec)}
+var openHat=null;
+var DR={
+ kick:function(t){var a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(DP.kst,t);o.frequency.exponentialRampToValueAtTime(DP.ken,t+DP.kpt);
+  env(g,t,.9,DP.kd);o.connect(g);g.connect(master);o.start(t);o.stop(t+DP.kd+.05);
+  var c=noise(),cg=a.createGain(),cf=a.createBiquadFilter();cf.type='lowpass';cf.frequency.value=2500;env(cg,t,.12,.01);c.connect(cf);cf.connect(cg);cg.connect(master);c.start(t);c.stop(t+.02)},
+ snare:function(t){var a=ctx(),tone=DP.sdt,nz=1-DP.sdt*.7;
+  [185,330].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f*1.15,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);env(g,t,(i?.28:.5)*(.35+tone*.65),.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.15)});
+  var n=noise(),h=a.createBiquadFilter(),g2=a.createGain();h.type='highpass';h.frequency.value=1500;env(g2,t,.55*nz+.1,DP.sd);n.connect(h);h.connect(g2);g2.connect(master);n.start(t);n.stop(t+DP.sd+.05)},
+ hat:function(t,open){var a=ctx(),sum=a.createGain(),bp=a.createBiquadFilter(),hp=a.createBiquadFilter(),g=a.createGain(),dec=open?.38:.05;
+  if(!open&&openHat){try{openHat.gain.cancelScheduledValues(t);openHat.gain.setTargetAtTime(0,t,.005)}catch(e){}}
+  [205.3,304.4,369.6,522.7,540,800].forEach(function(f){var o=a.createOscillator();o.type='square';o.frequency.value=f;o.connect(sum);o.start(t);o.stop(t+dec+.05)});
+  sum.gain.value=.05;bp.type='bandpass';bp.frequency.value=10000;bp.Q.value=.7;hp.type='highpass';hp.frequency.value=7000;
+  env(g,t,1,dec);sum.connect(bp);bp.connect(hp);hp.connect(g);g.connect(master);if(open)openHat=g},
+ clap:function(t){var a=ctx(),n=noise(),bp=a.createBiquadFilter(),g=a.createGain();bp.type='bandpass';bp.frequency.value=1200;bp.Q.value=1.2;
+  g.gain.setValueAtTime(0,t);[0,.011,.022].forEach(function(d){g.gain.setValueAtTime(.7,t+d);g.gain.exponentialRampToValueAtTime(.05,t+d+.009)});
+  g.gain.setValueAtTime(.7,t+.033);g.gain.exponentialRampToValueAtTime(.0008,t+.22);n.connect(bp);bp.connect(g);g.connect(master);n.start(t);n.stop(t+.25)},
+ tom:function(t){var a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(100,t+.12);env(g,t,.7,.35);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
+};
+var ROWS=[['Kick','kick',[0,4,8,12]],['Snare','snare',[4,12]],['Clap','clap',[]],['C-Hat','hatc',[0,2,4,6,8,10,12]],['O-Hat','hato',[14]],['Tom','tom',[]]];
+var pat=ROWS.map(function(r){var a=[];for(var i=0;i<16;i++)a.push(r[2].indexOf(i)>=0);return a});
+function hit(i,t){var k=ROWS[i][1];if(k==='hatc')DR.hat(t,false);else if(k==='hato')DR.hat(t,true);else DR[k](t)}
+(function(){var hb=$('drumhits');ROWS.forEach(function(r,i){var b=document.createElement('button');b.textContent='▶ '+r[0];b.onclick=function(){hit(i,ctx().currentTime+.01)};hb.appendChild(b)});
+ var tb=document.createElement('table'),i,j;
+ var th=document.createElement('tr');th.appendChild(document.createElement('th'));
+ for(j=0;j<16;j++){var h=document.createElement('td');h.textContent=j%4===0?(j/4+1):'';th.appendChild(h)}tb.appendChild(th);
+ ROWS.forEach(function(r,i){var tr=document.createElement('tr'),h=document.createElement('th');h.textContent=r[0];tr.appendChild(h);
+  for(j=0;j<16;j++){(function(i,j){var td=document.createElement('td'),b=document.createElement('button');b.className=(pat[i][j]?'on ':'')+(j%4===0?'beat':'');b.setAttribute('aria-label',r[0]+' step '+(j+1));
+   b.onclick=function(){pat[i][j]=!pat[i][j];b.classList.toggle('on',pat[i][j])};td.appendChild(b);tr.appendChild(td)})(i,j)}tb.appendChild(tr)});
+ var tr=document.createElement('tr'),h=document.createElement('th');h.textContent='Tempo';tr.appendChild(h);var td=document.createElement('td');td.colSpan=16;td.style.textAlign='left';
+ td.innerHTML='<input type="range" id="bpm" min="70" max="160" value="100" style="width:200px;vertical-align:middle"> <span id="bpmv" style="font-family:var(--mono);font-size:12px">100 BPM</span>';tr.appendChild(td);tb.appendChild(tr);
+ $('seqwrap').appendChild(tb);$('bpm').oninput=function(){$('bpmv').textContent=$('bpm').value+' BPM'};
+ var playing=false,step=0,next=0,timer=null;
+ function sched(){var a=ctx();while(next<a.currentTime+.12){(function(s,t){for(var i=0;i<ROWS.length;i++)if(pat[i][s])hit(i,t);
+   setTimeout(function(){if(!playing)return;var cells=tb.querySelectorAll('button');[].forEach.call(cells,function(c){c.classList.remove('now')});for(var i=0;i<ROWS.length;i++){var c=tb.rows[i+1].cells[s+1].firstChild;c.classList.add('now')}},Math.max(0,(t-a.currentTime)*1000))})(step,next);
+   next+=60/$('bpm').value/4;step=(step+1)%16}}
+ $('seqplay').onclick=function(){if(playing){playing=false;clearInterval(timer);$('seqplay').textContent='▶ 再生';[].forEach.call(tb.querySelectorAll('button.now'),function(c){c.classList.remove('now')})}
+  else{var a=ctx();playing=true;step=0;next=a.currentTime+.05;sched();timer=setInterval(sched,25);$('seqplay').textContent='■ 停止'}};
+})();
+})();
+</script>
+</body>
+</html>
