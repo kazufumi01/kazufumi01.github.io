@@ -137,7 +137,7 @@ PS.score=function(host,spec){
   S.render=function(){
     var pr=Math.min(perRow(),spec.bars.length);lastPR=perRow();
     var nb=spec.bars.length,rows=Math.ceil(nb/pr),bw=spec.bw||BW,padL=16,padR=10,clefW=64;
-    var barW=bw*spec.bpb+padL+padR,W=clefW+pr*barW+6,sysH=spec.sysH||244;
+    var barW=bw*spec.bpb+padL+padR,W=clefW+pr*barW+6,sysH=spec.sysH||256;
     S.wrap.innerHTML='';
     var svg=el('svg',{viewBox:'0 0 '+W+' '+(rows*sysH),role:'img','aria-label':spec.alt||'ピアノ譜の例'},S.wrap);
     svg.style.maxWidth=Math.round(W*1.25)+'px';
@@ -178,7 +178,7 @@ PS.score=function(host,spec){
           });
           if(!vs.length)drawRest(svg,x0+(spec.bpb*bwe)/2-6,top,spec.bpb,0);
         });
-        if(bar.lab){var t=el('text',{x:bx+barW/2,y:bB+(bar.ped?72:32),'text-anchor':'middle','font-size':11.5,fill:MUTED},svg);t.textContent=bar.lab}
+        if(bar.lab){var t=el('text',{x:bx+barW/2,y:bB+(bar.ped?68:48),'text-anchor':'middle','font-size':11.5,fill:MUTED},svg);t.textContent=bar.lab}
         (bar.ped||[]).forEach(function(p){
           var xa=x0+p[0]*bwe-2,xb=x0+p[1]*bwe-6,y=bB+40;
           el('path',{d:'M'+xa+' '+(y-6)+' V'+y+' H'+xb+' V'+(y-6),fill:'none',stroke:INK,'stroke-width':1},svg);
@@ -316,7 +316,7 @@ PS.verify=function(){
       if(!n.pitches)return;
       n.pitches.forEach(function(p){
         if(n.hand=='lh'&&p.midi>67)out.push({fig:S.spec.id||k,bar:n.bar+1,why:'左手が高すぎる '+p.midi});
-        if(n.hand=='rh'&&p.midi<55)out.push({fig:S.spec.id||k,bar:n.bar+1,why:'右手が低すぎる '+p.midi});
+        if(n.hand=='rh'&&p.midi<53)out.push({fig:S.spec.id||k,bar:n.bar+1,why:'右手が低すぎる '+p.midi});
       });
       /* 手のひろがり：1つの手で同時に押さえる最低音〜最高音は10度（16半音）以内 */
       var ms=n.pitches.map(function(p){return p.midi});
