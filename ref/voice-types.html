@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>声の特性 — 音域・周波数・性別と年齢・言語の違い | 資料コーナー</title>
+<meta name="description" content="声種ごとの音域、話し声の高さ、男女・年齢による違い、フォルマントと母音、言語・地域による傾向、ミックスでの周波数の目安をまとめた資料ページ。音域図と母音図は操作して聴けます。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/voice-types.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<style>.ev{display:inline-block;font-family:var(--mono);font-size:10.5px;border:1px solid var(--ink);padding:0 5px;margin-right:4px;white-space:nowrap}.ev.m{background:var(--ink);color:var(--on)}.ev.t{border-color:var(--blue);color:var(--blue)}.ev.u{border-style:dashed;border-color:var(--red);color:var(--red)}svg .bar{cursor:pointer}</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › 声の特性</p>
+<p class="eyebrow">Reference 27</p>
+<h1>声の特性</h1>
+<p class="lede">声種ごとの音域、話し声の高さ、男女・年齢による違い、母音とフォルマント、言語や地域による傾向、ミックスで見る周波数の目安。歌い方や時代・ジャンルの違いは<a href="singing-styles.html">歌唱法の移り変わり</a>へ。</p>
+
+<div class="box"><b class="t">この資料の読み方</b>
+数字や主張に、確かさの区分をつけています。<span class="ev m">測定</span>論文などで測定された値（出典名を併記）　<span class="ev t">傾向</span>一般にそう言われる傾向。個人差が大きく、例外が多い　<span class="ev u">未確認</span>この資料の作成時に出典を確認できていないもの。<b>声は一人ひとり違います。</b>下の値は「平均的な範囲」で、そこから外れても異常ではありません。</div>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#basic">声を決める3つの要素</a></li><li><a href="#range">声種と音域</a></li><li><a href="#sexage">男女・年齢による違い</a></li><li><a href="#formant">母音とフォルマント</a></li>
+<li><a href="#lang">言語・地域による違い</a></li><li><a href="#spec">周波数の目安とミックス</a></li><li><a href="#faq">よくある疑問</a></li><li><a href="#src">出典と限界</a></li></ol></nav>
+
+<h2 id="basic">1. 声を決める3つの要素</h2>
+<p>声は、①<b>声帯の振動</b>（音の高さ＝基本周波数 F0 と、倍音の多い「源の音」を作る）、②<b>声道の共鳴</b>（喉から口・鼻までの管の形で、特定の帯域が強まる＝フォルマント）、③<b>息と雑音</b>（息の成分、「サ行」などの子音）の組み合わせでできています。</p>
+<ul>
+<li>高さ（F0）を変えても母音は聞き分けられる。これは<b>母音を決めるのが声道の形（フォルマント）</b>で、声帯の振動数ではないから</li>
+<li>男女差の主因は2つ。声帯の長さ・厚さ（F0が違う）と、声道の長さ（フォルマントが違う）。後者は女性のほうが平均して短く、フォルマントが約15〜20%高い <span class="ev m">測定</span></li>
+<li>倍音の仕組みは<a href="harmonics.html">倍音の仕組み</a>も参照</li>
+</ul>
+<div class="box"><b class="t">音名の表記に注意</b>この資料は <b>C4 = 中央ド = 261.6 Hz</b>（国際式）で書きます。Ableton Live や Logic の一部の表示は <b>C3 = 中央ド</b>（1オクターブずれる）で、カラオケの「hiA」などの表記もメーカーで異なります。数字だけ見て比べると1オクターブ間違えるので、Hz か MIDIノート番号（中央ド = 60）で確認してください。</div>
+
+<h2 id="range">2. 声種と音域</h2>
+<p>クラシック声楽では、歌える音域と声の質で声種を分けます。下の図の帯を<b>クリックすると、その帯の最低音と最高音を鳴らします</b>（倍音をもった単純な合成音で、実際の声の音色ではありません）。</p>
+<figure class="fig">
+<svg id="rangesvg" viewBox="0 0 760 392" role="img" aria-label="声種と話し声の音域を鍵盤の上に示した図" width="760" height="392"></svg>
+<div class="ctl" id="rangectl" role="group" aria-label="表示切り替え"><button data-m="all" aria-pressed="true">すべて</button><button data-m="sing" aria-pressed="false">声種だけ</button><button data-m="talk" aria-pressed="false">話し声だけ</button><button data-m="stop" aria-pressed="false">■ 停止</button></div>
+<figcaption class="cap" id="rangecap">帯をクリックすると低い音→高い音の順に鳴ります。濃い部分が一般的な範囲、薄い部分は上下に広げた範囲。</figcaption>
+</figure>
+<div class="tblwrap"><table>
+<tr><th>声種</th><th>一般的な音域</th><th>Hz（目安）</th><th>声の特徴</th></tr>
+<tr><td>バス</td><td>E2〜E4</td><td>82〜330</td><td>最も低い男声。ロシアの合唱には C2 付近まで出す「オクタビスト」がいる <span class="ev t">傾向</span></td></tr>
+<tr><td>バリトン</td><td>A2〜A4</td><td>110〜440</td><td>男声でいちばん多いタイプ。話し声に近い自然な響き</td></tr>
+<tr><td>テノール</td><td>C3〜C5</td><td>131〜523</td><td>男声の高音域。ポップスの男性ボーカルの多くはテノール〜バリトンの高めの範囲</td></tr>
+<tr><td>カウンターテナー</td><td>E3〜E5</td><td>165〜659</td><td>男性がファルセット（裏声）の発声で歌う。バロック音楽で重要</td></tr>
+<tr><td>アルト（コントラルト）</td><td>F3〜F5</td><td>175〜698</td><td>最も低い女声。比較的少ない</td></tr>
+<tr><td>メゾソプラノ</td><td>A3〜A5</td><td>220〜880</td><td>女声の中間</td></tr>
+<tr><td>ソプラノ</td><td>C4〜C6</td><td>262〜1047</td><td>最も高い女声。コロラトゥーラは F6（約1,400 Hz）まで出す役もある</td></tr>
+</table></div>
+<p class="cap">声種ごとの範囲は教本や合唱の実務でよく使われる目安で、数字は資料によって半音〜全音ずれます。<span class="ev t">傾向</span></p>
+<h3>ポップスではどう考えるか</h3>
+<ul>
+<li>ポップスにはクラシックの声種のような厳密な区分がありません。<b>曲のキーを、歌い手の「ちょうどいい高さ」に合わせる</b>のが基本です。同じ曲でも歌い手ごとにキーが違うのはそのため</li>
+<li>訓練をしていない成人が出せる全音域は、およそ1.5〜2オクターブ、訓練を重ねると2〜3オクターブ以上になります <span class="ev t">傾向</span>。ただし曲の大半は<b>1オクターブ＋数度</b>の範囲に収まる曲が多く、<b>サビだけ高い</b>という設計がよくあります</li>
+<li>歌ものを作るとき、メロディの<b>中心の高さ</b>（最も長く歌う音域）と、<b>最高音の高さ</b>を分けて考える。最高音が出ても、中心の高さが高いと疲れて長く歌えません</li>
+<li>ホイッスルボイス（約1 kHz 以上の極めて高い声）や、ボーカルフライ（20〜70 Hz 付近の不規則な振動）のような特殊な発声は、通常の声種の範囲の外にあります（詳しくは<a href="singing-styles.html#terms">歌唱法の用語</a>）</li>
+</ul>
+<div class="box"><b class="t">試してみよう</b>DAWでMIDIの仮メロディを打ち、ノート番号の<b>最高音と中心音</b>を確認する。歌い手の「出る」音と「楽に歌える」音をヒアリングして、その差を2〜4半音の余裕としてキーを決める。デモ歌入れ前にキーを半音単位で替えて試すと、後の手戻りが減ります。</div>
+
+<h2 id="sexage">3. 男女・年齢による違い</h2>
+<h3>話し声の高さ（基本周波数）</h3>
+<div class="tblwrap"><table>
+<tr><th></th><th>話し声F0の範囲</th><th>平均の目安</th><th>歌の音域との関係</th></tr>
+<tr><th>成人男性</th><td>約85〜180 Hz（F2〜F♯3）</td><td>約110〜130 Hz</td><td>話し声は歌う音域の下のほうに位置する</td></tr>
+<tr><th>成人女性</th><td>約165〜255 Hz（E3〜C4）</td><td>約200〜220 Hz</td><td>同上</td></tr>
+<tr><th>子ども（変声前）</th><td>約250〜400 Hz</td><td>年齢で変わる</td><td>成人女性に近い高さ。声帯が短く、声道も短い</td></tr>
+</table></div>
+<p class="cap">広く引用される範囲の目安です。研究ごとに年齢・言語・方法が違うため、値は少しずつ異なります。<span class="ev m">測定</span>（概数）</p>
+<ul>
+<li><b>平均の差は約1オクターブ弱</b>（男性約120 Hz、女性約210 Hz ≒ 約9半音）。ただし男女の分布は重なり、低い声の女性や高い声の男性も普通にいます。声種はF0の高さで決まる、<b>性別とは別の軸</b>です</li>
+<li>男性の声のほうが低い理由は、思春期にテストステロンの影響で声帯が長く・厚くなり、喉頭が下がって声道も長くなるため。同じ声帯長でも、声道の長さの差でフォルマントも変わります</li>
+</ul>
+<h3>年齢による変化</h3>
+<div class="tblwrap"><table>
+<tr><th>時期</th><th>変化</th><th>歌・制作への影響</th></tr>
+<tr><th>変声前の子ども</th><td>F0 約250〜400 Hz。声帯が短く、男女差は小さい</td><td>少年少女の合唱は「ボーイ／ガールソプラノ・アルト」で分ける。音が澄んでいる一方、息の量が少なく音量は小さい</td></tr>
+<tr><th>変声期（目安 11〜15歳ごろに始まる）</th><td>男子はF0が約1オクターブ下がる。女子は約3半音（短3度）程度下がる <span class="ev t">傾向</span></td><td>期間は数か月〜数年と個人差が大きく、声が割れたり音域が不安定になる。無理に高音を出さず、出る範囲で歌う</td></tr>
+<tr><th>成人期（20〜50代）</th><td>声帯が安定し、音域・声量とも充実。クラシックの重い声種は30代以降に完成することが多い <span class="ev t">傾向</span></td><td>訓練による差が大きい時期</td></tr>
+<tr><th>更年期・高齢期</th><td>男性のF0は高齢でやや上昇、女性は更年期前後から低下する傾向 <span class="ev t">傾向</span>。声帯の弾性が減り、声量・最高音が下がり、ビブラートが不規則になりやすい</td><td>ボーカルのキーを下げる、保湿・ウォームアップを重視する。声の個性として魅力になることも多い</td></tr>
+</table></div>
+<div class="box"><b class="t">男女二分で考えない</b>声の高さ・響きは、性別の自認や身体とは必ずしも一致しません。トランスジェンダーの人が声を調整する場合、ホルモン治療でのF0変化は人により違い、共鳴やイントネーションも関わります。制作では「男声・女声」でなく<b>声種・音域・音色</b>で話すと、混乱が少なくなります。</div>
+
+<h2 id="formant">4. 母音とフォルマント</h2>
+<p>母音は、声道の共鳴（<b>F1・F2</b>）の位置で聞き分けられます。F1は口の開き具合（開くほど高い）、F2は舌の前後位置（前に出るほど高い）に対応します。下の図は、1950年代に測定されたアメリカ英語の母音の平均値（Peterson &amp; Barney, 1952）を使っています。<span class="ev m">測定</span></p>
+<figure class="fig">
+<svg id="vowsvg" viewBox="0 0 560 360" role="img" aria-label="男性・女性・子どもの母音のF1とF2の分布" width="560" height="360"></svg>
+<div class="ctl" id="vowctl" role="group" aria-label="話者の切り替え"><button data-g="m" aria-pressed="true">男性</button><button data-g="w" aria-pressed="false">女性</button><button data-g="c" aria-pressed="false">子ども</button><button data-g="x" aria-pressed="false">■ 停止</button></div>
+<figcaption class="cap" id="vowcap">母音の点をクリックすると、その母音の共鳴を持った合成音が鳴ります（男性120 Hz、女性220 Hz、子ども300 Hz）。うすい点は他の話者の位置です。</figcaption>
+</figure>
+<ul>
+<li>同じ母音でも、女性は男性より全体に約15〜20%、子どもは約30〜40%高い位置にある <span class="ev m">測定</span>。声道が短いと、共鳴の山がずれて上がります</li>
+<li><b>ソプラノなど高い声では</b>、歌う音の高さ（F0）がF1より高くなることがあります。すると母音の手がかりが弱くなり、歌詞が聞き取りにくくなります。これを避けるため、歌手は高音で口を大きく開けてF1を上げ、母音の形を変えます（<b>母音修正</b>）<span class="ev m">測定</span>（Sundberg ほか）</li>
+<li><b>歌手のフォルマント</b>：訓練されたクラシックの歌手（特に男声）は、F3〜F5を近づけて、約2.5〜4 kHz 付近に強いピークを作ります。オーケストラの音（この帯域が少ない）の中でも声が抜けるためで、拡声なしで歌える理由の一つです <span class="ev m">測定</span>（Sundberg ほか。範囲は文献で約2.5〜4 kHz と幅がある）</li>
+<li>ポップスのボーカルが「抜ける」のも、ミックスで<b>2〜5 kHz</b>（プレゼンス）を整えるためで、仕組みは近い。マイクとEQで人工的に作っているのです</li>
+</ul>
+<div class="box"><b class="t">日本語の母音はどうか</b>日本語の母音は5つ（あ・い・う・え・お）で、英語より少なく、聞き分けに使う領域もほぼ同じです <span class="ev t">傾向</span>。図は英語の値なので、日本語の値とはずれます。特に日本語の「う」は唇の丸めが弱く、英語の /u/ より F2 が高い傾向があるとされます <span class="ev u">未確認</span>（日本語話者の測定値は、この資料では出典を確認できていません）。</div>
+
+<h2 id="lang">5. 言語・地域による違い</h2>
+<h3>測定でわかっていること</h3>
+<ul>
+<li><b>話し声の長時間平均スペクトルは、言語が違ってもよく似ている</b>：12言語の比較（Byrne ほか, 1994）では、統計的に有意な差はあっても小さく、言語間で一貫しなかったため、「共通のスペクトル」を想定できるとされました <span class="ev m">測定</span>。つまり、<b>EQの基本設計に言語ごとの別ルールは要らない</b>。差が出るのは次の2つです。
+<ul><li>歌う母音と子音の<b>配分</b>（歯擦音が多い言語、母音が多い言語）</li><li>歌い方の<b>文化</b>（こぶし、メリスマなどの装飾の習慣）</li></ul></li>
+<li>話し声の平均F0が言語・地域で違うかどうかは研究がありますが、<b>結果が研究ごとにまちまち</b>で、体格や調査対象にも左右されます。「日本人の話し声は英語話者より高い」といった一般論は、<span class="ev u">未確認</span>のため、この資料では数字を出しません</li>
+</ul>
+<h3>言語の特徴が歌・ミックスに出る点</h3>
+<div class="tblwrap"><table>
+<tr><th>言語</th><th>特徴</th><th>歌・録音で気づきやすい点</th></tr>
+<tr><th>日本語</th><td>母音5つ、ほぼ全ての音節が母音で終わる（モーラ拍）。高低アクセント</td><td>1モーラ＝1音符で乗せやすく、母音が長く伸びる。母音「い」「う」は喉が締まりやすく、高音で苦しくなりやすい。子音は「サ行・タ行」で歯擦音・破裂音のコントロールが必要</td></tr>
+<tr><th>英語</th><td>強勢拍。母音が多い（二重母音あり）、子音連結（strengths など）、弱い母音が多い</td><td>子音の立ち上がりがリズムを作る。「s」「t」「k」が出やすく、デエッサーとコンプの設定が結果を変える。伸ばす母音は二重母音の前半を長く歌うのが通例</td></tr>
+<tr><th>イタリア語・スペイン語</th><td>母音が5つで明確、音節の多くが開音節（母音で終わる）</td><td>レガートがつなぎやすく、伝統的に声楽の「歌いやすい言語」とされる <span class="ev t">傾向</span></td></tr>
+<tr><th>ドイツ語</th><td>子音連結が多く、語頭の声門閉鎖（声帯を一度閉じて始める）がある</td><td>歌詞が明瞭になりやすい一方、レガートに工夫がいる</td></tr>
+<tr><th>フランス語</th><td>鼻母音、弱い語尾の e、アクセントが語末にある</td><td>柔らかく、息混じりに歌う美意識。鼻母音は鼻腔の共鳴（低い帯域に山）が加わる</td></tr>
+<tr><th>中国語（北京語）・広東語</th><td>声調言語（北京語4声、広東語6声前後など）</td><td>歌詞の声調と旋律の上下がぶつかる。歌では声調を旋律に譲る作曲が多く、歌詞だけで意味を判断しにくい場面もある <span class="ev t">傾向</span></td></tr>
+<tr><th>韓国語</th><td>平音・激音・濃音の3種類の子音の区別、語末の子音（パッチム）</td><td>子音のアタックの強さで意味が変わるため、子音の扱いがミックスに影響する</td></tr>
+<tr><th>ロシア語</th><td>子音連結が多く、口蓋化（子音を軟らかくする）がある</td><td>低い男声（バス、オクタビスト）の合唱の伝統が強いことで知られる <span class="ev t">傾向</span></td></tr>
+</table></div>
+<p class="cap">表は一般的な傾向をまとめたもので、研究で測定された違いではありません。個人・方言・歌手によって大きく異なります。</p>
+<h3>地域の伝統的な発声（例）</h3>
+<p>声の使い方は、言語だけでなく地域の音楽文化で大きく違います。いくつか例を挙げます。詳しい歴史と技法は<a href="singing-styles.html#world">歌唱法の移り変わり</a>で扱います。</p>
+<ul>
+<li>モンゴル・トゥバの<b>ホーミー</b>：基音を保ちつつ倍音を旋律のように浮かび上がらせる歌唱（約1 kHz 以上の倍音を聴かせる）</li>
+<li>日本の<b>演歌・民謡</b>：こぶし（装飾的な音の動き）、ゆり（ビブラートの一種）</li>
+<li>インド・アラブの音楽：微分音（半音より細かい音程）や細かい装飾が旋律の中心にある</li>
+<li>韓国の<b>パンソリ</b>：かすれた太い声（수리성）を美とする</li>
+</ul>
+
+<h2 id="spec">6. 周波数の目安とミックス</h2>
+<p>声の周波数の分布を、帯域ごとに整理したのが下の図です。<b>男性／女性ボタン</b>で、基音と歯擦音の位置が変わります。</p>
+<figure class="fig">
+<svg id="specsvg" viewBox="0 0 760 300" role="img" aria-label="声の周波数帯域の目安" width="760" height="300"></svg>
+<div class="ctl" id="specctl" role="group" aria-label="切り替え"><button data-g="m" aria-pressed="true">男声（歌）</button><button data-g="w" aria-pressed="false">女声（歌）</button></div>
+<figcaption class="cap">横軸は周波数（対数）。帯域の位置はすべて目安で、歌手・曲・録音で変わります。基音は歌の音域（上の声種の表）から。</figcaption>
+</figure>
+<div class="tblwrap"><table>
+<tr><th>帯域</th><th>声で起きること</th><th>処理の出発点（目安）</th></tr>
+<tr><th>〜80 Hz</th><td>声の成分はほとんどない。ポップノイズ、マイクスタンドの振動、エアコンなど</td><td>ローカット（HPF）。<b>歌い手の最低音の基音の少し下</b>に置く（例：最低音 A2 = 110 Hz なら 80〜90 Hz）。置きすぎると太さが失われる</td></tr>
+<tr><th>100〜250 Hz</th><td>男声の基音と「太さ・温かさ」。女声では基音の下の帯域</td><td>足りなければ少し持ち上げ、近接効果でだぶつくならカットする</td></tr>
+<tr><th>200〜500 Hz</th><td>こもり、箱鳴り。マイクと部屋で溜まりやすい</td><td>2〜4 dB 程度の狭めのカットを試す</td></tr>
+<tr><th>0.5〜1.2 kHz</th><td>F1の範囲。鼻にかかった感じ（800 Hz 前後）が出やすい</td><td>強すぎる共鳴だけを探してカット（狭いQで動かして探す）</td></tr>
+<tr><th>2〜5 kHz</th><td>子音の明瞭度、「抜け」。歌手のフォルマント（約2.5〜4 kHz）と重なる。耳が最も敏感な帯域の一つ</td><td>ボーカルが埋もれるときの主役。持ち上げすぎると刺さる</td></tr>
+<tr><th>5〜9 kHz</th><td>歯擦音（サ行・s）。女性・子どもは帯域がやや高い <span class="ev t">傾向</span></td><td>デエッサーを帯域に合わせる（男声 5〜7 kHz、女声 6〜9 kHz あたりから探す）</td></tr>
+<tr><th>10 kHz〜</th><td>息、空気感</td><td>ハイシェルフで少し足すと透明感が出る。ノイズも増える</td></tr>
+</table></div>
+<p>数字はあくまで<b>探し始める位置</b>です。録音ごとに、狭いQのEQで動かして「嫌な帯域」を見つけてから、必要なだけ処理します。EQの考え方は<a href="history/equalizer.html">イコライザーの歴史</a>、音量と単位は<a href="loudness-units.html">音量と音楽で使う単位</a>へ。</p>
+
+<h2 id="faq">7. よくある疑問</h2>
+<h3>Q. 男性が女性の曲を歌うキーは？</h3>
+<p>原曲のキーをそのまま、あるいは1オクターブ下げて歌うのが基本ですが、1オクターブ下げると低すぎることがあります。歌い手の「楽に歌える範囲」にメロディの中心を合わせて、<b>半音〜長3度ぐらいの幅</b>で調整し、最終的に聴いて決める方法が実務的です。</p>
+<h3>Q. 声が高い（低い）のは生まれつき？</h3>
+<p>声帯の長さと厚みは身体的な特徴で、F0の中心は大きくは変えられません。一方、<b>出せる範囲は訓練で広がり</b>、発声の使い分け（地声・ミックス・ファルセット）で、使える高さも変わります。</p>
+<h3>Q. 外国語の歌を歌うとき、発音のミックスへの影響は？</h3>
+<p>子音の強さと数が変わるので、同じ設定のコンプ・デエッサーでも結果が変わります。日本語の曲で作った設定を英語の曲にそのまま使うと、<b>歯擦音や破裂音が目立つ</b>ことがあるので、特にサ行・s・tの帯域を確認しましょう。</p>
+
+<h2 id="src">8. 出典と限界</h2>
+<ul>
+<li>母音のF1・F2：Peterson &amp; Barney (1952) <i>Control methods used in a study of the vowels</i>, JASA 24。アメリカ英語、76名の話者（男性・女性・子ども）。日本語の値ではありません</li>
+<li>話し声の長時間平均スペクトル：Byrne et al. (1994) <i>An international comparison of long-term average speech spectra</i>, JASA 96。12言語（日本語を含む）</li>
+<li>歌手のフォルマント：Sundberg の一連の研究（KTH）。範囲は文献で約2.5〜4 kHz と幅がある</li>
+<li>声種の音域、話し声F0の範囲、変声期の変化量、帯域の処理値は、教本や実務で一般に使われる目安で、個別の出典は未確認の数値を含みます</li>
+</ul>
+
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="singing-styles.html">歌唱法の移り変わり（時代・ジャンル）→</a></div>
+<p class="foot">数値は一般的な目安です。声の使い方で痛みや違和感がある場合は、無理をせず、専門家（ボイストレーナー・耳鼻咽喉科）に相談してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="ref-snd.js"></script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',NOTE=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function mid(f){return 69+12*Math.log(f/440)/Math.LN2}
+function nm(m){m=Math.round(m);return NOTE[((m%12)+12)%12]+(Math.floor(m/12)-1)}
+function el(svg,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;svg.appendChild(e);return e}
+function btns(id,fn){var c=document.getElementById(id);c.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.g!=='x'&&b.dataset.m!=='stop'){c.querySelectorAll('button').forEach(function(x){if(x.dataset.g!=='x'&&x.dataset.m!=='stop')x.setAttribute('aria-pressed',x===b)})}
+  fn(b)})}
+
+/* ---------- 音域図 ---------- */
+var R=[ /* name, lo, hi (MIDI), extLo, extHi, kind */
+ ['バス',40,64,36,64,'s'],['バリトン',45,69,45,69,'s'],['テノール',48,72,48,72,'s'],['カウンターテナー',52,76,52,76,'s'],
+ ['アルト',53,77,53,77,'s'],['メゾソプラノ',57,81,57,81,'s'],['ソプラノ',60,84,60,89,'s'],
+ ['男性の話し声',mid(85),mid(180),mid(85),mid(180),'t'],['女性の話し声',mid(165),mid(255),mid(165),mid(255),'t'],['子どもの話し声',mid(250),mid(400),mid(250),mid(400),'t']];
+var rs=document.getElementById('rangesvg'),L0=118,W=630,M0=36,M1=96,mode='all';
+function X(m){return L0+(m-M0)/(M1-M0)*W}
+function drawRange(){
+  rs.innerHTML='';var rows=R.filter(function(r){return mode==='all'||(mode==='sing'&&r[5]==='s')||(mode==='talk'&&r[5]==='t')});
+  var rh=26,top=18,h=top+rows.length*rh+10,ky=h+4,H=ky+46;rs.setAttribute('viewBox','0 0 760 '+H);rs.setAttribute('height',H);
+  for(var m=M0;m<=M1;m+=12){el(rs,'line',{x1:X(m),y1:top-6,x2:X(m),y2:ky,stroke:'#c9b994','stroke-width':1});
+    el(rs,'text',{x:X(m),y:10,'text-anchor':'middle','font-size':10.5,fill:'#6f6455'},nm(m)+' '+Math.round(hz(m))+'Hz')}
+  rows.forEach(function(r,i){var y=top+i*rh,t=r[5]==='t',c=t?'#9b3f24':'#2c4a6e';
+    el(rs,'text',{x:L0-8,y:y+16,'text-anchor':'end','font-size':12,fill:'#2a241d'},r[0]);
+    if(r[3]<r[1]||r[4]>r[2]){el(rs,'rect',{x:X(r[3]),y:y+4,width:X(r[4])-X(r[3]),height:16,fill:c,'fill-opacity':.16})}
+    var b=el(rs,'rect',{x:X(r[1]),y:y+4,width:X(r[2])-X(r[1]),height:16,fill:c,'fill-opacity':.55,stroke:c,'class':'bar',tabindex:0,role:'button','aria-label':r[0]+' '+nm(r[1])+'から'+nm(r[2])});
+    el(rs,'text',{x:X(r[2])+5,y:y+16,'font-size':10.5,fill:'#6f6455'},nm(r[1])+'–'+nm(r[2]));
+    var go=function(){window.JPK.stopAll();var lo=hz(Math.round(r[1])),hi=hz(Math.round(r[2]));
+      window.JPK.play(window.JPK.harm(lo,10,1.3),0.9,0);window.JPK.play(window.JPK.harm(hi,Math.max(2,Math.floor(5000/hi)),1.3),0.9,1);
+      document.getElementById('rangecap').textContent=r[0]+'：'+nm(r[1])+'（'+Math.round(hz(r[1]))+' Hz）→ '+nm(r[2])+'（'+Math.round(hz(r[2]))+' Hz）';};
+    b.addEventListener('click',go);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  /* 鍵盤 */
+  for(var k=M0;k<M1;k++){var pc=k%12,blk=[1,3,6,8,10].indexOf(pc)>=0,w=W/(M1-M0);
+    el(rs,'rect',{x:X(k),y:ky+(blk?0:0),width:w,height:blk?22:34,fill:blk?'#2a241d':'#f6f0e1',stroke:'#2a241d','stroke-width':.5})}
+  el(rs,'text',{x:L0-8,y:ky+22,'text-anchor':'end','font-size':11,fill:'#6f6455'},'鍵盤（C4=中央ド）');
+}
+btns('rangectl',function(b){if(b.dataset.m==='stop'){window.JPK.stopAll();return}mode=b.dataset.m;drawRange()});
+drawRange();
+
+/* ---------- 母音図 ---------- */
+var V={ /* [label, F1, F2, F3] */
+ m:[['あ',730,1090,2440],['い',270,2290,3010],['う',300,870,2240],['え',530,1840,2480],['お',570,840,2410]],
+ w:[['あ',850,1220,2810],['い',310,2790,3310],['う',370,950,2670],['え',610,2330,2990],['お',590,920,2710]],
+ c:[['あ',1030,1370,3170],['い',370,3200,3730],['う',430,1170,3260],['え',690,2610,3570],['お',680,1060,3180]]};
+var F0={m:120,w:220,c:300},COL={m:'#2c4a6e',w:'#9b3f24',c:'#4f6b3a'},NAME={m:'男性',w:'女性',c:'子ども'};
+var vs=document.getElementById('vowsvg'),vg='m';
+function vx(f2){return 60+(3400-f2)/(3400-600)*470}
+function vy(f1){return 30+(f1-200)/(1100-200)*290}
+function vowel(f0,fm){var comps=[],n,f,e,i,bw;for(n=1;n*f0<5500;n++){f=n*f0;e=0;for(i=0;i<3;i++){bw=70+0.07*fm[i];e+=1/(1+Math.pow((f-fm[i])/bw,2))}
+  comps.push({f:f,a:e/(n*n)*n*0.9})}return comps}
+function drawVow(){
+  vs.innerHTML='';
+  [300,500,700,900,1100].forEach(function(f){el(vs,'line',{x1:50,y1:vy(f),x2:540,y2:vy(f),stroke:'#ddd0b2'});el(vs,'text',{x:44,y:vy(f)+4,'text-anchor':'end','font-size':10.5,fill:'#6f6455'},f)});
+  [3200,2800,2400,2000,1600,1200,800].forEach(function(f){el(vs,'line',{x1:vx(f),y1:24,x2:vx(f),y2:326,stroke:'#ddd0b2'});el(vs,'text',{x:vx(f),y:342,'text-anchor':'middle','font-size':10.5,fill:'#6f6455'},f)});
+  el(vs,'text',{x:300,y:356,'text-anchor':'middle','font-size':11,fill:'#2a241d'},'F2（Hz）← 舌が前（高い）　舌が後ろ（低い）');
+  el(vs,'text',{x:12,y:175,'font-size':11,fill:'#2a241d',transform:'rotate(-90 12 175)','text-anchor':'middle'},'F1（Hz）↓口が開く');
+  ['m','w','c'].forEach(function(g){if(g===vg)return;V[g].forEach(function(v){el(vs,'circle',{cx:vx(v[2]),cy:vy(v[1]),r:5,fill:COL[g],'fill-opacity':.22})})});
+  V[vg].forEach(function(v){
+    var c=el(vs,'circle',{cx:vx(v[2]),cy:vy(v[1]),r:15,fill:COL[vg],'fill-opacity':.85,stroke:'#2a241d','class':'bar',tabindex:0,role:'button','aria-label':v[0]+'を鳴らす'});
+    el(vs,'text',{x:vx(v[2]),y:vy(v[1])+5,'text-anchor':'middle','font-size':14,fill:'#f6f0e1','pointer-events':'none'},v[0]);
+    var go=function(){window.JPK.stopAll();window.JPK.play(vowel(F0[vg],[v[1],v[2],v[3]]),1.2,0);
+      document.getElementById('vowcap').textContent=NAME[vg]+'の「'+v[0]+'」に近い母音：F1＝'+v[1]+' Hz、F2＝'+v[2]+' Hz（基音 '+F0[vg]+' Hz の合成音）。'};
+    c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+}
+btns('vowctl',function(b){if(b.dataset.g==='x'){window.JPK.stopAll();return}vg=b.dataset.g;drawVow()});
+drawVow();
+
+/* ---------- 周波数帯域図 ---------- */
+var ss=document.getElementById('specsvg'),sg='m';
+function sx(f){return 60+(Math.log(f)-Math.log(40))/(Math.log(16000)-Math.log(40))*680}
+function drawSpec(){
+  ss.innerHTML='';
+  [50,100,200,500,1000,2000,5000,10000].forEach(function(f){el(ss,'line',{x1:sx(f),y1:24,x2:sx(f),y2:262,stroke:'#ddd0b2'});el(ss,'text',{x:sx(f),y:278,'text-anchor':'middle','font-size':10.5,fill:'#6f6455'},f>=1000?(f/1000)+'k':f)});
+  el(ss,'text',{x:400,y:294,'text-anchor':'middle','font-size':11,fill:'#2a241d'},'周波数（Hz）');
+  var m=sg==='m';
+  var B=[['歌の基音',m?82:196,m?523:1047,'#2c4a6e'],['F1の範囲（母音の開き）',300,1000,'#4f6b3a'],['F2の範囲（母音の前後）',800,2800,'#6b4f8a'],['歌手のフォルマント／プレゼンス',2500,5000,'#9b3f24'],['歯擦音（サ行・s）',m?5000:6000,m?8000:10000,'#a8741a'],['息・空気感',10000,16000,'#6f6455']];
+  B.forEach(function(b,i){var y=30+i*38;el(ss,'rect',{x:sx(b[1]),y:y,width:sx(b[2])-sx(b[1]),height:20,fill:b[3],'fill-opacity':.5,stroke:b[3]});
+    var inside=sx(b[2])-sx(b[1])>150;
+    el(ss,'text',{x:inside?sx(b[1])+6:(sx(b[2])+6>560?sx(b[1])-6:sx(b[2])+6),y:y+14,'font-size':11.5,fill:'#2a241d','text-anchor':inside?'start':(sx(b[2])+6>560?'end':'start')},b[0]+'  '+b[1]+'–'+b[2]+' Hz')});
+}
+btns('specctl',function(b){sg=b.dataset.g;drawSpec()});
+drawSpec();
+})();
+</script>
+</body>
+</html>
