@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ハモリとコーラスの作り方 — 3度・6度、ダブル、ミックス | 資料コーナー</title>
+<meta name="description" content="メロディに3度・6度のハモリを付ける手順、コードとぶつかる音の直し方、ダブルとコーラス（ooh/aah）の作り方、録音とミックスの出発点。譜例は声部ごとに聴けます。">
+<meta name="theme-color" content="#ebe3cf">
+<link rel="canonical" href="https://kazufumi01.github.io/ref/harmony-chorus.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="ref.css">
+<link rel="stylesheet" href="part-writing.css">
+<style>.ev{display:inline-block;font-family:var(--mono);font-size:10.5px;border:1px solid var(--ink);padding:0 5px;margin-right:4px;white-space:nowrap}.ev.m{background:var(--ink);color:var(--on)}.ev.t{border-color:var(--blue);color:var(--blue)}.ev.u{border-style:dashed;border-color:var(--red);color:var(--red)}
+.sel{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0;font-size:14px}.sel select{font:inherit;padding:3px 8px;border:1px solid var(--ink);background:var(--page);color:var(--ink)}
+td.mj{color:var(--blue);font-weight:700}td.mn{color:var(--red);font-weight:700}
+.demo{background:var(--page);border:1px solid var(--line);padding:10px 14px;margin:14px 0}.demo .ctl{justify-content:flex-start}</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="https://kazufumi01.github.io/ja/#tools">ユーティリティ</a> › <a href="./">資料コーナー</a> › ハモリとコーラス</p>
+<p class="eyebrow">Reference 31</p>
+<h1>ハモリとコーラスの作り方</h1>
+<p class="lede">主旋律に声を重ねる方法を、音の選び方（3度・6度）、コードとの照合、ダブルとコーラスの録り方、ミックスの置き場所まで順に整理します。ここでいう「コーラス」は<b>歌の重ね方</b>のことで、エフェクトの「コーラス」は<a href="#fx">第8章</a>で区別します。</p>
+
+<div class="box"><b class="t">この資料の読み方</b>
+<span class="ev m">測定</span>計算や機械的な点検で確かめた事実　<span class="ev t">傾向</span>実務や教本で一般に言われる目安。曲・歌い手で変わる　<span class="ev u">未確認</span>この資料の作成時に出典を確認できていないもの。<br>音名は <b>C4 ＝ 中央ド（国際式）</b>で、<a href="voice-types.html#basic">声の特性</a>と同じです（Ableton Live などの一部表示は1オクターブずれます）。「音について」：譜例の「▶ 聴く」と第8章のデモは、確認用の合成音です。音量は平均RMS −18 dBFS 以下、ピーク −6 dBFS 以下にそろえてあります（<a href="loudness-units.html">音量の単位</a>）。</div>
+
+<nav class="toc" aria-label="目次"><b>目次</b><ol>
+<li><a href="#words">ことばの整理</a></li><li><a href="#kinds">重ね方の種類</a></li><li><a href="#third">3度ハモリの作り方</a></li><li><a href="#ex">実例：上3度と下3度</a></li>
+<li><a href="#fix">コードとぶつかるときの直し方</a></li><li><a href="#more">3声にする・6度・4度・5度</a></li><li><a href="#pad">コーラス（ooh・aah）の作り方</a></li><li><a href="#fx">ダブルとコーラス・エフェクト</a></li>
+<li><a href="#mix">録音とミックス</a></li><li><a href="#practice">練習</a></li><li><a href="#src">出典と確認状況</a></li></ol></nav>
+
+<h2 id="words">1. ことばの整理</h2>
+<div class="tblwrap"><table>
+<tr><th>言葉</th><th>この資料での意味</th></tr>
+<tr><th>ハモリ（ハーモニー）</th><td>主旋律と<b>違う高さ</b>の旋律を、同じ歌詞・同じリズムで重ねたもの。3度・6度が基本</td></tr>
+<tr><th>コーラス（コーラスワーク）</th><td>主旋律の後ろで歌う声の総称（バッキングボーカル／BV）。ハモリ、<b>ooh・aah</b> などの母音で和音を持続させるパッド、合いの手を含む</td></tr>
+<tr><th>ダブル（ダブリング）</th><td>主旋律と<b>同じ高さ</b>を、別のテイクでもう一度歌って重ねたもの。厚みと広がりを作る</td></tr>
+<tr><th>ユニゾン／オクターブ</th><td>同じ音を複数人で歌う／1オクターブ離れた同じ旋律を重ねる</td></tr>
+<tr><th>コーラス（エフェクト）</th><td>声や楽器のコピーに、揺れる短いディレイを足して「複数で鳴っている」ように聴かせる効果。人が歌う重ね方とは別物（<a href="#fx">第8章</a>）</td></tr>
+</table></div>
+<div class="box"><b class="t">英語の chorus は「サビ」</b>英語圏の曲の構成では、chorus は<b>サビ</b>のことです。後ろで歌う声は backing vocals（BGV）と呼びます。海外の資料やDAWのパネルを読むときに注意してください（<a href="term-differences.html">日本と洋楽の用語の違い</a>）。</div>
+
+<h2 id="kinds">2. 重ね方の種類</h2>
+<div class="tblwrap"><table>
+<tr><th>種類</th><th>音の選び方</th><th>聴こえ方・使いどころ</th></tr>
+<tr><th>ダブル</th><td>主旋律と同じ（別テイク）</td><td>厚み・輪郭の強調。サビや、弱い声を支えたい部分。左右に振って広げる</td></tr>
+<tr><th>オクターブ</th><td>1オクターブ上（または下）の同じ旋律</td><td>明るさや空気感（上）、重み（下）。男女ユニゾンも実質これ。和音を作らないので、どのコードの上でも使える</td></tr>
+<tr><th>3度ハモリ</th><td>主旋律の3度上／3度下（スケール内）</td><td>最も標準的。甘く溶ける響き。ポップス全般</td></tr>
+<tr><th>6度ハモリ</th><td>主旋律の6度上／6度下（<b>3度下を1オクターブ上げた音</b>が6度上）</td><td>3度より広く開いた、明るい響き。主旋律が低めの曲に向く</td></tr>
+<tr><th>4度・5度</th><td>完全4度・5度の平行</td><td>空虚で力強い、ロックやゴスペル寄りの響き。コードの3度が欠けるので長調・短調の色が薄い <span class="ev t">傾向</span></td></tr>
+<tr><th>3声以上</th><td>主旋律＋上＋下、または和音の構成音を割り振る</td><td>コーラスグループ、ジャズ・コーラス、サビの厚み</td></tr>
+<tr><th>パッド（ooh・aah）</th><td>コードの構成音を、動きの少ない声部で持続</td><td>ケーキのスポンジのような背景。歌詞は歌わず母音のみ</td></tr>
+<tr><th>コール＆レスポンス／合いの手</th><td>主旋律の<b>隙間</b>で、短いフレーズを応答させる</td><td>主旋律と同時に歌わないので、音が衝突しない。盛り上げや間埋めに</td></tr>
+</table></div>
+
+<h2 id="third">3. 3度ハモリの作り方</h2>
+<p>主旋律の各音に対して、<b>同じ調（スケール）の中で3度上、または3度下の音</b>を探します。長調の7つの音では、3度の幅（長3度＝半音4つ、短3度＝半音3つ）が決まった順に入れ替わります。下の表は、キーを選ぶと音名が変わります。</p>
+<div class="sel"><label for="keysel"><b>キー（長調）：</b></label><select id="keysel"></select><span class="cap" style="margin:0">短調は<b>平行調</b>（Aマイナー＝Cメジャー）の表を使えます。</span></div>
+<div class="tblwrap"><table id="thirdtbl">
+<tr><th>主旋律の音</th><th>3度上</th><th>3度下</th><th>6度上（＝3度下＋1オクターブ）</th></tr>
+</table></div>
+<p class="cap">表の青（長3度）と赤（短3度）は、ハモリの音程の種類です。<span class="ev m">測定</span>（長調の7音すべてを計算で確認）。長調では、1・4・5度の音の3度上が長3度、2・3・6・7度が短3度。3度下はその逆に並ぶ（3・6・7度が長3度、1・2・4・5度が短3度）。</p>
+<p>手順は次の通りです。</p>
+<ol>
+<li><b>キーと主旋律の音域を確認する</b>。ハモリが上に付く場合、最高音は主旋律の最高音より3度（または6度）高くなります。歌い手が楽に出せるかを<a href="voice-types.html#range">声の特性</a>の音域と照らし、足りなければ下ハモにする</li>
+<li><b>コードを書き出す</b>。各小節（拍）のコード構成音を確認します（<a href="chord-basics.html">コードの基礎</a>）</li>
+<li><b>上か下かを決める</b>。上ハモ＝明るく華やか、下ハモ＝主旋律を支えて落ち着く。迷ったらサビは上、Aメロは下で試す</li>
+<li><b>表の通りに全音を機械的に付ける</b>（まず下書きとして）</li>
+<li><b>コードと照合する</b>。ハモリの音がコードの構成音、またはテンション（9th・6th）なら採用。<b>コードの構成音の半音上</b>なら次章の方法で直す</li>
+<li><b>リズム・歌詞・息継ぎを主旋律にそろえる</b>。ハモリは主旋律に従属する線です</li>
+<li><b>ハモリだけを歌って確かめる</b>。跳躍が大きすぎる、音域が不自然などを探します（実際に歌える線かどうかが、最後の判断）</li>
+</ol>
+<div class="box"><b class="t">3度上は6度下と同じ音名</b>3度上の音を1オクターブ下げると、主旋律の6度下になります。男女混声では、歌いやすい位置に<b>オクターブ移動</b>して歌って構いません（コードの中での役割は変わらない）。同じ旋律がオクターブ違いで混ざると、ミックスでは<b>オクターブのダブル</b>のように聴こえる点だけ注意してください。</div>
+
+<h2 id="ex">4. 実例：上3度と下3度</h2>
+<p>ハ長調、コードは <b>C – Am – F – G</b>（1小節に1コード、4小節）。同じ主旋律に、上3度と下3度を<b>機械的に</b>付けた結果です。赤い点線の丸がコードとぶつかる音（×）、△は少し注意する音です。音符の下の数字が、主旋律との音程（度数）です。</p>
+<h3>上3度（機械的に付けた状態）</h3>
+<div id="up3"></div>
+<p class="cap">4小節のうち、ぶつかるのは1か所だけです。4小節目の2拍目、主旋律 A（Gコードの9th）の上3度が C。Gコードの構成音 B のすぐ上（半音上）で、濁ります。1小節目3拍目の B は、Cコードの根音の半音下（長7度）で、<b>Cmaj7の響き</b>です。1拍だけなので許容できます（△）。</p>
+<h3>下3度（機械的に付けた状態）</h3>
+<div id="low3"></div>
+<p class="cap">2小節目1拍目、主旋律 A（Amの根音）の下3度が F。Amの構成音 E の半音上で、濁ります（×）。そのほかは、構成音かテンション（Fコード上の D＝6th、Gコード上の F＝7th）に収まっています。</p>
+<div class="box"><b class="t">機械的に付けて、少しだけ直す</b>全音を機械的に付けても、4小節のうち1か所前後がぶつかるのが普通です。「全部を作り直す」のではなく、<b>ぶつかった所だけ</b>を直します。次の章で扱います。</div>
+
+<h2 id="fix">5. コードとぶつかるときの直し方</h2>
+<p>ハモリの音が、そのコードの構成音の<b>半音上</b>にあるとき（<a href="melody-from-chords.html#avoid">資料11</a>の「避けたい音」と同じ基準）、伸ばすと濁ります。直し方は3つです。</p>
+<div class="tblwrap"><table>
+<tr><th>方法</th><th>やり方</th><th>上の例では</th></tr>
+<tr><th>① 近くの構成音に動かす</th><td>ぶつかる音の代わりに、コードの構成音のうち近いもの（3度ではなく4度・5度でも可）を選ぶ</td><td>下3度の F → <b>E</b>（Amの5度。主旋律A→Eは4度下）</td></tr>
+<tr><th>② 共通音を保留する</th><td>前の音を伸ばして、ぶつかる音を踏まない（<a href="harmony-basics.html#rules">資料20 声部連結の3原則</a>と同じ考え方）</td><td>上3度の C → 前の <b>D5</b> を保留（A→D は4度。Gコードの5度）</td></tr>
+<tr><th>③ 上下を入れ替える</th><td>上3度でぶつかるなら、その音だけ下3度（または6度上）に切り替える</td><td>Cコード上の D の上3度 F → 下3度 B（Cmaj7の響きになる）または G</td></tr>
+</table></div>
+<div class="two"><div id="up3f"></div><div id="low3f"></div></div>
+<p class="cap">左：上3度の直し後（4小節目の2拍目を D に保留）。右：下3度の直し後（2小節目の1拍目を E に）。直したのは1音ずつで、ほかは機械的に付けたままです。上3度の△（B4）は、Cmaj7の響きとして許容しました。点検の結果、直した譜例はコードの構成音・テンションに収まり、ぶつかる音（×）はありません。<span class="ev m">測定</span></p>
+<ul>
+<li><b>短い音（経過音）は大目に見る</b>：1拍未満の音がぶつかっても、すぐ解決すれば気になりません。<b>伸ばす音と強拍の音</b>を優先して確認する（<a href="melody-from-chords.html#nct">非和声音</a>と同じ）</li>
+<li><b>ぶつかるときはテンションが原因のことが多い</b>：Cコード上の D や、F の上の G など、主旋律がテンション（9th・11th）の音のとき、機械的な3度は危険です</li>
+<li><b>コードがメジャーかマイナーか（3度の音）をハモリで決めない</b>：ハモリが3度を持つと、伴奏と合わなくなることがあります。伴奏の3度と同じ音か確認する</li>
+</ul>
+
+<h2 id="more">6. 3声にする・6度・4度・5度</h2>
+<h3>3声（上＋主旋律＋下）</h3>
+<p>主旋律の上下に3度を付けると、<b>主旋律を中央にした三和音</b>になります（上と下の間は5度）。下の例は、上の直し済みの2つをそろえず、<b>3音がそのコードの構成音になるよう</b>選び直したものです。</p>
+<div id="three"></div>
+<p class="cap">上ハモ・主旋律・下ハモの3声。全拍で、3音がコードの構成音（Gコードの2拍目は 7th を含む）に収まります。連続5度・8度、声部の交差と、声部間が1オクターブを超えることはありません。<span class="ev m">測定</span>（スクリプトで点検）。「鳴らす声部」で1本ずつ聴けます。</p>
+<ul>
+<li><b>平行5度に注意</b>：3声では、上ハモと下ハモの間が5度になりやすく、同じ向きに動くと<b>連続5度</b>になります。ハモリは3度・6度の平行が基本でも、2本のハモリの間は別の見方が必要です（<a href="harmony-basics.html#rules">資料20</a>）</li>
+<li><b>主旋律を中央に置くと、主旋律が埋もれやすい</b>：主旋律を最上声にして、ハモリ2本を下に置く方法もあります（<a href="big-band.html">資料24</a>のクローズ・ボイシングと同じ考え方）</li>
+</ul>
+<h3>6度・4度・5度</h3>
+<ul>
+<li><b>6度上</b>：3度下を1オクターブ上げた音。上の例では最高音がさらに高くなる（主旋律の最高音が B4 なら、6度上は G5）。主旋律が低めの曲向きです</li>
+<li><b>6度下</b>：3度上を1オクターブ下げた音。男女のデュエットで歌いやすい位置に収まる</li>
+<li><b>完全4度・5度の平行</b>：コードの3度（長・短）がなくなるため、<b>メジャーかマイナーか分からない</b>響きになります。ロックのパワーコード、ゴスペル、聖歌のような響き（<a href="counterpoint-basics.html#modern">資料21</a>）</li>
+</ul>
+
+<h2 id="pad">7. コーラス（ooh・aah）の作り方</h2>
+<p>歌詞を歌わず、<b>母音で和音を持続</b>させる背景です。主旋律と競合しないよう、<b>動きを最小限</b>にします。コード進行 C–Am–F–G に、3声を付けた例です（<a href="harmony-basics.html#pop">資料20 第9章</a>の上3声と同じ線）。</p>
+<div id="pad3"></div>
+<p class="cap">共通音を保留し、ほかの声部は最も近い音へ。上声は G–A–A–G、中声は E–E–F–D、下声は C–C–C–B（B3）。ベースは含めず、ベースやギターの低音に任せます。</p>
+<ul>
+<li><b>音域を主旋律と重ねない</b>：パッドは主旋律より<b>下</b>か、<b>高い帯域</b>（主旋律の1オクターブ上）に置く。主旋律と同じ高さに置くと、歌詞が聞き取りにくくなる</li>
+<li><b>母音を選ぶ</b>：ooh は暗く丸い、aah は開放的で明るい。母音が違う声を混ぜると、にごる原因になる。全員の母音と口の形をそろえる（<a href="voice-types.html#formant">声の特性 第4章</a>）</li>
+<li><b>音の始まりと終わりをそろえる</b>：息継ぎの位置をそろえ、フレーズの終わりで一緒に止める</li>
+<li><b>長い3度は純正に近づける</b>：持続音の長3度は、平均律よりやや低いほうがうなりが少ない（約14セント <span class="ev m">測定</span>：<a href="temperament.html">資料08</a>）。歌い手は耳で自然に合わせるので、ピッチ補正をかけすぎないほうがよい場面です <span class="ev t">傾向</span></li>
+</ul>
+
+<h2 id="fx">8. ダブルとコーラス・エフェクト</h2>
+<p><b>ダブル</b>は、同じ旋律を<b>別のテイク</b>で歌って重ねます。2回歌えば、タイミング・音程・ビブラート・子音が少しずつ違い、そのずれが「厚み」と「広がり」になります。一方、コピーして重ねただけでは、音が大きくなるだけで厚くなりません。</p>
+<p><b>コーラス・エフェクト</b>は、1つの声のコピーに<b>揺れる短いディレイ</b>を足して、複数の声が鳴っているように聴かせる効果です。人が歌うずれを、機械的に作る仕組みと言えます。仕組みの考え方は<a href="analog-synth.html">アナログシンセ</a>のデチューン、<a href="history/delay.html">ディレイの歴史</a>も参照してください。</p>
+<div class="demo">
+<b>聴き比べ：同じ母音「あ」の旋律（G3→A3→B3）</b>
+<div class="ctl" id="dblctl" role="group" aria-label="ダブルの聴き比べ">
+<button data-k="solo" aria-pressed="false">① 1本だけ</button><button data-k="copy" aria-pressed="false">② 同じ録音を2本</button><button data-k="nat" aria-pressed="false">③ 自然なダブル</button><button data-k="loose" aria-pressed="false">④ ずれすぎ</button><button data-k="chorus" aria-pressed="false">⑤ コーラス・エフェクト</button><button data-k="stop" aria-pressed="false">■ 停止</button>
+</div>
+<p class="cap" id="dblcap">ボタンを押すと鳴ります。ヘッドホンだと、左右の広がりがよく分かります。音量は5つとも同じ（平均RMS −18 dBFS、ピーク −6 dBFS まで）にそろえてあります。</p>
+</div>
+<ul>
+<li><b>① 1本</b>：基準。中央に定位</li>
+<li><b>② 同じ録音を2本</b>：左右に振っても、完全に同じ音なので中央の1本と変わらない。<b>コピーでは厚くならない</b></li>
+<li><b>③ 自然なダブル</b>：タイミング（約15 ms）、音程（約±6セント）、ビブラートの速さがわずかに違う2本を、左右に振る。ひとつの声が「大きく」聴こえる</li>
+<li><b>④ ずれすぎ</b>：タイミング（約70 ms）、音程（約±30セント）。聴こえ方が「2人で歌っている」「音程が合っていない」に変わる</li>
+<li><b>⑤ コーラス・エフェクト</b>：1本の声に、約20 ms±4 ms の揺れるディレイと左右の振り分けを足した例</li>
+</ul>
+<p class="cap">デモのずれの値は、この資料が説明用に決めたもので、規格や基準ではありません。<span class="ev u">未確認</span>「自然に聴こえる範囲」の一般的な数値は、この資料では出典を確認できていません。耳で決めるのが実務です。ずれが約30〜50 ms を超えると、ひとつの音ではなくエコーとして聴こえ始める、というのが一般的な知見です（先行音効果）<span class="ev t">傾向</span>。</p>
+
+<h2 id="mix">9. 録音とミックス</h2>
+<h3>録るとき</h3>
+<ul>
+<li><b>同じマイク・同じ距離・同じ声量で録る</b>：ダブルやハモリで音色がばらつくと、1つに溶けません。プリアンプの設定もそろえる</li>
+<li><b>ダブルは2〜4テイク</b>録り、よいものを選ぶ。選ぶ基準は「主旋律と同じ言葉で、子音（s・t・k）の位置がそろっている」こと</li>
+<li><b>ハモリ1本ずつ、別トラック</b>で録る。後から音量・定位・EQを変えられる。聴く用の仮ミックスで、主旋律を聴きながら歌う</li>
+<li><b>音程の補正は最小限に</b>：ハモリのピッチを揃えすぎると、人数感が消えて機械的になる。強く目立つ音程のずれだけ直す <span class="ev t">傾向</span></li>
+</ul>
+<h3>並べるとき</h3>
+<p>主旋律を中央に置き、重ねた声を左右に配置します。広げるほど迫力が出ますが、モノラルで聴いたときに、定位がぶつかる位相の問題が出やすくなります。下の図は<b>配置の考え方</b>で、数値は出発点の目安です。<span class="ev t">傾向</span></p>
+<figure class="fig">
+<svg id="mixsvg" viewBox="0 0 760 330" role="img" aria-label="主旋律・ダブル・ハモリ・コーラスの左右の配置と音量の目安" width="760" height="330"></svg>
+<div class="ctl" id="mixctl" role="group" aria-label="配置の切り替え"><button data-m="n" aria-pressed="false">狭め</button><button data-m="s" aria-pressed="true">標準</button><button data-m="w" aria-pressed="false">広め</button></div>
+<figcaption class="cap" id="mixcap">横軸は左右の定位（L100〜R100）、数値は主旋律を0 dB としたときの音量の目安。曲やジャンルで大きく変わります。</figcaption>
+</figure>
+<div class="tblwrap"><table>
+<tr><th>トラック</th><th>置き場所の考え方</th><th>処理の出発点（目安）</th></tr>
+<tr><th>主旋律</th><td>中央。いちばん前に出す</td><td>基準（0 dB）。コンプとデエッサーで安定させる</td></tr>
+<tr><th>ダブル</th><td>左右に同じ量で振る（片側だけだと偏る）。主旋律の「影」として</td><td>主旋律より −6〜−10 dB 程度。聞き分けられるか確かめ、「聴こえるが目立たない」量に</td></tr>
+<tr><th>ハモリ（上・下）</th><td>左右に振り分ける（上＝左、下＝右など）。主旋律の邪魔をしない</td><td>主旋律より −4〜−8 dB 程度。サビで足す</td></tr>
+<tr><th>コーラス（ooh・aah）</th><td>広く置く。ステレオのパッドのように</td><td>−8〜−12 dB 程度。リバーブを多めに（奥に置く）</td></tr>
+</table></div>
+<ul>
+<li><b>声に共通のリバーブ（センド）を使う</b>：同じ空間に溶け、ばらばらに聴こえにくくなる。ハモリのほうをやや深く（奥に）すると、主旋律が前に出る（<a href="history/reverb.html">リバーブの歴史</a>）</li>
+<li><b>ハモリは低域と歯擦音を削る</b>：ハイパスを主旋律より高めに（例：100〜150 Hz）、デエッサーは強めに。声が増えるほど、低い帯域のこもりと「サ行」が積み重なります <span class="ev t">傾向</span>（帯域の目安は<a href="voice-types.html#spec">声の特性 第6章</a>）</li>
+<li><b>子音をそろえる</b>：ハモリ側のサ行・タ行・息の音が、主旋律とずれると耳につく。ハモリの子音を短くカットするか、主旋律に合わせる</li>
+<li><b>モノラルで確認する</b>：ダブルとハモリが急に小さくなる、こもるなら、広げすぎ。コーラス・エフェクトを深くかけたときも同様</li>
+<li><b>主旋律とハモリのバランスは、小さい音量で決める</b>：小さい音量でも歌詞が聞き取れる量を探す。ハモリだけソロで聴いて「歌える線」か確認する</li>
+</ul>
+
+<h2 id="practice">10. 練習</h2>
+<ol>
+<li>好きな曲のサビの4小節を選び、主旋律の音名とコードを書き出す。表（第3章）を使って、上3度を全音に付ける</li>
+<li>ぶつかる音（コードの構成音の半音上）に印を付け、第5章の3方法のどれで直せるか試す</li>
+<li>下3度も同様に付け、上と下のどちらがその曲に合うか聴き比べる。決めたら、2本のハモリが互いに連続5度になっていないか確認する</li>
+<li>主旋律を2回歌ってダブルを録り、「コピー」と「別テイク」を左右に振って聴き比べる</li>
+<li>同じコードに ooh のパッドを3声で付け、動きを最小にする（共通音を保留）</li>
+</ol>
+<p>次に読む：<a href="harmony-basics.html">資料20 和声の基本</a>（声部の連結）、<a href="voice-types.html">資料27 声の特性</a>（音域と周波数）、<a href="singing-styles.html">資料28 歌唱法の移り変わり</a>（時代ごとの重ね方）。</p>
+
+<h2 id="src">出典と確認状況</h2>
+<ul class="src">
+<li>3度・6度の音程の長短、各譜例の音とコードの照合（構成音・テンション・半音上の判定）、連続5度・8度と声部交差の点検：スクリプトで機械的に確認（ハ長調、C–Am–F–G）</li>
+<li>避けたい音（構成音の半音上）、声部連結の3原則、3度・6度の平行：<a href="melody-from-chords.html#avoid">資料11</a>・<a href="harmony-basics.html">資料20</a>・<a href="counterpoint-basics.html">資料21</a>の記述に合わせています</li>
+<li>平均律の長3度が純正より約14セント広い：<a href="temperament.html">資料08</a>（同資料の計算）</li>
+<li>第9章の音量・帯域の数値（ダブル −6〜−10 dB、ハモリ −4〜−8 dB、パッド −8〜−12 dB、ハイパス 100〜150 Hz など）：実務で一般に使われる出発点の目安で、<b>個別の出典は確認していません</b>。ジャンル・曲・録音で大きく変わります</li>
+<li>先行音効果（約30〜50 ms を境にエコーとして聴こえる）：一般的な知見の概数。範囲は文献で幅があり、この資料では出典を確認していません</li>
+<li>第8章のデモ：Web Audio で合成した母音「あ」（ノコギリ波＋3つの共鳴フィルター）。実際の声の音色ではありません。ずれの値は説明用の設定です</li>
+</ul>
+<div class="nav2"><a href="./">← 資料コーナーへ</a><a href="singing-styles.html">資料28 歌唱法の移り変わり →</a></div>
+<p class="foot">数値は一般的な目安です。声の使い方で痛みや違和感がある場合は、無理をせず、専門家に相談してください。© Johan Plus Kei, Kazufumi Nishida</p>
+</div>
+<script src="part-writing.js"></script>
+<script>
+(function(){
+/* ---------- 譜例 ---------- */
+var STA=[{clef:'treble',voices:[0,1]}];
+var CH=[{t:0,txt:'C',rn:'I'},{t:4,txt:'Am',rn:'vi'},{t:8,txt:'F',rn:'IV'},{t:12,txt:'G',rn:'V'}];
+var RED='#9b3f24',BLU='#2c4a6e',GRN='#3f6b4a';
+function lst(a){return a.map(function(x){return x.length>2?[x[0],x[1],x[2]]:[x[0],x[1]]})}
+var LEAD=[['E4',1],['E4',1],['G4',1],['E4',1],['A4',1],['G4',1],['E4',2],['F4',1],['A4',1],['A4',2],['B4',1],['A4',1],['G4',2]];
+function sc(id,upper,upperName,lowerName,A,B,o){
+  /* upper: 上の声部（先に書く）= A、下の声部 = B */
+  PW.score(document.getElementById(id),{staves:STA,voices:[{n:upperName,col:o.ca,notes:lst(A)},{n:lowerName,col:o.cb,notes:lst(B)}],
+    bpb:4,beatW:30,time:[4,4],perRow:[2,4],bpm:76,chords:CH,ivl:[0,1],alt:o.alt,maxScale:1.3,gap:30})}
+var X={hl:true,tag:'×'},T={tag:'△'};
+/* 上3度（機械的） */
+var UP=[['G4',1],['G4',1],['B4',1,T],['G4',1],['C5',1],['B4',1],['G4',2],['A4',1],['C5',1],['C5',2],['D5',1],['C5',1,X],['B4',2]];
+sc('up3',1,'上3度','主旋律',UP,LEAD,{ca:BLU,cb:RED,alt:'主旋律に上3度を機械的に付けた譜例'});
+/* 下3度（機械的） */
+var LO=[['C4',1],['C4',1],['E4',1],['C4',1],['F4',1,X],['E4',1],['C4',2],['D4',1],['F4',1],['F4',2],['G4',1],['F4',1],['E4',2]];
+sc('low3',0,'主旋律','下3度',LEAD,LO,{ca:RED,cb:GRN,alt:'主旋律に下3度を機械的に付けた譜例'});
+/* 直し後 */
+var UPF=[['G4',1],['G4',1],['B4',1,T],['G4',1],['C5',1],['B4',1],['G4',2],['A4',1],['C5',1],['C5',2],['D5',1],['D5',1,{tag:'保留'}],['B4',2]];
+var LOF=[['C4',1],['C4',1],['E4',1],['C4',1],['E4',1,{tag:'直'}],['E4',1],['C4',2],['D4',1],['F4',1],['F4',2],['G4',1],['F4',1],['E4',2]];
+function sc2(id,A,B,an,bn,ca,cb,alt,ivl){PW.score(document.getElementById(id),{staves:STA,voices:[{n:an,col:ca,notes:lst(A)},{n:bn,col:cb,notes:lst(B)}],bpb:4,beatW:22,time:[4,4],perRow:[1,2],bpm:76,chords:CH,ivl:[0,1],alt:alt,maxScale:1.0,gap:30})}
+sc2('up3f',UPF,LEAD,'上3度','主旋律',BLU,RED,'直した上3度');
+sc2('low3f',LEAD,LOF,'主旋律','下3度',RED,GRN,'直した下3度');
+/* 3声 */
+var UP3=['G4','G4','C5','G4','C5','C5','A4','A4','A4','C5','C5','C5','D5','D5','B4','B4'];
+var LO3=['C4','C4','E4','C4','E4','E4','C4','C4','C4','F4','F4','F4','D4','F4','E4','E4'];
+function bt(a){var o=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[i])j++;o.push([a[i],j-i+1]);i=j+1}return o}
+PW.score(document.getElementById('three'),{staves:[{clef:'treble',voices:[0,1]},{clef:'treble',voices:[2]}],
+  voices:[{n:'上ハモ',col:BLU,notes:bt(UP3)},{n:'主旋律',col:RED,notes:lst(LEAD)},{n:'下ハモ',col:GRN,notes:bt(LO3)}],
+  bpb:4,beatW:30,time:[4,4],perRow:[2,4],bpm:76,chords:CH,gap:20,alt:'上ハモ・主旋律・下ハモの3声',maxScale:1.3});
+/* パッド */
+PW.score(document.getElementById('pad3'),{staves:[{clef:'treble',voices:[0,1]},{clef:'bass',voices:[2]}],
+  voices:[{n:'上',notes:[['G4',2],['A4',2],['A4',2],['G4',2]]},{n:'中',notes:[['E4',2],['E4',2],['F4',2],['D4',2]]},{n:'下',notes:[['C4',2],['C4',2],['C4',2],['B3',2]]}],
+  bpb:4,beatW:30,time:[4,4],perRow:[2,2],bpm:60,trace:true,chords:[{t:0,txt:'C',rn:'I'},{t:2,txt:'Am',rn:'vi'},{t:4,txt:'F',rn:'IV'},{t:6,txt:'G',rn:'V'}],alt:'ooh・aahのパッド 3声',maxScale:1.3});
+
+/* ---------- 3度の早見表 ---------- */
+var KEYS=[['C','C',0],['G','G',0],['D','D',0],['A','A',0],['E','E',0],['B','B',0],['F♯','F',1],['D♭','D',-1],['A♭','A',-1],['E♭','E',-1],['B♭','B',-1],['F','F',0]];
+var LET='CDEFGAB',PCL={C:0,D:2,E:4,F:5,G:7,A:9,B:11},MAJ=[0,2,4,5,7,9,11];
+function scale(l,acc){var s=[],li=LET.indexOf(l),t=PCL[l]+acc;
+  for(var i=0;i<7;i++){var L=LET[(li+i)%7],pc=(t+MAJ[i])%12,d=pc-PCL[L];if(d>6)d-=12;if(d<-6)d+=12;s.push(L+(d==1?'♯':d==-1?'♭':d==0?'':'?'))}return s}
+function drawTbl(k){
+  var K=KEYS[k],sc7=scale(K[1],K[2]),tb=document.getElementById('thirdtbl'),h='<tr><th>主旋律の音</th><th>3度上</th><th>3度下</th><th>6度上（＝3度下＋1オクターブ）</th></tr>';
+  for(var i=0;i<7;i++){
+    var up=(i+2)%7,dn=(i+5)%7,gu=(MAJ[up]-MAJ[i]+12)%12,gd=(MAJ[i]-MAJ[dn]+12)%12;
+    h+='<tr><th>'+(i+1)+'度　'+sc7[i]+'</th><td class="'+(gu==4?'mj':'mn')+'">'+sc7[up]+'（'+(gu==4?'長':'短')+'3度）</td><td class="'+(gd==4?'mj':'mn')+'">'+sc7[dn]+'（'+(gd==4?'長':'短')+'3度）</td><td>'+sc7[dn]+'（'+(gd==4?'長':'短')+'3度下の1オクターブ上）</td></tr>'}
+  tb.innerHTML=h}
+var ks=document.getElementById('keysel');
+KEYS.forEach(function(k,i){var o=document.createElement('option');o.value=i;o.textContent=k[0]+'メジャー';ks.appendChild(o)});
+ks.addEventListener('change',function(){drawTbl(+ks.value)});drawTbl(0);
+
+/* ---------- ダブルの聴き比べ（OfflineAudioContextで書き出し→音量をそろえて再生） ---------- */
+var SR=44100,DUR=3.1,NOTES=[[196,0,0.9],[220,0.9,0.9],[246.94,1.8,1.0]];
+function voice(ctx,dest,o){
+  var osc=ctx.createOscillator();osc.type='sawtooth';
+  NOTES.forEach(function(n,i){var t=n[1]+o.t;if(i===0)osc.frequency.setValueAtTime(n[0],0);else osc.frequency.setTargetAtTime(n[0],t,0.03)});
+  osc.detune.value=o.cents;
+  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=o.vib;lg.gain.value=o.vdep;lfo.connect(lg);lg.connect(osc.detune);
+  var env=ctx.createGain();env.gain.setValueAtTime(0,0);env.gain.setValueAtTime(0,o.t);env.gain.linearRampToValueAtTime(1,o.t+0.06);env.gain.setValueAtTime(1,o.t+2.6);env.gain.linearRampToValueAtTime(0,o.t+2.8);
+  var sum=ctx.createGain();
+  [[730,1,8],[1090,0.5,10],[2440,0.25,12]].forEach(function(f){var b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=f[0];b.Q.value=f[2];var g=ctx.createGain();g.gain.value=f[1];osc.connect(b);b.connect(g);g.connect(sum)});
+  var tail=sum;
+  if(o.fx){ /* コーラス: 揺れるディレイを足す */
+    var dry=ctx.createGain(),wet=ctx.createGain(),dl=ctx.createDelay(0.1),l2=ctx.createOscillator(),lg2=ctx.createGain(),pd=ctx.createStereoPanner(),pw=ctx.createStereoPanner(),mix=ctx.createGain();
+    dl.delayTime.value=0.020;l2.frequency.value=0.8;lg2.gain.value=0.004;l2.connect(lg2);lg2.connect(dl.delayTime);l2.start(0);l2.stop(DUR);
+    sum.connect(dry);sum.connect(dl);dl.connect(wet);dry.gain.value=0.7;wet.gain.value=0.7;pd.pan.value=-0.5;pw.pan.value=0.5;
+    dry.connect(pd);wet.connect(pw);pd.connect(mix);pw.connect(mix);mix.connect(env);
+  }else{sum.connect(env)}
+  var p=ctx.createStereoPanner();p.pan.value=o.pan;env.connect(p);p.connect(dest);
+  osc.start(0);lfo.start(0);osc.stop(DUR);lfo.stop(DUR);
+}
+var PRE={
+ solo:{v:[{pan:0,t:0,cents:0,vib:5.4,vdep:14}],cap:'① 1本だけ：中央に1本。'},
+ copy:{v:[{pan:-1,t:0,cents:0,vib:5.4,vdep:14},{pan:1,t:0,cents:0,vib:5.4,vdep:14}],cap:'② 同じ録音を2本：左と右に同じ音を振っています。中央の1本と同じ音になります。'},
+ nat:{v:[{pan:-0.6,t:0,cents:-5,vib:5.1,vdep:14},{pan:0.6,t:0.015,cents:6,vib:5.8,vdep:16}],cap:'③ 自然なダブル：2本目は15 ms遅れ、音程が約11セント（−5／＋6）違い、ビブラートの速さも違います。左右に60％振っています。'},
+ loose:{v:[{pan:-0.6,t:0,cents:-30,vib:5.1,vdep:14},{pan:0.6,t:0.07,cents:30,vib:5.8,vdep:16}],cap:'④ ずれすぎ：2本目は70 ms遅れ、音程が約60セント（−30／＋30）違います。'},
+ chorus:{v:[{pan:0,t:0,cents:0,vib:5.4,vdep:14,fx:true}],cap:'⑤ コーラス・エフェクト：1本の声に、約20 ms（±4 ms を0.8 Hzで揺らす）のディレイを足し、元の音を左・ディレイ音を右に寄せています。'}};
+var AC=null,BUF={},cur=null,btnCur=null;
+function ctx(){if(!AC){var A=window.AudioContext||window.webkitAudioContext;AC=new A()}if(AC.state==='suspended')AC.resume();return AC}
+function render(k){
+  if(BUF[k])return Promise.resolve(BUF[k]);
+  var O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new O(2,Math.round(SR*DUR),SR);
+  PRE[k].v.forEach(function(o){voice(oc,oc.destination,o)});
+  return new Promise(function(res,rej){var r=oc.startRendering();if(r&&r.then)r.then(res,rej);else oc.oncomplete=function(e){res(e.renderedBuffer)}}).then(function(b){
+    var s=0,pk=0,n=0,c,i,d;for(c=0;c<b.numberOfChannels;c++){d=b.getChannelData(c);for(i=0;i<d.length;i++){s+=d[i]*d[i];n++;if(Math.abs(d[i])>pk)pk=Math.abs(d[i])}}
+    var rms=Math.sqrt(s/n),g=Math.min(Math.pow(10,-18/20)/rms,Math.pow(10,-6/20)/pk);
+    BUF[k]={buf:b,gain:g};return BUF[k]});
+}
+function stop(){if(cur){try{cur.stop()}catch(e){}cur=null}if(btnCur){btnCur.setAttribute('aria-pressed','false');btnCur=null}}
+window.__dblStats=function(){return Promise.all(Object.keys(PRE).map(function(k){return render(k).then(function(r){var b=r.buf,s=0,pk=0,n=0,c,i,d;for(c=0;c<2;c++){d=b.getChannelData(c);for(i=0;i<d.length;i++){var x=d[i]*r.gain;s+=x*x;n++;if(Math.abs(x)>pk)pk=Math.abs(x)}}return k+': RMS '+(20*Math.log10(Math.sqrt(s/n))).toFixed(1)+' dBFS, peak '+(20*Math.log10(pk)).toFixed(1)+' dBFS'})}))};
+document.getElementById('dblctl').addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;var k=b.dataset.k;stop();if(k==='stop')return;
+  var c=ctx();b.setAttribute('aria-pressed','true');btnCur=b;
+  render(k).then(function(r){if(btnCur!==b)return;var s=c.createBufferSource(),g=c.createGain();s.buffer=r.buf;g.gain.value=r.gain;s.connect(g);g.connect(c.destination);s.start();cur=s;
+    document.getElementById('dblcap').textContent=PRE[k].cap;s.onended=function(){if(cur===s){cur=null;b.setAttribute('aria-pressed','false');btnCur=null}}}).catch(function(){b.setAttribute('aria-pressed','false');document.getElementById('dblcap').textContent='このブラウザでは音を作れませんでした。'});
+});
+
+/* ---------- 配置図 ---------- */
+var NS='http://www.w3.org/2000/svg';
+function el(svg,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;svg.appendChild(e);return e}
+var ms=document.getElementById('mixsvg'),mm='s';
+var MIX={ /* 名前, 色, [パン, dB] */
+ n:[['主旋律',RED,[[0,0]]],['ダブル','#a8741a',[[-25,-8],[25,-8]]],['ハモリ（上・下）',BLU,[[-35,-6],[35,-6]]],['コーラス（ooh・aah）',GRN,[[-55,-10],[55,-10]]]],
+ s:[['主旋律',RED,[[0,0]]],['ダブル','#a8741a',[[-50,-8],[50,-8]]],['ハモリ（上・下）',BLU,[[-60,-6],[60,-6]]],['コーラス（ooh・aah）',GRN,[[-80,-10],[80,-10]]]],
+ w:[['主旋律',RED,[[0,0]]],['ダブル','#a8741a',[[-75,-8],[75,-8]]],['ハモリ（上・下）',BLU,[[-90,-6],[90,-6]]],['コーラス（ooh・aah）',GRN,[[-100,-10],[100,-10]]]]};
+var CAP={n:'狭め：モノラルで聴いても崩れにくい。個性の強い声や、アコースティックな曲向き。',s:'標準：まずここから。ダブルは左右に中程度、ハモリはその外、パッドが最も広い。',w:'広め：ステレオで聴いたときの広がりは最大。モノラルで聴くと、ダブル・ハモリが弱まりやすい。'};
+function px(p){return 150+(p+100)/200*580}
+function drawMix(){
+  ms.innerHTML='';
+  [-100,-50,0,50,100].forEach(function(p){el(ms,'line',{x1:px(p),y1:34,x2:px(p),y2:290,stroke:p===0?'#2a241d':'#ddd0b2','stroke-width':p===0?1.4:1});
+    el(ms,'text',{x:px(p),y:22,'text-anchor':'middle','font-size':11,fill:'#6f6455'},p===0?'C':(p<0?'L':'R')+Math.abs(p))});
+  MIX[mm].forEach(function(r,i){var y=70+i*64;
+    el(ms,'text',{x:140,y:y+5,'text-anchor':'end','font-size':12.5,fill:'#2a241d'},r[0]);
+    r[2].forEach(function(q){var rad=Math.max(8,16+q[1]*0.9);
+      el(ms,'circle',{cx:px(q[0]),cy:y,r:rad,fill:r[1],'fill-opacity':.55,stroke:r[1]});
+      el(ms,'text',{x:px(q[0]),y:y+rad+14,'text-anchor':'middle','font-size':10.5,fill:'#6f6455'},(q[0]===0?'C':(q[0]<0?'L':'R')+Math.abs(q[0]))+'　'+q[1]+' dB')})});
+  document.getElementById('mixcap').textContent=CAP[mm]+'（円の大きさは音量の目安）';
+}
+document.getElementById('mixctl').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;mm=b.dataset.m;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawMix()});
+drawMix();
+})();
+</script>
+</body>
+</html>
