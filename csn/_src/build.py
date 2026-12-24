@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""CSN（作曲・編曲）の練習アプリを組み立てる。実行：python3 csn/_src/build.py
+  csn/020/, csn/025/            日本語版（tpl020.html・judge.js / shell025.html・ui.js・app025.js から）
+  csn/020/en/, csn/025/en/      英語版（en_csn.py の対応表で置き換え）
+  songcraft/key-finder-en.html  songcraft/key-finder.html から英語版を作る（en_kf.py）
+日本語が英語版に残ったら止まる。日本語側の文を変えたら対応表も直す。"""
+import re,sys
+from pathlib import Path
+D=Path(__file__).resolve().parent; ROOT=D.parent.parent; SITE='https://kazufumi01.github.io'
+sys.path.insert(0,str(D)); sys.dont_write_bytecode=True
+import en_csn,en_kf
+rd=lambda n:(D/n).read_text('utf8')
+JA=re.compile(r'[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]')
+APPS=[('010','Key Finder'),('020','Chord Fit'),('025','Chord Motion')]
+DESC={
+ ('010','ja'):('CSN010 Key Finder｜メロディーのキーを見つける','メロディーを聴いてキーを答える無料の練習アプリ。終わりの音・ドローン・使われている音・3度など、6つのヒントで判別の考え方を学ぶ。'),
+ ('010','en'):('CSN010 Key Finder | Find the key of a melody','A free exercise: listen to a melody and name its key. Six hints teach the method, from the last note and a drone test to the scale and the 3rd.'),
+ ('020','ja'):('CSN020 Chord Fit｜メロディーにコードを付ける','小節ごとにコードを選び、音で確かめて判定する無料の練習アプリ。3つの基本コードから、7th・セカンダリードミナント・分数コード・テンションまで6段階。'),
+ ('020','en'):('CSN020 Chord Fit | Add chords to a melody','A free exercise: choose a chord for each bar, hear it, and check it. Six levels, from basic triads to 7ths, secondary dominants, slash chords and tensions.'),
+ ('025','ja'):('CSN025 Chord Motion｜コードの響きを覚えて動かす','sus4・add9・aug・dim を聴き分け、ツーファイブやセカンダリードミナントで進行を作り替える無料の練習アプリ。'),
+ ('025','en'):('CSN025 Chord Motion | Learn chord colours and make them move','A free exercise: tell sus4, add9, aug and dim apart by ear, then rework progressions with ii–V, secondary dominants and passing chords.')}
+NAVCSS='''.csn-nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--sub)}.csn-nav a{color:var(--sub);text-decoration:none}.csn-nav a:hover{color:var(--text);text-decoration:underline}.csn-nav a[aria-current]{color:var(--text);font-weight:700}.csn-nav .lg{margin-left:auto}
+.task .chip{flex:none}
+.csn-foot{padding:14px 12px 20px;font-size:12px;color:var(--sub)}.csn-foot a{color:var(--sub)}'''
+def url(n,l):
+    return (f'/songcraft/key-finder{"-en" if l=="en" else ""}.html' if n=='010' else f'/csn/{n}/{"en/" if l=="en" else ""}')
+def nav(n,l):
+    home,t=('/#compose','← Composing &amp; arranging') if l=='en' else ('/ja/#compose','← 作曲・編曲の目次')
+    o='ja' if l=='en' else 'en'
+    links=''.join(f'<a href="{url(a,l)}"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t2}</a>' for a,t2 in APPS)
+    return f'<nav class="csn-nav" aria-label="CSN"><a href="{home}">{t}</a>{links}<a class="lg" href="{url(n,o)}" hreflang="{o}" lang="{o}">{"日本語" if o=="ja" else "English"}</a></nav>'
+def head(n,l):
+    t,d=DESC[n,l]
+    return f'''<title>{t}</title>
+<meta name="description" content="{d}">
+<meta name="theme-color" content="#0E1115">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Audio Anatomy Labs">
+<meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
+<meta property="og:url" content="{SITE}{url(n,l)}"><meta property="og:image" content="{SITE}/assets/csn{n}-main{"-en" if l=="en" else ""}.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{url(n,l)}">
+<link rel="alternate" hreflang="ja" href="{SITE}{url(n,'ja')}"><link rel="alternate" hreflang="en" href="{SITE}{url(n,'en')}">
+<link rel="icon" href="data:,">'''
+def foot(l):
+    return f'<footer class="csn-foot">by <a href="{"/" if l=="en" else "/ja/"}#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida</footer>'
+def english(s,pairs,name):
+    s=re.sub(r'/\*(?:(?!\*/).)*?\*/',lambda m:'' if JA.search(m[0]) else m[0],s,flags=re.S)
+    s=re.sub(r'(?m)(^|[ ;{}])//[^\n]*$',lambda m:m[1] if JA.search(m[0]) else m[0],s)
+    unused=[]
+    for ja,en in sorted(pairs,key=lambda p:-len(p[0])):
+        if ja in s: s=s.replace(ja,en)
+        else: unused.append(ja)
+    s=s.replace('<html lang="ja">','<html lang="en">')
+    left=[(i+1,l) for i,l in enumerate(s.split('\n')) if JA.search(l.replace('>日本語</a>',''))]
+    if unused: print(name,'対応表の未使用:',*unused,sep='\n  ')
+    if left:
+        for i,l in left: print(name,i,[l[max(0,m.start()-30):m.end()+30] for m in list(JA.finditer(l))[:1]])
+        sys.exit('英語版に日本語が残っています')
+    return s
+def out(p,s): p=ROOT/p; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(s,'utf8'); print('wrote',p.relative_to(ROOT),len(s))
+def page(s,n,l): return s.replace('%HEAD%',head(n,l)).replace('%NAV%',nav(n,l)).replace('%FOOT%',foot(l)).replace('/*NAVCSS*/',NAVCSS)
+
+tpl=rd('tpl020.html'); css=tpl.split('<style>')[1].split('</style>')[0].replace('/*NAVCSS*/','')
+s020=tpl.replace('/*JUDGE*/',rd('judge.js'))
+s025=rd('shell025.html').replace('%BRAND%','CSN025').replace('%BODY%','m025').replace('%GEN%','∞ このSTEPの問題を作る').replace('%RVTIP%','このSTEPの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて一度答えてみましょう。').replace('/*SCRIPT*/',rd('ui.js')+rd('app025.js')).replace('/*CSS020*/',css)
+for n,s,p in (('020',s020,en_csn.C020),('025',s025,en_csn.C025)):
+    out(f'csn/{n}/index.html',page(s,n,'ja'))
+    used=[q for q in en_csn.COMMON if q[0] in s]
+    out(f'csn/{n}/en/index.html',page(english(s,used+p,'CSN'+n),n,'en'))
+kf=(ROOT/'songcraft/key-finder.html').read_text('utf8')
+bar=re.compile(r'<!--csn-nav-->.*?<!--/csn-nav-->',re.S)
+hd=re.compile(r'<!--csn-head-->.*?<!--/csn-head-->',re.S)
+assert bar.search(kf) and hd.search(kf)
+H=lambda l:'<!--csn-head-->'+head('010',l)+'<!--/csn-head-->'
+wrap=lambda l:'<!--csn-nav--><style>'+NAVCSS.replace('var(--sub)','#A3B1C2').replace('var(--text)','#E8EAED').split('\n')[0]+'</style>'+nav('010',l)+'<!--/csn-nav-->'
+kf2=hd.sub(lambda m:H('ja'),bar.sub(lambda m:wrap('ja'),kf))
+if kf2!=kf: out('songcraft/key-finder.html',kf2)
+out('songcraft/key-finder-en.html',hd.sub(lambda m:H('en'),bar.sub(lambda m:wrap('en'),english(hd.sub('<!--csn-head--><!--/csn-head-->',bar.sub('<!--csn-nav--><!--/csn-nav-->',kf2)),[p for p in en_kf.P if p[0]!='← Audio Anatomy Labs 目次'],'KF'))))
