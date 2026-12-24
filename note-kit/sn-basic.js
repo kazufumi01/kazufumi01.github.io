@@ -35,6 +35,7 @@ document.body.innerHTML=`
   <section class="sn-card sn-plug" id="sn-panel"></section>
 </main>
 <footer class="sn-foot">${T('ラボ・ノートは無料公開ですが、著作権などの権利は Johan Plus Kei にあります。','These labs and notes are free to use; all rights reserved by Johan Plus Kei.')} © Johan Plus Kei · Kazufumi Nishida</footer>`;
+window.jpkBar&&jpkBar(); // the shared top bar was in the body just replaced
 document.title=`${C.title}｜Study Note`;
 // shared helper for panels: L.set(key,x,y,w,h,axis) while drawing; marks may add x:[lo,hi] (axis units) or x:v (±10 px)
 self.SNLOC=svg=>{const o={R:{},A:{},W:800,clear(W){o.R={};o.A={};o.W=W;},set(k,x,y,w,h,ax){o.R[k]=[x,y,w,h];if(ax)o.A[k]=ax;},

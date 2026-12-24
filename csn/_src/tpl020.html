@@ -66,7 +66,7 @@ canvas{width:100%;height:380px;display:block;background:var(--bg);touch-action:m
 .note{color:var(--sub);font-size:12px;padding:8px 16px}
 /*NAVCSS*/
 .row.act{display:flex;gap:6px;align-items:stretch}.act .sp{flex:1}.act button{height:48px}.act #play,.act #check,.act #newq{min-width:120px;font-size:14px}.act #play{min-width:140px;display:flex;align-items:center;justify-content:center;font-size:18px}.act #play small{font:700 12px sans-serif;letter-spacing:.12em;margin-left:8px}.act #loop{min-width:64px}.act .help{align-items:stretch}@media (max-width:600px){.row.act{flex-wrap:wrap}.act .sp{display:none}.act #play,.act #check,.act #newq{min-width:0;flex:2;order:-1}.act #loop{min-width:0;flex:1;order:-1}.act #prev{margin-right:auto}.act::before{content:"";flex-basis:100%;order:0}.act #prev,.act .help{order:1}.mine .act .help{margin-left:auto}}
-</style></head><body>
+</style></head><body><script src="/assets/site/bar.js"></script>
 %NAV%
 <div class="top"><div class="brand"><b>CSN020</b><button id="lv1" title="Level 1：I・IV・V・vi">1</button><button id="lv2" title="Level 2：Dm・Em・7th">2</button><button id="lv3" title="Level 3：他のキー">3</button><button id="lv4" title="Level 4：セカンダリードミナントとモーダルインターチェンジ">4</button><button id="lv5" title="Level 5：分数コードとベース">5</button><button id="lv6" title="Level 6：テンション">6</button><button id="my" title="自分のメロディーにコードをつける">MY</button></div><span id="steps"></span><span style="flex:1"></span><select id="qsel" aria-label="問題を選ぶ"></select><button id="gen">∞ このSTEPの問題を作る</button><span class="lbl" style="margin:0 0 0 8px" id="qno"></span></div>
 <div class="main">
