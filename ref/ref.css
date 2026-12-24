@@ -51,4 +51,3 @@ pre.math{background:var(--page);border:1px solid var(--line);border-left:3px sol
 .gh{font-family:var(--serif);font-size:22px;margin:34px 0 2px;padding-top:12px;border-top:2px solid var(--ink);font-weight:600;line-height:1.35}
 .gd{font-size:13px;color:var(--muted);margin:0 0 2px}
 .gh+.gd+.grid{margin-top:8px}
-select{max-width:100%}
