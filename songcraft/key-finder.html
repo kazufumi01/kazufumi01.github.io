@@ -408,13 +408,14 @@ function loadGenerated(diff,modeOpt,bars,seed){
 /* ---------- audio ---------- */
 let ctx=null, master=null, drone=null, voices=[], timers=[];
 function ensureCtx(){
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.55;
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});master=ctx.createGain();master.gain.value=0.55;
     const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;master.connect(comp);comp.connect(ctx.destination)}
   if(ctx.state==='suspended')ctx.resume();
 }
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function tone(m,t,dur,vol){
   vol=vol||0.22;
+  voices=voices.filter(v=>v.end>ctx.currentTime-1);
   const g=ctx.createGain(), f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=2800;
   const o1=ctx.createOscillator(), o2=ctx.createOscillator(), g2=ctx.createGain();
   o1.type='triangle'; o1.frequency.value=hz(m); o2.type='sine'; o2.frequency.value=hz(m)*2; g2.gain.value=0.25;
@@ -424,7 +425,7 @@ function tone(m,t,dur,vol){
   g.gain.setValueAtTime(vol*0.55,t+Math.max(0.2,dur));
   g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.2,dur)+0.25);
   o1.start(t); o2.start(t); o1.stop(t+dur+0.35); o2.stop(t+dur+0.35);
-  voices.push(o1,o2);
+  voices.push({o1,o2,g,end:t+Math.max(0.2,dur)+0.6});
 }
 function startDrone(pc){
   ensureCtx(); stopDrone();
@@ -442,7 +443,8 @@ let playing=false;
 function setPlaying(on){playing=on;const b=document.getElementById('btn-play');if(b)b.innerHTML=on?'■<small>STOP</small>':'▶<small>PLAY</small>'}
 function stopAll(){
   timers.forEach(clearTimeout); timers=[]; setPlaying(false);
-  if(ctx){const t=ctx.currentTime; voices.forEach(o=>{try{o.stop(t+0.02)}catch(e){}}); voices=[]}
+  if(ctx){ // 鳴っている音は急に止めず、30msでフェードしてから止める（プチ音対策）
+    const t=ctx.currentTime; voices.forEach(v=>{try{if(v.end<t)return;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+0.03);v.o1.stop(t+0.05);v.o2.stop(t+0.05)}catch(e){}}); voices=[]}
   stopDrone(); setPlayIdx(-1);
 }
 function playMelody(withDrone){
@@ -837,6 +839,13 @@ const bpm=document.getElementById('bpm');
 bpm.addEventListener('input',()=>{state.bpm=+bpm.value;document.getElementById('bpm-val').textContent=bpm.value});
 document.querySelectorAll('.dur').forEach(b=>b.addEventListener('click',()=>{state.dur=+b.dataset.dur;document.querySelectorAll('.dur').forEach(x=>x.classList.toggle('on',x===b))}));
 document.getElementById('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-key]');if(!k)return;e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);addNote(+k.dataset.key)});
+/* ロールのダブルタップ／ダブルクリックで 再生・停止（Edit中はタップで音を置く・消すので無効） */
+(function(){const r=document.getElementById('roll');let last=0,lx=0,ly=0;
+  let tg=0;const toggle=()=>{const n=performance.now();if(n-tg<600)return;tg=n;if(playing)stopAll();else playMelody(false)};
+  r.addEventListener('pointerup',e=>{if(editMode||e.pointerType==='mouse')return;const n=performance.now();
+    if(n-last<350&&Math.hypot(e.clientX-lx,e.clientY-ly)<30){last=0;e.preventDefault();toggle()}else{last=n;lx=e.clientX;ly=e.clientY}});
+  r.addEventListener('dblclick',e=>{if(editMode)return;e.preventDefault();toggle()});
+  r.style.touchAction='manipulation';})();
 document.getElementById('ed-on').addEventListener('click',e=>{editMode=!editMode;e.currentTarget.setAttribute('aria-pressed',editMode);document.querySelector('.kf-roll').classList.toggle('editing',editMode)});
 document.getElementById('roll').addEventListener('click',e=>{
   const r=e.target.closest('[data-m]');
