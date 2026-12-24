@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+%HEAD%
+<style>
+:root{--bg:#0E1115;--panel:#151A21;--raised:#222A35;--line:#2B3542;--sel:#3B485A;--bar:#2B3542;--btn:#1C242E;--text:#E8EAED;--sub:#A3B1C2;--data:#8BE9FF;--target:#FFB84D;--gr:#FF6B5E}
+*{box-sizing:border-box;border-radius:0}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"Hiragino Sans",sans-serif}
+.top{min-height:44px;flex-wrap:wrap;background:var(--bar);display:flex;align-items:center;gap:2px;padding:0 12px}
+.top b{letter-spacing:.12em;font-size:11px;margin-right:16px}
+button{font:700 11px/1 inherit;letter-spacing:.12em;text-transform:uppercase;background:var(--btn);color:var(--text);border:0;height:32px;padding:0 14px;cursor:pointer}
+button.sel{background:#4B5A6E}button.hot{background:var(--text);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--text)}
+.task{padding:12px 16px;display:flex;gap:10px;align-items:center;background:var(--panel);margin-top:12px}
+.chip{width:22px;height:22px;background:var(--text);color:var(--bg);font:700 12px/22px monospace;text-align:center}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--sub);text-transform:uppercase;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;margin-top:12px}
+.p{background:var(--panel);padding:14px 16px}
+#bars{display:grid;flex:1;min-width:0}
+.lane{display:flex;margin-bottom:6px}
+.transport{width:58px;flex:none;display:flex;flex-direction:column;gap:2px;padding:18px 4px 0 0}
+.transport #play{flex:1;height:auto;font-size:22px;padding:0;letter-spacing:0}.transport #play small{display:block;font:700 10px sans-serif;letter-spacing:.12em;margin-top:6px}
+.transport #loop{height:30px;padding:0;letter-spacing:.06em}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px 0}#steps{display:flex;flex-wrap:wrap;gap:2px}#steps button{text-transform:none}
+#prog{font-size:12px;color:var(--sub)}#prog button{margin-left:8px}
+.bar{padding:0 1px;display:flex;flex-direction:column;gap:2px;min-width:0}.bar .n{font-size:11px;color:var(--sub);font-weight:700;text-align:center;white-space:nowrap}.bar.now .n{background:var(--text);color:var(--bg)}
+.bar button{height:28px;font-size:14px;padding:0;letter-spacing:0;text-transform:none;white-space:nowrap;min-width:0}
+.bar button i{font:400 10px/1 sans-serif;color:var(--sub);margin-left:4px}
+.bar button.sel{background:var(--text);color:var(--bg)}.bar button.sel i{color:var(--bg)}
+.mark{margin-left:4px}
+.bar button.alt{outline:2px dashed var(--target);outline-offset:-2px}
+.altrow{display:flex;gap:2px;margin-bottom:2px}.altrow button{height:auto;min-height:32px;padding:6px 8px;letter-spacing:0;text-transform:none;font-size:12px;line-height:1.4}
+.altrow .see{flex:1;text-align:left}.altrow.on .see{background:var(--sel);box-shadow:inset 3px 0 0 var(--target)}.altrow .see small{display:block;color:var(--sub);font-weight:400}
+.brand{display:flex;align-items:center;gap:2px}.brand button{padding:0 9px}.brand b{margin-right:8px}
+.bar.l2{display:grid;grid-template-columns:1fr 1fr;align-content:start}.bar.l2 .n,.bar.l2 .sev{grid-column:1/-1}
+.bar.l2 button{font-size:13px;height:26px}.bar.l2 .sev{height:22px;font-size:11px;background:var(--raised);color:var(--sub)}.bar.l2 .sev.on{background:var(--target);color:var(--bg);font-weight:700}
+.bar button.sel.alt{outline-color:var(--target);outline-width:3px}
+canvas{width:100%;height:380px;display:block;background:var(--bg);touch-action:manipulation;user-select:none;-webkit-user-select:none}select{height:32px;background:var(--btn);color:var(--text);border:0;padding:0 8px;font:12px sans-serif}
+.card{background:var(--raised);padding:10px 12px;margin-bottom:6px;border-left:3px solid var(--data)}.card.m{border-color:var(--gr)}.card.d{border-color:var(--target)}
+.card b{font-size:11px;letter-spacing:.12em}.card small{display:block;color:var(--sub)}
+.hint{display:flex;gap:8px;margin-bottom:8px;cursor:pointer;align-items:flex-start}.hint .chip{background:var(--raised);color:var(--text)}.hint.on .chip{background:var(--text);color:var(--bg)}
+.hint span{color:var(--sub)}.hint.on span{color:var(--text)}.hint span.t{display:none}.hint.on span.t{display:inline}.hint.on span.c{display:none}
+.row{display:flex;gap:2px;flex-wrap:wrap;margin-top:8px}
+/* 上の操作列・学習の順番・TASK の左端を Roll パネル（左列260＋間隔12）にそろえ、HINT は左列を上まで使う */
+@media(min-width:901px){.brand{min-width:258px;flex:none;margin-right:14px}}
+.main{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"hint task" "hint roll" "hint result";column-gap:12px;margin-top:12px}
+.main .steps{grid-area:steps;padding:0;align-content:start}.main .task{grid-area:task;margin-top:0}.main .hnt{grid-area:hint}.main .rol{grid-area:roll;margin-top:12px;min-width:0}
+#alt{color:var(--sub);font-size:12px;margin-top:4px}
+.win{color:var(--data);border:1px solid var(--data);font-size:15px;font-weight:700;padding:5px 10px}.win small{font-size:12px;font-weight:400;margin-left:12px;color:var(--sub)}
+.rol{position:relative}
+.bar.l4{grid-template-columns:repeat(6,1fr)}.bar.l4 .n,.bar.l4 .sev{grid-column:1/-1}.bar.l4 button[data-t]{grid-column:span 3;height:24px}.bar.l4 .sp{grid-column:span 2;height:24px;font-size:12px;background:var(--raised)}.bar.l4 .sp.sel{background:var(--target);color:var(--bg)}.bar.l4.lock .sp.sel{background:var(--sel)}
+#steps{display:flex;flex-wrap:wrap;gap:2px}#steps button{text-transform:none;padding:0 10px;letter-spacing:.04em}
+.main .out{grid-area:result;margin-top:12px;min-width:0}
+#res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}#res>:not(.card){grid-column:1/-1}#res .card{margin:0}
+#res .to{display:block;margin-top:6px;font-size:11px;font-weight:700;color:var(--target)}
+#res .win{margin:0}
+#prog{font-size:12px;color:var(--sub);margin-top:8px}
+.hint .chip{flex:none}.hint.pick .chip{min-width:22px;text-align:center;background:var(--target);color:var(--bg)}
+.brand b{letter-spacing:.02em}.brand button{padding:0;min-width:23px}.brand #my{min-width:38px}
+#ed{align-items:center;margin:0 0 8px;flex-wrap:wrap}#ed[hidden]{display:none}label.btn{cursor:pointer;background:var(--raised);padding:0 10px;height:30px;line-height:30px;font-size:12px}
+.mine #qsel,.mine #gen,.mine #prev,.mine #newq,.mine #steps{display:none}.mine #roll{cursor:crosshair;touch-action:none}
+.bar.two{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}.bar.two .n,.bar.two .vs{grid-column:1/-1}.bar.two .k{height:22px;padding:0;font-size:12px;background:var(--raised)}.bar.two .k.sel{background:var(--target);color:var(--bg)}.bar.two .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(64px,100%),1fr));gap:2px;align-content:start;min-height:74px}.bar.two .vs button{height:22px;padding:0;font-size:12px}
+.bar.l7 .sp{grid-column:span 3;font-size:11px;overflow:hidden}
+.help{position:relative;display:flex;gap:1px}.help #rvq{padding:0 10px;color:var(--sub)}.tip{display:none;position:absolute;right:0;bottom:calc(100% + 6px);width:260px;z-index:5;background:var(--raised);border:1px solid var(--sub);padding:10px 12px;font-size:12px;line-height:1.6;letter-spacing:0;text-transform:none;text-align:left}.tip b{display:block;margin-bottom:4px}.help.open .tip{display:block}@media(hover:hover){.help:hover .tip{display:block}}@media(max-width:900px){.tip{position:fixed;left:16px;right:16px;bottom:16px;width:auto}}
+.transport #play{min-height:60px}#stage{margin:0 0 8px}#stage[hidden]{display:none}#stage button{text-transform:none;letter-spacing:.04em}.rol.bass .bar.two .vs{display:none}
+.hint.zero{cursor:default;margin-bottom:12px}.hint.zero span{color:var(--text)}.hint.zero .chip{background:var(--target);color:var(--bg)}
+.bar.lock button{opacity:.3;cursor:default}.bar.lock button.sel{opacity:1;background:var(--sel);color:var(--text)}.bar.lock button.sel i{color:var(--sub)}.bar.lock .sev{opacity:1;cursor:pointer}.bar.lock .sev.on{background:var(--target);color:var(--bg)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "roll" "result" "hint"}.main .hnt{margin-top:12px}}
+.note{color:var(--sub);font-size:12px;padding:8px 16px}
+/*NAVCSS*/
+</style></head><body>
+%NAV%
+<div class="top"><div class="brand"><b>CSN020</b><button id="lv1" title="Level 1：I・IV・V・vi">1</button><button id="lv2" title="Level 2：Dm・Em・7th">2</button><button id="lv3" title="Level 3：他のキー">3</button><button id="lv4" title="Level 4：セカンダリードミナントとモーダルインターチェンジ">4</button><button id="lv5" title="Level 5：分数コードとベース">5</button><button id="lv6" title="Level 6：テンション">6</button><button id="my" title="自分のメロディーにコードをつける">MY</button></div><span id="steps"></span><span style="flex:1"></span><select id="qsel" aria-label="問題を選ぶ"></select><button id="gen">∞ このSTEPの問題を作る</button><span class="lbl" style="margin:0 0 0 8px" id="qno"></span></div>
+<div class="main">
+<div class="task"><span class="chip">1</span><b style="letter-spacing:.12em;font-size:12px">TASK</b><span id="task"></span></div>
+ <div class="p hnt"><div class="lbl">Hint</div><div class="hint zero"><span class="chip">0</span><span>まず聴いて一度答えてみましょう。</span></div><div id="hints"></div><div id="alt" aria-live="polite"></div><div id="alts"></div></div>
+ <div class="p rol"><div class="row" id="ed" hidden><select id="mkey" aria-label="キー"></select><select id="mbars" aria-label="小節数"><option value="4">4小節</option><option value="8">8小節</option></select><span class="lbl">音の長さ</span><button data-len="0.5">8分</button><button data-len="1">4分</button><button data-len="2">2分</button><button data-len="4">全</button><label class="btn">MIDI読込<input type="file" id="mfile" accept=".mid,.midi,audio/midi" hidden></label><button id="mclr">Clear</button><span class="lbl" style="margin-left:auto">クリックで置く／消す・ドラッグで移動・右端で長さ</span></div><div class="row" id="stage" hidden><button data-st="1">① ベースとメロで聴く</button><button data-st="2">② コードを重ねる</button></div><div class="lane"><div class="transport"><button id="play" class="hot">▶<small>PLAY</small></button><button id="loop" aria-pressed="true" class="sel">LOOP</button></div><div id="bars"></div></div><canvas id="roll"></canvas><div class="row"><button id="mel" class="sel">Melody</button><button id="chd" class="sel">Chords</button><button id="nm">C D E</button><span id="pv" style="color:var(--target);font-size:11px;align-self:center;margin-left:8px"></span><span style="flex:1"></span><button id="prev" title="←キー">← Prev</button><button id="newq" title="→キー">Next →</button><span class="help"><button id="reveal" aria-describedby="rvtip">Reveal</button><button id="rvq" aria-label="Revealの説明" aria-expanded="false">?</button><span class="tip" role="tooltip" id="rvtip"><b>REVEAL（リビール）＝答えを見る</b>解答例をコード欄に入れて、判定まで表示します。今の選択は置き換わります。まだCHECKしていない問題では、合格の記録で不正解になります。</span></span><button id="check" class="hot">Check</button></div></div>
+ <div class="p out"><div id="res" aria-live="polite"></div><div id="prog"></div></div>
+</div>
+%FOOT%
+<script>
+/*JUDGE*/
+const $=s=>document.querySelector(s);
+const {CHORDS,MODES,ALL,PROBLEMS}=CSN020;
+const STEPS12=[{mode:'C',type:'基本'},{mode:'Am',type:'基本'},{mode:'C',type:'歌メロ'},{mode:'Am',type:'歌メロ'},{mode:'Mix',type:null}];
+// Level 3：off は C・Am からの移調（半音）。mode 'Key' は長調と短調を交互に出す
+const STEPS3=[{mode:'Key',type:'基本',off:-5,label:'G・Em 基本'},{mode:'Key',type:'基本',off:5,label:'F・Dm 基本'},{mode:'Key',type:'歌メロ',off:-5,label:'G・Em 歌メロ'},{mode:'Key',type:'歌メロ',off:5,label:'F・Dm 歌メロ'},{mode:'Mix',type:null,label:'5調 MIX'}];
+const KEYS3=[0,-5,5,2,-2]; // C/Am, G/Em, F/Dm, D/Bm, B♭/Gm
+let STEPS=STEPS12;
+const stepName=s=>s.label||(s.mode==='Mix'?'MIX':`${s.mode} ${s.type}`);
+let mine=false,level=1,step=0,startIdx=0,tail=[],gens=[],hist=[],done={},sev=[];
+// 進み具合はレベルごとにこのブラウザに保存（生成問題は保存しない）
+const KEY=()=>level===1?'csn020-progress':'csn020-progress-'+level;
+const mem=[0,1,2,3,4,5,6,7].map(()=>({tail:[],gens:STEPS12.map(()=>[])}));
+function load(){
+ STEPS=level===3?STEPS3:STEPS12;step=0;startIdx=0;hist=STEPS.map(()=>[]);done={};tail=mem[level].tail;gens=mem[level].gens;
+ try{const s=JSON.parse(localStorage.getItem(KEY())||'null');if(s&&s.hist.length===STEPS.length){hist=s.hist;done=s.done;step=s.step;startIdx=s.idx|0}}catch(e){}
+}
+try{level=[2,3,4,5,6].includes(+localStorage.getItem('csn020-level'))?+localStorage.getItem('csn020-level'):1}catch(e){}
+load();
+const save=()=>{try{localStorage.setItem('csn020-level',level);localStorage.setItem(KEY(),JSON.stringify({hist,done,step,idx:resume.step===step&&resume.idx<fixed(step).length?resume.idx:0}))}catch(e){}};
+// MIX: メジャーとマイナーを交互に並べる
+const MIXED=(()=>{const a=PROBLEMS.filter(p=>p.mode==='C'),b=PROBLEMS.filter(p=>p.mode==='Am'),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(b[i])o.push(b[i]);if(a[i])o.push(a[i])}return o})();
+// Level 3 は長調から始める（C由来→Am由来の順に交互）
+const KEYED=(()=>{const a=PROBLEMS.filter(p=>p.mode==='C'),b=PROBLEMS.filter(p=>p.mode==='Am'),o=[];for(const t of ['基本','歌メロ']){const x=a.filter(p=>p.type===t),y=b.filter(p=>p.type===t);for(let i=0;i<Math.max(x.length,y.length);i++){if(x[i])o.push(x[i]);if(y[i])o.push(y[i])}}return o})();
+let view=STEPS[step].mode,idx=startIdx,resume={step,idx:startIdx},ans=[],showM=true,showC=true,solfa=false,checked=false,res=null,preview=null,rows=[];
+const shown=()=>preview||ans;
+// 本編（Nextで進む一本道）：STEP1の課題 → … → STEP5 MIX → 自動生成(tail)。練習(gens)は「このSTEPの問題を作る」で足す寄り道
+const cache4={};
+function fixed4(i){
+ if(cache4[i])return cache4[i];
+ const {mode,type}=STEPS12[i];
+ if(mode==='Mix'){const a=[0,1,2,3].map(fixed4),o=[];for(let k=0;k<8;k++)a.forEach(x=>{if(x[k])o.push(x[k])});return cache4[i]=o}
+ if(type==='基本')return cache4[i]=Array.from({length:8},(_,k)=>CSN020.generate(4100+i*100+k,mode,type,4));
+ const home=MODES[mode].home;
+ return cache4[i]=PROBLEMS.filter(p=>p.mode===mode&&p.type===type&&CSN020.allOk(p,CSN020.palette(4,mode),4).some(a=>a[0]===home&&a[a.length-1]===home));
+}
+const cache56={};
+function fixed56(i){
+ const key=level+':'+i;if(cache56[key])return cache56[key];
+ const {mode,type}=STEPS12[i];
+ if(mode==='Mix'){const a=[0,1,2,3].map(fixed56),o=[];for(let k=0;k<8;k++)a.forEach(x=>{if(x[k])o.push(x[k])});return cache56[key]=o}
+ return cache56[key]=Array.from({length:8},(_,k)=>CSN020.generate(level*1000+i*100+k,mode,type,level));
+}
+const fixed=i=>level>=5?fixed56(i):level===4?fixed4(i):STEPS[i].mode==='Mix'?MIXED:STEPS[i].mode==='Key'?KEYED.filter(p=>p.type===STEPS[i].type):PROBLEMS.filter(p=>p.mode===STEPS[i].mode&&p.type===STEPS[i].type);
+const base=()=>step===STEPS.length-1?[...fixed(step),...tail]:fixed(step);
+const list=()=>[...base(),...gens[step]];
+const P=()=>mine?myProb():list()[idx];
+const palette=()=>CSN020.palette(level,view);
+const {base:triad,SEVENTH}=CSN020;
+const is7=c=>/7$/.test(c);
+// Level 4 のノンダイアトニックコード（下段）。7th ボタンで出せるものは重ねて置かない
+const specials=()=>level===4?CSN020.SPEC[view].filter(c=>!CSN020.triads(level,view).some(t=>SEVENTH[t]===c)):level===7?CSN020.COLOR[view]:[];
+const barSpecials=i=>level===7?(locked().includes(i)?[]:specials().filter(c=>CSN020.hasSpecial(P().bars[i],c))):specials();
+// 主和音で始まり・終わる間は両端を固定（MIX はキーを判断するのが課題なので固定しない）
+const locked=()=>mine||view==='Mix'?[]:[0,P().bars.length-1];
+const LET=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const SOL=['ド','ド#','レ','レ#','ミ','ファ','ファ#','ソ','ソ#','ラ','ラ#','シ'];
+const nn=m=>nameOf(m,solfa);
+// ---- 移調：問題と判定は C／Am のまま持ち、表示と音だけを off 半音ずらす
+let off=0;
+const offFor=()=>mine?myProb().off:level!==3?0:STEPS[step].mode!=='Mix'?STEPS[step].off:KEYS3[(P().seed||idx)%KEYS3.length];
+const SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const SOLF=['ド','ド#','レ','レ#','ミ','ファ','ファ#','ソ','ソ#','ラ','ラ#','シ'],SOLB=['ド','レb','レ','ミb','ミ','ファ','ソb','ソ','ラb','ラ','シb','シ'];
+// src は移調前の音。短調の G#（導音）は移調後もシャープで書く
+function pcName(src,solf){const flat=([5,10,3].includes((off+12)%12)&&src!==8)||(off===0&&src===10);return (solf?(flat?SOLB:SOLF):(flat?FLAT:SHARP))[(((src+off)%12)+12)%12]}
+const T=s=>off?String(s).replace(/(?<![A-Za-z0-9])([A-G])(#?)(?=(maj9|maj7|add9|sus4|sus2|aug|dim7|dim|m\(add9\)|m9|m7|m6|m|13|9|7|6)?(\(b[59]\))?(?![A-Za-z0-9#]))/g,(m,r,sh)=>pcName(SHARP.indexOf(r+sh),false)):String(s);
+const chordNote=(c,m)=>c==='C#dim7'&&m%12===10&&!off?(solfa?'シb':'Bb'):c==='Fm'&&m%12===8?(solfa?'ラb':'Ab'):nameOf(m,solfa);
+const nameOf=(m,solf)=>pcName((((m-off)%12)+12)%12,solf);
+const wrap=(pc,lo)=>lo+((((pc+off-lo)%12)+12)%12);
+const chordMidis=c=>{
+ if(level===5){const t=CHORDS[c],b=CSN020.bassName(c),bp=t[0]!==undefined&&c.includes('/')?t[0]:CHORDS[c][0];return [wrap(bp,43),...CHORDS[c.split('/')[0]].map(pc=>wrap(pc,55)).sort((x,y)=>x-y)]}
+ if(level>=6){let prev=wrap(CHORDS[c][0],48)-1;return CHORDS[c].map(pc=>{let m=wrap(pc,48);while(m<=prev)m+=12;return prev=m})}
+ const lo=off<0?43:48;return CHORDS[c].map(pc=>lo+((((pc+off-lo)%12)+12)%12)).sort((x,y)=>x-y)};
+const HINTS={
+ C:['各小節の1拍目と3拍目に鳴っている音（長い音も）を見ます。その音をふくむコードが候補です。','C＝C E G、F＝F A C、G＝G B D、Am＝A C E です。','最初と最後は C に固定しています。最後の1つ前を G か F にすると「終わった」感じになります。','弱い位置の短い音（2・4拍目や裏拍）はコードに入っていなくても大丈夫です。','Am は C や F と2音が同じです。置き換えて聴き比べると、少し陰った響きになります。'],
+ Mix:['まず通して聴き、明るく着地するか（C）、暗く着地するか（Am）を決めます。最後の長い音が手がかりです。','各小節の1拍目と3拍目に鳴っている音（長い音も）をふくむコードが候補です。','C＝C E G、Dm＝D F A、E＝E G# B、F＝F A C、G＝G B D、Am＝A C E です。','C中心なら G か F から C へ、Am中心なら E か Dm から Am へ進むと終わった感じになります。G# が出たら E を考えます。','弱い位置の短い音はコードに入っていなくても大丈夫です。'],
+ Am:['各小節の1拍目と3拍目に鳴っている音（長い音も）を見ます。その音をふくむコードが候補です。','Am＝A C E、Dm＝D F A、E＝E G# B、F＝F A C です。','最初と最後は Am に固定しています。最後の1つ前を E か Dm にすると終わった感じになります。G# が出たら E を考えます。','弱い位置の短い音（2・4拍目や裏拍）はコードに入っていなくても大丈夫です。','F は Am や Dm と2音が同じです。置き換えて聴き比べてください。']};
+const HINTS2=['Level 2 で増えるのは Dm（D F A）・Em（E G B）と、7th です。同じ旋律で L1 の答えから1小節だけ置き換えて聴き比べましょう。','7th ボタンは3和音に4つ目の音を足します（Cmaj7＝C E G B、G7＝G B D F）。強い拍の7度の音も、コードに入る音になります。','G7 は C か Am へ、E7 は Am か F へ進むと解決します。','Cmaj7・Fmaj7 の上で根音（C や F）を強く鳴らすと、半音でぶつかって濁ります。','固定している最初と最後の小節も、7th ボタンで Cmaj7・Am7 にできます。'];
+const HINT3='コードは移調しても度数（I・IV・V・vi）の役割が同じです。Level 1で覚えた「主和音→…→V→主和音」を、このキーの音名に置き換えて考えます。';
+const HINTS4=['下段はノンダイアトニックコード（このキーの外のコード）です。旋律はそのまま、1か所だけ色を変えるつもりで探します。',
+ '「次の行き先のV」がセカンダリードミナントです。C のキーなら D7→G、A7→Dm、C7→F、E7→Am。Am のキーなら A7→Dm、B7→E、C7→F。',
+ 'モーダルインターチェンジ：C のキーの Fm→C（または G）、Bb→C（または F）。Am のキーの D→Am、E、G。',
+ 'ノンダイアトニックコードには半音違う音があります（D7 の F# など）。同じ小節の強い拍に元の音（F）があると使えません。'];
+const HINTS56={
+ 5:[['bass','まず①で各小節のベース音を選び、メロディーと2声で聴きます。ベースの流れがなめらかで、メロディーと濁らないかを確かめてから②でコードを選びます。'],['inv','C/E は「E をベースにした C」です。根音以外をベースにした形が分数コード（転回形）です。'],['step','ベースが隣の音へ動くとなめらかです。例：C → G/B → Am（C・B・A と下がる）。分数コードはこの「つなぎ」で使います。'],['strong','メロディーの強い拍の音は、分数の左側のコード（またはベース音）に入っている必要があります。'],['cadence','最初と最後は基本形（分数にしない）にすると、落ち着いて聞こえます。'],['flow','同じコードが4小節続くと動きが乏しくなります。V→IV の逆戻りにも注意します。']],
+ 6:[['kinds','上の列で基本コードを選び、下の列で音を足して響きを作ります。add9＝9度を足す、6＝6度、sus4＝3度を4度に置き換える、13＝G の上の E。'],['tension','テンションは、メロディーがその音を鳴らしている小節で使うと自然です（C の小節で D が長いなら Cadd9）。'],['sus','sus4 は次に3度へ解決させます（Gsus4 → G か C、Esus4 → E か Am）。'],['clash','Cmaj7・Cmaj9 の上で根音をメロディーが強く鳴らすと、半音でぶつかります。'],['strong','テンションの音も「コードに入る音」として数えます。'],['cadence','終止の直前は V か IV 系（G7・Fmaj9・Dm9 など）、最後は主和音です。']],
+ 7:[['kinds','メロディーに特徴の音がある小節だけ、下段に dim・aug・m7(b5) が出ます。下段がある小節は、上段の基本コードと聴き比べます。'],['dim','dim・dim7 は半音上のコードへのつなぎです（C#dim7 → Dm、G#dim7 → Am、Bdim → C か E）。'],['aug','aug は5度を半音上げた響きで、その音がもう半音上がる先へ進みます（Caug → F か Am、Gaug → C、Eaug → Am）。'],['b5','m7(b5) はマイナーのツーファイブだけで使います（Bm7(b5) → E → Am）。'],['strong','特徴の音が強い拍にあると、そのコードを使う決め手になります。'],['cadence','最初と最後はふつうの主和音、直前は V か IV 系です。'],['flow','同じコードが4小節続くと動きが乏しくなります。']]};
+const COL={dim:'dim',dim7:'dim',aug:'aug','m7(b5)':'b5'};
+const colTags=()=>[...new Set(ans.map(c=>COL[CSN020.suffix(c)]).filter(Boolean))];
+const hints=()=>level>=5?HINTS56[level].map(x=>x[1]):level===4?[...HINTS4,...HINTS[view].slice(1,3)]:level===3?[HINT3,...HINTS[view]]:level===2?[...HINTS2,...HINTS[view].slice(0,3)]:HINTS[view];
+// 各ヒントに目印を付け、CHECK の結果に合うものを開く
+const flowHint=()=>view==='Am'?'E の後に Dm へ戻ると逆戻りに聞こえます。同じコードが4小節続くと動きが乏しくなります。':'G の後に F へ戻ると逆戻りに聞こえます。同じコードが4小節続くと動きが乏しくなります。';
+const tags=()=>{if(level>=5)return HINTS56[level].map(x=>x[0]);const v=view==='Mix'?['key','strong','spell','cadence','weak']:['strong','spell','cadence','weak','subst'];
+ const t=level===4?['nondia','secdom','modal','half',...v.slice(1,3)]:level===3?['trans',...v]:level===2?['new','seventh','resolve','clash','lock7',...v.slice(0,3)]:v;return [...t,'flow']};
+function pickHints(){
+ const want=[],has=t=>tags().includes(t),add=(...a)=>a.forEach(t=>{if(has(t)&&!want.includes(t))want.push(t)}),cards={1:[],2:[],3:[],4:[]};
+ const put=(n,...a)=>{add(...a);cards[n]=a.filter(has)};
+ const sp=level===4?CSN020.SPEC[P().mode].filter(c=>ans.includes(c)):[],modal=sp.some(c=>['Fm','Bb','D'].includes(c)),sec=sp.some(c=>/7$/.test(c));
+ if(!res.ok){
+  if(res.c1!=='o'){if(res.bars.some(b=>b.clash))put(1,'clash');else if(sp.length&&has('half'))put(1,'half','spell');else put(1,'strong','spell')}
+  if(res.c2!=='o')put(2,...(view==='Mix'?['key','cadence']:['cadence']));
+  if(res.c3!=='o'&&level===6&&res.notes.c3.some(x=>x.includes('sus4')))put(3,'sus');
+  else if(res.c3!=='o'){const r=res.notes.c3.some(x=>x.includes('解決'));put(3,...(r?(level===4?[sec?'secdom':'modal']:['resolve']):['flow']))}
+  if(res.c4&&res.c4!=='o')put(4,...(level===4?['nondia','secdom']:level===5?['step','inv']:level===6?['tension','kinds']:level===7?[...(colTags().length?colTags():['kinds','dim','aug'])]:['new','seventh']));
+ }else{ // 正解：この問題の答えで使った考え方
+  if(sec)add('secdom'); if(modal)add('modal');
+  if(level===2)add(ans.some(c=>c==='G7'||c==='E7')?'resolve':ans.some(is7)?'seventh':'new');
+  if(level===3)add('trans');
+  if(level===1&&ans.slice(1,-1).includes(P().mode==='C'?'Am':'F'))add('subst');
+  if(level<5&&P().bars.some((b,i)=>b.some(x=>!CSN020.CHORDS[ans[i]].includes(x.midi%12))))add('weak');
+  if(view==='Mix')add('key');
+  if(level===5)add('step','inv'); if(level===6){add('tension'); if(ans.some(c=>/sus4$/.test(c)))add('sus')}
+  if(level===7)add(...colTags());
+  add('cadence');
+ }
+ return {want:want.slice(0,3),cards};
+}
+function openHints(want){const t=tags();document.querySelectorAll('#hints .hint').forEach((e,i)=>{const on=want.includes(t[i]);e.classList.toggle('on',on);e.classList.toggle('pick',on)})}
+function fillSel(){$('#qsel').innerHTML=list().map((p,i)=>`<option value="${i}">${i>=base().length?'練習':i+1+'.'} ${p.seed?'生成 #'+p.seed:p.type} ${p.bars.length}小節</option>`).join('');$('#qsel').value=idx}
+const roman=c=>view==='Mix'?'':`<i>${MODES[view].roman[c]}</i>`;
+const groups=()=>({5:CSN020.BASS,6:CSN020.VAR})[level][view];
+const two=()=>level===5||level===6;
+const keyOf=c=>level===5?CSN020.bassName(c):CSN020.base(c);
+let chg=()=>{},bassOnly=false;
+// L5 の①：ベース音とメロディーの2声だけを鳴らして見せる
+const sounding=c=>bassOnly?[chordMidis(c)[0]]:chordMidis(c);
+function setStage(n){bassOnly=level===5&&n===1;$('.rol').classList.toggle('bass',bassOnly);document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('sel',(+b.dataset.st===1)===bassOnly));draw()}
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>setStage(+b.dataset.st));
+const L6TASK='上の列で基本コード（C・Dm など）を選び、下の列でテンションなど（add9・7・sus4）を足すか、そのまま使うかを選びます。';
+const L7TASK='各小節のコードを選びます。メロディーに特徴の音がある小節には、下段に dim・aug・m7(b5) が出ます。';
+function init(){
+ if(idx>=list().length)idx=0;
+ if(!mine&&idx<base().length){resume={step,idx};save()}
+ view=mine||STEPS[step].mode==='Key'?P().mode:STEPS[step].mode;off=offFor();
+ stop();if(!mine)fillSel();
+ document.body.classList.toggle('mine',mine);$('#ed').hidden=!mine;
+ const n=P().bars.length;
+ const before=STEPS.slice(0,step).reduce((a,s,i)=>a+fixed(i).length,0),total=STEPS.reduce((a,s,i)=>a+fixed(i).length,0),nb=base().length;
+ $('#qno').textContent=idx>=nb?`STEP ${step+1} の練習問題（Nextで本編に戻る）`:before+idx<total?`通し ${before+idx+1} / ${total}`:`通し ${before+idx+1}（自動生成）`;
+ if(mine)$('#prog').innerHTML='';else showSteps();
+ const key=view!=='Mix'?T(MODES[view].label):level===3?`${T('C')} メジャーか ${T('A')} マイナー（自分で判断）`:'キーは自分で判断';
+ if(!mine)$('#task').textContent=`L${level}・STEP ${step+1}｜${key}、${n}小節、4/4拍子（${P().type}）。${level===5?'ベースを先に決める課題です。①でベース音（いちばん低い音）を選び、メロディーと2つの音だけで聴きます。②でコードを重ねて CHECK。':level===6?L6TASK:level===7?L7TASK:view==='Mix'?'各小節の上でコードを選んでください。':'あいだの小節のコードを選んでください。'}${level===4?'（下段のノンダイアトニックコードを1つ以上使う）':''}${level===2?(view==='C'?'（Dm・Em・7th のどれかを1つ以上使う）':'（Em か 7th を1つ以上使う）'):''}`;
+ if(mine){$('#qno').textContent='';const k=myProb();$('#task').textContent=`L${level}・MY MELODY｜${T(MODES[view].label)}${myKey==='auto'?'（自動判定）':''}、${n}小節、4/4拍子。${k.bars.flat().length?(level===5?'①でベース音を選んでメロディーと聴き、②でコードを重ねて CHECK。':level===6?L6TASK:level===7?L7TASK:'各小節の上でコードを選んで CHECK。'):'まず下のロールにメロディーを置いてください。'}`}
+ $('#my').classList.toggle('sel',mine);[5,6].forEach(l=>$('#lv'+l).classList.toggle('sel',level===l));
+ $('#lv1').classList.toggle('sel',level===1);$('#lv2').classList.toggle('sel',level===2);$('#lv3').classList.toggle('sel',level===3);$('#lv4').classList.toggle('sel',level===4);
+ ans=Array(n).fill(null);checked=false;res=null;preview=null;rows=[];$('#alts').innerHTML='';$('#pv').textContent='';
+ $('#bars').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+ sev=Array(n).fill(false);
+ const chips=i=>CSN020.triads(level,view).map(c=>`<button data-t="${c}" data-c="${c}">${T(c)}${level===1?roman(c):''}</button>`).join('')+barSpecials(i).map(c=>`<button class="sp" data-c="${c}">${c}</button>`).join('')+(level>=2?'<button class="sev" aria-pressed="false">7th</button>':'');
+ let h='';for(let i=0;i<n;i++)h+=two()?`<div class="bar two" data-i="${i}"><span class="n">${i+1}<span class="mark"></span></span>${Object.keys(groups()).map(k=>`<button class="k" data-k="${k}">${T(k)}</button>`).join('')}<div class="vs"></div></div>`:`<div class="bar${level>=2?' l2':''}${level===4||level===7?' l4':''}${level===7?' l7':''}" data-i="${i}"><span class="n">${i+1}<span class="mark"></span></span>${chips(i)}</div>`;
+ $('#bars').innerHTML=h;
+ locked().forEach(i=>{ans[i]=MODES[view].home;const r=$(`.bar[data-i="${i}"]`);r.classList.add('lock');r.querySelectorAll('button[data-c]').forEach(b=>b.disabled=true);r.querySelectorAll('.k').forEach(b=>b.disabled=b.dataset.k!==keyOf(MODES[view].home))});
+ const changed=()=>{checked=false;document.querySelectorAll('.hint.pick').forEach(e=>e.classList.remove('pick'));$('#alt').textContent='';document.querySelectorAll('.mark').forEach(e=>e.textContent='');$('#alts').innerHTML='';$('#res').innerHTML='<span style="color:var(--sub)">CHECK を押すと判定します。</span>';$('#pv').textContent='';refresh();draw()};
+ $('#bars').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.closest('.bar').dataset.i;if(preview){stop();preview=null}
+  if(b.classList.contains('k'))ans[i]=groups()[b.dataset.k][0];
+  else if(b.classList.contains('sev')){const on=ans[i]&&!specials().includes(ans[i])?!is7(ans[i]):!sev[i];sev[i]=on;if(ans[i]&&!specials().includes(ans[i]))ans[i]=on?SEVENTH[triad(ans[i])]:triad(ans[i])}
+  else ans[i]=b.dataset.c;
+  changed()};
+ chg=changed;
+ $('#hints').innerHTML=[...hints(),...(level>=5?[]:[flowHint()])].map((t,i)=>`<div class="hint"><span class="chip">${i+1}</span><span class="c">ヒント${i+1}を開く</span><span class="t">${T(mine?t.replace(/最初と最後は (\w+) に固定しています。/,'最初と最後は $1 にすると落ち着きます。').replace(/固定している/,''):t)}</span></div>`).join('');
+ document.querySelectorAll('#hints .hint').forEach(e=>e.onclick=()=>e.classList.toggle('on'));
+ $('#hints .hint').classList.add('on');
+ $('#steps').scrollLeft=0;
+ $('#res').innerHTML=`<span style="color:var(--sub)">CHECK を押すと${mine||level===1||level===3?3:4}観点で判定します。</span>`;
+ $('#alt').textContent='';
+ $('#stage').hidden=level!==5;
+ refresh();setStage(1);
+}
+// 各問の「最初のCHECK」だけを数える。直近5問中4問が3観点○で合格
+const passed=i=>hist[i].slice(-5).filter(Boolean).length>=4;
+function setLevel(l){if(l===level)return;if(!mine)save();level=l;load();idx=startIdx;resume={step,idx};init()}
+function showSteps(){
+ $('#steps').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" class="${i===step?'sel':''}">${i+1} ${stepName(s)}${passed(i)?' ✓':''}</button>`).join('');
+ document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));
+ const n=hist[step].slice(-5).filter(Boolean).length;
+ $('#prog').innerHTML=passed(step)?(step<STEPS.length-1?`合格です。<button id="next-step" class="hot">STEP ${step+2} へ進む</button>`:(level<6?`全ステップ合格です。<button id="next-level" class="hot">LEVEL ${level+1} へ進む</button>`:`全ステップ合格です。∞生成で続けられます。${level===6?'次は <a href="../025/" style="color:var(--data)">CSN025 Chord Motion</a> へ。':''}`)):`合格まで：直近5問中4問を最初のCHECKで全項目○（いま ${n}/4）`;
+ const nb=$('#next-step');if(nb)nb.onclick=()=>setStep(step+1);
+ const nl=$('#next-level');if(nl)nl.onclick=()=>setLevel(level+1);
+}
+function setStep(i,at=0){step=i;idx=at;init()}
+function record(ok){const key=step+':'+(P().seed||PROBLEMS.indexOf(P()));if(done[key])return;done[key]=1;hist[step]=[...hist[step],ok].slice(-5);save();showSteps()}
+function makeProblem(){
+ const s=STEPS[step],seed=1000+Math.floor(Math.random()*900000);
+ const mode=s.mode==='Mix'||s.mode==='Key'?(seed%2?'C':'Am'):s.mode,type=s.type||(seed%3?'基本':'歌メロ');
+ return CSN020.generate(seed,mode,type,level);
+}
+// 今のSTEPの練習問題を作る（本編の位置は変えない）
+function generate(){gens[step].push(makeProblem());idx=list().length-1;init()}
+function next(){
+ const nb=base().length;
+ if(level<6&&step===STEPS.length-1&&idx===fixed(step).length-1){setLevel(level+1);setStep(0,0);return}
+ if(idx>=nb){ if(idx+1<list().length){idx++;init();return} setStep(resume.step,resume.idx);next();return }
+ if(idx<nb-1){idx++;init()}
+ else if(step<STEPS.length-1)setStep(step+1);
+ else{tail.push(makeProblem());idx++;init()}
+}
+function prev(){
+ const nb=base().length;
+ if(idx>=nb){ if(idx>nb){idx--;init()} else setStep(resume.step,resume.idx); return }
+ if(idx>0){idx--;init()} else if(step>0)setStep(step-1,fixed(step-1).length-1);
+ else if(level>1){setLevel(level-1);setStep(STEPS.length-1,fixed(STEPS.length-1).length-1)}
+}
+// 7th の状態に合わせてボタンの名前を変え、自分の答え（白）と別解（点線）を示す
+function refresh(){document.querySelectorAll('.bar').forEach((r,i)=>{
+ if(two()){const s=shown()[i],k=s?keyOf(s):null,vs=r.querySelector('.vs'),lk=locked().includes(i);
+  r.querySelectorAll('.k').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+  vs.innerHTML=k?groups()[k].map(c=>`<button data-c="${c}" class="${ans[i]===c?'sel':''}${preview&&preview[i]!==ans[i]&&preview[i]===c?' alt':''}" title="${chordMidis(c).map(m=>nameOf(m)).join(' ')}" aria-label="${i+1}小節 ${T(c)}" ${lk&&(level!==6||CSN020.base(c)!==MODES[view].home)?'disabled':''}>${T(c)}</button>`).join(''):'';return}
+ const s=shown()[i],on=level>=2&&(s&&!specials().includes(s)?is7(s):sev[i]);
+ const own=(x,tri)=>!!x&&!specials().includes(x)&&triad(x)===tri;
+ r.querySelectorAll('button[data-t]').forEach(b=>{const tri=b.dataset.t,c=on?SEVENTH[tri]:tri;if(level>=2){b.dataset.c=c;b.textContent=T(c);if(level===3&&P().bars.length===4&&!on)b.insertAdjacentHTML('beforeend',`<i>${MODES[view==='Mix'?P().mode:view].roman[tri]||''}</i>`);if(view==='Mix')b.querySelector('i')?.remove()}
+  b.title=chordMidis(c).map(m=>nameOf(m)).join(' ');b.setAttribute('aria-label',`${i+1}小節 ${T(c)}`);
+  b.classList.toggle('sel',own(ans[i],tri));b.classList.toggle('alt',!!preview&&preview[i]!==ans[i]&&own(preview[i],tri))});
+ r.querySelectorAll('.sp').forEach(b=>{const c=b.dataset.c;b.title=chordMidis(c).map(m=>chordNote(c,m)).join(' ');b.setAttribute('aria-label',`${i+1}小節 ${c}`);
+  b.classList.toggle('sel',ans[i]===c);b.classList.toggle('alt',!!preview&&preview[i]!==ans[i]&&preview[i]===c)});
+ const v=r.querySelector('.sev');if(v){v.classList.toggle('on',on);v.setAttribute('aria-pressed',on)}
+})}
+const KW=58;
+let view_=null;
+function draw(pos){
+ const c=$('#roll'),hh=(mine?380:Math.max(260,Math.min(380,innerHeight-$('#bars').offsetHeight-420)))+'px';if(c.style.height!==hh)c.style.height=hh;
+ const g=c.getContext('2d'),dpr=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
+ if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr)}if(c.height!==Math.round(H*dpr)){c.height=Math.round(H*dpr)}
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const bars=P().bars,n=bars.length,all=bars.flat().map(x=>x.midi+off);
+ const cm=shown().filter(Boolean).flatMap(chordMidis),loAuto=Math.min(off<0||level===5?42:47,...(mine?[47]:[]),...all.map(m=>m-1),...cm.map(m=>m-1)),hiAuto=Math.max(mine?81:72,...all,...cm)+1,lo=drag?drag.view.lo:loAuto,hi=drag?drag.view.hi:hiAuto,rows=hi-lo+1,ph=H/rows,bw=(W-KW)/(n*4),y=m=>(hi-m)*ph;
+ view_={lo,hi,ph,bw,n};
+ const onM=new Set(),onC=new Set();
+ document.querySelectorAll('.bar').forEach((e,i)=>e.classList.toggle('now',pos!=null&&Math.floor(pos/4)===i));
+ if(pos!=null){bars.forEach((b,i)=>b.forEach(x=>{const s=i*4+x.start;if(showM&&pos>=s&&pos<s+x.dur)onM.add(x.midi+off)}));const i=Math.floor(pos/4);if(showC&&shown()[i])sounding(shown()[i]).forEach(m=>onC.add(m))}
+ const black=m=>[1,3,6,8,10].includes(m%12);
+ for(let m=lo;m<=hi;m++){
+  g.fillStyle=black(m)?'#0B0E12':'#12161C';g.fillRect(KW,y(m),W-KW,ph-1);
+  g.fillStyle=onM.has(m)?'#8BE9FF':onC.has(m)?'#FFB84D':black(m)?'#10141A':'#D5D9DE';
+  g.fillRect(0,y(m),black(m)?KW*.62:KW,ph-1);
+  if(black(m)){g.fillStyle=onM.has(m)||onC.has(m)?g.fillStyle:'#8A939F';if(!(onM.has(m)||onC.has(m))){g.fillStyle='#D5D9DE';g.fillRect(KW*.62,y(m),KW*.38,ph-1)}}
+  else{g.fillStyle='#0E1115';g.font=`600 ${Math.min(10,ph-1)}px sans-serif`;g.textAlign='right';g.textBaseline='middle';g.fillText(nn(m)+(m%12===0?Math.floor(m/12)-1:''),KW-4,y(m)+ph/2)}
+ }
+ g.strokeStyle='#2B3542';g.lineWidth=1;for(let b=0;b<=n;b++){g.beginPath();g.moveTo(KW+b*4*bw,0);g.lineTo(KW+b*4*bw,H);g.stroke()}
+ g.textAlign='left';g.textBaseline='middle';
+ const label=(t,x,yy,w,above)=>{g.font=`700 ${Math.min(10,ph)}px sans-serif`;if(g.measureText(t).width+3<=w){g.fillStyle='#0E1115';g.fillText(t,x+2,yy+ph/2)}else if(above){g.fillStyle=above;g.fillText(t,x,yy-ph/2)}};
+ if(showC)shown().forEach((a,i)=>{if(!a)return;sounding(a).forEach(m=>{const x=KW+i*4*bw+2;g.fillStyle='rgba(255,184,77,.7)';g.fillRect(x,y(m),4*bw-4,ph-1);label(chordNote(a,m),x,y(m),4*bw-4)})});
+ if(showM)bars.forEach((b,i)=>b.forEach(x=>{const px=KW+(i*4+x.start)*bw+1,w=x.dur*bw-2;g.fillStyle='#8BE9FF';g.fillRect(px,y(x.midi+off),w,ph-1);label(chordNote(shown()[i],x.midi+off),px,y(x.midi+off),w,'#8BE9FF')}));
+ if(checked&&res&&!preview)res.bars.forEach((b,i)=>{g.fillStyle=b.miss?'#FF6B5E':'#8BE9FF';g.fillRect(KW+i*4*bw+2,H-4,4*bw-4,4)});
+ if(pos!=null){g.fillStyle='#E8EAED';g.fillRect(KW+pos*bw,0,1,H)}
+}
+const mark=x=>x==='o'?'○':x==='d'?'△':'×';
+// 自分の答えと別解を並べ、選ぶとロールに表示、▶で再生
+function showAlts(){
+ const diff=a=>a.filter((c,i)=>c!==ans[i]).length;
+ rows=[ans.slice(),...CSN020.near(P(),ans,palette(),level,3,locked())];
+ $('#alts').innerHTML='<div class="lbl" style="margin-top:14px">聴き比べ</div>'+rows.map((a,k)=>`<div class="altrow" data-k="${k}"><button class="see">${k?'別解 '+k+'（'+diff(a)+'小節ちがう）':'自分の答え'}<small>${T(a.join(' – '))}</small></button><button class="hear" aria-label="${k?'別解 '+k:'自分の答え'}を再生">▶</button></div>`).join('')+(rows.length===1?'<small style="color:var(--sub)">1〜2小節の変更で全項目○になる別解はありません。</small>':'');
+ document.querySelectorAll('.altrow').forEach(r=>{const k=+r.dataset.k;r.querySelector('.see').onclick=()=>{stop();pick(k)};r.querySelector('.hear').onclick=()=>{stop();pick(k);play()}});
+ pick(0);
+}
+function pick(k){
+ preview=k?rows[k]:null;
+ document.querySelectorAll('.altrow').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));
+ $('#pv').textContent=k?`別解 ${k} を表示中（点線）`:'';
+ refresh();draw();
+}
+$('#check').onclick=()=>{
+ stop();preview=null;$('#pv').textContent='';
+ if(mine&&!P().bars.flat().length){$('#res').innerHTML='<span style="color:var(--target)">先にロールへメロディーを置いてください。</span>';return}
+ if(ans.includes(null)){$('#res').innerHTML=`<span style="color:var(--target)">${ans.length}小節ぶんすべて選んでください。</span>`;return}
+ if(bassOnly){setStage(2);$('#res').innerHTML='<span style="color:var(--target)">②に進みました。コードを重ねて聴いてから、もう一度 CHECK を押してください。</span>';return}
+ res=CSN020.judge(P(),ans,level);checked=true;if(!mine)record(res.ok);const win=res.ok&&!revealing;
+ document.querySelectorAll('.bar').forEach((e,i)=>e.querySelector('.mark').textContent=res.bars[i].miss?'×':'○');
+ const {want,cards}=pickHints(),no=t=>tags().indexOf(t)+1;openHints(want);
+ const to=t=>{const a=cards[t[0]]||[];return a.length?`<span class="to">→ ヒント ${a.map(no).join('・')}</span>`:''};
+ const row=(t,m,notes,ok)=>`<div class="card ${m==='o'?'':m==='d'?'d':'m'}"><b>${t}　${mark(m)}</b><small>${T(notes.length?notes.join(' / '):ok)}</small>${to(t)}</div>`;
+ $('#res').innerHTML=(view==='Mix'&&!mine?`<p style="margin:0 0 8px">この旋律の中心は <b>${T(MODES[P().mode].label)}</b> です。</p>`:'')+row('1 NOTES FIT',res.c1,res.notes.c1,'強い拍の音はすべてコードに入っています')+row('2 CADENCE',res.c2,res.notes.c2,'主和音で始まり、終止を経て主和音で終わっています')+row('3 FLOW',res.c3,res.notes.c3,'不自然な逆戻りや停滞はありません')+(level===2&&res.c4?row('4 NEW CHORDS',res.c4,res.notes.c4,'Level 2 のコードを使えています'):'')+(level===4&&res.c4?row('4 NON-DIATONIC',res.c4,res.notes.c4,res.why.join(' / ')):'')+(level===5&&res.c4?row('4 BASS LINE',res.c4,res.notes.c4,'ベースがなめらかにつながっています'):'')+(level===6&&res.c4?row('4 TENSION',res.c4,res.notes.c4,'メロディーの音を生かしたテンションがあります'):'')+(level===7&&res.c4?row('4 COLOR',res.c4,res.notes.c4,'dim・aug などが自然に次へつながっています'):'');
+ const ok=res.ok;
+ if(win){$('#res').insertAdjacentHTML('afterbegin','<div class="win">正解！<small>すべての項目が ○ です</small></div>')}
+ if(res.ok&&want.length)$('#res').insertAdjacentHTML('beforeend',`<div style="font-size:12px;color:var(--target);font-weight:700">この問題で押さえること → ヒント ${want.map(no).sort((a,b)=>a-b).join('・')}</div>`);
+ if(ok){showAlts();$('#alt').textContent='左の「聴き比べ」で別解を選ぶと、ロールに表示されます。'}
+ else{$('#alts').innerHTML='';$('#alt').textContent='橙色のヒントを読んで直してみましょう。';refresh();draw()}
+ $('#res').scrollIntoView({block:'nearest'});
+};
+// ---- MY MELODY：音は入力した高さのまま保存し、判定用に C／Am へ移して使う
+let my={bars:4,notes:[]},myKey='auto',myLen=1,myCache=null;
+try{const s=JSON.parse(localStorage.getItem('csn020-my')||'null');if(s){my=s.my;myKey=s.key}}catch(e){}
+function detectKey(){
+ let best={score:-1e9,off:0,mode:'C'};const ns=my.notes.slice().sort((a,b)=>a.start-b.start);
+ for(const mode of ['C','Am'])for(let o=-5;o<=6;o++){let sc=0;const pc=n=>(((n.midi-o)%12)+12)%12,tonic=mode==='C'?0:9,tri=CHORDS[mode];
+  for(const n of ns)sc+=n.dur*([0,2,4,5,7,9,11].includes(pc(n))?1:mode==='Am'&&pc(n)===8?.5:-2);
+  if(ns.length){const L=ns[ns.length-1];sc+=pc(L)===tonic?4:tri.includes(pc(L))?1:0;sc+=pc(ns[0])===tonic?1:0}
+  sc-=Math.abs(o)*.01;if(sc>best.score)best={score:sc,off:o,mode}}
+ return best;
+}
+function myProb(fix){
+ if(!fix&&myCache)return myCache;
+ const k=fix?fix:myKey==='auto'?detectKey():{mode:myKey.split(':')[0],off:+myKey.split(':')[1]};
+ const bars=Array.from({length:my.bars},()=>[]);
+ for(const n of my.notes){let t=n.start,left=n.dur;while(left>0&&t<my.bars*4){const i=Math.floor(t/4),d=Math.min(left,4-t%4);bars[i].push({midi:n.midi-k.off,start:t%4,dur:d});t+=d;left-=d}}
+ bars.forEach(b=>b.sort((a,c)=>a.start-c.start));
+ return myCache={mode:k.mode,off:k.off,type:'MY',bars,user:true};
+}
+// 編集後：キーや小節数が同じなら、選んだコードは残す
+function myChanged(){
+ const keep=ans.slice(),was=view+off+':'+my.bars;myCache=null;try{localStorage.setItem('csn020-my',JSON.stringify({my,key:myKey}))}catch(e){}
+ const p=myProb(),same=was===p.mode+p.off+':'+p.bars.length&&keep.length===p.bars.length;init();if(same){ans=keep;refresh();draw()}
+}
+function setMine(on){if(mine===on)return;mine=on;myCache=null;init()}
+$('#my').onclick=()=>setMine(!mine);
+$('#mkey').innerHTML='<option value="auto">キー：AUTO</option>'+['C','Am'].map(m=>Array.from({length:12},(_,i)=>{const o=i-5,pc=((m==='C'?0:9)+o+12)%12,flat=m==='C'?[1,3,8,10,5].includes(pc):[10,3,5,0,7,2].includes(pc);return `<option value="${m}:${o}">${(flat?FLAT:SHARP)[pc]} ${m==='C'?'メジャー':'マイナー'}</option>`}).join('')).join('');
+$('#mkey').value=myKey;$('#mbars').value=my.bars;
+$('#mkey').onchange=e=>{e.target.blur();myKey=e.target.value;myChanged()};
+$('#mbars').onchange=e=>{e.target.blur();my.bars=+e.target.value;my.notes=my.notes.filter(n=>n.start<my.bars*4);myChanged()};
+const lenSel=()=>document.querySelectorAll('[data-len]').forEach(b=>b.classList.toggle('sel',+b.dataset.len===myLen));
+document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{myLen=+b.dataset.len;lenSel()});lenSel();
+$('#mclr').onclick=()=>{my.notes=[];myChanged()};
+// 空きを押すと音を置く（そのまま右へ引くと長さ）。音の中央を引くと移動、右端を引くと長さ変更、動かさずに離すと消す
+let drag=null;
+const rollAt=e=>{const r=$('#roll').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return {x,y,midi:view_.hi-Math.floor(y/view_.ph),beat:(x-KW)/view_.bw}};
+const hitAt=q=>my.notes.find(n=>n.midi===q.midi&&q.beat>=n.start&&q.beat<n.start+n.dur);
+const onEdge=(n,q)=>(n.start+n.dur-q.beat)*view_.bw<=Math.min(9,n.dur*view_.bw/3);
+const redraw=()=>{myCache=myProb({mode:view,off});draw()};
+$('#roll').addEventListener('pointerdown',e=>{
+ if(!mine||!view_||e.button)return;const q=rollAt(e);
+ if(q.x<KW){tone(q.midi);return}
+ if(q.beat<0||q.beat>=my.bars*4)return;e.preventDefault();
+ const before=my.notes.map(n=>({...n}));let n=hitAt(q),kind=n?(onEdge(n,q)?'size':'move'):'new';
+ if(!n){const at=Math.floor(q.beat*2)/2;n={midi:q.midi,start:at,dur:Math.min(myLen,my.bars*4-at)};my.notes.push(n)}
+ drag={n,kind,before,x:q.x,y:q.y,grab:q.beat-n.start,moved:false,view:{lo:view_.lo,hi:view_.hi}};
+ $('#roll').setPointerCapture(e.pointerId);if(kind==='new')tone(n.midi);redraw();
+});
+$('#roll').addEventListener('pointermove',e=>{
+ if(!mine||!view_)return;const q=rollAt(e);
+ if(!drag){const n=q.x>=KW&&hitAt(q);$('#roll').style.cursor=n?(onEdge(n,q)?'ew-resize':'grab'):'crosshair';return}
+ if(!drag.moved&&Math.hypot(q.x-drag.x,q.y-drag.y)>4){drag.moved=true;stop()}if(!drag.moved)return;
+ const n=drag.n,total=my.bars*4,half=x=>Math.round(x*2)/2;
+ if(drag.kind==='move'){n.start=Math.max(0,Math.min(total-n.dur,half(q.beat-drag.grab)));const m=Math.max(drag.view.lo+1,Math.min(drag.view.hi-1,q.midi));if(m!==n.midi){n.midi=m;tone(m)}}
+ else n.dur=Math.max(.5,Math.min(total-n.start,drag.kind==='new'?Math.ceil(q.beat*2)/2-n.start:half(q.beat)-n.start));
+ redraw();
+});
+$('#roll').addEventListener('pointerup',()=>{
+ if(!drag)return;const {n,kind,moved,before}=drag;drag=null;
+ const commit=()=>{
+  if(!moved&&kind!=='new')my.notes.splice(my.notes.indexOf(n),1);
+  else{const s=n.start,end=s+n.dur; // 単旋律：重なる音は切り詰めるか置き換える
+   my.notes=my.notes.filter(m=>m===n||m.start<s||m.start>=end);my.notes.forEach(m=>{if(m!==n&&m.start<s&&m.start+m.dur>s)m.dur=s-m.start});my.notes.sort((a,b)=>a.start-b.start)}
+  myChanged();
+ };
+ if(moved)commit();else pending={commit,undo:()=>{my.notes=before;redraw()},timer:setTimeout(()=>{pending=null;commit()},300)};
+});
+$('#roll').addEventListener('pointercancel',()=>{if(!drag)return;my.notes=drag.before;drag=null;myChanged()});
+async function tone(m){await ready();const g=ac.createGain();g.connect(ac.destination);note(ac,g,ac.currentTime+.02,.3,m,MEL)}
+// MIDIファイル（SMF）：ドラム以外で音が一番多いトラックを、8分音符に丸めて先頭8小節まで
+function readMidi(buf){
+ const d=new Uint8Array(buf);let p=0;const str=n=>String.fromCharCode(...d.slice(p,p+=n)),num=n=>{let v=0;while(n--)v=v*256+d[p++];return v},vl=()=>{let v=0,b;do{b=d[p++];v=v*128+(b&127)}while(b&128&&p<d.length);return v};
+ if(str(4)!=='MThd')throw new Error('MIDIファイルではありません');const hl=num(4),h0=p;num(2);const nt=num(2),div=num(2);p=h0+hl;if(div&0x8000)throw new Error('この形式の時間単位には対応していません');
+ const tracks=[];
+ for(let t=0;t<nt&&p<d.length;t++){const id=str(4),len=num(4),end=p+len;if(id!=='MTrk'){p=end;continue}
+  let time=0,st=0;const on={},notes=[];
+  while(p<end){time+=vl();let b=d[p];if(b&128){p++;if(b<240)st=b}else b=st;
+   if(b===255){p++;const l=vl();p+=l}else if(b===240||b===247){const l=vl();p+=l}
+   else{const c=b>>4,ch=b&15,a=d[p++],v=(c===12||c===13)?0:d[p++];if(ch===9)continue;const k=ch+':'+a;
+    if(c===9&&v)on[k]=time;else if(c===8||c===9){if(on[k]!==undefined){notes.push({midi:a,start:on[k]/div,dur:(time-on[k])/div});delete on[k]}}}}
+  p=end;if(notes.length)tracks.push(notes)}
+ if(!tracks.length)throw new Error('音符が見つかりません');
+ const q=x=>Math.round(x*2)/2,src=tracks.sort((a,b)=>b.length-a.length)[0].map(n=>({midi:n.midi,start:q(n.start),dur:Math.max(.5,q(n.dur))})).sort((a,b)=>a.start-b.start||b.midi-a.midi);
+ const shift=Math.floor(src[0].start/4)*4,out=[];
+ for(const n of src){const s=n.start-shift,l=out[out.length-1];if(s>=32)break;if(l&&l.start===s)continue;if(l&&l.start+l.dur>s)l.dur=s-l.start;out.push({midi:n.midi,start:s,dur:Math.min(n.dur,32-s)})}
+ const last=out[out.length-1];return {bars:last.start+last.dur>16?8:4,notes:out};
+}
+$('#mfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{my=readMidi(await f.arrayBuffer());$('#mbars').value=my.bars;myKey='auto';$('#mkey').value='auto';ans=[];myChanged()}catch(err){$('#res').innerHTML=`<span style="color:var(--target)">${err.message}</span>`}};
+let revealing=false;
+$('#reveal').onclick=()=>{
+ if(mine&&!P().bars.flat().length){$('#check').click();return}
+ if(!mine)record(false);setStage(2);revealing=true;stop();preview=null;$('#pv').textContent='';
+ const found=P().answer?[P().answer]:CSN020.allOk(P(),palette(),level);let msg='解答例を入れました。「聴き比べ」で他の答えも確認できます。';
+ if(found.length)ans=(found.find(x=>!is7(x[0])&&!is7(x[x.length-1]))||found[0]).slice();
+ else{const home=MODES[view].home,bad=[];ans=P().bars.map((b,i)=>{const end=i===0||i===P().bars.length-1,c=[...palette()].sort((x,y)=>CSN020.judgeBar(b,x).miss-CSN020.judgeBar(b,y).miss||(end?(y===home)-(x===home):0))[0];if(CSN020.judgeBar(b,c).miss)bad.push(i+1);return c});
+  msg='全項目○の組み合わせは見つからないため、小節ごとに一番合うコードを入れました。'+(bad.length?`${bad.join('・')}小節はこのLevelのコードに収まらない音があります。`:'')}
+ locked().forEach(i=>{if(CSN020.base(ans[i])!==MODES[view].home)ans[i]=MODES[view].home});refresh();$('#check').click();$('#alt').textContent=msg;revealing=false;};
+document.addEventListener('click',e=>{const h=$('.help'),on=!!e.target.closest('#rvq')&&!h.classList.contains('open');h.classList.toggle('open',on);$('#rvq').setAttribute('aria-expanded',on)});
+$('#lv1').onclick=()=>setLevel(1);$('#lv2').onclick=()=>setLevel(2);$('#lv3').onclick=()=>setLevel(3);$('#lv4').onclick=()=>setLevel(4);$('#lv5').onclick=()=>setLevel(5);$('#lv6').onclick=()=>setLevel(6);
+$('#newq').onclick=next;$('#prev').onclick=prev;$('#gen').onclick=generate;
+$('#qsel').onchange=e=>{e.target.blur();idx=+e.target.value;init()};
+let loop=true;
+$('#loop').onclick=function(){loop=!loop;this.classList.toggle('sel',loop);this.setAttribute('aria-pressed',loop)};
+// Space＝再生/停止。どのボタンにフォーカスがあっても、そのボタンは押さずに再生を切り替える
+const isSpace=e=>e.code==='Space'&&e.target.tagName!=='SELECT'&&!e.metaKey&&!e.ctrlKey&&!e.altKey;
+document.addEventListener('keydown',e=>{if(!isSpace(e))return;e.preventDefault();if(!e.repeat)$('#play').click()},true);
+document.addEventListener('keyup',e=>{if(isSpace(e))e.preventDefault()},true);
+// ←→＝前後の問題
+document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.code)||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();if(!e.repeat&&!mine)(e.code==='ArrowRight'?next:prev)()},true);
+$('#mel').onclick=function(){showM=!showM;this.classList.toggle('sel',showM);draw()};
+$('#chd').onclick=function(){showC=!showC;this.classList.toggle('sel',showC);draw()};
+$('#nm').onclick=function(){solfa=!solfa;this.textContent=solfa?'ドレミ':'C D E';draw()};
+window.addEventListener('resize',()=>draw());
+// ---- audio（旋律0.22＋和音0.07×3＝最大0.43）
+const BPM=84,SPB=60/BPM,MEL=.156; // 旋律の音量（和音より少し下げた）
+let ac=null,bus=null,raf=0,token=0;
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function note(ac,dest,t,dur,midi,amp){
+ const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
+ o.type='triangle';o2.type='sine';o.frequency.value=mtof(midi);o2.frequency.value=mtof(midi)*2;
+ g2.gain.value=.25;o2.connect(g2);g2.connect(g);o.connect(g);g.gain.value=0;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(amp*.25,t+Math.min(dur,1.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.12);
+ g.connect(dest);o.start(t);o2.start(t);o.stop(t+dur+.15);o2.stop(t+dur+.15);
+}
+function schedBar(ctx,dest,t0,i){
+ if(showM)P().bars[i].forEach(x=>note(ctx,dest,t0+x.start*SPB,x.dur*SPB*.92,x.midi+off,MEL));
+ const a=shown()[i];if(showC&&a){const ms=sounding(a);ms.forEach(m=>note(ctx,dest,t0,4*SPB*.95,m,ms.length===1?.12:.21/ms.length))}
+}
+function schedule(ctx,dest,t0){P().bars.forEach((b,i)=>schedBar(ctx,dest,t0+i*4*SPB,i))}
+let timer=0;
+const playBtn=on=>{$('#play').innerHTML=on?'■<small>STOP</small>':'▶<small>PLAY</small>';$('#play').dataset.on=on?'1':''};
+// スマホ：出力バッファを大きめにして、予約も早めにする（音切れのプチノイズ対策）
+const coarse=window.matchMedia('(pointer:coarse)').matches;
+let lastDraw=0;
+function stop(){
+ token++;cancelAnimationFrame(raf);clearInterval(timer);
+ if(bus){const b=bus,t=ac.currentTime;bus=null;b.gain.setValueAtTime(1,t);b.gain.linearRampToValueAtTime(0,t+.03);setTimeout(()=>b.disconnect(),80);draw()}
+ playBtn(false);
+}
+// 出力デバイスが実際に動き出してから予約する（初回だけ頭が二度鳴る対策）
+async function ready(){
+ const first=!ac;
+ if(first)ac=new (window.AudioContext||window.webkitAudioContext)(coarse?{latencyHint:'playback'}:{});
+ await ac.resume();
+ if(first){
+  const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,Math.ceil(ac.sampleRate*.3),ac.sampleRate);s.connect(ac.destination);s.start();
+  const t=ac.currentTime,until=performance.now()+1500;
+  while(ac.currentTime<t+.35&&performance.now()<until)await new Promise(r=>setTimeout(r,20));
+ }
+}
+// 1小節ずつ直前に予約するので、再生中のコード変更は次の小節から反映される
+async function play(){
+ playBtn(true);const my=++token;
+ await ready();if(my!==token)return;
+ bus=ac.createGain();bus.connect(ac.destination);
+ const n=P().bars.length,t0=ac.currentTime+.15;let next=0;
+ const feed=()=>{ if(my!==token)return; const ahead=document.hidden?1.6:coarse?.5:.2;
+  while((loop||next<n||next%n)&&t0+next*4*SPB<ac.currentTime+ahead){schedBar(ac,bus,t0+next*4*SPB,next%n);next++} };
+ feed();timer=setInterval(feed,25);
+ const tick=()=>{if(my!==token)return;const now=ac.currentTime-(ac.outputLatency||ac.baseLatency||0),beat=(now-t0)/SPB;
+  // ループなし（途中で切った場合も）は、予約済みの周の最後で止める
+  if(!loop&&beat*SPB>Math.max(1,Math.ceil(next/n))*n*4*SPB+.3){stop();return}
+  if(!coarse||performance.now()-lastDraw>32){lastDraw=performance.now();draw(beat<0?null:beat%(n*4))}raf=requestAnimationFrame(tick)};
+ tick();
+}
+$('#play').onclick=()=>{if($('#play').dataset.on)stop();else play()};
+let lastTap=null,pending=null;
+const nearTap=(a,e)=>a&&performance.now()-a.t<350&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<30;
+const flush=()=>{if(!pending)return;clearTimeout(pending.timer);const f=pending.commit;pending=null;f()};
+$('#roll').addEventListener('pointerdown',e=>{
+ if(e.button)return;
+ if(nearTap(lastTap,e)){e.stopImmediatePropagation();e.preventDefault();lastTap=null;
+  if(pending){clearTimeout(pending.timer);const u=pending.undo;pending=null;u()}
+  $('#play').click();return}
+ flush();lastTap={t:performance.now(),x:e.clientX,y:e.clientY};
+},true);
+// 指を動かした・スクロールした操作はタップに数えない
+$('#roll').addEventListener('pointermove',e=>{if(lastTap&&e.buttons&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)>10)lastTap=null});
+$('#roll').addEventListener('pointercancel',()=>{lastTap=null});
+window.renderTest=async()=>{ const keep=level; // 開発用：音量測定（全問題・解答例入り）
+ let pk=0,rmsMax=-99;
+ for(const lv of [1,2,3,4,5,6,7])for(let st=0;st<STEPS.length;st++){level=lv;STEPS=lv===3?STEPS3:STEPS12;step=st;for(idx=0;idx<list().length;idx++){view=STEPS[step].mode==='Key'?P().mode:STEPS[step].mode;off=offFor();
+  ans=P().answer||CSN020.allOk(P(),palette(),level,1)[0];const sec=P().bars.length*4*SPB;
+  const oc=new OfflineAudioContext(1,Math.ceil(44100*(sec+1)),44100);schedule(oc,oc.destination,0);
+  const d=(await oc.startRendering()).getChannelData(0);let s=0,k=Math.floor(sec*44100);
+  for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));for(let i=0;i<k;i++)s+=d[i]*d[i];
+  rmsMax=Math.max(rmsMax,10*Math.log10(s/k));
+ }}
+ level=keep;load();idx=startIdx;init();return {peakDb:20*Math.log10(pk),rmsMaxDb:rmsMax};
+};
+init();
+</script></body></html>

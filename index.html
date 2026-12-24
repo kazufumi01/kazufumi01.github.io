@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Audio Anatomy Labs — learn mixing tools by taking them apart</title>
-<meta name="description" content="Free browser labs and free VST3 / AU plug-ins that open up compressors, saturators, EQs, resonance suppressors, delays and meters. No sign-up.">
+<title>Audio Anatomy Labs — learn music making, from chords to the mix</title>
+<meta name="description" content="Free ways to learn composing, arranging and mixing by listening and trying things: chord exercises, songwriting apps, mixing study notes and free VST3 / AU plug-ins. No sign-up.">
 <meta name="theme-color" content="#ebe3cf">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Audio Anatomy Labs">
-<meta property="og:title" content="Audio Anatomy Labs — learn mixing tools by taking them apart">
-<meta property="og:description" content="Free VST3 / AU plug-ins, remade study notes and browser labs. Learn mixing tools by taking them apart.">
+<meta property="og:title" content="Audio Anatomy Labs — learn music making, from chords to the mix">
+<meta property="og:description" content="Chord exercises, songwriting apps, mixing study notes and free VST3 / AU plug-ins. Learn how music is made by taking it apart.">
 <meta property="og:url" content="https://kazufumi01.github.io/">
 <meta property="og:image" content="https://kazufumi01.github.io/comp-note/en/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -202,6 +202,28 @@ a.app:hover::after{border-color:var(--line)}
 @media(max-width:640px){.mm-stage{grid-template-columns:1fr}.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{display:none}.mm-chain{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media (max-width:760px){.step-items{grid-template-columns:minmax(0,1fr)!important}.step-items>.sitem-cell,.step-items>.sitem-plugcell{grid-column:1!important;grid-row:auto!important}.sitem{grid-template-columns:64px minmax(0,1fr);padding:12px}.sitem-ill,.sitem-ill svg{width:64px}.sitem-head{flex-wrap:wrap}.sitem-head b{min-width:0;overflow-wrap:anywhere}.mm-chip{min-width:0;flex-basis:100%;max-width:none}}
 .chap{position:relative}.chap-lang{position:absolute;right:0;top:0;font-size:12px;padding:1px 10px;background:var(--page)}@media (max-width:560px){.chap-lang{position:static;display:inline-block;margin-top:8px}}
+/* two entrances: mixing / composing */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 6px}
+.door{position:relative;display:flex;flex-direction:column;background:var(--page);border:1px solid var(--line);border-top:4px solid var(--red);padding:12px 16px 16px}
+.door.compose{border-top-color:var(--blue)}
+.door>a.im{display:block}.door img{display:block;width:100%;aspect-ratio:1200/500;object-fit:cover;object-position:top;border:1px solid var(--line);filter:sepia(.18) saturate(.88)}
+.door .dn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--red);margin-top:10px}.door.compose .dn{color:var(--blue)}
+.door h2{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);font-weight:600;line-height:1.3;margin:2px 0 4px}.door h2 a{color:inherit;text-decoration:none}.door h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.door p{margin:0 0 12px;font-size:14px;line-height:1.65;color:var(--muted)}
+.door .links{margin-top:auto}
+.toc li.part{font-family:var(--serif);font-weight:600;font-size:13.5px;letter-spacing:.06em;margin-top:8px;padding:2px;border-bottom:1px solid var(--rule)}
+.chap.compose .n{color:var(--blue)}
+.shelf{margin:38px 0 0;padding:8px 14px;background:var(--page);border-left:4px solid var(--red)}.shelf b{font-family:var(--serif);font-size:18px;font-weight:600}.shelf span{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.csns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.csn{position:relative;display:flex;flex-direction:column;background:var(--page);border:1px solid var(--line);border-top:3px solid var(--blue);padding:10px 12px 14px}
+.csn img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;object-position:top;border:1px solid var(--line);filter:sepia(.15) saturate(.9)}
+.csn .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--blue);margin-top:8px}.csn .no em{font-style:normal;font-family:var(--ui);font-weight:700;font-size:11px;letter-spacing:0;background:var(--blue);color:var(--on);padding:1px 7px;margin-left:8px}
+.csn h4{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;line-height:1.35}.csn h4 small{display:block;font-family:var(--ui);font-size:13px;font-weight:700;color:var(--ink)}
+.csn p{margin:4px 0 12px;font-size:13.5px;line-height:1.6;color:var(--muted)}.csn .links{margin-top:auto}
+.csn .links a.main:hover,.door.compose .links a.main:hover{background:var(--blue);border-color:var(--blue)}
+@media (max-width:860px){.csns{grid-template-columns:1fr}.csn{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:14px}.csn>a.im{grid-row:1/6}.csn .no{margin-top:0}}
+@media (max-width:700px){.doors{grid-template-columns:1fr;gap:14px}}
+@media (max-width:420px){.csn{grid-template-columns:88px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -213,15 +235,26 @@ a.app:hover::after{border-color:var(--line)}
 
   <section class="title">
     <p class="eyebrow">Free · No sign-up · Runs in your browser</p>
-    <h1>Learn mixing tools<br>by taking them apart.</h1>
-    <p class="lead">Each lab runs a real audio processor in your browser and opens it up: move a parameter, hear the change, and watch the gain, curves, harmonics and meters move with it.</p>
+    <h1>Learn how music is made<br>by taking it apart.</h1>
+    <p class="lead">From composing and arranging to the mix. Play sounds, move things and look inside, with browser apps and free plug-ins.</p>
     <span class="orn" aria-hidden="true">❦</span>
   </section>
 
-  <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#plugins"><span class="n">Chapter I</span><b>Plug-ins</b><span class="dots"></span><small>VST3 / AU, free to download — Mix Study Note · Reverb · EQ · Dynamics · Delay</small></a></li><li><a href="#notes"><span class="n">Chapter II</span><b>Study notes</b><span class="dots"></span><small>Follow the mixing workflow: Basic → Intermediate → Complete</small></a></li><li><a href="./classic.html"><span class="n">Archive</span><b>Classic Index</b><span class="dots"></span><small>Previous Chapter II &amp; III (Original Labs)</small></a></li><li><a href="#tools"><span class="n">Appendix</span><b>Utilities</b><span class="dots"></span><small>Songcraft Lab composition series</small></a></li><li><a href="#after"><span class="n">Afterword</span><b>Afterword</b><span class="dots"></span><small>Music, follow and support</small></a></li></ol></nav>
+  <section class="doors" aria-label="Choose what to learn">
+    <div class="door mix"><a class="im" href="#notes" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/msn040-main.png" alt=""></a>
+      <span class="dn">MIX STUDY NOTE</span><h2><a href="#notes">Learn mixing</a></h2>
+      <p>Levels, EQ, compression, space and mastering. Read the steps in the notes, then practise with plug-ins that judge your settings. The labs that open up effects are here too.</p>
+      <ul class="links"><li><a class="main" href="#notes">Study notes</a></li><li><a href="#plugins">MSN plug-ins</a></li><li><a href="#p-anatomy">Effects</a></li></ul></div>
+    <div class="door compose"><a class="im" href="#compose" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn020-main-en.png" alt=""></a>
+      <span class="dn">COMPOSITION STUDY NOTE</span><h2><a href="#compose">Learn composing and arranging</a></h2>
+      <p>Find the key, add chords to a melody and turn it into a song. If you can enter a melody, you can start.</p>
+      <ul class="links"><li><a class="main" href="#compose">Practice (CSN)</a></li><li><a href="#songcraft">Songwriting</a></li><li><a href="#reading">Reading</a></li></ul></div>
+  </section>
 
-  <header class="chap" id="plugins"><span class="n">Chapter I</span><h2>Plug-ins &amp; Utilities</h2><p class="sub">VST3 / AU plug-ins and browser utilities</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#plugins" hreflang="ja" lang="ja">日本語</a></header>
-  <p class="note">DAW plug-ins and browser-based utilities for sound exploration. macOS 11+ (Apple Silicon / Intel) is tested in Ableton Live. Windows 10 / 11 plug-in builds are made automatically but are untested on real hardware.</p>
+  <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li class="part">Part One: Mixing</li><li><a href="#plugins"><span class="n">Chapter I</span><b>Mixing plug-ins</b><span class="dots"></span><small>Mix Study Note (MSN) and effects</small></a></li><li><a href="#notes"><span class="n">Chapter II</span><b>Study notes</b><span class="dots"></span><small>The mixing workflow: Basic → Intermediate → Advanced</small></a></li><li><a href="./classic.html"><span class="n">Archive</span><b>Classic index</b><span class="dots"></span><small>The original labs</small></a></li><li class="part">Part Two: Composing and arranging</li><li><a href="#compose"><span class="n">Chapter III</span><b>Composing</b><span class="dots"></span><small>Practice (CSN), songwriting, reading</small></a></li><li class="part">Reference and afterword</li><li><a href="#tools"><span class="n">Appendix</span><b>Reference corner</b><span class="dots"></span><small>Recording, sound basics, terms, history</small></a></li><li><a href="#after"><span class="n">Afterword</span><b>Afterword</b><span class="dots"></span><small>Music, follow and support</small></a></li></ol></nav>
+
+  <header class="chap" id="plugins"><span class="n">Chapter I</span><h2>Mixing plug-ins</h2><p class="sub">Part One: Mixing — free VST3 / AU plug-ins</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#plugins" hreflang="ja" lang="ja">日本語</a></header>
+  <p class="note">Two shelves: Mix Study Note (MSN) for practice, and the Anatomy Labs for looking inside effects. macOS 11+ (Apple Silicon / Intel) is tested in Ableton Live. Windows 10 / 11 plug-in builds are made automatically but are untested on real hardware.</p>
   <ul class="jump" aria-label="Plug-in families"><li><a href="#p-mix">Mix Study Note</a></li><li><a href="#p-reverb">Reverb &amp; Space</a></li><li><a href="#p-eq">EQ</a></li><li><a href="#p-dyn">Dynamics</a></li><li><a href="#p-delay">Delay</a></li></ul>
   <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)</small></div>
   <section class="msnmap" aria-labelledby="mm-h"><div class="msnmap-head"><h4 id="mm-h"></h4>
@@ -369,6 +402,7 @@ render();
       </div>
     </a>
   </div>
+  <div class="shelf" id="p-anatomy"><b>Effects: look inside with the Anatomy Labs</b><span>Plug-ins that show how gear and algorithms work while you shape the sound. For practice with judging, use Mix Study Note above.</span></div>
   <div class="grp" id="p-reverb"><h3>Reverb &amp; Space</h3><small>Play with IR Fit Reverb, then take reverb apart</small></div>
   <div class="apps plugs">
     <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
@@ -471,7 +505,7 @@ render();
   </div>
   <aside class="ask"><h3>A small request</h3><p>If the plug-ins help you, please give the music of Johan Plus Kei — the producer who makes them — a listen. A Spotify follow or a playlist add helps the next release more than anything.</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Follow / add to a playlist on Spotify ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Favourite on Apple Music ↗</a></li></ul></aside>
 
-  <header class="chap" id="notes"><span class="n">Chapter II</span><h2>Study notes</h2><p class="sub">Follow the mixing workflow: Basic → Intermediate → Advanced</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#notes" hreflang="ja" lang="ja">日本語</a></header>
+  <header class="chap" id="notes"><span class="n">Chapter II</span><h2>Study notes</h2><p class="sub">Part One: Mixing — Follow the mixing workflow: Basic → Intermediate → Advanced</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#notes" hreflang="ja" lang="ja">日本語</a></header>
   <p class="note">The labs remade to work better in class and on a phone. Start with the Basic Course from Step 1 to Step 5 to see how each tool fits into a real mix.<br><small>Looking for the previous card layout of Chapter II &amp; III? Open the <a href="./classic.html">Classic Index →</a>.</small></p>
 
   <p class="blog-ja">Japanese tutorials on my blog: <a href="https://jpk.seesaa.net/" target="_blank" rel="noopener" hreflang="ja">jpk.seesaa.net ↗</a></p>
@@ -790,35 +824,51 @@ render();
   </script>
   <aside class="ask"><h3>Between notes</h3><p>Done studying? Rest your ears with a track. Saving one you like to your library or a playlist means a lot.</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Listen on Spotify ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Listen on Apple Music ↗</a></li></ul></aside>
 
-  <header class="chap" id="tools"><span class="n">Appendix</span><h2>Utilities</h2><p class="sub">Songcraft Lab composition series</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#tools" hreflang="ja" lang="ja">日本語</a></header>
-  <p class="note">A composition practice series: build melody, chords, bass and drums step by step and take them into your DAW as MIDI. Song data carries over between the apps. (Japanese only)</p>
+  <header class="chap compose" id="compose"><span class="n">Chapter III</span><h2>Composing and arranging</h2><p class="sub">Part Two — Composition Study Note (CSN)</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#compose" hreflang="ja" lang="ja">日本語</a></header>
+  <p class="note">Learn one thing at a time under Practice, then use it in your own song under Songwriting. New here? Start with CSN010 and follow the numbers. Everything runs in your browser.</p>
+  <div class="grp" id="csn"><h3>Practice: CSN</h3><small>In number order: listen, choose, get judged. With hints</small></div>
+  <div class="csns">
+    <div class="csn"><a class="im" href="https://kazufumi01.github.io/songcraft/key-finder-en.html" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn010-main-en.png" alt="" loading="lazy"></a>
+      <span class="no">CSN010<em>Start here</em></span><h4>Key Finder<small>Find the key</small></h4>
+      <p>Listen to a melody and name its key. Six hints cover the last note, a drone test, the notes used and more.</p>
+      <ul class="links"><li><a class="main" href="https://kazufumi01.github.io/songcraft/key-finder-en.html">Open in browser</a></li><li><a href="https://github.com/kazufumi01/CSN010KeyFinder">VST3 / AU ↗</a></li></ul></div>
+    <div class="csn"><a class="im" href="https://kazufumi01.github.io/csn/020/en/" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn020-main-en.png" alt="" loading="lazy"></a>
+      <span class="no">CSN020</span><h4>Chord Fit<small>Add chords to a melody</small></h4>
+      <p>Choose a chord for each bar and hear the result. Six levels, from basic triads to 7ths, secondary dominants, slash chords and tensions.</p>
+      <ul class="links"><li><a class="main" href="https://kazufumi01.github.io/csn/020/en/">Open in browser</a></li></ul></div>
+    <div class="csn"><a class="im" href="https://kazufumi01.github.io/csn/025/en/" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn025-main-en.png" alt="" loading="lazy"></a>
+      <span class="no">CSN025</span><h4>Chord Motion<small>Learn chord colours and make them move</small></h4>
+      <p>Learn sus4, add9, aug and dim by ear, then rework progressions with ii–V and secondary dominants.</p>
+      <ul class="links"><li><a class="main" href="https://kazufumi01.github.io/csn/025/en/">Open in browser</a></li></ul></div>
+  </div>
+  <div class="grp" id="songcraft"><h3>Songwriting: Songcraft</h3><small>Use what you learned, from 8 bars to a full chorus, and export MIDI to your DAW (in Japanese)</small></div>
   <div class="tools">
-    <a class="tool" href="https://kazufumi01.github.io/songcraft/key-finder.html"><img src="https://kazufumi01.github.io/songcraft/key-finder.png" alt="Key Finder" loading="lazy"><span class="tv">No.0</span><b>Key Finder</b><span class="td">Find the key of a melody, step by step, six ways.</span></a>
     <a class="tool" href="https://kazufumi01.github.io/songcraft/first-song.html"><img src="https://kazufumi01.github.io/songcraft/first-song.png" alt="First Song" loading="lazy"><span class="tv">Vol.1</span><b>First Song</b><span class="td">Pick a key and progression, add bass, melody and drums for 8 bars; export MIDI.</span></a>
     <a class="tool" href="https://kazufumi01.github.io/songcraft/hum-to-song.html"><img src="https://kazufumi01.github.io/songcraft/hum-to-song.png" alt="Hum to Song" loading="lazy"><span class="tv">Vol.2</span><b>Hum to Song</b><span class="td">Record a hummed melody, turn it into MIDI, find the key and add chords.</span></a>
     <a class="tool" href="https://kazufumi01.github.io/songcraft/call-response.html"><img src="https://kazufumi01.github.io/songcraft/call-response.png" alt="Call & Response" loading="lazy"><span class="tv">Vol.3</span><b>Call & Response</b><span class="td">Write a 2-bar call and its answer, twice, for 8 bars.</span></a>
     <a class="tool" href="https://kazufumi01.github.io/songcraft/riff-lab.html"><img src="https://kazufumi01.github.io/songcraft/riff-lab.png" alt="Riff Lab" loading="lazy"><span class="tv">Vol.4</span><b>Riff Lab</b><span class="td">Build a riff, test it on loop, fit bass and drums, then add a melody.</span></a>
     <a class="tool" href="https://kazufumi01.github.io/songcraft/one-chorus.html"><img src="https://kazufumi01.github.io/songcraft/one-chorus.png" alt="One Chorus" loading="lazy"><span class="tv">Vol.5</span><b>One Chorus</b><span class="td">Build a one-chorus form: sections, chords and energy, then export MIDI.</span></a>
   </div>
-  <h3 class="sub-h" style="font-family:var(--serif);font-size:18px;margin:22px 0 4px">Reference corner</h3>
-  <p class="note">Reading on recording, composing, arranging, sound design and vocals, plus a history of recording gear, grouped by topic. (Japanese only)</p>
-  
-    <h4 class="gh2">Recording and Gear</h4>
-    <p class="chips" data-group="rec"><a class="chip" href="https://kazufumi01.github.io/ref/mic-basics.html"><em>01</em>Microphone Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/stereo-recording.html"><em>02</em>Stereo Recording Techniques</a><a class="chip" href="https://kazufumi01.github.io/ref/headphones.html"><em>03</em>Headphone Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/speakers.html"><em>04</em>Speaker Types and Placement</a><a class="chip" href="https://kazufumi01.github.io/ref/impedance-cables.html"><em>30</em>Impedance &amp; Cables</a><a class="chip" href="https://kazufumi01.github.io/ref/mic-mechanism.html"><em>37</em>Mic: How It Works (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/amp-mechanism.html"><em>38</em>Amplifier: How It Works (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/speaker-mechanism.html"><em>39</em>Speaker: How It Works (Japanese)</a><!-- ref-insert:rec --></p>
-    <h4 class="gh2">Sound Basics and Units</h4>
-    <p class="chips" data-group="basic"><a class="chip" href="https://kazufumi01.github.io/ref/digital-audio.html"><em>05</em>Digital Audio Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/loudness-units.html"><em>06</em>Loudness and Units</a><a class="chip" href="https://kazufumi01.github.io/ref/harmonics.html"><em>07</em>How Harmonics Work</a><a class="chip" href="https://kazufumi01.github.io/ref/temperament.html"><em>08</em>Tuning and Temperament</a><!-- ref-insert:basic --></p>
+  <div class="grp" id="reading"><h3>Reading</h3><small>Chords, melody, arranging and vocals (in Japanese)</small></div>
     <h4 class="gh2">Composing: Chords, Melody, Rhythm</h4>
     <p class="chips" data-group="comp"><a class="chip" href="https://kazufumi01.github.io/ref/chord-basics.html"><em>09</em>Harmonizing a Melody (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/chord-advanced.html"><em>10</em>Going Further with Chords (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/melody-from-chords.html"><em>11</em>Writing a Melody over Chords (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/chord-methods.html"><em>14</em>Chord Methods in Western Pop (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/guitar.html"><em>32</em>Guitar Accompaniment &amp; Riffs (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/drum-patterns.html"><em>12</em>Drum Patterns by Genre</a><a class="chip" href="https://kazufumi01.github.io/ref/song-structure.html"><em>13</em>Song Structure</a><a class="chip" href="https://kazufumi01.github.io/ref/swing-shuffle.html"><em>29</em>Swing vs Shuffle</a><!-- ref-insert:comp --></p>
     <h4 class="gh2">Harmony and Arranging</h4>
     <p class="chips" data-group="arr"><a class="chip" href="https://kazufumi01.github.io/ref/harmony-basics.html"><em>20</em>Harmony Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/counterpoint-basics.html"><em>21</em>Counterpoint Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-accompaniment.html"><em>22</em>Piano Accompaniment and Solo Arrangement (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-accompaniment-2.html"><em>33</em>Piano Accompaniment, Part 2 (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-solo-2.html"><em>34</em>Solo Piano, Part 2 (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/orchestration.html"><em>23</em>Orchestral Arranging</a><a class="chip" href="https://kazufumi01.github.io/ref/orchestration-2.html"><em>35</em>Orchestration Sequel 1: Layering and Handoff</a><a class="chip" href="https://kazufumi01.github.io/ref/string-quartet.html"><em>36</em>String Quartet Writing</a><a class="chip" href="https://kazufumi01.github.io/ref/big-band.html"><em>24</em>Big Band Arranging</a><a class="chip" href="https://kazufumi01.github.io/ref/pops-brass.html"><em>25</em>Brass Arrangements for Pop</a><!-- ref-insert:arr --></p>
-    <h4 class="gh2">Sound Design and Space</h4>
-    <p class="chips" data-group="tone"><a class="chip" href="https://kazufumi01.github.io/ref/analog-synth.html"><em>15</em>Analog Synth Programming</a><a class="chip" href="https://kazufumi01.github.io/ref/synth-types.html"><em>16</em>Synthesizer Types</a><a class="chip" href="https://kazufumi01.github.io/ref/spatial-audio.html"><em>17</em>Spatial Audio and Virtual Space</a><!-- ref-insert:tone --></p>
     <h4 class="gh2">Vocals</h4>
     <p class="chips" data-group="vox"><a class="chip" href="https://kazufumi01.github.io/ref/voice-types.html"><em>27</em>Voice Characteristics</a><a class="chip" href="https://kazufumi01.github.io/ref/singing-styles.html"><em>28</em>Singing Styles Through Time</a><a class="chip" href="https://kazufumi01.github.io/ref/harmony-chorus.html"><em>31</em>Harmony &amp; Backing Vocals (Japanese)</a><!-- ref-insert:vox --></p>
-    <h4 class="gh2">Terms, AI and History</h4>
-    <p class="chips" data-group="misc"><a class="chip" href="https://kazufumi01.github.io/ref/term-differences.html"><em>26</em>Music Terms: Japan vs. West</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-tech.html"><em>18</em>How AI Music Generation Works (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-rights.html"><em>19</em>AI Music: Rights, Terms and Ethics (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/history/recorder.html"><em>H01</em>History of the Recorder</a><a class="chip" href="https://kazufumi01.github.io/ref/history/equalizer.html"><em>H02</em>History of the Equalizer</a><a class="chip" href="https://kazufumi01.github.io/ref/history/compressor.html"><em>H03</em>History of the Compressor</a><a class="chip" href="https://kazufumi01.github.io/ref/history/reverb.html"><em>H04</em>History of Reverb</a><a class="chip" href="https://kazufumi01.github.io/ref/history/delay.html"><em>H05</em>History of Delay</a><a class="chip" href="https://kazufumi01.github.io/ref/history/noise.html"><em>H07</em>Noise Music and Genre History</a><!-- ref-insert:misc --></p>
 
   <aside class="ask"><h3>For songwriters</h3><p>Between songs, have a listen to Johan Plus Kei, who makes this site. If you like a track, add it to a playlist or your favourites.</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Listen & save on Spotify ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Listen on Apple Music ↗</a></li></ul></aside>
+
+  <header class="chap" id="tools"><span class="n">Appendix</span><h2>Reference corner</h2><p class="sub">Recording, sound basics, sound design, terms, history</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#tools" hreflang="ja" lang="ja">日本語</a></header>
+  <p class="note">Reading on recording and how sound works, plus a history of recording gear (in Japanese). Composing, arranging and vocal topics are under <a href="#reading">Reading in Chapter III</a>. See also the <a href="https://kazufumi01.github.io/ref/">full list</a>.</p>
+    <h4 class="gh2">Recording and Gear</h4>
+    <p class="chips" data-group="rec"><a class="chip" href="https://kazufumi01.github.io/ref/mic-basics.html"><em>01</em>Microphone Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/stereo-recording.html"><em>02</em>Stereo Recording Techniques</a><a class="chip" href="https://kazufumi01.github.io/ref/headphones.html"><em>03</em>Headphone Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/speakers.html"><em>04</em>Speaker Types and Placement</a><a class="chip" href="https://kazufumi01.github.io/ref/impedance-cables.html"><em>30</em>Impedance &amp; Cables</a><a class="chip" href="https://kazufumi01.github.io/ref/mic-mechanism.html"><em>37</em>Mic: How It Works (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/amp-mechanism.html"><em>38</em>Amplifier: How It Works (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/speaker-mechanism.html"><em>39</em>Speaker: How It Works (Japanese)</a><!-- ref-insert:rec --></p>
+    <h4 class="gh2">Sound Basics and Units</h4>
+    <p class="chips" data-group="basic"><a class="chip" href="https://kazufumi01.github.io/ref/digital-audio.html"><em>05</em>Digital Audio Basics</a><a class="chip" href="https://kazufumi01.github.io/ref/loudness-units.html"><em>06</em>Loudness and Units</a><a class="chip" href="https://kazufumi01.github.io/ref/harmonics.html"><em>07</em>How Harmonics Work</a><a class="chip" href="https://kazufumi01.github.io/ref/temperament.html"><em>08</em>Tuning and Temperament</a><!-- ref-insert:basic --></p>
+    <h4 class="gh2">Sound Design and Space</h4>
+    <p class="chips" data-group="tone"><a class="chip" href="https://kazufumi01.github.io/ref/analog-synth.html"><em>15</em>Analog Synth Programming</a><a class="chip" href="https://kazufumi01.github.io/ref/synth-types.html"><em>16</em>Synthesizer Types</a><a class="chip" href="https://kazufumi01.github.io/ref/spatial-audio.html"><em>17</em>Spatial Audio and Virtual Space</a><!-- ref-insert:tone --></p>
+    <h4 class="gh2">Terms, AI and History</h4>
+    <p class="chips" data-group="misc"><a class="chip" href="https://kazufumi01.github.io/ref/term-differences.html"><em>26</em>Music Terms: Japan vs. West</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-tech.html"><em>18</em>How AI Music Generation Works (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-rights.html"><em>19</em>AI Music: Rights, Terms and Ethics (Japanese)</a><a class="chip" href="https://kazufumi01.github.io/ref/history/recorder.html"><em>H01</em>History of the Recorder</a><a class="chip" href="https://kazufumi01.github.io/ref/history/equalizer.html"><em>H02</em>History of the Equalizer</a><a class="chip" href="https://kazufumi01.github.io/ref/history/compressor.html"><em>H03</em>History of the Compressor</a><a class="chip" href="https://kazufumi01.github.io/ref/history/reverb.html"><em>H04</em>History of Reverb</a><a class="chip" href="https://kazufumi01.github.io/ref/history/delay.html"><em>H05</em>History of Delay</a><a class="chip" href="https://kazufumi01.github.io/ref/history/noise.html"><em>H07</em>Noise Music and Genre History</a><!-- ref-insert:misc --></p>
 
   <header class="chap" id="after"><span class="n">Afterword</span><h2>Afterword</h2><p class="sub">Music, follow and support</p><a class="lang chap-lang" href="https://kazufumi01.github.io/ja/#after" hreflang="ja" lang="ja">日本語</a></header>
   <div class="after">
@@ -848,7 +898,7 @@ render();
     <p class="colophon">Audio Anatomy Labs</p>
     <p>Made by Kazufumi Nishida (Johan Plus Kei), a producer, mix engineer and music technology teacher in Japan — content and explanations by me, built with help from AI coding tools (Claude).</p>
     <p>The DSP in these labs is an educational implementation. It does not reproduce any specific hardware or plugin; product names are trademarks of their respective owners.</p>
-    <p class="copy">© 2026 Johan Plus Kei. All rights reserved.<br>The labs, study notes, plug-ins, composition apps, text, images and music are free to use, but the copyright and all other rights belong to Johan Plus Kei. Personal study, classroom use and sharing links are welcome; please do not republish, redistribute or sell them without permission. Each plug-in’s terms are in the licence that comes with it.</p>
+    <p class="copy">© 2026 Johan Plus Kei, Kazufumi Nishida. All rights reserved.<br>The labs, study notes, plug-ins, composition apps, text, images and music are free to use, but the copyright and all other rights belong to Johan Plus Kei. Personal study, classroom use and sharing links are welcome; please do not republish, redistribute or sell them without permission. Each plug-in’s terms are in the licence that comes with it.</p>
   </footer>
 </div>
 </body>
