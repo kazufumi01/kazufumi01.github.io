@@ -212,7 +212,7 @@ details.dsp summary{cursor:pointer;font-family:var(--serif);font-size:12.5px;mar
 /* ===== PC：一画面（スクロールなし） ===== */
 @media (min-width:1100px) and (min-height:660px){
   html,body{height:100%;overflow:hidden}
-  .app{height:100dvh;display:grid;grid-template-rows:auto auto 1fr}
+  .app{height:calc(100dvh - var(--jpk-bar,0px));display:grid;grid-template-rows:auto auto 1fr}
   .notes{order:-1}
   .main{display:grid;grid-template-columns:350px minmax(0,1fr) 262px;gap:10px;padding:10px 14px 12px;min-height:0}
   .graphs{display:grid;gap:10px;min-height:0;
@@ -304,7 +304,7 @@ html[data-level="basic"] .card[data-g="flow"]{display:none!important}
 }
 </style>
 </head>
-<body>
+<body><script src="/assets/site/bar.js"></script>
 <div class="app">
   <header class="top">
     <div class="brand">

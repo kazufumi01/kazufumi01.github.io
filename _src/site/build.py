@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Builds the home and music pages (Japanese and English) and refreshes the top bar and footer of the lesson index pages.
+"""Builds the home and music pages (Japanese and English), the top bar script that every lesson page loads
+(assets/site/bar.js), and refreshes the bar and footer of the lesson index pages.
 
   python3 _src/site/build.py
 
-To feature another release, edit LATEST. learn/index.html and ja/learn/index.html are edited by hand;
+To feature another release, edit LATEST and add its cover as assets/site/<cover>-1000, -400 and -88.jpg.
+learn/index.html and ja/learn/index.html are edited by hand;
 only the parts between <!-- site:bar --> / <!-- site:foot --> markers are written here.
 """
 import html, json, pathlib, re
@@ -16,7 +18,7 @@ APPLE = 'https://music.apple.com/us/artist/johan-plus-kei/519360150'
 X, IG = 'https://x.com/johanpluskei', 'https://www.instagram.com/johanpluskei'
 GH = 'https://github.com/kazufumi01/'
 
-# The one song shown at the top of the home and music pages.
+# The one song shown at the top of the home and music pages and in the bar of every lesson page.
 LATEST = dict(ja='秋風', en='秋風 Akikaze', cover='akikaze', url=TR + '643ZtRaY96NXmK0ZKfViY2',
               artists='Johan Plus Kei, Japone Tapes', feat='Kushiko', date=(2026, 10, 9))
 
@@ -75,8 +77,12 @@ class Page:
                ('Library', self.to('ref/') if self.ja else self.own('learn/#tools'), '')]
         links = ''.join(f'<a href="{u}"{" aria-current=page" if k == self.kind else ""}>{n}</a>' for n, u, k in nav)
         lang = f'<a class="jb-l" href="{self.to(self.other)}" hreflang="{self.t("en", "ja")}" lang="{self.t("en", "ja")}">{self.t("English", "日本語")}</a>'
+        # The home and music pages open with the song itself; the lesson index carries it in the bar, as the lessons do.
+        song = '' if self.kind != 'learn' else (
+            f'<a class="jb-s" href="{LATEST["url"]}" target="_blank" rel="noopener" aria-label="{self.t("新曲「" + LATEST["ja"] + "」を Spotify で聴く", "Play the new single " + LATEST["en"] + " on Spotify")}">{self.img(LATEST["cover"] + "-88", "", 44, lazy=False)}'
+            f'<small>{self.t("制作者の新曲", "The author’s new single")}</small><span>{LATEST[self.lang]}</span><i></i></a>')
         return (f'<header class="jb"><div class="jb-in"><a class="jb-b" href="{self.own()}">Johan Plus Kei</a>'
-                f'<nav aria-label="{self.t("サイト内", "Site")}">{links}</nav>{lang}<details><summary>Menu</summary><div>{links}</div></details></div></header>')
+                f'<nav aria-label="{self.t("サイト内", "Site")}">{links}</nav>{song}{lang}<details><summary>Menu</summary><div>{links}</div></details></div></header>')
 
     def foot(self):
         b = f'{btn("Spotify", JPK, "hot")}{btn("Apple Music", APPLE)}{btn("X", X)}{btn("Instagram", IG)}'
@@ -235,7 +241,13 @@ def fill(text, name, value):
     return out
 
 
+def bar_js():
+    data = json.dumps({k: LATEST[k] for k in ('ja', 'en', 'cover', 'url')}, ensure_ascii=False)
+    return (ROOT / '_src/site/bar.js').read_text().replace('/*LATEST*/{}', data)
+
+
 if __name__ == '__main__':
+    (ROOT / 'assets/site/bar.js').write_text(bar_js())
     for lang in ('en', 'ja'):
         for kind in ('learn', 'home', 'music'):
             p = Page(lang, kind)
