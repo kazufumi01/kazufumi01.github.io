@@ -160,7 +160,7 @@ footer a{color:var(--muted)}
 /* Key Finder：プラグイン版のHINT表示と CSN020 の列構成にそろえる */
 .kf-main{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;grid-template-areas:"hint task" "hint ans" "hint roll" "hint out" "hint try" "hint dock" "hint .";gap:12px}
 .kf-hint{grid-area:hint;align-self:start}.kf-task{grid-area:task}.kf-ans{grid-area:ans}.kf-roll{grid-area:roll}.kf-try{grid-area:try}.kf-out{grid-area:out;min-width:0}.kf-dock{grid-area:dock}
-@media(max-width:900px){.kf-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "ans" "roll" "out" "hint" "try" "dock"}}
+@media(max-width:900px){.kf-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "roll" "ans" "out" "hint" "try" "dock"}}
 .kf-hh{display:flex;justify-content:space-between;align-items:center}
 .kf-hh #h-steps{color:var(--ink);font-size:12px}
 .kf-zero{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);padding:2px 0 6px}
