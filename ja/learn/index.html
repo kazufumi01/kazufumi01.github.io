@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>教材の一覧 — Johan Plus Kei</title>
+<meta name="description" content="MIXと作曲・編曲を学べる無料教材の一覧。スタディノート、判定つきの MSN プラグイン、CSN の練習アプリ、曲作りアプリ、録音と音の資料。登録不要。">
+<meta name="theme-color" content="#2B3542">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Johan Plus Kei">
+<meta property="og:title" content="教材の一覧 — Johan Plus Kei">
+<meta property="og:description" content="MIXと作曲・編曲を学べる無料教材の一覧。スタディノート、判定つきの MSN プラグイン、CSN の練習アプリ、曲作りアプリ、録音と音の資料。登録不要。">
+<meta property="og:url" content="https://kazufumi01.github.io/ja/learn/">
+<meta property="og:image" content="https://kazufumi01.github.io/assets/site/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kazufumi01.github.io/ja/learn/">
+<link rel="alternate" hreflang="en" href="https://kazufumi01.github.io/learn/">
+<link rel="alternate" hreflang="ja" href="https://kazufumi01.github.io/ja/learn/">
+<link rel="alternate" hreflang="x-default" href="https://kazufumi01.github.io/learn/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site/site.css">
+<style>
+:root{
+  --paper:#0E1115; --page:#151A21; --ink:#E8EAED; --muted:#A3B1C2; --line:#2B3542; --rule:#222A35;
+  --red:#C4CEDA; --blue:#C4CEDA; --on:#0E1115; --serif:var(--ui);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-size:15.5px;line-height:1.75}
+a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px max(18px,env(safe-area-inset-left)) 56px max(18px,env(safe-area-inset-right))}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.lang{flex:none;white-space:nowrap;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:#222A35;padding:2px 12px}.lang:hover{background:#3B485A}
+.head{padding:16px 0 24px}.head h1{margin:0 0 8px;font-size:clamp(32px,4.4vw,48px);line-height:1.2;letter-spacing:-.01em}.head p{margin:0;max-width:44em;color:#C4CEDA}
+/* table of contents */
+.toc{max-width:620px;margin:18px auto 6px;padding:12px 18px;background:var(--page);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px}
+.toc h2{font-family:var(--serif);font-size:16px;text-align:center;margin:0 0 6px;letter-spacing:.3em;font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:flex;align-items:baseline;gap:8px;padding:3px 2px;text-decoration:none;color:var(--ink)}
+.toc li a:hover b{color:var(--red)}
+.toc .n{font-family:var(--serif);color:var(--red);min-width:4.8em;font-size:12.5px}
+.toc b{font-family:var(--serif);font-size:15px;font-weight:600;white-space:nowrap}
+.toc .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:20px}
+.toc small{color:var(--muted);font-size:12px;text-align:right}
+/* chapters */
+.chap{text-align:center;margin:34px 0 12px}
+.chap .n{font-family:var(--serif);color:var(--red);font-size:13.5px;letter-spacing:.3em}
+.chap h2{font-family:var(--serif);font-size:clamp(22px,3vw,28px);font-weight:600;margin:2px 0;letter-spacing:.06em}
+.chap .sub{color:var(--muted);margin:0;font-size:13px}
+.chap::after{content:"";display:block;width:100px;margin:8px auto 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:3px}
+.note{color:var(--muted);font-size:13.5px;line-height:1.6;max-width:78ch;margin:0 auto 14px;text-align:center}
+/* cards (structure unchanged) */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.app{display:flex;flex-direction:column;background:var(--page);border:1px solid var(--line);text-decoration:none;color:inherit;position:relative;box-shadow:0 1px 0 transparent}
+.app::after{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+a.app:hover{border-color:var(--ink)}
+a.app:hover::after{border-color:var(--line)}
+.app img{display:block;width:calc(100% - 20px);margin:10px 10px 0;aspect-ratio:1200/630;object-fit:cover;border:1px solid var(--line)}
+.app .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.app h3{margin:0;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.01em;line-height:1.35}
+.app p{margin:0;color:var(--muted);font-size:14.5px}
+.app ul{margin:4px 0 0;padding-left:1.1em;font-size:13.5px;color:var(--muted)}
+.app .go{margin-top:auto;padding-top:10px;font-family:var(--serif);font-weight:600;font-size:16px;color:var(--red)}
+.beta{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--red);color:var(--red);font-weight:500;letter-spacing:.06em}
+.soon{display:flex;flex-direction:column;justify-content:center;gap:6px;border:1px dashed var(--muted);padding:26px;color:var(--muted);text-align:center}
+.soon b{font-family:var(--serif);color:var(--ink);font-size:19px;font-weight:600}
+/* request slip */
+.ask{position:relative;max-width:720px;margin:16px auto 0;padding:10px 16px 10px 18px;background:#151A21;border:1px solid var(--line);border-left:4px solid var(--red)}
+.ask h3{font-family:var(--serif);font-size:14.5px;margin:0 0 2px;font-weight:600;letter-spacing:.06em}
+.ask h3::before{content:"❦ ";color:var(--red)}
+.ask p{margin:0 0 8px;font-size:12.5px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.links a{display:inline-block;padding:4px 11px;border:1px solid var(--ink);background:var(--page);color:var(--ink);font-weight:700;font-size:12px;text-decoration:none}
+.links a:hover{background:var(--hl,#3B485A)}
+.links a.main{background:var(--ink);color:var(--on)}
+.links a.main:hover{background:var(--red);border-color:var(--red)}
+/* utilities: small cards */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.tool{display:flex;flex-direction:column;gap:3px;background:var(--page);border:1px solid var(--line);padding:8px 10px 12px;text-decoration:none;color:inherit;position:relative}
+.tool:hover{border-color:var(--ink)}
+.tool img{width:100%;aspect-ratio:1200/630;object-fit:cover;border:1px solid var(--line);margin-bottom:6px}
+.tool .tv{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--red)}
+.tool b{font-family:var(--serif);font-size:17px;font-weight:600}
+.chips{margin:2px 0 10px}.chip{display:inline-block;background:var(--page);border:1px solid var(--line);padding:2px 9px;margin:3px 4px 3px 0;font-size:13px;line-height:1.7;text-decoration:none;color:inherit}.chip:hover{border-color:var(--ink)}.chip em{font-family:var(--mono);font-size:10.5px;color:var(--red);font-style:normal;margin-right:6px}.gh2{font-family:var(--serif);font-size:16px;margin:18px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px;font-weight:600}
+.tool .td{font-size:12.5px;color:var(--muted);line-height:1.55}
+/* afterword */
+.after{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.after .col{background:var(--page);border:1px solid var(--line);outline:1px solid var(--rule);outline-offset:-6px;padding:22px 24px}
+.after h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 6px;letter-spacing:.04em}
+.after p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.after .sep{border:0;border-top:1px dotted var(--muted);margin:18px 0}
+.after iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:var(--page)}
+@media (max-width:820px){.after{grid-template-columns:1fr}}
+.foot{margin-top:60px;padding-top:16px;border-top:3px double var(--ink);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;text-align:center}
+.foot p{margin:0 auto;max-width:80ch}
+.foot .copy{margin-top:8px;padding-top:10px;border-top:1px dotted var(--muted);color:var(--ink);font-size:12.5px}
+.colophon{font-family:var(--serif);letter-spacing:.2em;color:var(--ink)}
+/* course tabs & flow (Plan B) */
+.course-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 auto 22px}
+.ctab{appearance:none;text-align:center;font-family:inherit;background:var(--page);color:var(--ink);border:1px solid var(--line);padding:12px 14px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.ctab::after{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
+.ctab:hover{border-color:var(--ink)}
+.ctab.active{background:var(--red);color:var(--on);border-color:var(--red);box-shadow:0 2px 0 transparent}
+.ctab.active::after{border-color:transparent}
+.ctab b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3}
+.ctab small{display:block;font-size:12.5px;opacity:.88;margin-top:2px}
+.flow{display:flex;flex-direction:column;gap:14px}
+.step-row{display:grid;grid-template-columns:220px 1fr;gap:18px;background:var(--page);border:1px solid var(--line);padding:16px 20px;align-items:start;position:relative}
+.step-row::after{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+.step-meta{border-right:1px solid var(--rule);padding-right:16px;height:100%}
+.step-tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--red)}
+.step-meta h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:2px 0 6px;line-height:1.3}
+.step-meta p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.step-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;position:relative;z-index:1}
+.sitem{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#1C242E;border:1px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit}
+.sitem:hover{border-color:var(--ink)}
+.sitem-cell{grid-row:1;display:flex;min-width:0}.sitem-cell>.sitem{flex:1}
+.sitem-plugcell{grid-row:2;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sitem-plug{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:2px 10px;padding:10px 12px;border:1px dashed var(--line);background:#1C242E;text-decoration:none;color:inherit;font-size:12px;line-height:1.45;min-width:0;flex:1}
+.sitem-plug:hover{border-color:var(--ink)}.sitem-plug img{grid-row:1/3;width:72px;height:auto;border:1px solid var(--line);display:block}.sitem-plug b{font-weight:600;font-size:12.5px;align-self:end}.sitem-plug small{font-size:11.5px;color:var(--muted);align-self:start}
+.blog-ja{font-size:13.5px;margin:6px 0 14px}
+.sitem-ill{width:76px;height:56px;background:var(--page);border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sitem-ill svg{width:76px;height:56px;display:block}
+.sitem-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sitem-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sitem-head b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.sitem .pill{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:500;padding:1px 7px;border:1px solid var(--red);color:var(--red);background:transparent}
+.sitem[data-lv="intermediate"] .pill{border-color:var(--blue);color:var(--blue);background:transparent}
+.sitem[data-lv="all"] .pill{border-color:var(--muted);color:var(--muted);background:var(--page)}
+.sitem p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.sitem .go{margin-top:auto;padding-top:6px;font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--red)}
+.sitem[data-lv="intermediate"] .go{color:var(--blue)}
+.sitem[data-lv="advanced"] .pill{border-color:var(--ink);color:var(--ink);background:transparent}
+.sitem[data-lv="advanced"] .go{color:var(--ink)}
+@media (max-width:1000px){.course-tabs{grid-template-columns:repeat(2,1fr)}}@media (max-width:760px){.course-tabs{grid-template-columns:1fr}.step-row{grid-template-columns:1fr;gap:12px}.step-meta{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:10px}}
+.apps.plugs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.apps.plugs .app{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:10px 12px;gap:12px}
+.apps.plugs .app::after{inset:4px}
+.apps.plugs .app img{width:96px;height:60px;margin:0;aspect-ratio:auto}
+.apps.plugs .app .body{padding:0;gap:4px;min-width:0}
+.apps.plugs .app .beta{margin-left:6px;padding:0 5px;font-size:11px;font-family:var(--ui);vertical-align:middle}
+.apps.plugs .app h3{font-size:17.5px;line-height:1.25}
+.apps.plugs .app p{font-size:13.5px;line-height:1.45}
+.apps.plugs .app .go{padding-top:2px;font-size:14px}
+.grp{margin:26px 0 10px;text-align:left;border-bottom:1px solid var(--line,#2B3542);padding-bottom:4px}
+.grp h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;letter-spacing:.05em;display:inline}
+.grp small{color:var(--muted);font-size:13px;margin-left:10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 6px;padding:0;list-style:none}
+.jump a{display:block;padding:3px 12px;border:1px solid var(--ink);border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.jump a:hover{background:var(--ink);color:var(--paper,#fff)}
+@media (max-width:560px){body{font-size:15px}.toc{padding:16px 16px}.toc small{display:none}.ask{padding:16px 16px 16px 20px}.links a{padding:9px 14px}}
+/* MSN map */
+.msnmap{background:var(--page);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px;padding:18px 20px 16px;margin:14px 0}
+.msnmap-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:6px}
+.msnmap-head h4{font-family:var(--serif);font-size:18px;margin:0;letter-spacing:.08em}
+.msnmap-tabs{display:flex;border:1px solid var(--ink)}
+.msnmap-tabs button{font:inherit;font-size:13px;font-weight:700;padding:3px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.msnmap-tabs button[aria-selected=true]{background:var(--ink);color:var(--on)}
+.msnmap-lead{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 14px}
+/* signal order */
+.mm-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 26px}
+.mm-node{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px;background:#1C242E;border:1px solid var(--line);text-decoration:none;color:inherit;min-height:100%}
+.mm-node:hover{border-color:var(--ink)}
+.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{content:"→";position:absolute;right:-22px;top:42px;color:var(--red);font-family:var(--serif);font-size:18px}
+.mm-node .mm-no{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.08em}
+.mm-node img{width:100%;height:auto;border:1px solid var(--line);display:block;aspect-ratio:8/5;object-fit:cover}
+.mm-node b{font-family:var(--serif);font-size:16.5px;line-height:1.25}
+.mm-node .mm-sub{font-size:12px;color:var(--muted);margin-top:-4px}
+.mm-node p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.mm-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;padding:0 7px;border:1px solid var(--blue);color:var(--blue)}
+.mm-node.mm-plan{border-style:dashed;background:transparent}.mm-node.mm-plan .mm-ph{width:100%;aspect-ratio:8/5;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.mm-tag.mm-plan{border-color:var(--muted);color:var(--muted)}
+.mm-skip{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--muted)}
+/* work order */
+.mm-stages{display:grid;gap:10px}
+.mm-stage{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--rule)}
+.mm-stage:first-child{border-top:0}
+.mm-stage .mm-tg{font-family:var(--serif);color:var(--red);font-size:12.5px;letter-spacing:.2em}
+.mm-stage h5{font-family:var(--serif);font-size:16px;margin:0}.mm-stage .mm-st{font-size:12px;color:var(--muted)}
+.mm-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.mm-chip{display:grid;grid-template-columns:64px 1fr;gap:2px 10px;align-items:center;padding:8px 10px;background:#1C242E;border:1px solid var(--line);text-decoration:none;color:inherit;min-width:230px;flex:1 1 230px;max-width:340px}
+.mm-chip:hover{border-color:var(--ink)}
+.mm-chip img{grid-row:1/4;width:64px;border:1px solid var(--line);display:block}
+.mm-chip .mm-no{font-family:var(--mono);font-size:11.5px;color:var(--red)}.mm-chip b{font-size:13.5px;line-height:1.3}.mm-chip small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.mm-chip.mm-plan{border-style:dashed;background:transparent}.mm-chip.mm-plan .mm-ph{grid-row:1/4;width:64px;aspect-ratio:8/5;border:1px dashed var(--line)}
+.mm-none{font-size:12.5px;color:var(--muted);padding:6px 0}
+.msnmap-foot{margin:12px 0 0;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+@media(max-width:640px){.mm-stage{grid-template-columns:1fr}.mm-chain>li:not(:nth-last-child(-n+2)) .mm-node::after{display:none}.mm-chain{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media (max-width:760px){.step-items{grid-template-columns:minmax(0,1fr)!important}.step-items>.sitem-cell,.step-items>.sitem-plugcell{grid-column:1!important;grid-row:auto!important}.sitem{grid-template-columns:64px minmax(0,1fr);padding:12px}.sitem-ill,.sitem-ill svg{width:64px}.sitem-head{flex-wrap:wrap}.sitem-head b{min-width:0;overflow-wrap:anywhere}.mm-chip{min-width:0;flex-basis:100%;max-width:none}}
+.chap{position:relative}.chap-lang{position:absolute;right:0;top:0;font-size:12px;padding:1px 10px;background:var(--page)}@media (max-width:560px){.chap-lang{position:static;display:inline-block;margin-top:8px}}
+.toc li.part{font-family:var(--serif);font-weight:600;font-size:13.5px;letter-spacing:.06em;margin-top:8px;padding:2px;border-bottom:1px solid var(--rule)}
+.chap.compose .n{color:var(--blue)}
+.shelf{margin:38px 0 0;padding:8px 14px;background:var(--page);border-left:4px solid var(--red)}.shelf b{font-family:var(--serif);font-size:18px;font-weight:600}.shelf span{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.csns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.csn{position:relative;display:flex;flex-direction:column;background:var(--page);border:1px solid var(--line);border-top:3px solid var(--blue);padding:10px 12px 14px}
+.csn img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.csn .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--blue);margin-top:8px}.csn .no em{font-style:normal;font-family:var(--ui);font-weight:700;font-size:11px;letter-spacing:0;background:var(--blue);color:var(--on);padding:1px 7px;margin-left:8px}
+.csn h4{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;line-height:1.35}.csn h4 small{display:block;font-family:var(--ui);font-size:13px;font-weight:700;color:var(--ink)}
+.csn p{margin:4px 0 12px;font-size:13.5px;line-height:1.6;color:var(--muted)}.csn .links{margin-top:auto}
+.csn .links a.main:hover,.door.compose .links a.main:hover{background:var(--blue);border-color:var(--blue)}
+@media (max-width:860px){.csns{grid-template-columns:1fr}.csn{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:14px}.csn>a.im{grid-row:1/6}.csn .no{margin-top:0}}
+@media (max-width:700px){.doors{grid-template-columns:1fr;gap:14px}}
+@media (max-width:420px){.csn{grid-template-columns:88px minmax(0,1fr)}}
+/* Flat Instrument: no double frames, no serif, white for controls, colour for data only */
+.app::after,.ctab::after,.step-row::after,.chap::after{content:none}
+.app,.tool,.sitem,.step-row,.ctab,.csn,.chip,.door,.after .col,.toc,.msnmap{border-color:transparent;outline:0;box-shadow:none}
+.csn{border-top:0}.shelf,.ask{border:0;border-left:4px solid #4B5A6E}.ask h3::before{content:none}
+a.app:hover,.tool:hover,.sitem:hover,.chip:hover,.mm-node:hover,.mm-chip:hover,.sitem-plug:hover,.ctab:hover{border-color:#5A6A7E}
+.toc{max-width:none;margin:0 0 8px;padding:16px 20px}.toc h2{text-align:left;letter-spacing:0;font-size:18px}.toc .dots{border:0}.toc li a:hover b{color:var(--data)}.toc li a{padding:8px 0}
+.chap,.note{text-align:left}.note{margin-left:0}.chap{margin:56px 0 16px;padding-top:24px;border-top:1px solid var(--line)}.chap .n{letter-spacing:.04em}.chap h2{letter-spacing:0;font-size:30px}.jump{justify-content:flex-start}.chap-lang{top:24px;background:#222A35}
+.jump a{border:0;border-radius:0;background:#222A35;padding:8px 14px}.jump a:hover{background:#3B485A;color:var(--ink)}
+.links a{border:0;background:#222A35;padding:8px 14px}.links a:hover{background:#3B485A}.links a.main{background:#E8EAED;color:#0E1115}.links a.main:hover{background:#fff}
+.ctab{border-width:0;text-align:left}.ctab.active{background:#3B485A;color:var(--ink);box-shadow:none}.ctab.active b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#E8EAED;margin-right:8px;vertical-align:.12em}
+.msnmap-tabs{border:0;background:#222A35}.msnmap-tabs button{padding:8px 14px}.msnmap-tabs button[aria-selected=true]{background:#3B485A;color:var(--ink)}
+.app .go,.sitem .go,.sitem[data-lv] .go{color:var(--ink)}.beta{border-color:#5A6A7E}.csn .no em{background:#E8EAED;color:#0E1115}
+.sitem-ill{border:0;border-radius:0;background:#0E1115}.mm-tag{border-color:#5A6A7E}.gh2{margin-top:28px}.chip{background:#1C242E}
+.ask{margin-left:0}.after iframe{border-radius:0}.foot{border-top:1px solid var(--line);text-align:left}.foot p{margin-left:0}.foot .copy{border:0;padding:0;color:var(--muted)}.colophon{letter-spacing:0;font-weight:700}
+@media(max-width:1000px){.sitem-head{flex-wrap:wrap}.sitem-head b{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:560px){.chap-lang{margin-top:8px}.chap h2{font-size:24px}}
+</style>
+</head>
+<body>
+<!-- site:bar --><header class="jb"><div class="jb-in"><a class="jb-b" href="../../ja/">Johan Plus Kei</a><nav aria-label="サイト内"><a href="../../ja/music/">Music</a><a href="../../ja/learn/#notes">Mix</a><a href="../../ja/learn/#compose">Compose</a><a href="../../ref/">Library</a></nav><a class="jb-l" href="../../learn/" hreflang="en" lang="en">English</a><details><summary>Menu</summary><div><a href="../../ja/music/">Music</a><a href="../../ja/learn/#notes">Mix</a><a href="../../ja/learn/#compose">Compose</a><a href="../../ref/">Library</a></div></details></div></header><!-- /site:bar -->
+<div class="wrap">
+  <section class="head"><h1>教材の一覧</h1><p>記事、アプリ、プラグインを分野ごとにまとめました。どれも無料、登録不要です。</p></section>
+  <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li class="part">第一部　MIX</li><li><a href="#plugins"><span class="n">第一章</span><b>MIX用プラグイン</b><span class="dots"></span><small>Mix Study Note（MSN）とエフェクター</small></a></li><li><a href="#notes"><span class="n">第二章</span><b>スタディノート</b><span class="dots"></span><small>MIXの流れに沿って、初級 → 中級 → 上級</small></a></li><li><a href="../classic.html"><span class="n">別ページ</span><b>従来の目次</b><span class="dots"></span><small>これまでのラボ</small></a></li><li class="part">第二部　作曲・編曲</li><li><a href="#compose"><span class="n">第三章</span><b>作曲・編曲</b><span class="dots"></span><small>練習（CSN）・曲作り・読みもの</small></a></li><li class="part">資料とあとがき</li><li><a href="#tools"><span class="n">付録</span><b>資料コーナー</b><span class="dots"></span><small>録音・音の基礎・音色・用語・歴史</small></a></li><li><a href="#after"><span class="n">巻末</span><b>あとがき</b><span class="dots"></span><small>音楽・フォロー・支援</small></a></li></ol></nav>
+
+  <header class="chap" id="plugins"><span class="n">第一章</span><h2>MIX用プラグイン</h2><p class="sub">第一部 MIX — DAW 用 VST3 / AU プラグイン（無料）</p><a class="lang chap-lang" href="https://kazufumi01.github.io/learn/#plugins" hreflang="en" lang="en">English</a></header>
+  <p class="note">練習用の Mix Study Note（MSN）と、エフェクターの中身を見る Anatomy Lab の2つの棚があります。macOS 11 以降（Apple Silicon / Intel）は Ableton Live で動作確認済み。Windows 版は自動ビルドのみで、実機では未検証です。</p>
+  <ul class="jump" aria-label="プラグインの種類"><li><a href="#p-mix">Mix Study Note</a></li><li><a href="#p-reverb">リバーブ＆空間</a></li><li><a href="#p-eq">EQ</a></li><li><a href="#p-dyn">ダイナミクス</a></li><li><a href="#p-delay">ディレイ</a></li></ul>
+  <div class="grp" id="p-mix"><h3>Mix Study Note</h3><small>番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）</small></div>
+  <section class="msnmap" aria-labelledby="mm-h"><div class="msnmap-head"><h4 id="mm-h"></h4>
+<div class="msnmap-tabs" role="tablist"><button role="tab" id="t-sig" aria-selected="true"></button><button role="tab" id="t-work" aria-selected="false"></button></div></div>
+<p class="msnmap-lead" id="lead"></p><p class="msnmap-lead" id="lnote" style="font-size:.9em"></p><div id="view"></div><p class="msnmap-foot" id="foot"></p></section>
+  <script>(function(){
+var P={
+ "010":{img:"msn010",ja:["ゲイン＆メーター","メーターの読み方とゲイン調整"],en:["Gain & Meter","Meter reading and gain staging"],note:"1-gain"},
+ "020":{img:"msn020",ja:["Cleanup","フィルター・EQでの掃除を判定つきで"],en:["Cleanup","Filters, EQ and notches, with judging"],note:"2-prep"},
+ "025":{img:"msn025",ja:["Dynamic Cleanup","ダイナミックEQ・ゲート・共鳴抑制"],en:["Dynamic Cleanup","Dynamic EQ, gate, resonance suppressor"],note:"2-resonance",course:"intermediate"},
+ "030":{img:"msn030",ja:["Unmasking","トラック同士の周波数のかぶりを除くEQ"],en:["Unmasking","EQ that clears frequency overlap between tracks"],note:"6-space-eq"},
+ "040":{img:"msn040",ja:["Dynamics","コンプレッサー"],en:["Dynamics","Compressor"],note:"5-comp"},
+ "050":{img:"msn050",ja:["Color","サチュレーションで色付け"],en:["Color","Colour with saturation"],note:"9-color"},
+ "060":{img:"msn060",ja:["Balance","8トラックのジャンル別バランス"],en:["Balance","Genre balances for 8 tracks"],note:"3-balance"},
+ "065":{img:"msn065",ja:["Pan & Width","パン・広がり・モノ互換"],en:["Pan & Width","Pan, width, Haas, mono compatibility"],note:"3-balance"},
+ "070":{img:"msn070",ja:["Ambience","リバーブ"],en:["Ambience","Reverb"],note:"7-reverb"},
+ "080":{img:"msn080",ja:["Echo","ディレイ"],en:["Echo","Delay"],note:"8-delay"},
+ "090":{img:"msn090",ja:["Bus","バスコンプ＋バスEQ"],en:["Bus","Bus compressor + bus EQ"],note:"10-bus"}
+};
+var SIGNAL=["010","020","025","030","040","050","060","065","070","080","090"];
+var STAGES=[
+ {ja:["準備","音を触る前に"],en:["Prepare","Before touching the sound"],plugs:[["010","1-gain"],["020","2-prep"]]},
+ {ja:["土台","フェーダーとパン"],en:["Foundation","Faders and pan"],plugs:[["060","3-balance"],["065","3-balance"]]},
+ {ja:["整える","EQとコンプ"],en:["Shape","EQ and compression"],plugs:[["020","4-cleaning"],["025","intermediate"],["040","5-comp"],["030","6-space-eq"]]},
+ {ja:["空間","センドで響きを足す"],en:["Space","Effects on sends"],plugs:[["070","7-reverb"],["080","8-delay"]]},
+ {ja:["まとめ","質感とバス"],en:["Finish","Colour and buses"],plugs:[["050","9-color"],["090","10-bus"]]}];
+var T={ja:{sub:"番号順＝卓の信号の流れ順。練習ミッション＋自分の曲モード（Mac・Windows）",h:"MSNマップ",lnote:"あくまで効果や効率も考えた学習開始時の順番になります。音色加工用に使っているエフェクターなどはこの段階の前に置いたり、残響（リバーブ、ディレイ）のエフェクターをそちらから分離してMIX段に移動することも多く、実作業ではEQとコンプレッサーの順番を入れ替えることや、コンプレッサーを多段にすること多々あります。各段階の役割やエフェクターの働きを理解してそういった判断もできるようになりましょう。",sig:"信号順",work:"作業順",
+ leadS:"卓の信号が流れる順に並べた全体像です。番号が小さいほど信号の上流（入口側）です。",leadW:"初級コースの作業の流れに合わせた並びです。同じプラグインが複数の段階に出ることがあります。",
+ get:"入手する",rel:"公開中",plan:"予定",inter:"中級ノート",none:"この段階のプラグインはまだありません。ノートで学べます。",tbd:"準備中",
+ skip:"",foot:"番号の十の位＝役割の枠、一の位の5＝同じ役割のバリエーション。公開済みの番号は振り直しません。学習順は各ノート下のプラグインカードで案内します。",pre:""},
+ en:{sub:"Numbered in console signal-flow order: judged lessons + My Mix mode (Mac / Windows)",h:"MSN Map",lnote:"This is only the order for starting to learn, chosen for effect and efficiency. In real work, effects used for tone shaping are often placed before this chain, reverbs and delays are often split off and moved to the mix stage, EQ and compressor are frequently swapped, and compressors are often stacked in several stages. Understand each stage's role and what each effect does, so you can make those calls yourself.",sig:"Signal order",work:"Work order",
+ leadS:"All plug-ins laid out in the order the signal flows through a console. Lower numbers sit closer to the input.",leadW:"Laid out along the Basic Course workflow. A plug-in can appear in more than one stage.",
+ get:"Get it",rel:"Released",plan:"Planned",inter:"Intermediate note",none:"No plug-in for this stage yet. The note covers it.",tbd:"Coming",
+ skip:"",foot:"Tens digit = role slot; a trailing 5 = a variation of the same role. Released numbers are never renumbered. The learning order is shown by the plug-in cards under each note."}};
+var L="ja",mode="sig";
+var REL={"030":"MSN030Unmasking","040":"MSN040Dynamics","050":"MSN050Color","070":"MSN070Ambience","080":"MSN080Echo","090":"MSN090Bus","010":"MeterBridgeLab","020":"CleanupLab","025":"CleanupLab","060":"MixBalanceLab","065":"PanWidthLab"};
+function href(id){return P[id].plan?"#":"https://github.com/kazufumi01/"+REL[id]+"/releases/latest"}
+function node(id,t){var p=P[id],n=p[L],ph=p.plan?'<div class="mm-ph">'+t.tbd+'</div>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
+ var d=p.plan?p.blurb[L]:n[1];
+ return '<a class="mm-node'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'><span class="mm-no">MSN'+id+'</span>'+ph+'<b>'+n[0]+'</b>'+(p.plan?'<span class="mm-sub">'+(L=="ja"?"副題 ":"")+p[L][1]+'</span>':'')+'<p>'+d+'</p><span class="mm-tag'+(p.plan?' mm-plan':'')+'">'+(p.plan?t.plan:t.rel)+'</span></a>'}
+function chip(id,note,t){var p=P[id],n=p[L],thumb=p.plan?'<span class="mm-ph"></span>':'<img src="https://kazufumi01.github.io/assets/msn'+id+'-main.png" alt="" loading="lazy">';
+ var nl=note==="intermediate"?t.inter:"";
+ return '<a class="mm-chip'+(p.plan?' mm-plan':'')+'" href="'+href(id)+'"'+(p.plan?'':' target="_blank" rel="noopener"')+'>'+thumb+'<span class="mm-no">MSN'+id+(p.plan?' · '+t.plan:'')+(nl?' · '+nl:'')+'</span><b>'+n[0]+(p.plan?' ／ '+n[1]:'')+'</b><small>'+(p.plan?p.blurb[L]:n[1])+'</small></a>'}
+function render(){var t=T[L];
+ document.getElementById("mm-h").textContent=t.h;
+ var ts=document.getElementById("t-sig"),tw=document.getElementById("t-work");ts.textContent=t.sig;tw.textContent=t.work;
+ ts.setAttribute("aria-selected",mode=="sig");tw.setAttribute("aria-selected",mode=="work");
+ document.getElementById("lead").textContent=mode=="sig"?t.leadS:t.leadW;document.getElementById("lnote").textContent=t.lnote;
+ var h;
+ if(mode=="sig")h='<ol class="mm-chain">'+SIGNAL.map(function(id){return '<li style="display:contents">'+node(id,t)+'</li>'}).join("")+(t.skip?'<li class="mm-skip" style="list-style:none">'+t.skip+'</li>':'')+'</ol>';
+ else h='<div class="mm-stages">'+STAGES.map(function(s,i){var x=s[L];return '<div class="mm-stage"><div><div class="mm-tg">STEP '+(i+1)+'</div><h5>'+x[0]+'</h5><div class="mm-st">'+x[1]+'</div></div><div>'+
+  (s.plugs.length?'<div class="mm-chips">'+s.plugs.map(function(q){return chip(q[0],q[1],t)}).join("")+'</div>':'<div class="mm-none">'+t.none+'</div>')+'</div></div>'}).join("")+'</div>';
+ document.getElementById("view").innerHTML=h;document.getElementById("foot").textContent=t.foot}
+document.getElementById("t-sig").onclick=function(){mode="sig";render()};
+document.getElementById("t-work").onclick=function(){mode="work";render()};
+render();
+})();</script>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/MeterBridgeLab">
+      <img src="https://kazufumi01.github.io/assets/msn010-main.png" alt="MSN010 Gain & Meter" loading="lazy">
+      <div class="body">
+        <h3>MSN010 Gain &amp; Meter</h3>
+        <p>メーターの読み方とゲイン調整を練習。自分の曲でも使える（旧 Meter Bridge Lab）。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/CleanupLab">
+      <img src="https://kazufumi01.github.io/assets/msn020-main.png" alt="MSN020 Cleanup" loading="lazy">
+      <div class="body">
+        <h3>MSN020 Cleanup</h3>
+        <p>フィルター・EQ・ノッチでクリーニングを判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/CleanupLab">
+      <img src="https://kazufumi01.github.io/assets/msn025-main.png" alt="MSN025 Dynamic Cleanup" loading="lazy">
+      <div class="body">
+        <h3>MSN025 Dynamic Cleanup</h3>
+        <p>ダイナミックEQ・ゲート・共鳴抑制のクリーニング練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN030Unmasking">
+      <img src="https://kazufumi01.github.io/assets/msn030-main.png" alt="MSN030 Unmasking" loading="lazy">
+      <div class="body">
+        <h3>MSN030 Unmasking</h3>
+        <p>2つのトラックの周波数のかぶりを見つけて、EQで除く練習（判定つき）。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN040Dynamics">
+      <img src="https://kazufumi01.github.io/assets/msn040-main.png" alt="MSN040 Dynamics" loading="lazy">
+      <div class="body">
+        <h3>MSN040 Dynamics</h3>
+        <p>コンプの設定を、波形グラフと GRメーターで判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN050Color">
+      <img src="https://kazufumi01.github.io/assets/msn050-main.png" alt="MSN050 Color" loading="lazy">
+      <div class="body">
+        <h3>MSN050 Color</h3>
+        <p>サチュレーションを、スペクトルと倍音を見ながら判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MixBalanceLab">
+      <img src="https://kazufumi01.github.io/assets/msn060-main.png" alt="MSN060 Balance" loading="lazy">
+      <div class="body">
+        <h3>MSN060 Balance</h3>
+        <p>8トラックのジャンル別バランスをフェーダーで練習（旧 Mix Balance Lab）。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/PanWidthLab">
+      <img src="https://kazufumi01.github.io/assets/msn065-main.png" alt="MSN065 Pan & Width" loading="lazy">
+      <div class="body">
+        <h3>MSN065 Pan &amp; Width</h3>
+        <p>パン・広がり・Haas・極性・モノ互換を判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN070Ambience">
+      <img src="https://kazufumi01.github.io/assets/msn070-main.png" alt="MSN070 Ambience" loading="lazy">
+      <div class="body">
+        <h3>MSN070 Ambience</h3>
+        <p>リバーブを、減衰カーブとスペクトルを見ながら判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN080Echo">
+      <img src="https://kazufumi01.github.io/assets/msn080-main.png" alt="MSN080 Echo" loading="lazy">
+      <div class="body">
+        <h3>MSN080 Echo</h3>
+        <p>ディレイを、拍の線つきの返りグラフを見ながら判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/MSN090Bus">
+      <img src="https://kazufumi01.github.io/assets/msn090-main.png" alt="MSN090 Bus" loading="lazy">
+      <div class="body">
+        <h3>MSN090 Bus</h3>
+        <p>バスコンプとバスEQを判定つきで練習。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
+  <div class="shelf" id="p-anatomy"><b>エフェクター：中身を見る Anatomy Lab</b><span>機材やアルゴリズムの仕組みを見ながら音を作るプラグインです。判定つきの練習は、上の Mix Study Note で。</span></div>
+  <div class="grp" id="p-reverb"><h3>リバーブ＆空間</h3><small>IR Fit Reverb で鳴らし、リバーブを分解して学ぶ</small></div>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/IRFitReverb">
+      <img src="https://kazufumi01.github.io/assets/irf-main.png" alt="IR Fit Reverb" loading="lazy">
+      <div class="body">
+        <h3>IR Fit Reverb</h3>
+        <p>実在のIRを92種のアルゴリズムに変換して定番つまみで操作。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/ReverbAnatomyLab">
+      <img src="https://kazufumi01.github.io/assets/rva-main.png" alt="Reverb Anatomy Lab" loading="lazy">
+      <div class="body">
+        <h3>Reverb Anatomy Lab</h3>
+        <p>部屋モデル・IR・アルゴリズムから初期反射とテールを組み立て。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/ERAnatomyLab">
+      <img src="https://kazufumi01.github.io/assets/era-main.png" alt="ER Anatomy Lab" loading="lazy">
+      <div class="body">
+        <h3>ER Anatomy Lab</h3>
+        <p>部屋・IR・定番機パネルから初期反射の成り立ちを比較。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/RoomSpaceLab">
+      <img src="https://kazufumi01.github.io/assets/rsl-main.png" alt="Room Space Lab" loading="lazy">
+      <div class="body">
+        <h3>Room Space Lab</h3>
+        <p>部屋形状・材質・家具・散らかり分布から反射と残響を再現。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://kazufumi01.github.io/room-space/">
+      <img src="https://kazufumi01.github.io/assets/room-space-preview.svg" alt="Room / Space" loading="lazy">
+      <div class="body">
+        <h3>Room / Space <span class="beta">Web</span></h3>
+        <p>部屋の形・材質・家具の配置が反射音に与える影響を体験。</p>
+        <span class="go">開く →</span>
+      </div>
+    </a>
+  </div>
+  <div class="grp" id="p-eq"><h3>EQ</h3><small>アナログEQモデル、ダイナミックEQ、M/S</small></div>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2">
+      <img src="https://kazufumi01.github.io/assets/eqa2-analog.png" alt="EQ Anatomy Lab 2" loading="lazy">
+      <div class="body">
+        <h3>EQ Anatomy Lab 2</h3>
+        <p>アナログEQ 9機種を普通のバンドに展開。ダイナミックEQ搭載。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab2/releases/tag/v0.2.1-beta">
+      <img src="https://kazufumi01.github.io/assets/eqa2-main.png" alt="EQ Anatomy Lab 2 β" loading="lazy">
+      <div class="body">
+        <h3>EQ Anatomy Lab 2 <span class="beta">β版</span></h3>
+        <p>デジタルEQ機能に絞った軽量版（1.0と共存可）。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/EQAnatomyLab">
+      <img src="https://kazufumi01.github.io/assets/ogp-eq-anatomy-lab-plugin.png" alt="EQ Anatomy Lab" loading="lazy">
+      <div class="body">
+        <h3>EQ Anatomy Lab <span class="beta">旧版</span></h3>
+        <p>6バンドのダイナミックEQ・位相・プリリンギング可視化。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
+  <div class="grp" id="p-dyn"><h3>ダイナミクス</h3><small>コンプレッサーのモデルと信号の流れ</small></div>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/CompAnatomyLab2">
+      <img src="https://kazufumi01.github.io/assets/ca2-panel.png" alt="Compressor Anatomy Lab 2" loading="lazy">
+      <div class="body">
+        <h3>Compressor Anatomy Lab 2</h3>
+        <p>21機種のコンプを7ブロックで比較。レッスン26本・耳トレ付。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
+  <div class="grp" id="p-delay"><h3>ディレイ</h3><small>7つのディレイ機器と基本の使い方</small></div>
+  <div class="apps plugs">
+    <a class="app" href="https://github.com/kazufumi01/DelayAnatomyLab">
+      <img src="https://kazufumi01.github.io/assets/dal-main.png" alt="Delay Anatomy Lab" loading="lazy">
+      <div class="body">
+        <h3>Delay Anatomy Lab</h3>
+        <p>7方式のディレイをタイムライン・原理図・特性で比較。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+    <a class="app" href="https://github.com/kazufumi01/DelayBasicsLab">
+      <img src="https://kazufumi01.github.io/assets/ogp-delay-basics-lab-plugin.png" alt="Delay Basics Lab" loading="lazy">
+      <div class="body">
+        <h3>Delay Basics Lab</h3>
+        <p>ディレイ定番7用途のタイムラインと解説をDAWで。</p>
+        <span class="go">入手する →</span>
+      </div>
+    </a>
+  </div>
+  <aside class="ask"><h3>読者へのお願い</h3><p>プラグインを使ってもらえたら、制作している Johan Plus Kei の曲も聴いてみてください。Spotify のフォローや、プレイリストへの追加が次の開発の大きな力になります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify でフォロー・プレイリストに追加 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music でお気に入りに追加 ↗</a></li></ul></aside>
+
+  <header class="chap" id="notes"><span class="n">第二章</span><h2>スタディノート</h2><p class="sub">第一部 MIX — MIXの流れに沿って、初級 → 中級 → 上級で学ぶ</p><a class="lang chap-lang" href="https://kazufumi01.github.io/learn/#notes" hreflang="en" lang="en">English</a></header>
+  <p class="note">これまでのラボを、授業やスマホでも学びやすい形に作り直したシリーズです。まずは「初級コース」を Step 1 から順に 1 周して、MIXの全体像と基本操作を掴めます。<br><small>※ 従来のカード一覧（旧 第二章・第三章の専用目次）は <a href="../classic.html">従来の目次ページ →</a> から開けます。</small></p>
+
+  <p class="blog-ja">日本語での解説はブログで → <a href="https://jpk.seesaa.net/" target="_blank" rel="noopener">jpk.seesaa.net ↗</a></p>
+  <div class="course-tabs" role="tablist" aria-label="コース選択">
+    <button type="button" class="ctab active" role="tab" aria-selected="true" data-course="basic">
+      <b>★ 初級コース</b>
+      <small>まずはここから：作業の流れ順に、11ステップで簡易MIXを1曲</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="intermediate">
+      <b>中級コース</b>
+      <small>初級の精度を上げる：パラメーターの意味とTips、10本</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="advanced">
+      <b>上級コース</b>
+      <small>中の仕組みを見る：エフェクターの内部構造、12本</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="mastering">
+      <b>マスタリング編</b>
+      <small>2MIX を配信用に仕上げる：初級9・中級12・上級11本</small>
+    </button>
+    <button type="button" class="ctab" role="tab" aria-selected="false" data-course="all">
+      <b>総合編（旧ノート）</b>
+      <small>以前のノート：すべてのグラフ・機能が入った完全版</small>
+    </button>
+  </div>
+
+  <div class="flow" id="notes-flow"></div>
+
+  <script>
+  (function(){
+    var BASE = "https://kazufumi01.github.io/";
+    var STEPS = [
+      {
+        tag: "STEP 1",
+        title: "土台づくり",
+        desc: "EQやコンプを触る前に、まず音量の基準とフェーダーバランスだけでMIXの8割を作ります。",
+        items: [
+          {
+            slug: "mix-balance-note/",
+            icon: "bal",
+            title: { basic: "① ミックスバランス入門", intermediate: "① ミックスバランス中級", all: "① ミックスバランス・スタディノート" },
+            desc: {
+              basic: "Kick / Bass / Snare / Vocal の4トラックを「ゲイン揃え → ジャンル別フェーダー」で整える。",
+              intermediate: "4種コンソール＋Console Color、Anchor ΔdB / Crest Matrix、Snapshot A/B/C と Blind 耳トレ。",
+              all: "4連VU・Target Gate・Anchor ΔdB・Crest Matrix、5種類の4Stem音源とJUDGE判定。"
+            }
+          },
+          {
+            slug: "meter-note/",
+            icon: "meter",
+            title: { basic: "② メーター入門", intermediate: "② メーター中級", all: "② メーター・スタディノート" },
+            desc: {
+              basic: "基準レベル（−18 dBFS / 0 VU）と、Peak・VU/RMS の違い、配信ターゲット（−14 LUFS）を測る。",
+              intermediate: "True Peak（インターサンプルピーク）、LUFS の相対ゲート、LRA・PLR、周波数によるラウドネス差。",
+              all: "VU・バーメーター・ラウドネス値・10秒の履歴を一画面に。実験7本と比較表つき。"
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 2",
+        title: "帯域の整理",
+        desc: "ぶつかり合う帯域を整理し、耳障りな共鳴を取り除いて各楽器の居場所を作ります。",
+        items: [
+          {
+            slug: "eq-note/",
+            title: { basic: "③ EQ入門", intermediate: "③ EQ中級（アナログEQ）", all: "③ EQ上級（位相・リニアフェイズ）" },
+            pill: { all: "上級" },
+            desc: {
+              basic: "初期のクリーニング → 中盤の棲み分け → 後半の色付けの3用途で、ベル・シェルフ・ローカット／ハイカットを使い分け、ダイナミックEQまで体験。",
+              intermediate: "アナログEQの考え方：デジタルとの違い、一定Q／比例Q、シェルフの肩とレゾナンス、Pultecトリック。",
+              all: "ゼロレイテンシー／アナログ／リニア位相の3方式で、位相・群遅延・インパルス応答・プリリンギングを聴いて見て比べる。"
+            },
+            q: { basic: "?level=basic", intermediate: "?level=intermediate", all: "?level=advanced" }
+          },
+          {
+            slug: "reso-note/",
+            only: ["intermediate", "all"],
+            title: { basic: "レゾナンス入門", intermediate: "レゾナンス中級", all: "レゾナンス・スタディノート" },
+            desc: {
+              basic: "EQでは取りにくい「耳に刺さる共鳴」だけを見つけて削り、Delta試聴で確認する。",
+              intermediate: "Detect width・倍音ホールド・GR smoothing・FFTサイズの調整、失敗例と実践レシピ13本。",
+              all: "ゲインリダクション・スペクトラム・GRマップを縦に並べ、レッスン10本・レシピ13本を収録。"
+            }
+          },
+          {
+            slug: "phase-note/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "位相（Phase）中級", all: "位相・スタディノート" },
+            desc: {
+              intermediate: "2本の波形のズレ・位相反転（Ø）・オールパスで「音痩せと打ち消し」を目と耳で確かめる。",
+              all: "波形重ね合わせ・コムフィルター・相関計（−1〜+1）で位相干渉を可視化。"
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 3",
+        title: "粒を揃える",
+        desc: "音量のバラつきを抑えて、アタック感やまとまりを作ります。",
+        items: [
+          {
+            slug: "comp-note/",
+            title: { basic: "④ コンプレッサー入門", intermediate: "④ コンプレッサー中級", all: "④ コンプ・スタディノート" },
+            desc: {
+              basic: "VCA固定・基本5ノブ（Threshold / Ratio / Attack / Release / Makeup）で「揃える」を体感。",
+              intermediate: "VCA / FET / 光学 / Vari-Mu 比較、FF/FB・Peak/RMS検出・パラレルMix・1打拡大。",
+              all: "6つのグラフと「いまの音の変化」が連動。代表的な4方式を重ねて比較できる完全版。"
+            }
+          }
+        ]
+      },
+      {
+        tag: "STEP 4",
+        title: "質感と音色を作る",
+        desc: "倍音で太さや温かみを足し（サチュレーター）、仕上げのEQで好みの音色・艶を整えます。",
+        items: [
+          {
+            slug: "sat-note/",
+            title: { basic: "⑤ サチュレーター入門", intermediate: "⑤ サチュレーター中級", all: "⑤ サチュレーター・スタディノート" },
+            desc: {
+              basic: "テープ・真空管・クリップの3回路で、偶数／奇数倍音の違いとDelta試聴を体験する。",
+              intermediate: "全6回路比較、バイアス（非対称性）・ハードネス・折り返しノイズとオーバーサンプリング比較。",
+              all: "倍音スペクトル・伝達カーブ・波形・全帯域スペクトルを一画面に。6回路を倍音で読み比べる。"
+            }
+          },
+          {
+            slug: "eq-note/",
+            title: { basic: "⑥ 音色加工・質感EQ", intermediate: "⑥ 質感EQ（アナログ／Pultec）", all: "⑥ 音色加工・質感EQ" },
+            pill: { all: "上級" },
+            desc: {
+              basic: "サチュレーターで増えた倍音やロー／ハイを、シェルフや広いベルで好みの質感に整える（③の「後半：色付け」）。",
+              intermediate: "アナログ一致モードや Pultec トリック（同じ帯域のブースト＋カット）で太さと艶を出す。",
+              all: "ゼロレイテンシー／アナログ／リニア位相を切り替えて、音色作りと位相変化を同時に確認。"
+            },
+            q: { basic: "?level=basic", intermediate: "?level=intermediate", all: "?level=advanced" }
+          }
+        ]
+      },
+      {
+        tag: "STEP 5",
+        title: "空間と奥行き",
+        desc: "左右の広がりと前後の奥行きを演出して、立体的な仕上がりにまとめます。",
+        items: [
+          {
+            slug: "stereo-note/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "ステレオイメージング中級", all: "ステレオ・スタディノート" },
+            desc: {
+              intermediate: "パン則・M/Sバランス・Haas幅を、ゴニオメーターと相関計＋モノラル確認で目視チェック。",
+              all: "リサージュ図形・Mid/Sideメーター・位相相関計でステレオの広がりと互換性を学ぶ。"
+            }
+          },
+          {
+            slug: "delay-basics-note/",
+            title: { basic: "⑦ ディレイ基本入門", intermediate: "⑦ ディレイ基本中級", all: "⑦ ディレイ基本・スタディノート" },
+            desc: {
+              basic: "スラップ・ダブリング・ピンポン・ショートアンビエンスの定番4用途とタイムライン。",
+              intermediate: "Haasワイドとモノラル互換チェック、付点8分＋4分、ダブ・スロー、実機プラグイン再現設定。",
+              all: "エコーのタイムラインと7つの定番用途、実機再現とテンポ早見表を一覧。"
+            }
+          },
+          {
+            slug: "analog-delay-note/",
+            title: { basic: "⑧ アナログディレイ入門", intermediate: "⑧ アナログディレイ中級", all: "⑧ アナログディレイ・スタディノート" },
+            desc: {
+              basic: "テープ・BBD・初期デジタルの3方式を聴き比べ、高域が丸く馴染む理由を知る。",
+              intermediate: "全7方式の図解、Wow/Flutter/Age、リピート別周波数特性、テープ速度・BBD計算機。",
+              all: "テープ・磁気ドラム・オイル缶・BBD・初期デジタルの仕組みと周波数特性を一画面に。"
+            }
+          },
+          {
+            slug: "mod-note/",
+            only: ["intermediate", "all"],
+            title: { intermediate: "モジュレーション中級", all: "モジュレーション・スタディノート" },
+            desc: {
+              intermediate: "コーラス・フランジャー・フェイザー・トレモロの揺れとノッチの動きをLFOとスペクトルで比較。",
+              all: "LFO波形・コム/オールパスの周波数特性・揺らぎの仕組みを一画面で視覚化。"
+            }
+          },
+          {
+            slug: "er-note/",
+            title: { basic: "⑨ リバーブ入門", intermediate: "⑨ リバーブ中級（初期反射の構造）", all: "⑨ リバーブ／初期反射・スタディノート" },
+            desc: {
+              basic: "部屋の広さや距離感（プリディレイ）を変えながら、リバーブの基本と「初期反射」の働きを体感。",
+              intermediate: "初期反射とテールを分解。吸音率α・コムフィルター・鏡像法で部屋の響きの正体を深掘り。",
+              all: "部屋の平面図・エコーグラム・周波数特性・読み取り値とレッスン9本・耳トレを収録。"
+            }
+          }
+        ]
+      }
+    ];
+
+    var ICONS = {
+      bal: '<svg viewBox="0 0 76 56"><line x1="14" y1="8" x2="14" y2="48" stroke="#4B5A6E" stroke-width="2"/><rect x="9" y="18" width="10" height="7" fill="#8BE9FF"/><line x1="30" y1="8" x2="30" y2="48" stroke="#4B5A6E" stroke-width="2"/><rect x="25" y="26" width="10" height="7" fill="#8BE9FF"/><line x1="46" y1="8" x2="46" y2="48" stroke="#4B5A6E" stroke-width="2"/><rect x="41" y="21" width="10" height="7" fill="#8BE9FF"/><line x1="62" y1="8" x2="62" y2="48" stroke="#4B5A6E" stroke-width="2"/><rect x="57" y="12" width="10" height="7" fill="#FFB84D"/></svg>',
+      meter: '<svg viewBox="0 0 76 56"><path d="M12 40 A24 24 0 0 1 52 40" fill="none" stroke="#4B5A6E" stroke-width="2"/><path d="M40 20 A24 24 0 0 1 52 40" fill="none" stroke="#FFB84D" stroke-width="2.5"/><line x1="32" y1="44" x2="43" y2="21" stroke="#E8EAED" stroke-width="2"/><rect x="60" y="14" width="6" height="32" fill="#3B485A"/><rect x="60" y="24" width="6" height="22" fill="#8BE9FF"/><rect x="60" y="14" width="6" height="5" fill="#FFB84D"/></svg>',
+      eq: '<svg viewBox="0 0 76 56"><line x1="6" y1="28" x2="70" y2="28" stroke="#4B5A6E" stroke-width="1" stroke-dasharray="2,2"/><path d="M6 48 Q12 28 24 28 Q34 28 40 38 Q46 28 56 28 L70 28" fill="none" stroke="#8BE9FF" stroke-width="2.4"/><circle cx="40" cy="38" r="3" fill="#FFB84D"/></svg>',
+      reso: '<svg viewBox="0 0 76 56"><path d="M6 38 L20 34 L26 10 L32 34 L46 36 L52 14 L58 36 L70 38" fill="none" stroke="#4B5A6E" stroke-width="1.5"/><path d="M6 38 L20 34 L26 26 L32 34 L46 36 L52 28 L58 36 L70 38" fill="none" stroke="#8BE9FF" stroke-width="2.2"/><path d="M26 11 L26 24 M52 15 L52 26" stroke="#FFB84D" stroke-width="2"/></svg>',
+      phase: '<svg viewBox="0 0 76 56"><path d="M6 28 Q16 10 26 28 T46 28 T66 28" fill="none" stroke="#FFB84D" stroke-width="1.8" stroke-dasharray="3,2"/><path d="M6 28 Q16 46 26 28 T46 28 T66 28" fill="none" stroke="#8BE9FF" stroke-width="1.8"/><line x1="6" y1="28" x2="70" y2="28" stroke="#E8EAED" stroke-width="2.2"/></svg>',
+      comp: '<svg viewBox="0 0 76 56"><line x1="12" y1="46" x2="64" y2="10" stroke="#4B5A6E" stroke-width="1.2" stroke-dasharray="3,2"/><polyline points="12,46 38,28 64,20" fill="none" stroke="#8BE9FF" stroke-width="2.5"/><circle cx="38" cy="28" r="3" fill="#FFB84D"/></svg>',
+      sat: '<svg viewBox="0 0 76 56"><rect x="14" y="12" width="10" height="34" fill="#A3B1C2"/><rect x="30" y="22" width="10" height="24" fill="#8BE9FF"/><rect x="46" y="30" width="10" height="16" fill="#FFB84D"/><rect x="62" y="36" width="8" height="10" fill="#FFB84D"/></svg>',
+      tone: '<svg viewBox="0 0 76 56"><line x1="6" y1="30" x2="70" y2="30" stroke="#4B5A6E" stroke-width="1" stroke-dasharray="2,2"/><path d="M6 22 Q18 20 26 34 Q34 30 46 30 Q58 30 70 16" fill="none" stroke="#FFB84D" stroke-width="2.4"/></svg>',
+      stereo: '<svg viewBox="0 0 76 56"><circle cx="38" cy="28" r="21" fill="none" stroke="#4B5A6E" stroke-width="1.2"/><line x1="38" y1="7" x2="38" y2="49" stroke="#3B485A"/><line x1="17" y1="28" x2="59" y2="28" stroke="#3B485A"/><ellipse cx="38" cy="28" rx="14" ry="18" fill="none" stroke="#8BE9FF" stroke-width="2" transform="rotate(-15 38 28)"/></svg>',
+      dbasic: '<svg viewBox="0 0 76 56"><line x1="8" y1="44" x2="68" y2="44" stroke="#4B5A6E" stroke-width="1.5"/><rect x="12" y="10" width="6" height="34" fill="#E8EAED"/><rect x="26" y="18" width="5" height="26" fill="#8BE9FF"/><rect x="40" y="25" width="5" height="19" fill="#FFB84D"/><rect x="54" y="32" width="5" height="12" fill="#8BE9FF"/></svg>',
+      danalog: '<svg viewBox="0 0 76 56"><circle cx="24" cy="26" r="13" fill="none" stroke="#E8EAED" stroke-width="2"/><circle cx="24" cy="26" r="3" fill="#FFB84D"/><circle cx="52" cy="26" r="13" fill="none" stroke="#E8EAED" stroke-width="2"/><circle cx="52" cy="26" r="3" fill="#FFB84D"/><line x1="20" y1="39" x2="56" y2="39" stroke="#8BE9FF" stroke-width="2"/></svg>',
+      mod: '<svg viewBox="0 0 76 56"><path d="M6 28 Q16 12 26 28 T46 28 T66 28" fill="none" stroke="#8BE9FF" stroke-width="2"/><circle cx="26" cy="28" r="3.5" fill="#FFB84D"/><path d="M18 44 H58" stroke="#4B5A6E" stroke-width="1.5"/><polygon points="58,41 64,44 58,47" fill="#FFB84D"/></svg>',
+      er: '<svg viewBox="0 0 76 56"><rect x="14" y="8" width="48" height="40" fill="none" stroke="#E8EAED" stroke-width="1.8"/><circle cx="28" cy="20" r="3.5" fill="#FFB84D"/><polygon points="48,38 44,44 52,44" fill="#8BE9FF"/><polyline points="28,20 14,28 48,38" fill="none" stroke="#FFB84D" stroke-width="1.4"/><polyline points="28,20 62,24 48,38" fill="none" stroke="#8BE9FF" stroke-width="1.4"/></svg>'
+    };
+    var SLUG_ICON = {
+      "mix-balance-note/": "bal", "meter-note/": "meter", "eq-note/": "eq",
+      "reso-note/": "reso", "phase-note/": "phase", "comp-note/": "comp",
+      "sat-note/": "sat", "stereo-note/": "stereo", "delay-basics-note/": "dbasic",
+      "analog-delay-note/": "danalog", "mod-note/": "mod", "er-note/": "er"
+    };
+
+    var labels = {
+      basic: { pill: "初級", go: "初級ノートを開く →" },
+      intermediate: { pill: "中級", go: "中級ノートを開く →" },
+      all: { pill: "総合", go: "総合ノートを開く →" }
+    };
+
+    var flowEl = document.getElementById("notes-flow");
+    var tabs = document.querySelectorAll(".course-tabs .ctab");
+
+
+    // Basic course (split notes, /sn/basic/): one card per step, grouped by stage of the mix. Progress comes from each note's "Done" boxes.
+    var SNB = {"course": "basic", "rows": [["準備", "音を触る前に", "届いたトラックを整え、大きさをそろえ、要らない低域を切ります。打ち込み中心やきれいに録れた素材なら「2 下ごしらえ」は飛ばしてもかまいません。", [0, 1, 2]], ["土台", "フェーダーとパン", "ドラム → ベース → 主役 → 残りの順に音量と左右を決めます。バス処理（10）は、使い方によってはバランスと同時かすぐ後に行うこともあります。", [3]], ["整える", "EQとコンプ", "濁りを抜き、粒をそろえ、ぶつかる所を譲り合わせます。", [4, 5, 6]], ["空間", "センドで響きを足す", "リバーブとディレイをセンドで送り、主役を前に残したまま奥行きを作ります。", [7, 8]], ["まとめ", "質感とバス", "少しだけ足して色を付け、バスでまとめて仕上げの手前まで持っていきます。", [9, 10]]], "items": [["0-tracks", "トラック整理", "聴いて名前を付け、並べ、色分けし、バスにまとめる", "bal"], ["1-gain", "ゲイン", "Gain でピーク −6 dBFS 前後にそろえる", "meter"], ["2-prep", "下ごしらえ", "ローカット（HPF）で要らない低域を切る", "eq"], ["3-balance", "バランス", "フェーダーとパンで土台を作る", "bal"], ["4-cleaning", "クリーニング", "ローミッドの濁りと刺さりを抜く", "reso"], ["5-comp", "コンプ", "強い音だけ縮めて粒をそろえる", "comp"], ["6-space-eq", "棲み分け", "ぶつかる帯域を譲り合う", "eq"], ["7-reverb", "リバーブ", "Send・Decay・Pre-delay・帯域", "er"], ["8-delay", "ディレイ", "テンポに合わせた Time と Feedback", "dbasic"], ["9-color", "色付け", "EQ・サチュ・コンプで少しだけ足す", "sat"], ["10-bus", "バス処理", "バスコンプ GR 1〜3 dB とバスEQ", "comp"]], "steps": [4, 4, 4, 5, 3, 4, 3, 5, 4, 4, 5], "pill": "初級", "done": "✓ できた", "go": "ノートを開く →"};
+    var SNI = {"course": "intermediate", "pill": "中級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["EQ・コンプ", "精度を上げる", "初級で触ったEQ・コンプ・サチュを、パラメーターの意味から詰め直します。", [0, 1, 2, 3]], ["空間", "響きを決める", "ディレイとリバーブを、テンポ・ms・奥行きで設計します。", [4, 5, 6]], ["広がり", "ステレオと揺れ", "広げてもモノラルで崩れない、揺らして色を付ける。", [7, 8]],["測る","メーターを読む","Peak・VU・LUFS などの違いを、同じ音を読み比べて使い分けます。",[9]]], "items": [["1-eq", "EQ", "EQ の精度を上げる", "eq"], ["2-resonance", "レゾナンス", "刺さる1点だけを細く削る", "reso"], ["3-comp", "コンプ", "コンプの精度を上げる", "comp"], ["4-sat", "サチュ", "倍音の足し方を選ぶ", "sat"], ["5-delay", "ディレイ", "ディレイを ms で詰める", "dbasic"], ["6-reverb", "リバーブ", "リバーブをテンポと奥行きで決める", "er"], ["7-delay-reverb", "ディレイ×リバーブ", "返りだけを響かせる", "danalog"], ["8-stereo-phase", "ステレオと位相", "広げても、モノラルで崩れない", "stereo"], ["9-modulation", "モジュレーション", "揺らして広げる・色を付ける", "mod"],["10-meters", "メーター", "メーターの読み方と使い分け", "meter"]], "steps": [6, 4, 5, 4, 4, 4, 4, 4, 4, 10]};
+    var SNA = {"course": "advanced", "pill": "上級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["フィルター", "EQ と位相", "EQ が時間と位相をどう動かすか、M/S で真ん中と横を分ける仕組み。", [0, 1, 2]], ["ダイナミクス", "測って下げる", "検出・サイドチェーン・帯域分割・トランジェントまで、コンプの中身。", [3, 4, 5, 6]], ["歪みとピーク", "倍音と上限", "曲げ方と倍音、折り返し、リミッター・クリッパー・トゥルーピーク。", [7, 8]], ["空間", "こだまと部屋", "ディレイの回路、リバーブの構造、部屋のモード。", [9, 10, 11]]], "items": [["1-eq", "EQの仕組み", "EQ は時間も動かす", "eq"], ["2-phase", "位相とオールパス", "位相だけを回す", "phase"], ["3-ms", "M/S処理", "真ん中と横を分けて触る", "stereo"], ["4-comp", "コンプの仕組み", "コンプは「測る」と「下げる」", "comp"], ["5-sidechain", "サイドチェーン", "測る音と下げる音を分ける", "comp"], ["6-multiband", "マルチバンド", "帯域ごとに別のコンプ", "eq"], ["7-transient", "トランジェント", "立ち上がりと余韻を分ける", "dbasic"], ["8-sat", "サチュの仕組み", "曲げ方が倍音を決める", "sat"], ["9-aliasing", "エイリアシング", "越えた倍音は折り返す", "reso"], ["11-delay", "ディレイの仕組み", "録って、遅らせて、足す", "danalog"], ["12-reverb", "リバーブの仕組み", "こだまを重ねて、部屋にする", "er"], ["13-room", "ルームモード", "低音は部屋が決める", "er"]], "steps": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]};
+    // Mastering (split notes, /sn/mastering/<level>/): three levels on one tab.
+    var SNM = [{"course": "mbasic", "path": "mastering/basic", "head": "マスタリング 初級", "sub": "作業の流れ順に、2MIX を配信用に仕上げる 9 ステップ", "pill": "初級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["準備・測る", "仕上げの前に", "2MIX を受け取り、大きさと帯域を測って、目標を決めます。", [0, 1, 2]], ["整える", "EQ・コンプ・ステレオ", "全体の帯域・動き・広がりを、少しずつ整えます。", [3, 4, 5]], ["仕上げる", "音量と書き出し", "リミッターで大きさを決め、同じ音量で比べて、配信用に書き出します。", [6, 7, 8]]], "items": [["0-prep", "準備：2MIXの受け取り", "マスタリングは「余裕のある2MIX」から始める", "bal"], ["1-measure", "測る：LUFS とピーク", "大きさ（LUFS）とピーク（dB）は別のもの", "meter"], ["2-target", "配信の基準を知る", "目標は「−14 LUFS 前後・−1 dBTP 以下」", "meter"], ["3-eq", "ヨコ：EQで整える", "全体の傾きを、±1 dB 単位で整える", "eq"], ["4-comp", "タテ：コンプで締める", "グルーコンプは「1〜2 dB」で止める", "comp"], ["5-stereo", "立体：幅と低域", "低域は真ん中に、広げるのは高域", "stereo"], ["6-limiter", "リミッターで音量を決める", "天井を決めてから、Gain で持ち上げる", "meter"], ["7-match", "音量をそろえて比較", "大きいほうが良く聴こえる、を外して判断する", "bal"], ["8-export", "書き出しと最終チェック", "数値・耳・ファイル形式の3つで確認する", "danalog"]], "steps": [4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"course": "mint", "path": "mastering/intermediate", "head": "マスタリング 中級", "sub": "初級の精度を上げる 12 本（順不同）", "pill": "中級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["測る・基準", "数字を読む", "メーターの読み方と、配信サービスごとの違い。", [0, 1]], ["音色と動き", "EQ・ディエッサー・コンプ", "2MIX の帯域とダイナミクスを、パラメーターの意味から詰めます。", [2, 3, 4]], ["ステレオ", "M/S と広がり", "M/S の詳しい使い方、広げる技術、低域のモノ化。", [5, 6, 7]], ["音量と納品", "リミッターから書き出しまで", "リミッターの設定、大きさと PLR、変換後のピーク、入稿の形式。", [8, 9, 10, 11]]], "items": [["1-measure", "ラウドネス測定を正しく読む", "3つの時間窓と、ゲート", "meter"], ["2-services", "配信サービス別の挙動", "サービスごとに「下げる・上げる」が違う", "meter"], ["3-eq", "マスタリングEQ", "周波数と Q の選び方で、効き方が変わる", "eq"], ["4-deess-mb", "ディエッサーとマルチバンド", "必要な帯域だけを、必要な時だけ抑える", "reso"], ["5-comp", "マスターコンプ", "Ratio・Attack・Release・Knee を「まとまり」のために選ぶ", "comp"], ["6-ms", "M/S の基本と使い方", "真ん中と左右を、別々に少しずつ", "stereo"], ["7-width", "ステレオ幅をコントロールする技術", "広げ方ごとに、副作用が違う", "stereo"], ["8-low-mono", "低域モノ化・位相・モノ互換", "低域をどこから真ん中に集めるか", "phase"], ["9-limiter", "リミッターの設定", "Release・Lookahead・ゲインの配分で、潰れ方が変わる", "meter"], ["10-dynamics", "ダイナミクスと音量の決め方", "潰して大きくしても、配信では得をしない", "comp"], ["11-codec", "コーデック後の確認", "変換でピークは増える。だから余白を残す", "danalog"], ["12-export", "書き出しと納品", "ビット深度・サンプルレート・ディザ・記録", "danalog"]], "steps": [4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 4, 4]}, {"course": "madv", "path": "mastering/advanced", "head": "マスタリング 上級", "sub": "仕組みを見る 11 本（順不同）", "pill": "上級", "done": "✓ できた", "go": "ノートを開く →", "rows": [["測る", "LUFS とトゥルーピーク", "メーターの中で何を計算しているか。", [0, 1]], ["ピークを止める", "リミッターとクリッパー", "ルックアヘッド・リリース・クリップの仕組み。", [2, 3]], ["EQ とステレオ", "位相と M/S", "リニアフェイズ EQ、M/S の計算、ワイドナーの中身。", [4, 5, 6]], ["書き出しと配信", "ビット・コーデック・レート", "ディザ、コーデック、レート変換、ノーマライズの計算。", [7, 8, 9, 10]]], "items": [["1-lufs", "LUFS の計り方", "耳に合わせて重みを付けて、平均する", "meter"], ["2-truepeak", "トゥルーピークの検出", "サンプルの間に隠れたピーク", "meter"], ["3-limiter", "リミッターの仕組み", "先読みして、すばやく下げて、ゆっくり戻す", "meter"], ["4-clipper", "クリッパー", "ゲインを下げずに、頭だけ切る", "sat"], ["5-linear-eq", "リニアフェイズ EQ", "2MIX に使うときの得と損", "eq"], ["6-ms-inside", "M/S の計算と中身", "足し算と引き算で、真ん中と横に分ける", "stereo"], ["7-widener", "ワイドナーの仕組み", "広げる方法ごとに、モノで起きることが違う", "stereo"], ["8-dither", "ディザとノイズシェーピング", "小さなノイズで、ひずみを消す", "reso"], ["9-codec", "コーデックとピーク", "変換で帯域が削られると、波形の頭が伸びる", "danalog"], ["10-src", "サンプリングレート変換", "レートを下げる前に、上を消す", "reso"], ["11-normalization", "ノーマライズの計算", "配信サービスは何 dB 動かすか", "bal"]], "steps": [5, 4, 5, 4, 5, 5, 5, 5, 5, 5, 4]}];
+    var SN_DATA = { basic: SNB, intermediate: SNI, advanced: SNA, mastering: SNM };
+    // Split notes (/sn/<course>/): one card per note, grouped in rows. Progress comes from each note's "Done" boxes.
+    // Mix Study Note plug-ins shown under the matching note (series order = console signal flow)
+    var SN_PLUG = {
+      "basic:1-gain": [["MSN010 Gain&amp;Meter", "msn010", "https://github.com/kazufumi01/MeterBridgeLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：メーターの読み方とゲイン調整を練習"]],
+      "basic:2-prep": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでクリーニングを練習"]],
+      "basic:4-cleaning": [["MSN020 Cleanup", "msn020", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでクリーニングを練習"]],
+      "basic:5-comp": [["MSN040 Dynamics", "msn040", "https://github.com/kazufumi01/MSN040Dynamics/releases/latest", "無料 VST3 / AU（Mac・Windows）：コンプの設定を判定つきで練習"]],
+      "basic:9-color": [["MSN050 Color", "msn050", "https://github.com/kazufumi01/MSN050Color/releases/latest", "無料 VST3 / AU（Mac・Windows）：サチュレーションを判定つきで練習"]],
+      "basic:7-reverb": [["MSN070 Ambience", "msn070", "https://github.com/kazufumi01/MSN070Ambience/releases/latest", "無料 VST3 / AU（Mac・Windows）：リバーブを判定つきで練習"]],
+      "basic:8-delay": [["MSN080 Echo", "msn080", "https://github.com/kazufumi01/MSN080Echo/releases/latest", "無料 VST3 / AU（Mac・Windows）：ディレイを判定つきで練習"]],
+      "basic:10-bus": [["MSN090 Bus", "msn090", "https://github.com/kazufumi01/MSN090Bus/releases/latest", "無料 VST3 / AU（Mac・Windows）：バス処理を判定つきで練習"]],
+      "basic:6-space-eq": [["MSN030 Unmasking", "msn030", "https://github.com/kazufumi01/MSN030Unmasking/releases/latest", "無料 VST3 / AU（Mac・Windows）：かぶりを見つけてEQで除く練習"]],
+      "basic:3-balance": [["MSN060 Balance", "msn060", "https://github.com/kazufumi01/MixBalanceLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：8トラックのジャンル別バランスを練習"], ["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでパンと広がりを練習"]],
+      "intermediate:2-resonance": [["MSN025 Dynamic Cleanup", "msn025", "https://github.com/kazufumi01/CleanupLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：ダイナミックEQ・ゲート・共鳴抑制を練習"]],
+      "intermediate:8-stereo-phase": [["MSN065 Pan&amp;Width", "msn065", "https://github.com/kazufumi01/PanWidthLab/releases/latest", "無料 VST3 / AU（Mac・Windows）：判定つきミッションでパンと広がりを練習"]]
+    };
+    function plugLinks(course, id){
+      var L = SN_PLUG[course + ":" + id]; if (!L) return "";
+      return '<div class="sitem-plugs">' + L.map(function(p){ return '<a class="sitem-plug" href="' + p[2] + '" target="_blank" rel="noopener"><img src="' + BASE + 'assets/' + p[1] + '-main.png" alt="' + p[0] + ' screenshot" loading="lazy" width="72"><b>' + p[0] + ' ↗</b><small>' + p[3] + '</small></a>'; }).join("") + '</div>';
+    }
+    function renderSN(D){
+      var en = false;
+      return D.rows.map(function(r){
+        var cards = r[3].map(function(i,k){
+          var it = D.items[i], n = 0, no = parseInt(it[0], 10);
+          try { n = JSON.parse(localStorage.getItem("sn:" + D.course + ":" + it[0]) || "[]").length; } catch(e){}
+          var full = n >= D.steps[i], pill = full ? D.done : (n ? n + " / " + D.steps[i] : D.pill);
+          var card = '<a class="sitem" data-lv="' + D.course + '" href="' + BASE + 'sn/' + (D.path || D.course) + '/' + it[0] + '/' + (en ? 'en/' : '') + '">' +
+            '<div class="sitem-ill" aria-hidden="true">' + (ICONS[it[3]] || "") + '</div>' +
+            '<div class="sitem-main"><div class="sitem-head"><b>' + (D.course === "basic" || D.course === "mbasic" ? "" : "No.") + no + ' ' + it[1] + '</b><span class="pill">' + pill + '</span></div>' +
+            '<p>' + it[2] + '</p><span class="go">' + D.go + '</span></div></a>';
+          var pl = plugLinks(D.course, it[0]);
+          return '<div class="sitem-cell" style="grid-column:' + (k+1) + '">' + card + '</div>' + (pl ? '<div class="sitem-plugcell" style="grid-column:' + (k+1) + '">' + pl + '</div>' : '');
+        }).join("");
+        return '<section class="step-row"><div class="step-meta"><div class="step-tag">' + r[0] + '</div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div><div class="step-items" style="grid-template-columns:repeat(' + r[3].length + ',minmax(0,1fr));row-gap:6px">' + cards + '</div></section>';
+      }).join("");
+    }
+    function render(course) {
+      if (Array.isArray(SN_DATA[course])) { flowEl.innerHTML = SN_DATA[course].map(function(D){ return '<h3 class="sn-lv" style="margin:28px 0 6px;font-size:1.15em">' + D.head + ' <small style="font-weight:400;opacity:.7">' + D.sub + '</small></h3>' + renderSN(D); }).join(""); return; }
+      if (SN_DATA[course]) { flowEl.innerHTML = renderSN(SN_DATA[course]); return; }
+      var q = course === "all" ? "" : ("?level=" + course);
+      var lb = labels[course];
+      flowEl.innerHTML = STEPS.map(function(st) {
+        var cards = st.items.filter(function(it) {
+          return !it.only || it.only.indexOf(course) !== -1;
+        }).map(function(it) {
+          var itemQ = it.q ? it.q[course] : q;
+          var ic = ICONS[it.icon || SLUG_ICON[it.slug]] || "";
+          if(it.slug === "eq-note/" && st.tag === "STEP 4") ic = ICONS.tone;
+          return '<a class="sitem" data-lv="' + course + '" href="' + BASE + it.slug + itemQ + '">' +
+            '<div class="sitem-ill" aria-hidden="true">' + ic + '</div>' +
+            '<div class="sitem-main">' +
+              '<div class="sitem-head"><b>' + it.title[course] + '</b><span class="pill">' + ((it.pill && it.pill[course]) || lb.pill) + '</span></div>' +
+              '<p>' + it.desc[course] + '</p>' +
+              '<span class="go">' + lb.go + '</span>' +
+            '</div>' +
+          '</a>';
+        }).join("");
+        return '<section class="step-row">' +
+          '<div class="step-meta">' +
+            '<div class="step-tag">' + st.tag + '</div>' +
+            '<h3>' + st.title + '</h3>' +
+            '<p>' + st.desc + '</p>' +
+          '</div>' +
+          '<div class="step-items">' + cards + '</div>' +
+        '</section>';
+      }).join("");
+    }
+
+    tabs.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        tabs.forEach(function(b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        render(btn.getAttribute("data-course"));
+      });
+    });
+
+    var want = new URLSearchParams(location.search).get("course");
+    var first = [].filter.call(tabs, function(b){ return b.getAttribute("data-course") === want; })[0];
+    if (first) first.click(); else render("basic");
+  })();
+  </script>
+  <aside class="ask"><h3>ノートの合間に</h3><p>学んだあとは、耳を休めるついでに 1 曲どうぞ。気に入った曲をライブラリやプレイリストに入れてもらえると、とても励みになります。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
+
+  <header class="chap compose" id="compose"><span class="n">第三章</span><h2>作曲・編曲</h2><p class="sub">第二部 — Composition Study Note（CSN）</p><a class="lang chap-lang" href="https://kazufumi01.github.io/learn/#compose" hreflang="en" lang="en">English</a></header>
+  <p class="note">「練習」でひとつずつ覚え、「曲作り」で自分の曲に使います。はじめての方は CSN010 から番号順にどうぞ。どれもブラウザで動きます。</p>
+  <div class="grp" id="csn"><h3>練習：CSN</h3><small>番号順に、聴いて、選んで、判定。ヒントつき</small></div>
+  <div class="csns">
+    <div class="csn"><a class="im" href="https://kazufumi01.github.io/songcraft/key-finder.html" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn010-main.png" alt="" loading="lazy"></a>
+      <span class="no">CSN010<em>ここから</em></span><h4>Key Finder<small>キーを見つける</small></h4>
+      <p>メロディーを聴いて、キーを答えます。終わりの音、ドローン、使われている音など6つのヒントつき。</p>
+      <ul class="links"><li><a class="main" href="https://kazufumi01.github.io/songcraft/key-finder.html">Webで開く</a></li><li><a href="https://github.com/kazufumi01/CSN010KeyFinder">VST3 / AU ↗</a></li></ul></div>
+    <div class="csn"><a class="im" href="https://kazufumi01.github.io/csn/020/" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn020-main.png" alt="" loading="lazy"></a>
+      <span class="no">CSN020</span><h4>Chord Fit<small>メロディーにコードを付ける</small></h4>
+      <p>小節ごとにコードを選び、音で確かめます。基本の3和音から、7th、セカンダリードミナント、分数コード、テンションまで6段階。</p>
+      <ul class="links"><li><a class="main" href="https://kazufumi01.github.io/csn/020/">Webで開く</a></li></ul></div>
+    <div class="csn"><a class="im" href="https://kazufumi01.github.io/csn/025/" tabindex="-1" aria-hidden="true"><img src="https://kazufumi01.github.io/assets/csn025-main.png" alt="" loading="lazy"></a>
+      <span class="no">CSN025</span><h4>Chord Motion<small>コードの響きを覚えて動かす</small></h4>
+      <p>sus4・add9・aug・dim を耳で覚え、ツーファイブやセカンダリードミナントで進行を作り替えます。</p>
+      <ul class="links"><li><a class="main" href="https://kazufumi01.github.io/csn/025/">Webで開く</a></li></ul></div>
+  </div>
+  <div class="grp" id="songcraft"><h3>曲作り：Songcraft</h3><small>覚えたことを使って、8小節から1コーラスへ。MIDIでDAWに書き出せます</small></div>
+  <div class="tools">
+    <a class="tool" href="https://kazufumi01.github.io/songcraft/first-song.html"><img src="https://kazufumi01.github.io/songcraft/first-song.png" alt="First Song" loading="lazy"><span class="tv">Vol.1</span><b>First Song</b><span class="td">キーとコード進行を選び、ベース・メロディ・ドラムを足して8小節を完成。MIDIで書き出し。</span></a>
+    <a class="tool" href="https://kazufumi01.github.io/songcraft/hum-to-song.html"><img src="https://kazufumi01.github.io/songcraft/hum-to-song.png" alt="Hum to Song" loading="lazy"><span class="tv">Vol.2</span><b>Hum to Song</b><span class="td">鼻歌を録音してMIDIにし、キーを特定してコードを付ける。</span></a>
+    <a class="tool" href="https://kazufumi01.github.io/songcraft/call-response.html"><img src="https://kazufumi01.github.io/songcraft/call-response.png" alt="Call & Response" loading="lazy"><span class="tv">Vol.3</span><b>Call & Response</b><span class="td">2小節の問いと答えを2往復して8小節を作る。</span></a>
+    <a class="tool" href="https://kazufumi01.github.io/songcraft/riff-lab.html"><img src="https://kazufumi01.github.io/songcraft/riff-lab.png" alt="Riff Lab" loading="lazy"><span class="tv">Vol.4</span><b>Riff Lab</b><span class="td">リフを作り、ループ耐久テスト、ベースとドラム、メロディを乗せる。</span></a>
+    <a class="tool" href="https://kazufumi01.github.io/songcraft/one-chorus.html"><img src="https://kazufumi01.github.io/songcraft/one-chorus.png" alt="One Chorus" loading="lazy"><span class="tv">Vol.5</span><b>One Chorus</b><span class="td">セクションを並べ、コード進行と盛り上がりを決めて1コーラスを構成。MIDIで書き出し。</span></a>
+  </div>
+  <div class="grp" id="reading"><h3>読みもの</h3><small>コード、メロディー、編曲、ボーカルの資料</small></div>
+    <h4 class="gh2">作曲：コード・メロディー・リズム</h4>
+    <p class="chips" data-group="comp"><a class="chip" href="https://kazufumi01.github.io/ref/chord-basics.html"><em>09</em>メロディーにコードを付ける</a><a class="chip" href="https://kazufumi01.github.io/ref/chord-advanced.html"><em>10</em>コード付けの発展</a><a class="chip" href="https://kazufumi01.github.io/ref/melody-from-chords.html"><em>11</em>コードからメロディーを作る</a><a class="chip" href="https://kazufumi01.github.io/ref/chord-methods.html"><em>14</em>洋楽でよく使うコードの付け方</a><a class="chip" href="https://kazufumi01.github.io/ref/guitar.html"><em>32</em>ギターの伴奏とリフ</a><a class="chip" href="https://kazufumi01.github.io/ref/drum-patterns.html"><em>12</em>ジャンル別ドラムパターン</a><a class="chip" href="https://kazufumi01.github.io/ref/song-structure.html"><em>13</em>音楽の構成</a><a class="chip" href="https://kazufumi01.github.io/ref/swing-shuffle.html"><em>29</em>シャッフルとスイングの違い</a><!-- ref-insert:comp --></p>
+    <h4 class="gh2">和声と編曲</h4>
+    <p class="chips" data-group="arr"><a class="chip" href="https://kazufumi01.github.io/ref/harmony-basics.html"><em>20</em>和声の基本</a><a class="chip" href="https://kazufumi01.github.io/ref/counterpoint-basics.html"><em>21</em>対位法の基本</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-accompaniment.html"><em>22</em>ピアノ伴奏法とソロピアノアレンジ</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-accompaniment-2.html"><em>33</em>ピアノ伴奏の発展</a><a class="chip" href="https://kazufumi01.github.io/ref/piano-solo-2.html"><em>34</em>ピアノソロの発展</a><a class="chip" href="https://kazufumi01.github.io/ref/orchestration.html"><em>23</em>オーケストラ編曲の手順</a><a class="chip" href="https://kazufumi01.github.io/ref/orchestration-2.html"><em>35</em>オーケストレーション続編①：音色の重ねと受け渡し</a><a class="chip" href="https://kazufumi01.github.io/ref/string-quartet.html"><em>36</em>弦楽四重奏の書き方</a><a class="chip" href="https://kazufumi01.github.io/ref/big-band.html"><em>24</em>ビッグバンド編曲の手順</a><a class="chip" href="https://kazufumi01.github.io/ref/pops-brass.html"><em>25</em>POPSのブラスアレンジ</a><!-- ref-insert:arr --></p>
+    <h4 class="gh2">ボーカル</h4>
+    <p class="chips" data-group="vox"><a class="chip" href="https://kazufumi01.github.io/ref/voice-types.html"><em>27</em>声の特性</a><a class="chip" href="https://kazufumi01.github.io/ref/singing-styles.html"><em>28</em>歌唱法の移り変わり</a><a class="chip" href="https://kazufumi01.github.io/ref/harmony-chorus.html"><em>31</em>ハモリとコーラスの作り方</a><!-- ref-insert:vox --></p>
+
+  <aside class="ask"><h3>作曲の参考に</h3><p>曲作りの合間に、このサイトを作っている Johan Plus Kei の曲もどうぞ。気に入ったら、プレイリストやお気に入りに入れてもらえるとうれしいです。</p><ul class="links"><li><a class="main" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify で聴く・保存 ↗</a></li><li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music で聴く ↗</a></li></ul></aside>
+
+  <header class="chap" id="tools"><span class="n">付録</span><h2>資料コーナー</h2><p class="sub">録音・音の基礎・音色・用語・歴史</p><a class="lang chap-lang" href="https://kazufumi01.github.io/learn/#tools" hreflang="en" lang="en">English</a></header>
+  <p class="note">録音や音の仕組みの読みものと、録音機材の歴史シリーズです。作曲・編曲・ボーカルの資料は<a href="#reading">第三章の「読みもの」</a>にあります。<a href="https://kazufumi01.github.io/ref/">全資料の一覧</a>もどうぞ。</p>
+    <h4 class="gh2">録音と機材</h4>
+    <p class="chips" data-group="rec"><a class="chip" href="https://kazufumi01.github.io/ref/mic-basics.html"><em>01</em>マイクの基礎</a><a class="chip" href="https://kazufumi01.github.io/ref/stereo-recording.html"><em>02</em>ステレオ録音の方式</a><a class="chip" href="https://kazufumi01.github.io/ref/headphones.html"><em>03</em>ヘッドフォンの基礎</a><a class="chip" href="https://kazufumi01.github.io/ref/speakers.html"><em>04</em>スピーカーの種類と設置</a><a class="chip" href="https://kazufumi01.github.io/ref/impedance-cables.html"><em>30</em>インピーダンスとケーブルの種類</a><a class="chip" href="https://kazufumi01.github.io/ref/mic-mechanism.html"><em>37</em>マイクの仕組み</a><a class="chip" href="https://kazufumi01.github.io/ref/amp-mechanism.html"><em>38</em>アンプの仕組み</a><a class="chip" href="https://kazufumi01.github.io/ref/speaker-mechanism.html"><em>39</em>スピーカーの仕組み</a><!-- ref-insert:rec --></p>
+    <h4 class="gh2">音の基礎と単位</h4>
+    <p class="chips" data-group="basic"><a class="chip" href="https://kazufumi01.github.io/ref/digital-audio.html"><em>05</em>デジタルオーディオの基礎</a><a class="chip" href="https://kazufumi01.github.io/ref/loudness-units.html"><em>06</em>音量と音楽で使う単位</a><a class="chip" href="https://kazufumi01.github.io/ref/harmonics.html"><em>07</em>倍音の仕組み</a><a class="chip" href="https://kazufumi01.github.io/ref/temperament.html"><em>08</em>音律の基礎</a><!-- ref-insert:basic --></p>
+    <h4 class="gh2">音色と空間</h4>
+    <p class="chips" data-group="tone"><a class="chip" href="https://kazufumi01.github.io/ref/analog-synth.html"><em>15</em>アナログシンセの音作り</a><a class="chip" href="https://kazufumi01.github.io/ref/synth-types.html"><em>16</em>シンセサイザーの方式</a><a class="chip" href="https://kazufumi01.github.io/ref/spatial-audio.html"><em>17</em>立体音響と仮想空間の最新技術</a><!-- ref-insert:tone --></p>
+    <h4 class="gh2">用語・AI・歴史</h4>
+    <p class="chips" data-group="misc"><a class="chip" href="https://kazufumi01.github.io/ref/term-differences.html"><em>26</em>日本と洋楽の用語の違い</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-tech.html"><em>18</em>AI音楽生成の仕組みと課題</a><a class="chip" href="https://kazufumi01.github.io/ref/ai-music-rights.html"><em>19</em>AI音楽の権利・規約・倫理</a><a class="chip" href="https://kazufumi01.github.io/ref/history/recorder.html"><em>H01</em>レコーダーの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/equalizer.html"><em>H02</em>イコライザーの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/compressor.html"><em>H03</em>コンプレッサーの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/reverb.html"><em>H04</em>リバーブの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/delay.html"><em>H05</em>ディレイの歴史</a><a class="chip" href="https://kazufumi01.github.io/ref/history/noise.html"><em>H07</em>ノイズ音楽とジャンルの歴史</a><!-- ref-insert:misc --></p>
+
+  <header class="chap" id="after"><span class="n">巻末</span><h2>あとがき</h2><p class="sub">音楽・フォロー・支援</p><a class="lang chap-lang" href="https://kazufumi01.github.io/learn/#after" hreflang="en" lang="en">English</a></header>
+  <div class="after">
+    <div class="col">
+      <h3>Johan Plus Kei</h3>
+      <p>ここまで読んでくださってありがとうございます。このラボを作っているのは、インディーポップ、ベッドルームポップ、lofiを制作するプロデューサー Johan Plus Kei（Kazufumi）です。新しいラボや曲のお知らせは X と Instagram で届けています。</p>
+      <h3 style="font-size:16px">フォロー</h3>
+      <ul class="links">
+        <li><a class="main" href="https://x.com/johanpluskei" target="_blank" rel="noopener me">X ↗</a></li>
+        <li><a class="main" href="https://www.instagram.com/johanpluskei" target="_blank" rel="noopener me">Instagram ↗</a></li>
+        <li><a href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x" target="_blank" rel="noopener">Spotify ↗</a></li>
+        <li><a href="https://music.apple.com/us/artist/johan-plus-kei/519360150" target="_blank" rel="noopener">Apple Music ↗</a></li>
+        <li><a href="https://linktr.ee/jpk01" target="_blank" rel="noopener">リンクまとめ ↗</a></li>
+        <li><a href="https://jpk.seesaa.net/article/521891797.html" target="_blank" rel="noopener">解説記事メニュー（ブログ） ↗</a></li>
+      </ul>
+      <hr class="sep">
+      <h3>開発を支援する</h3>
+      <p>すべて無料・広告なし・登録不要で続けています。気に入ったら、金額自由の投げ銭で支えてもらえるとうれしいです（PayPal・カード払い可）。</p>
+      <ul class="links"><li><a class="main" href="https://paypal.me/johanpluskei" target="_blank" rel="noopener">PayPal で投げ銭 ↗</a></li><li><a href="https://kazufumi01.github.io/support/#ja">その他の応援方法 →</a></li></ul>
+    </div>
+    <div>
+      <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/artist/30PV2gqUbDDwvuWtKaok0x?utm_source=generator&amp;si=6bcf5f0939e1448d" title="Johan Plus Kei on Spotify" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p class="colophon">Audio Anatomy Labs</p>
+    <p>制作：Kazufumi Nishida（Johan Plus Kei）。日本のプロデューサー、ミックスエンジニア、音楽テクノロジー講師です。内容と解説は自分で書き、制作には AI コーディングツール（Claude）を使っています。</p>
+    <p>ラボの DSP は学習用の実装で、特定の機材やプラグインを再現するものではありません。製品名は各社の商標です。</p>
+    <p class="copy">© 2026 Johan Plus Kei, Kazufumi Nishida. All rights reserved.<br>ラボ・スタディノート・プラグイン・作曲アプリ・解説文・画像・楽曲は無料で公開していますが、著作権その他の権利は Johan Plus Kei に帰属します。個人の学習や授業での利用、リンクの共有は歓迎します。無断での転載・再配布・販売はご遠慮ください。各プラグインの利用条件は同梱の使用許諾をご覧ください。</p>
+  </footer>
+</div>
+<!-- site:foot --><footer class="ft"><div class="in"><div><strong>新しい曲と教材のお知らせ</strong><div class="btns"><a class="btn hot" href="https://open.spotify.com/artist/30PV2gqUbDDwvuWtKaok0x">Spotify</a><a class="btn" href="https://music.apple.com/us/artist/johan-plus-kei/519360150">Apple Music</a><a class="btn" href="https://x.com/johanpluskei">X</a><a class="btn" href="https://www.instagram.com/johanpluskei">Instagram</a></div></div><div><p>教材はすべて無料、広告なし、登録不要です。</p><p><a href="https://jpk.seesaa.net/">機材の記事（Seesaaブログ、広告を含みます）</a></p><p><a href="../../support/#ja">開発を支援する</a></p><p>© 2026 Johan Plus Kei, Kazufumi Nishida</p></div></div></footer><!-- /site:foot -->
+</body>
+</html>

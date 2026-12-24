@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Builds the home and music pages (Japanese and English) and refreshes the top bar and footer of the lesson index pages.
+
+  python3 _src/site/build.py
+
+To feature another release, edit LATEST. learn/index.html and ja/learn/index.html are edited by hand;
+only the parts between <!-- site:bar --> / <!-- site:foot --> markers are written here.
+"""
+import html, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SITE = 'https://kazufumi01.github.io/'
+SP, AL, TR = ('https://open.spotify.com/%s/' % k for k in ('artist', 'album', 'track'))
+JPK = SP + '30PV2gqUbDDwvuWtKaok0x'
+APPLE = 'https://music.apple.com/us/artist/johan-plus-kei/519360150'
+X, IG = 'https://x.com/johanpluskei', 'https://www.instagram.com/johanpluskei'
+GH = 'https://github.com/kazufumi01/'
+
+# The one song shown at the top of the home and music pages.
+LATEST = dict(ja='秋風', en='秋風 Akikaze', cover='akikaze', url=TR + '643ZtRaY96NXmK0ZKfViY2',
+              artists='Johan Plus Kei, Japone Tapes', feat='Kushiko', date=(2026, 10, 9))
+
+ANNE, EMI = 'Anne', {'ja': 'えみうる羽', 'en': 'Emi Uruha'}
+# cover, title ja, title en, artists as distributed, year, kind, link
+RELEASES = [
+    ('akikaze-400', '秋風', 'Akikaze', ['Johan Plus Kei', 'Japone Tapes'], 2026, '', AL + '7otwykDSIQuqWBWqmn8WgU'),
+    ('bouquet-300', '明日からの花束', 'Bouquet from Tomorrow', [EMI, 'Johan Plus Kei'], 2026, '', AL + '6tI04MeJn1tujYB3dR1GPb'),
+    ('sunset-300', 'Sunset Below the Waves', '', ['Lofi Code', 'Kaz.N', 'Johan Plus Kei'], 2025, '', AL + '70JPiWaTh3yZcyOz1abY0O'),
+    ('frog-300', 'Midnight Frog', '', ['Kaz.N', 'Lofi Code', 'Johan Plus Kei'], 2025, '', AL + '0JWIO4gnsmnWvPNeYENcZa'),
+    ('zero-300', '0', '', ['Johan Plus Kei'], 2024, 'EP', AL + '6U55swuPTbuf9tHvZtmTSM'),
+    ('anne-first-300', 'Anne First Lofi Vocal', '', [ANNE, 'Lofi Code', 'Johan Plus Kei'], 2023, 'Album', AL + '0GnQaPLcftvB3XcYy1HNCO'),
+    ('what-should-i-do-300', 'What Should I Do?', '', ['Lofi Code', ANNE, 'Johan Plus Kei'], 2022, '', AL + '6erzdgvuXkG2QFPlYp1JlV'),
+    ('fuwari-300', 'fuwari', '', [ANNE, 'Johan Plus Kei'], 2021, '', AL + '6zzWwMHiufVBzxCiMM3GqG'),
+]
+HOME_SONGS = [1, 2, 3, 5, 6, 7]
+FIRST = [(1, {'ja': 'インディーポップ、ベッドルームポップ', 'en': 'Indie pop, bedroom pop'}, TR + '7dMYTS1xv8u15TfM51eFDU'),
+         (2, {'ja': 'lofi', 'en': 'Lofi'}, None)]
+MSN = [('010', 'Gain & Meter', 'MeterBridgeLab'), ('020', 'Cleanup', 'CleanupLab'), ('025', 'Dynamic Cleanup', 'CleanupLab'),
+       ('030', 'Unmasking', 'MSN030Unmasking'), ('040', 'Dynamics', 'MSN040Dynamics'), ('050', 'Color', 'MSN050Color'),
+       ('060', 'Balance', 'MixBalanceLab'), ('065', 'Pan & Width', 'PanWidthLab'), ('070', 'Ambience', 'MSN070Ambience'),
+       ('080', 'Echo', 'MSN080Echo'), ('090', 'Bus', 'MSN090Bus')]
+# Sections of the lesson index. Old links to these on the home page are sent on.
+OLD_IDS = 'plugins notes compose tools after p-mix p-anatomy p-reverb p-eq p-dyn p-delay csn songcraft reading'.split()
+ALT_ROOM = {'ja': '雨の夜の部屋。電気スタンドに照らされた机に、シンセサイザーとヘッドフォンがある',
+            'en': 'A room on a rainy night. A desk lamp lights a synthesizer and headphones'}
+
+e = html.escape
+
+
+class Page:
+    def __init__(self, lang, kind):
+        self.ja, self.lang, self.kind = lang == 'ja', lang, kind
+        self.dir = ('ja/' if self.ja else '') + {'home': '', 'music': 'music/', 'learn': 'learn/'}[kind]
+        self.other = ('' if self.ja else 'ja/') + self.dir.removeprefix('ja/')
+        self.r = '../' * self.dir.count('/')
+
+    def to(self, path):
+        """Relative link to a page of the site, given from the root."""
+        return (self.r + path) or './'
+
+    def own(self, path=''):
+        """Same, inside the language of this page."""
+        return self.to(('ja/' if self.ja else '') + path)
+
+    def t(self, ja, en):
+        return ja if self.ja else en
+
+    def img(self, name, alt='', w=None, h=None, lazy=True):
+        size = f' width="{w}" height="{h or w}"' if w else ''
+        return f'<img src="{self.to("assets/site/" + name + ".jpg")}" alt="{e(alt)}"{size}{" loading=lazy" if lazy else ""}>'
+
+    # ---- shared parts
+    def bar(self):
+        nav = [('Music', self.own('music/'), 'music'), ('Mix', self.own('learn/#notes'), ''), ('Compose', self.own('learn/#compose'), ''),
+               ('Library', self.to('ref/') if self.ja else self.own('learn/#tools'), '')]
+        links = ''.join(f'<a href="{u}"{" aria-current=page" if k == self.kind else ""}>{n}</a>' for n, u, k in nav)
+        lang = f'<a class="jb-l" href="{self.to(self.other)}" hreflang="{self.t("en", "ja")}" lang="{self.t("en", "ja")}">{self.t("English", "日本語")}</a>'
+        return (f'<header class="jb"><div class="jb-in"><a class="jb-b" href="{self.own()}">Johan Plus Kei</a>'
+                f'<nav aria-label="{self.t("サイト内", "Site")}">{links}</nav>{lang}<details><summary>Menu</summary><div>{links}</div></details></div></header>')
+
+    def foot(self):
+        b = f'{btn("Spotify", JPK, "hot")}{btn("Apple Music", APPLE)}{btn("X", X)}{btn("Instagram", IG)}'
+        side = self.t(f'<p>教材はすべて無料、広告なし、登録不要です。</p><p><a href="https://jpk.seesaa.net/">機材の記事（Seesaaブログ、広告を含みます）</a></p><p><a href="{self.to("support/#ja")}">開発を支援する</a></p>',
+                      f'<p>All lessons, apps and plug-ins are free. No ads, no sign-up.</p><p><a href="{self.to("support/")}">Support the work</a></p>')
+        return (f'<footer class="ft"><div class="in"><div><strong>{self.t("新しい曲と教材のお知らせ", "New music and new lessons")}</strong><div class="btns">{b}</div></div>'
+                f'<div>{side}<p>© 2026 Johan Plus Kei, Kazufumi Nishida</p></div></div></footer>')
+
+    def shell(self, title, desc, body, extra=''):
+        url = SITE + self.dir
+        return f'''<!doctype html>
+<html lang="{self.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{extra}<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#2B3542">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{self.t("ja_JP", "en_US")}">
+<meta property="og:site_name" content="Johan Plus Kei">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/site/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="{self.lang}" href="{url}">
+<link rel="alternate" hreflang="{self.t("en", "ja")}" href="{SITE + self.other}">
+<link rel="alternate" hreflang="x-default" href="{SITE + (self.other if self.ja else self.dir)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="{self.to("assets/site/site.css")}">
+{ld()}
+</head>
+<body>
+{self.bar()}
+<main>
+{body}
+</main>
+{self.foot()}
+</body>
+</html>
+'''
+
+    # ---- music data
+    def names(self, artists):
+        return ', '.join(a if isinstance(a, str) else a[self.lang] for a in artists)
+
+    def title(self, r):
+        return r[1] if self.ja or not r[2] else r[2]
+
+    def cover(self, i):
+        r = RELEASES[i]
+        year = f'{r[4]} {r[5]}'.strip()
+        return f'<a class="cov" href="{r[6]}">{self.img(r[0], "", 300)}<b>{e(self.title(r))}</b><span>{e(self.names(r[3]))}</span><span>{year}</span></a>'
+
+    def play(self):
+        return (btn('▶ ' + self.t('Spotify で聴く', 'Play on Spotify'), LATEST['url'], 'big hot') + btn(self.t('フォロー', 'Follow'), JPK, 'big') + btn('Apple Music', APPLE, 'big'))
+
+    # ---- pages
+    def home(self):
+        t, L = self.t, LATEST
+        y, m, d = L['date']
+        hero = f'''<section class="hero"><picture><source media="(max-width:760px)" srcset="{self.to("assets/site/room-phone.jpg")}"><img src="{self.to("assets/site/room-1600.jpg")}" srcset="{self.to("assets/site/room-1600.jpg")} 1600w, {self.to("assets/site/room-2660.jpg")} 2660w" sizes="100vw" width="2660" height="1140" alt="{e(ALT_ROOM[self.lang])}" fetchpriority="high"></picture>
+<div class="in"><div><h1>Johan <br>Plus Kei</h1><p class="tag">{t("人と機械が紡ぐ音楽。", "Music woven by humans and machines.")}</p><p class="lead">{t("インディーポップ、ベッドルームポップ、lofiの曲と、曲づくりを学べる無料の教材を、同じ部屋から公開しています。", "Indie pop, bedroom pop and lofi from Japan. Free lessons and plug-ins for making music come from the same room.")}</p></div>
+<div class="now">{self.img(L["cover"] + "-400", t("秋風 のジャケット", "Akikaze cover art"), 112, lazy=False)}<div class="t"><small>{t(f"最新シングル {y}.{m:02}.{d:02}", f"New single, {d} October {y}")}</small><strong>{L[self.lang]}</strong><span>{L["artists"]}</span></div><div class="btns">{self.play()}</div></div></div></section>'''
+        shot = self.to('assets/site/' + t('csn020-main', 'csn020-main-en') + '-1280.jpg')
+        doors = f'''<div class="in doors"><article class="door"><div><h2>{t("MIXを学ぶ", "Learn mixing")}</h2><p>{t("音量、EQ、コンプ、空間、マスタリング。記事で手順を知り、判定つきのプラグインで練習します。", "Level, EQ, compression, space and mastering. Read each step in a note, then practise in a plug-in that checks your answer.")}</p><div class="btns">{btn(t("初級コースを始める", "Start the Basic Course"), self.to("sn/basic/0-tracks/" + t("", "en/")), "hot")}{btn(t("プラグイン", "Plug-ins"), self.own("learn/#plugins"))}{btn(t("全コース", "All courses"), self.own("learn/#notes"))}</div></div><img src="{self.to("assets/site/msn040-main-1280.jpg")}" alt="{t("MSN040 Dynamics の画面", "MSN040 Dynamics")}" width="1280" height="786" loading="lazy"></article>
+<article class="door"><div><h2>{t("作曲・編曲を学ぶ", "Learn composing and arranging")}</h2><p>{t("キーを見つけ、メロディーにコードを付け、曲に仕上げます。メロディーを入力できれば始められます。", "Find the key, fit chords to a melody and finish a song. If you can enter a melody, you can start.")}</p><div class="btns">{btn(t("CSN010 から始める", "Start with CSN010"), self.to("songcraft/" + t("key-finder", "key-finder-en") + ".html"), "hot")}{btn(t("曲作りアプリ", "Songwriting apps"), self.own("learn/#songcraft"))}{btn(t("読みもの", "Reading"), self.own("learn/#reading"))}</div></div><img src="{shot}" alt="{t("CSN020 Chord Fit の画面", "CSN020 Chord Fit")}" width="1280" height="672" loading="lazy"></article></div>'''
+        songs = f'''<section class="sec alt"><div class="in"><div class="h"><h2>{t("曲", "Music")}</h2><span>{t("別名義とコラボの作品も", "Including other names and collaborations")}</span></div><div class="covers">{"".join(self.cover(i) for i in HOME_SONGS)}</div><div class="more">{btn(t("音楽ページへ", "All music"), self.own("music/"))}</div></div></section>'''
+        chain = ''.join(f'<a class="msn" href="{GH}{r}"><span>MSN{n}</span><strong>{e(b)}</strong></a>' for n, b, r in MSN)
+        plugs = f'''<section class="sec"><div class="in"><div class="h"><h2>{t("MSNプラグイン", "MSN plug-ins")}</h2><span>{t("信号の流れ順に11本。無料の VST3 / AU", "Eleven free VST3 / AU plug-ins, in signal-flow order")}</span></div><div class="chain">{chain}<a class="msn all" href="{GH}MixStudyNote/releases/latest">{t("全部まとめて入れる", "Install them all")}</a></div></div></section>'''
+        return self.shell(t('Johan Plus Kei — 音楽と、MIX・作曲を学べる無料の教材', 'Johan Plus Kei — indie pop, bedroom pop and lofi, and free music lessons'),
+                          t('インディーポップ、ベッドルームポップ、lofiのプロデューサー Johan Plus Kei の公式サイト。最新曲「秋風」と、MIX・作曲・編曲を学べる無料の教材、アプリ、VST3 / AU プラグイン。',
+                            'Official site of Johan Plus Kei: indie pop, bedroom pop and lofi from Japan, with free lessons, web apps and VST3 / AU plug-ins for mixing and composing.'),
+                          hero + '\n' + doors + '\n' + songs + '\n' + plugs + '\n' + self.index(), self.forward())
+
+    def forward(self):
+        ids = '|'.join(OLD_IDS)
+        return f'<script>/* old links to the lesson index */if(/^#({ids})$/.test(location.hash))location.replace("learn/"+location.hash)</script>\n'
+
+    def index(self):
+        t = self.t
+        n = counts(self.lang)
+        learn = lambda x: self.own('learn/' + x)
+        row = lambda a, k, d, u: f'<a class="row" href="{u}"><strong>{a}</strong><em>{k}</em><span>{d}</span></a>'
+        cols = [
+            (t('スタディノート（MIX）', 'Study notes (mixing)'), [
+                (t('初級コース', 'Basic'), n['basic'], t('作業の流れ順に、簡易MIXを1曲', 'One simple mix, in working order'), learn('?course=basic#notes')),
+                (t('中級コース', 'Intermediate'), n['intermediate'], t('パラメーターの意味とTips', 'What the parameters mean, with tips'), learn('?course=intermediate#notes')),
+                (t('上級コース', 'Advanced'), n['advanced'], t('エフェクターの内部構造', 'How effects work inside'), learn('?course=advanced#notes')),
+                (t('マスタリング編', 'Mastering'), n['mastering'], t('2MIXを配信用に仕上げる', 'Finish a stereo mix for streaming'), learn('?course=mastering#notes'))]),
+            (t('作曲・編曲とエフェクター', 'Composing and effects'), [
+                (t('練習 CSN', 'Practice: CSN'), n['csn'], 'Key Finder, Chord Fit, Chord Motion', learn('#csn')),
+                (t('曲作り Songcraft', 'Songwriting: Songcraft'), n['songcraft'], t('8小節から1コーラスへ。MIDIで書き出し', 'From 8 bars to a chorus, with MIDI export (in Japanese)'), learn('#songcraft')),
+                (t('読みもの', 'Reading'), n['comp'] + n['arr'] + n['vox'], t('コード、メロディー、編曲、ボーカル', 'Chords, melody, arranging, vocals (in Japanese)'), learn('#reading')),
+                ('Anatomy Lab', n['anatomy'], t('リバーブ、EQ、コンプ、ディレイの中身を見る', 'Look inside reverb, EQ, compression and delay'), learn('#p-anatomy'))]),
+            (t('資料', 'Reference (in Japanese)'), [
+                (t('録音と機材', 'Recording and gear'), n['rec'], t('マイク、スピーカー、ケーブル', 'Microphones, speakers, cables'), learn('#tools')),
+                (t('音の基礎と単位', 'Sound basics and units'), n['basicref'], t('デジタル、音量、倍音、音律', 'Digital audio, loudness, harmonics, tuning'), learn('#tools')),
+                (t('音色と空間', 'Tone and space'), n['tone'], t('シンセ、立体音響', 'Synths and spatial audio'), learn('#tools')),
+                (t('用語・AI・歴史', 'Terms, AI and history'), n['misc'], t('用語の違い、AIの権利、機材史', 'Terminology, AI and rights, gear history'), learn('#tools'))])]
+        body = ''.join(f'<div><h3>{h}</h3>{"".join(row(*r) for r in rows)}</div>' for h, rows in cols)
+        return f'<section class="sec alt" id="index"><div class="in"><div class="h"><h2>{t("全教材の一覧", "Everything to learn from")}</h2></div><div class="idx">{body}</div></div></section>'
+
+    def music(self):
+        t, L = self.t, LATEST
+        y, m, d = L['date']
+        big = f'''<div class="alt" style="background:#11161E"><div class="in lead2">{self.img(L["cover"] + "-1000", t("秋風 のジャケット", "Akikaze cover art"), 1000, lazy=False)}<div><h1>Johan Plus Kei</h1><p class="bio">{t("インディーポップ、ベッドルームポップ、lofiを作る日本のプロデューサー。人と機械が紡ぐ音楽。", "Indie pop, bedroom pop and lofi from Japan. Music woven by humans and machines.")}</p><span class="new">{t(f"最新シングル {y}.{m:02}.{d:02}", f"New single, {d} October {y}")}</span><strong>{L[self.lang]}</strong><span class="cr">{L["artists"]}<br>feat. {L["feat"]}</span><div class="btns">{self.play()}</div></div></div></div>'''
+        def first(i, genre, url):
+            r = RELEASES[i]
+            return f'<article class="first">{self.img(r[0], self.title(r) + t(" のジャケット", " cover art"), 300)}<div><small>{genre[self.lang]}</small><strong>{e(self.title(r))}</strong><span>{e(self.names(r[3]))} {r[4]}</span>{btn("▶ " + t("Spotify で聴く", "Play on Spotify"), url or r[6])}</div></article>'
+        start = f'''<section class="sec"><div class="in"><div class="h"><h2>{t("最初に聴く2曲", "Start here")}</h2><span>{t("歌ものとlofi、2つの面から", "Two tracks, two sides")}</span></div><div class="two">{"".join(first(*f) for f in FIRST)}</div><div class="follow"><p>{t("気に入ったら Johan Plus Kei をフォローしてください。新しい曲が Spotify に届きます。", "Like what you hear? Follow Johan Plus Kei and new songs will reach you on Spotify.")}</p>{btn(t("Spotify でフォロー", "Follow on Spotify"), JPK, "hot")}</div></div></section>'''
+        disc = f'''<section class="sec alt"><div class="in"><div class="h"><h2>{t("作品", "Releases")}</h2></div><div class="covers disc">{"".join(self.cover(i) for i in range(len(RELEASES)))}</div><div class="more">{btn(t("すべての作品を Spotify で見る", "See all releases on Spotify"), JPK)}</div></div></section>'''
+        who = lambda n, dsc, img, u: f'<a class="who" href="{u}">{self.img(img, "", 72)}<span><strong>{n}</strong><span>{dsc}</span></span></a>'
+        ppl = f'''<section class="sec"><div class="in ppl"><div><div class="h"><h2>{t("別名義", "Also releasing as")}</h2></div>{who("Lofi Code", "chillhop / lofi", "sunset-300", SP + "0hN7R2V5fDcUeUkX8rcuE5")}{who("Kaz.N", "Midnight Frog", "frog-300", SP + "16zM3JC9ppUXzjYwxOyCOL")}{who("Japone Tapes", t("秋風", "Akikaze"), "akikaze-400", SP + "7KaFLK820wlTFBZoLO5mNf")}</div><div><div class="h"><h2>{t("コラボレーション", "Collaborations")}</h2></div>{who("Anne", "fuwari, What Should I Do?, Anne First Lofi Vocal", "anne-first-300", SP + "0eQNxyftmN6F08MZBYMhng")}{who(t("えみうる羽 Emi Uruha", "Emi Uruha えみうる羽"), t("明日からの花束", "Bouquet from Tomorrow"), "bouquet-300", SP + "7D2V0VxOvhPEprqA4EnmAr")}</div></div></section>'''
+        dl = [(t('ジャンル', 'Genre'), t('インディーポップ、ベッドルームポップ、lofi', 'Indie pop, bedroom pop, lofi')),
+              (t('まず聴く曲', 'Listen first'), t('秋風、Sunset Below the Waves', 'Akikaze, Sunset Below the Waves')),
+              (t('連絡先', 'Contact'), f'<a href="{X}">X @johanpluskei</a> / <a href="{IG}">Instagram @johanpluskei</a>')]
+        epk = f'''<section class="epk sec" id="press"><div class="in">{self.img("avatar-900", t("夕暮れの街が見える窓辺に置かれたシンセサイザー", "A synthesizer by a window overlooking the city at dusk"), 900)}<div><h2>{t("レーベル、メディアの方へ", "For labels and press")}</h2><p>{t("Johan Plus Kei は、日本のプロデューサー、ミックスエンジニア、音楽テクノロジー講師 Kazufumi Nishida のメインプロジェクトです。このサイトで公開している無料のMIX・作曲ツールも制作しています。", "Johan Plus Kei is the main project of Kazufumi Nishida, a producer, mix engineer and music technology teacher in Japan. Kazufumi also builds the free mixing and composition tools on this site.")}</p><dl>{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in dl)}</dl><div class="btns">{btn(t("教材とツールを見る", "See the studio tools"), self.own("learn/"))}</div></div></div></section>'''
+        return self.shell(t('Music — Johan Plus Kei', 'Music — Johan Plus Kei'),
+                          t('Johan Plus Kei の作品一覧。最新シングル「秋風」、最初に聴く2曲、別名義の Lofi Code・Kaz.N・Japone Tapes、Anne・えみうる羽とのコラボレーション。',
+                            'Music by Johan Plus Kei: the new single Akikaze, two tracks to start with, releases as Lofi Code, Kaz.N and Japone Tapes, and work with Anne and Emi Uruha.'),
+                          '\n'.join((big, start, disc, ppl, epk)))
+
+
+def btn(text, href, kind=''):
+    return f'<a class="{("btn " + kind).strip()}" href="{href}">{text}</a>'
+
+
+def ld():
+    data = {'@context': 'https://schema.org', '@type': 'MusicGroup', 'name': 'Johan Plus Kei', 'url': SITE,
+            'genre': ['Indie pop', 'Bedroom pop', 'Lofi'], 'image': SITE + 'assets/site/avatar-900.jpg', 'sameAs': [JPK, APPLE, X, IG]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+
+def counts(lang):
+    """Counts taken from the site itself, so the list never goes stale."""
+    notes = lambda pattern: sum('http-equiv="refresh"' not in f.read_text() for f in (ROOT / 'sn').glob(pattern))
+    n = {c: notes(c + '/*/index.html') for c in ('basic', 'intermediate', 'advanced')}
+    n['mastering'] = notes('mastering/*/*/index.html')
+    page = (ROOT / Page(lang, 'learn').dir / 'index.html').read_text()
+    for g, body in re.findall(r'data-group="(\w+)">(.*?)</p>', page, re.S):
+        n['basicref' if g == 'basic' else g] = body.count('class="chip"')
+    n['csn'] = page.count('<div class="csn">')
+    n['songcraft'] = page.count('<a class="tool"')
+    n['anatomy'] = page[page.index('id="p-anatomy"'):page.index('id="notes"')].count('<a class="app"')
+    return n
+
+
+def fill(text, name, value):
+    out, k = re.subn(rf'(<!-- site:{name} -->).*?(<!-- /site:{name} -->)', lambda m: m[1] + value + m[2], text, flags=re.S)
+    assert k == 1, name
+    return out
+
+
+if __name__ == '__main__':
+    for lang in ('en', 'ja'):
+        for kind in ('learn', 'home', 'music'):
+            p = Page(lang, kind)
+            f = ROOT / p.dir / 'index.html'
+            if kind == 'learn':
+                s = fill(fill(f.read_text(), 'bar', p.bar()), 'foot', p.foot())
+            else:
+                f.parent.mkdir(parents=True, exist_ok=True)
+                s = getattr(p, kind)()
+            f.write_text(s)
+            print(p.dir + 'index.html', len(s))
