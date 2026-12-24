@@ -87,12 +87,18 @@ img{display:block;max-width:100%;height:auto}
 .epk dl{margin:0 0 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;font-size:15px}.epk dt{font-weight:700}.epk dd{margin:0}.epk dd a{color:#0B5C8A}
 .epk .btn{background:#14181D;color:#fff}.epk .btn:hover{background:#2B3542}
 .epk :focus-visible{outline-color:#0B5C8A}
+/* privacy */
+.doc.in{max-width:808px;padding-top:56px;padding-bottom:64px}
+.doc h1{margin:0;font-size:36px;line-height:1.35;text-wrap:balance}.doc h2{margin:40px 0 8px;font-size:22px;line-height:1.4}
+.doc p,.doc ul{margin:0 0 12px}.doc ul{padding-left:1.3em}.doc li{margin-bottom:6px}.doc a{color:var(--data)}
+.doc .btn{border:0;font-family:inherit;cursor:pointer}.doc .d{margin-top:40px;color:var(--sub);font-size:14px}
 /* footer */
 .ft{background:var(--panel);padding:48px 0;font-size:14px;color:var(--soft)}
 .ft .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px}.ft .in>div{flex:1 1 320px}
 .ft strong{display:block;font-size:20px;color:var(--ink);margin-bottom:14px}.ft p{margin:0 0 6px}.ft p a{color:inherit;display:inline-block;padding:4px 0}
 @media(max-width:1100px){.covers,.chain{grid-template-columns:repeat(3,minmax(0,1fr))}.disc{grid-template-columns:repeat(4,minmax(0,1fr))}.door img{height:220px}}
 @media(max-width:760px){
+  .doc.in{padding-top:32px;padding-bottom:40px}.doc h1{font-size:28px}
   .in{padding:0 16px}.sec{padding:40px 0}.h{margin-bottom:16px}.h h2,.h2,.epk h2{font-size:24px}
   .hero picture img{position:static;height:auto;aspect-ratio:1170/711}
   .hero .in{min-height:0;padding:20px 16px 28px;gap:20px;background:var(--bg)}
