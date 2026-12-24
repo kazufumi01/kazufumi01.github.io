@@ -156,6 +156,41 @@ footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="csn-ui.css">
+<style>
+/* Key Finder：プラグイン版のHINT表示と CSN020 の列構成にそろえる */
+.kf-main{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;grid-template-areas:"hint task" "hint ans" "hint roll" "hint out" "hint try" "hint dock" "hint .";gap:12px}
+.kf-hint{grid-area:hint;align-self:start}.kf-task{grid-area:task}.kf-ans{grid-area:ans}.kf-roll{grid-area:roll}.kf-try{grid-area:try}.kf-out{grid-area:out;min-width:0}.kf-dock{grid-area:dock}
+@media(max-width:900px){.kf-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "roll" "ans" "out" "hint" "try" "dock"}}
+.kf-hh{display:flex;justify-content:space-between;align-items:center}
+.kf-hh #h-steps{color:var(--ink);font-size:12px}
+.kf-zero{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);padding:2px 0 6px}
+.kf-zero .no,.hrow .num{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;font:800 12px/1 var(--f-body);background:var(--sel);color:var(--ink)}
+.kf-zero .no{background:var(--amber);color:var(--bg)}
+.steplist .hrow{display:block;position:relative;text-align:left;background:var(--raised);padding:8px 34px 8px 10px;min-height:46px;height:auto}
+.hrow .hn{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hrow .hv{display:block;margin:2px 0 0 32px;font:12px/1.4 var(--f-mono);letter-spacing:0;text-transform:none;color:var(--teal);font-weight:400}
+.hrow.lock .hn{color:var(--muted)}.hrow.lock .hv{color:var(--muted);opacity:.55;letter-spacing:.08em}
+.hrow .hb{display:none;margin:6px 0 0 32px;font-size:12px;line-height:1.55;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+.hrow.pick{box-shadow:inset 3px 0 0 var(--amber)}.hrow.pick .num{background:var(--amber);color:var(--bg)}.hrow.on{background:var(--sel)}.hrow.on:not(.pick) .num{background:var(--ink);color:var(--bg)}.hrow.on .hb{display:block}
+.hrow .tg{display:none;margin:4px 0 0 32px;font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.04em}.hrow.pick .tg{display:block}
+.hrow.on::after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+#btn-autohint[aria-pressed=true]{background:var(--sel)}
+#btn-autohint[aria-pressed=true]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-left:8px}
+.kf-ansrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kf-ansrow .tonicgrid{grid-template-columns:repeat(12,minmax(34px,1fr));flex:1 1 440px}
+.kf-ansrow .modegrid{width:170px}
+@media(max-width:700px){.kf-ansrow .tonicgrid{grid-template-columns:repeat(6,1fr);flex-basis:100%}}
+.kf-ansrow .tools{margin:0}
+.kf-out .csn-res .vgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kf-gen{margin-top:-6px}.kf-gen select{height:28px}.kf-gen button{height:28px;line-height:28px}
+.kf-roll .lane{display:flex;gap:4px;align-items:stretch}.kf-roll .transport{width:58px;flex:none;display:flex}
+.kf-roll #btn-play{flex:1;height:auto;font-size:22px;padding:0;letter-spacing:0}.kf-roll #btn-play small{display:block;font:700 10px var(--f-body);letter-spacing:.12em;margin-top:6px}
+.kf-roll .roll-box{flex:1;min-width:0}
+#ed-on[aria-pressed=true]{background:var(--sel)}#ed-on[aria-pressed=true]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-left:8px}
+.editing .roll-box{cursor:crosshair}
+.kf-dock>summary{padding:2px 0}.kf-dock[open]>summary{margin-bottom:10px}
+.kf-dock .csn-dock{padding:0;border-top:0}
+</style>
 
 <div class="wrap">
   <nav class="csn-top" aria-label="Songcraft">
@@ -163,52 +198,50 @@ footer a{color:var(--muted)}
     <span class="apps"><a class="cur" href="key-finder.html">Key Finder</a><a href="first-song.html">First Song</a><a href="hum-to-song.html">Hum to Song</a><a href="call-response.html">Call &amp; Response</a><a href="riff-lab.html">Riff Lab</a><a href="one-chorus.html">One Chorus</a></span>
     <span class="sp"></span><span class="source" id="source"></span>
   </nav>
-  <div class="csn-task"><span class="no">1</span><span><b>TASK</b>　このメロディのキー（TONIC と MODE）を答えます。わからなければ右の HINT、下では解き方が自動で流れます。</span></div>
-
-  <div class="csn-grid">
-    <section class="csn-pn" aria-label="Answer">
-      <span class="lab">Answer</span>
-      <span class="lab cap">Tonic</span><div class="tonicgrid" id="tonicgrid"></div>
-      <span class="lab cap">Mode</span><div class="modegrid"><button data-ans-mode="major">Major</button><button data-ans-mode="minor">Minor</button></div>
-      <div class="tools"><button class="hot" id="btn-reveal">Check</button><button id="btn-giveup">Reveal</button></div>
-      <div class="csn-res" id="verdict" aria-label="判定と答え合わせ"></div>
-    </section>
-
-    <section class="csn-pn" aria-labelledby="h-mel">
-      <div class="tools"><span class="lab" id="h-mel">Melody</span>
-        <select id="sample" aria-label="サンプル問題"></select>
-        <select id="g-diff" aria-label="難易度"><option value="E">やさしい</option><option value="N" selected>ふつう</option><option value="H">むずかしい</option></select>
-        <select id="g-mode" aria-label="長調・短調"><option value="B" selected>メジャー・マイナー両方</option><option value="M">メジャーのみ</option><option value="N">マイナーのみ</option></select>
-        <select id="g-bars" aria-label="長さ"><option value="4">4小節</option><option value="8" selected>8小節</option></select>
-        <button class="primary" id="g-new">New</button>
-        <input type="text" id="g-code" placeholder="NB8-48213" spellcheck="false" autocomplete="off" style="width:110px" aria-label="問題番号"><button id="g-load">Load</button><span class="lbl" id="g-msg"></span>
-      </div>
-      <div class="roll-box" id="roll"></div>
-      <div class="tools">
-        <button class="primary" id="btn-play" title="再生／停止（スペースキー）" aria-keyshortcuts="Space">▶ Play</button><button id="btn-stop">■ Stop</button>
-        <span class="lab" style="margin-left:6px">Tempo</span><input type="range" id="bpm" min="60" max="140" value="92" aria-label="テンポ"><span class="mono lbl" id="bpm-val">92</span>
-      </div>
-      <details><summary>Input — 自作メロディを鍵盤で入力</summary>
-        <div class="tools" style="margin:8px 0"><span class="lab">Length</span><button data-dur="0.5" class="dur">1/8</button><button data-dur="1" class="dur on">1/4</button><button data-dur="2" class="dur">1/2</button><button id="btn-undo">Undo note</button><button id="btn-clear">Clear</button></div>
-        <div class="kb-wrap"><div class="kb" id="kb"></div></div>
-        <p class="lbl" style="margin:6px 0 0">鍵盤クリック、またはPCキー A W S E D F T G Y H U J K（C4〜C5）で入力できます。出題中のメロディを編集すると「自作メロディ」扱いになり、正解は表示されません。</p>
-      </details>
-    </section>
-
-    <section class="csn-pn" aria-labelledby="h-steps">
-      <span class="lab" id="h-steps">Hint — 6 steps</span>
-      <div class="steplist" id="tabs" role="tablist"></div>
-      <p class="lbl" style="margin:4px 0 0">選ぶと、この問題で確かめる操作が下に出ます。</p>
-    </section>
+  <div class="csn-top kf-gen" aria-label="出題">
+    <select id="sample" aria-label="サンプル問題"></select>
+    <select id="g-diff" aria-label="難易度"><option value="E">やさしい</option><option value="N" selected>ふつう</option><option value="H">むずかしい</option></select>
+    <select id="g-mode" aria-label="長調・短調"><option value="B" selected>メジャー・マイナー両方</option><option value="M">メジャーのみ</option><option value="N">マイナーのみ</option></select>
+    <select id="g-bars" aria-label="長さ"><option value="4">4小節</option><option value="8" selected>8小節</option></select>
+    <button id="g-new">∞ New</button>
+    <span class="sp"></span>
+    <input type="text" id="g-code" placeholder="NB8-48213" spellcheck="false" autocomplete="off" style="width:110px" aria-label="問題番号"><button id="g-load">Load</button><span class="lbl" id="g-msg"></span>
   </div>
+  <div class="kf-main">
+  <aside class="csn-pn kf-hint" aria-label="Hint">
+    <div class="kf-hh"><span class="lab" id="h-steps">Hint</span><span class="lab" id="h-count">0 / 6</span></div>
+    <div class="kf-zero"><span class="no">0</span><span>ヒントを開く前に、まず聴いて一度答えてみましょう。</span></div>
+    <div class="steplist" id="tabs" role="tablist"></div>
+    <div class="tools"><button id="btn-hint" title="ヒントを1つ開く（最大6つ）">Hint</button><button id="btn-autohint" aria-pressed="false" title="メロディを再生し終えるたびに、ヒントを1つ自動で開く">Auto hint</button></div>
+  </aside>
+  <div class="csn-task kf-task"><span class="no">1</span><span><b>TASK</b>　このメロディのキー（TONIC と MODE）を答えます。わからなければ左の HINT を1つずつ開きます。</span></div>
 
-  <section class="csn-try" aria-label="Try on this melody"><div id="panel" class="step" role="tabpanel"></div></section>
-
+  <section class="csn-pn kf-ans" aria-label="Answer">
+    <span class="lab">Answer</span>
+    <div class="kf-ansrow"><div class="tonicgrid" id="tonicgrid"></div>
+    <div class="modegrid"><button data-ans-mode="major">Major</button><button data-ans-mode="minor">Minor</button></div>
+</div>
+  </section>
+  <section class="csn-pn kf-roll" aria-labelledby="h-mel">
+    <span class="lab" id="h-mel">Melody</span>
+    <div class="row" id="ed"><span class="lbl">音の長さ</span><button data-dur="0.5" class="dur">1/8</button><button data-dur="1" class="dur on">1/4</button><button data-dur="2" class="dur">1/2</button><button id="ed-on" aria-pressed="false" title="ロールをクリックして音を置く／消す">Edit</button><button id="btn-undo">Undo note</button><button id="btn-clear">Clear</button><span class="lbl" style="margin-left:auto">Edit を押すと、ロールをクリックで音を置く／消す</span></div>
+    <div class="lane"><div class="transport"><button id="btn-play" class="hot" title="再生／停止（スペースキー）" aria-keyshortcuts="Space">▶<small>PLAY</small></button></div><div class="roll-box" id="roll"></div></div>
+    <div class="row"><span class="lab">Tempo</span><input type="range" id="bpm" min="60" max="140" value="92" aria-label="テンポ"><span class="mono lbl" id="bpm-val">92</span><span style="flex:1"></span><button id="btn-prev" title="前の問題">← Prev</button><button id="g-new2" title="新しい問題">Next →</button><button id="btn-giveup">Reveal</button><button class="hot" id="btn-reveal">Check</button></div>
+    <details><summary>Keyboard — 鍵盤で自作メロディを入力</summary>
+      <div class="kb-wrap" style="margin-top:8px"><div class="kb" id="kb"></div></div>
+      <p class="lbl" style="margin:6px 0 0">鍵盤クリック、またはPCキー A W S E D F T G Y H U J K（C4〜C5）で入力できます。出題中のメロディを編集すると「自作メロディ」扱いになり、正解は表示されません。</p>
+    </details>
+  </section>
+  <section class="csn-pn kf-out" aria-label="Result"><span class="lab">Result</span><div class="csn-res" id="verdict" aria-live="polite" aria-label="判定と答え合わせ"></div></section>
+  <section class="csn-try kf-try" aria-label="Try on this melody"><div id="panel" class="step" role="tabpanel"></div></section>
+  <details class="csn-pn kf-dock"><summary class="lab" style="cursor:pointer">Explain　例題で解き方を見る（折りたたみ）</summary>
   <section class="csn-dock" aria-label="Explain">
     <div><span class="lab">Explain <span id="dk-no"></span></span><h4 id="dk-title"></h4><div id="dk-sent"></div><div class="csn-prog"><i id="dk-prog"></i></div>
       <div class="csn-ctl"><button id="dk-auto" class="on">Auto</button><button id="dk-prev">◂</button><button id="dk-next">▸</button><button id="dk-snd">Sound off</button><button id="dk-play">▶ Listen example</button></div></div>
     <div><span class="lab">Example（出題とは別の曲：ハ長調）</span><canvas id="dk-cv"></canvas><div class="exp" id="dk-exp"></div></div>
   </section>
+  </details>
+  </div>
 
   <details class="panel" id="gloss-box"><summary style="cursor:pointer;font-weight:700">用語集</summary><dl class="gloss" id="glossary"></dl></details>
 
@@ -252,7 +285,7 @@ const SAMPLES=[
   [0,'major','5度で終わる長調（最後の音がトニックではない）',[[64,1],[67,1],[72,2],[71,1],[69,1],[67,1],[65,1],[64,1],[62,1],[60,2],[62,1],[64,1],[65,1],[62,1],[67,2]]]
 ];
 
-const state={melody:[],dur:1,bpm:92,tonic:null,mode:null,tab:0,playIdx:-1,revealed:false,
+const state={extra:[],pickWhy:'',picks:[],hints:0,auto:false,melody:[],dur:1,bpm:92,tonic:null,mode:null,tab:0,playIdx:-1,revealed:false,
   source:{type:'sample',label:'',name:'',answer:null}};
 let useFlats=false, A=null;
 
@@ -358,7 +391,10 @@ function generate(diff,modeOpt,bars,seed){
   return {t,mode,notes};
 }
 function newSeed(){return 10000+Math.floor(Math.random()*90000)}
+let QH=[],replaying=false;
+function rec(fn){if(!replaying){QH.push(fn);if(QH.length>40)QH.shift()}}
 function loadGenerated(diff,modeOpt,bars,seed){
+  rec(()=>loadGenerated(diff,modeOpt,bars,seed));
   stopAll();
   const g=generate(diff,modeOpt,bars,seed);
   const code=`${diff}${modeOpt}${bars}-${seed}`;
@@ -402,14 +438,16 @@ function stopDrone(){
   d.g.gain.cancelScheduledValues(t); d.g.gain.setValueAtTime(d.g.gain.value,t); d.g.gain.linearRampToValueAtTime(0,t+0.3);
   d.oscs.forEach(o=>o.stop(t+0.35));
 }
+let playing=false;
+function setPlaying(on){playing=on;const b=document.getElementById('btn-play');if(b)b.innerHTML=on?'■<small>STOP</small>':'▶<small>PLAY</small>'}
 function stopAll(){
-  timers.forEach(clearTimeout); timers=[];
+  timers.forEach(clearTimeout); timers=[]; setPlaying(false);
   if(ctx){const t=ctx.currentTime; voices.forEach(o=>{try{o.stop(t+0.02)}catch(e){}}); voices=[]}
   stopDrone(); setPlayIdx(-1);
 }
 function playMelody(withDrone){
   if(!state.melody.length)return;
-  ensureCtx(); stopAll();
+  ensureCtx(); stopAll(); setPlaying(true);
   if(withDrone&&state.tonic!==null)startDrone(state.tonic);
   const spb=60/state.bpm; let t=0; const t0=ctx.currentTime+(withDrone?0.5:0.08);
   state.melody.forEach((n,i)=>{
@@ -417,7 +455,7 @@ function playMelody(withDrone){
     timers.push(setTimeout(()=>setPlayIdx(i),(t0-ctx.currentTime+t)*1000));
     t+=n.d*spb;
   });
-  timers.push(setTimeout(()=>{setPlayIdx(-1);stopDrone()},(t0-ctx.currentTime+t+0.4)*1000));
+  timers.push(setTimeout(()=>{setPlayIdx(-1);stopDrone();setPlaying(false);if(state.auto)openHint()},(t0-ctx.currentTime+t+0.4)*1000));
 }
 function playNote(m,d){ensureCtx();tone(m,ctx.currentTime+0.01,d||0.6)}
 function playChord(ms,d){ensureCtx();const t=ctx.currentTime+0.01;ms.forEach(m=>tone(m,t,d||1.2,0.16))}
@@ -427,7 +465,7 @@ function setPlayIdx(i){
 }
 
 /* ---------- melody state ---------- */
-function resetJudgement(){state.tonic=null;state.mode=null;state.revealed=false;state.tab=0}
+function resetJudgement(){state.tonic=null;state.mode=null;state.revealed=false;state.tab=0;state.hints=0;state.picks=[];state.extra=[]}
 function toCustom(){
   if(state.source.type!=='custom'){
     const was=state.source.type==='empty'?'':'（出題を編集）';
@@ -437,6 +475,7 @@ function toCustom(){
 }
 function addNote(m){toCustom();state.melody.push({m,d:state.dur});playNote(m,state.dur*60/state.bpm*0.9);update()}
 function loadSample(i){
+  rec(()=>loadSample(i));
   stopAll();const s=SAMPLES[i];
   state.melody=s[3].map(([m,d])=>({m,d}));
   const no=String(i+1).padStart(2,'0');
@@ -445,14 +484,33 @@ function loadSample(i){
 }
 
 /* ---------- render: roll ---------- */
+/* プラグイン版と同じ：開いているヒント（選択中のステップ）に応じて、ロールの音名の行を色分けして強調する */
+function rowHL(){
+  const m=new Map(); let dim=false, band=null; const f=state.tab;
+  if(!f||!stepOpen(f-1)||!A||!state.melody.length)return {m,dim,band};
+  const t=state.tonic, mk=(pc,c,tag)=>m.set(((pc%12)+12)%12,{c,tag});
+  if(f===1){let b=0;A.hist.forEach((v,pc)=>{if(v>A.hist[b])b=pc});mk(b,'--amber','HOME')}
+  if(f===2)mk(A.last,'--amber','LAST');
+  if(f===3&&t!==null){mk(t,'--amber','DRONE');band=t}
+  if(f===4){dim=true;A.used.forEach(pc=>mk(pc,'--teal','IN'))}
+  if(f===5&&t!==null){mk(t,'--ink','1');mk(t+4,'--amber','M3');mk(t+3,'--clash','m3')}
+  if(f===6&&state.revealed&&t!==null&&state.mode){const mn=state.mode==='minor';mk(t,'--ink',mn?'MINOR':'MAJOR');mk(mn?t+3:t+9,'--amber','REL');mk(t+7,'--teal','5th')}
+  return {m,dim,band};
+}
+let rollGeo=null,editMode=false;
 function renderRoll(){
   const box=document.getElementById('roll'), mel=state.melody;
   if(!mel.length){box.innerHTML='<div class="roll-empty">鍵盤をクリックしてメロディを入力するか、サンプル問題・自動出題を選んでください。</div>';return}
   const ms=mel.map(n=>n.m); let lo=Math.min(...ms)-2, hi=Math.max(...ms)+2; while(hi-lo<12){lo--;hi++}
   const RH=14, BW=36, LW=34, beats=mel.reduce((s,n)=>s+n.d,0), totalBeats=Math.max(8,Math.ceil(beats/4)*4);
+  rollGeo={lo,hi,RH,BW,LW};
   const W=LW+totalBeats*BW+8, H=(hi-lo+1)*RH+4;
   let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ピアノロール">`;
-  for(let p=hi;p>=lo;p--){const y=(hi-p)*RH+2; if(p%12===0||p===hi||p===lo) s+=`<text class="p-lbl" x="4" y="${y+10}">${noteName(p)}</text>`; s+=`<line class="g-line" x1="${LW}" x2="${W}" y1="${y+RH}" y2="${y+RH}"/>`}
+  const HL=rowHL();
+  for(let p=hi;p>=lo;p--){const y=(hi-p)*RH+2,h=HL.m.get(((p%12)+12)%12);
+    if(h)s+=`<rect x="${LW}" y="${y}" width="${W-LW}" height="${RH}" style="fill:var(${h.c});opacity:${h.c==='--ink'?.16:.22}"/><rect x="${LW}" y="${y}" width="3" height="${RH}" style="fill:var(${h.c})"/><text x="${LW+8}" y="${y+10}" style="fill:var(${h.c});font:700 9px var(--f-mono);letter-spacing:.06em">${h.tag}</text>`;
+    else if(HL.dim)s+=`<rect x="${LW}" y="${y}" width="${W-LW}" height="${RH}" style="fill:var(--bg);opacity:.6"/>`;
+    if(p%12===0||p===hi||p===lo) s+=`<text class="p-lbl" x="4" y="${y+10}">${noteName(p)}</text>`; s+=`<line class="g-line" x1="${LW}" x2="${W}" y1="${y+RH}" y2="${y+RH}"/>`}
   for(let b=0;b<=totalBeats;b++){const x=LW+b*BW; s+=`<line class="${b%4===0?'g-bar':'g-line'}" x1="${x}" x2="${x}" y1="2" y2="${H-2}"/>`}
   let t=0; mel.forEach((n,i)=>{const x=LW+t*BW+1, y=(hi-n.m)*RH+3, w=n.d*BW-2;
     s+=`<rect class="n-rect${i===state.playIdx?' playing':''}" data-ni="${i}" data-m="${n.m}" x="${x}" y="${y}" width="${w}" height="${RH-2}" rx="3"><title>${noteName(n.m)}</title></rect>`;
@@ -520,8 +578,24 @@ document.getElementById('tonicgrid').innerHTML=[...Array(12).keys()].map(pc=>`<b
 /* ---------- steps ---------- */
 const STEPS=['ホームノート','最後の音','ドローンテスト','スケール特定','長調か短調か','間違えやすいキー'];
 const STEP_HINT=['終わりの音を探す','最後の音を確かめる','ドローンで聴き比べる','使われている音を集める','3度が長いか短いか','平行調と間違えない'];
+const stepOpen=i=>i<state.hints||state.picks.includes(i+1)||state.extra.includes(i+1);
+function hintValue(i){
+  if(!A||!state.melody.length)return '-';
+  const t=state.tonic, pn=pc=>pcName(pc);
+  if(i===0){let b=0;A.hist.forEach((v,pc)=>{if(v>A.hist[b])b=pc});return pn(b)}
+  if(i===1)return pn(A.last);
+  if(i===2)return t===null?'トニックを選ぶ':pn(t)+'  ドローンで確認';
+  if(i===3){const fit=A.ranking.filter(r=>r.outside.length===0).length;return A.used.map(pn).join(' ')+'  /  '+fit+' キーが該当'}
+  if(i===4){if(t===null)return 'トニックを選ぶ';const sum=A.hist.reduce((a,b)=>a+b,0)||1,M=A.hist[(t+4)%12]/sum,m=A.hist[(t+3)%12]/sum;
+    return 'M3 '+Math.round(M*100)+'%  m3 '+Math.round(m*100)+'%  '+(M>m*1.5?'MAJOR':m>M*1.5?'MINOR':'?')}
+  if(t===null||state.mode===null||!state.revealed)return 'CHECK のあとに表示';
+  const mn=state.mode==='minor';return 'REL '+pn(mn?(t+3)%12:(t+9)%12)+(mn?'':'m')+'  PAR '+pn(t)+(mn?'':'m')+'  5th '+pn((t+7)%12)+(mn?'m':'');
+}
 function renderTabs(){
-  document.getElementById('tabs').innerHTML=STEPS.map((s,i)=>`<button class="tab${state.tab===i+1?' active':''}" role="tab" aria-selected="${state.tab===i+1}" data-tab="${i+1}"><span class="num">${i+1}</span><span>${s}<small>${STEP_HINT[i]}</small></span></button>`).join('');
+  document.getElementById('h-count').textContent=[...Array(6).keys()].filter(stepOpen).length+' / 6';
+  document.getElementById('btn-hint').disabled=!state.melody.length||[...Array(6).keys()].every(stepOpen);
+  document.getElementById('tabs').innerHTML=STEPS.map((s,i)=>{const open=stepOpen(i),on=open&&state.tab===i+1;
+    return `<button class="hrow${open?'':' lock'}${on?' on':''}${state.picks.includes(i+1)?' pick':''}" role="tab" aria-selected="${on}" data-tab="${i+1}"><span class="hn"><span class="num">${i+1}</span>${s}</span><span class="hv">${open?hintValue(i):'LOCKED'}</span><span class="tg">${state.picks.includes(i+1)?(state.pickWhy||''):''}</span><span class="hb">${STEP_HINT[i]}。</span></button>`}).join('');
 }
 function tonicPicker(){
   const pcs=A.used.length?A.used:[...Array(12).keys()];
@@ -706,7 +780,24 @@ function renderGlossary(){
 
 function update(){analyze();renderSource();renderRoll();renderKeyboard();renderVerdict();renderTabs();renderPanel()}
 function renderSource(){document.getElementById('source').innerHTML=state.melody.length?'出題: '+state.source.label:''}
-function reveal(){if(!state.melody.length)return;state.revealed=true;update()}
+/* CHECK後：誤りに対応するヒント（正解時は、この問題で押さえるヒント）だけを開く */
+function learnPicks(){
+  const ans=state.source.answer, me=(state.tonic!==null&&state.mode!==null)?{t:state.tonic,mode:state.mode}:null;
+  if(!ans||!me)return {p:[1,2,3,4,5,6],why:''};
+  const r=relation(me,ans);
+  if(r==='relative')return {p:[1,2],why:'平行調と取り違え：ここを見直す'};
+  if(r==='parallel')return {p:[5],why:'同主調と取り違え：ここを見直す'};
+  if(r==='fifth')return {p:[4],why:'属調／下属調と取り違え：ここを見直す'};
+  if(r!=='same')return {p:[3],why:'まずここで聴き比べる'};
+  const nm=state.source.name||'';
+  let p;
+  if(/最後の音がトニックではない/.test(nm)||A.last!==ans.t)p=[2];
+  else if(/同じ音|ペンタ/.test(nm))p=[6];
+  else if(/導音|短調/.test(nm)||ans.mode==='minor')p=[5];
+  else p=[4];
+  return {p,why:'この問題で押さえるヒント'};
+}
+function reveal(){if(!state.melody.length)return;state.revealed=true;const L=learnPicks();state.picks=L.p;state.pickWhy=L.why;state.tab=L.p[0];update()}
 
 /* ---------- events ---------- */
 const sel=document.getElementById('sample');
@@ -726,8 +817,9 @@ function loadCode(){
 }
 document.getElementById('g-load').addEventListener('click',loadCode);
 document.getElementById('g-code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadCode()}});
-document.getElementById('btn-play').addEventListener('click',()=>playMelody(false));
-document.getElementById('btn-stop').addEventListener('click',stopAll);
+document.getElementById('btn-play').addEventListener('click',()=>{if(playing)stopAll();else playMelody(false)});
+document.getElementById('g-new2').addEventListener('click',()=>document.getElementById('g-new').click());
+document.getElementById('btn-prev').addEventListener('click',()=>{if(QH.length<2)return;QH.pop();const f=QH.pop();f()});
 
 /* spacebar = play / stop (same as the transport button) */
 const spaceSkip=t=>t.isContentEditable||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!['range','checkbox','radio','button','file'].includes(t.type));
@@ -736,7 +828,7 @@ document.addEventListener('keydown',e=>{
   if(spaceSkip(e.target))return;
   e.preventDefault();
   if(e.repeat)return;
-  if(state.playIdx>=0)stopAll();else playMelody(false);
+  if(playing)stopAll();else playMelody(false);
 });
 document.addEventListener('keyup',e=>{if(e.code==='Space'&&!spaceSkip(e.target))e.preventDefault()});
 document.getElementById('btn-undo').addEventListener('click',()=>{if(!state.melody.length)return;toCustom();state.melody.pop();update()});
@@ -745,9 +837,23 @@ const bpm=document.getElementById('bpm');
 bpm.addEventListener('input',()=>{state.bpm=+bpm.value;document.getElementById('bpm-val').textContent=bpm.value});
 document.querySelectorAll('.dur').forEach(b=>b.addEventListener('click',()=>{state.dur=+b.dataset.dur;document.querySelectorAll('.dur').forEach(x=>x.classList.toggle('on',x===b))}));
 document.getElementById('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-key]');if(!k)return;e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);addNote(+k.dataset.key)});
-document.getElementById('roll').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r)playNote(+r.dataset.m,0.5)});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;state.tab=+b.dataset.tab;renderTabs();renderPanel();dockSelect(state.tab-1)});
+document.getElementById('ed-on').addEventListener('click',e=>{editMode=!editMode;e.currentTarget.setAttribute('aria-pressed',editMode);document.querySelector('.kf-roll').classList.toggle('editing',editMode)});
+document.getElementById('roll').addEventListener('click',e=>{
+  const r=e.target.closest('[data-m]');
+  if(editMode&&r){const i=+r.dataset.ni;if(!isNaN(i)){toCustom();playNote(+r.dataset.m,0.3);state.melody.splice(i,1);update();return}}
+  if(r){playNote(+r.dataset.m,0.5);return}
+  if(!editMode||!rollGeo)return;
+  const svg=document.querySelector('#roll svg'),bb=svg.getBoundingClientRect(),G=rollGeo;
+  const x=e.clientX-bb.left-G.LW,y=e.clientY-bb.top-2;if(x<0)return;
+  const m=G.hi-Math.floor(y/G.RH),beat=x/G.BW; let t=0,idx=state.melody.length;
+  for(let i=0;i<state.melody.length;i++){if(beat<t+state.melody[i].d/2){idx=i;break}t+=state.melody[i].d}
+  toCustom();state.melody.splice(idx,0,{m,d:state.dur});playNote(m,state.dur*60/state.bpm*0.9);update();
+});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const n=+b.dataset.tab;if(!stepOpen(n-1)){if(state.revealed)state.extra.push(n);else state.hints=n}state.tab=n;renderTabs();renderPanel();renderRoll();dockSelect(n-1)});
 document.getElementById('btn-reveal').addEventListener('click',reveal);
+function openHint(){if(!state.melody.length)return;const i=[...Array(6).keys()].find(k=>!stepOpen(k));if(i===undefined)return;if(state.revealed)state.extra.push(i+1);else state.hints=i+1;state.tab=i+1;renderTabs();renderPanel();renderRoll();dockSelect(state.tab-1)}
+document.getElementById('btn-hint').addEventListener('click',openHint);
+document.getElementById('btn-autohint').addEventListener('click',e=>{state.auto=!state.auto;e.currentTarget.setAttribute('aria-pressed',state.auto)});
 document.getElementById('btn-giveup').addEventListener('click',reveal);
 document.getElementById('tonicgrid').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b||state.revealed)return;state.tonic=+b.dataset.pc;playNote(60+state.tonic,0.7);update()});
 document.querySelectorAll('[data-ans-mode]').forEach(b=>b.addEventListener('click',()=>{if(state.revealed)return;state.mode=b.dataset.ansMode;update()}));
