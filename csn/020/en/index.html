@@ -658,7 +658,7 @@ $('#mkey').innerHTML='<option value="auto">Key: AUTO</option>'+['C','Am'].map(m=
 $('#mkey').value=myKey;$('#mbars').value=my.bars;
 $('#mkey').onchange=e=>{e.target.blur();myKey=e.target.value;myChanged()};
 $('#mbars').onchange=e=>{e.target.blur();my.bars=+e.target.value;my.notes=my.notes.filter(n=>n.start<my.bars*4);myChanged()};
-const lenSel=()=>document.querySelectorAll('[data-len]').forEach(b=>b.classList.toggle('sel',+b.dataset.len===myLen));
+const lenSel=()=>{document.querySelectorAll('[data-len]').forEach(b=>b.classList.toggle('sel',+b.dataset.len===myLen));document.querySelector('[data-len]').previousElementSibling.textContent=[.5,1,2,4].includes(myLen)?'Note length':`Note length (${myLen} beats)`};
 document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{myLen=+b.dataset.len;lenSel()});lenSel();
 $('#mclr').onclick=()=>{my.notes=[];myChanged()};
 
@@ -691,6 +691,7 @@ $('#roll').addEventListener('pointerup',()=>{
   if(!moved&&kind!=='new')my.notes.splice(my.notes.indexOf(n),1);
   else{const s=n.start,end=s+n.dur; 
    my.notes=my.notes.filter(m=>m===n||m.start<s||m.start>=end);my.notes.forEach(m=>{if(m!==n&&m.start<s&&m.start+m.dur>s)m.dur=s-m.start});my.notes.sort((a,b)=>a.start-b.start)}
+  if(moved&&kind!=='move'){myLen=n.dur;lenSel()} 
   myChanged();
  };
  if(moved)commit();else pending={commit,undo:()=>{my.notes=before;redraw()},timer:setTimeout(()=>{pending=null;commit()},300)};

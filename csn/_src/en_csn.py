@@ -8,7 +8,7 @@ COMMON=[
 ('aria-label="問題を選ぶ"','aria-label="Choose a question"'),('まず聴いて一度答えてみましょう。','Listen first, then try to answer once.'),
 ('title="←キー"','title="Left arrow key"'),('title="→キー"','title="Right arrow key"'),('aria-label="Revealの説明"','aria-label="What Reveal does"'),
 ('<b>REVEAL（リビール）＝答えを見る</b>','<b>REVEAL = see the answer</b>'),
-('>音の長さ<','>Note length<'),('>8分<','>1/8<'),('>4分<','>1/4<'),('>2分<','>1/2<'),('>全<','>Whole<'),
+('>音の長さ<','>Note length<'),('音の長さ（${myLen}拍）','Note length (${myLen} beats)'),('\'音の長さ\'','\'Note length\''),('>8分<','>1/8<'),('>4分<','>1/4<'),('>2分<','>1/2<'),('>全<','>Whole<'),
 ('クリックで置く／消す・ドラッグで移動・右端で長さ','Click to add or remove, drag to move, drag the right edge for length'),
 ('ヒント${i+1}を開く','Open hint ${i+1}'),('正解！<small>すべての項目が ○ です</small>','Correct!<small>Every item is ○</small>'),
 ('CHECK を押すと${n}観点で判定します。','Press CHECK to judge your answer (items: ${n}).'),
