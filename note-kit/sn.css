@@ -168,6 +168,8 @@ button.sn-sw{height:10px;cursor:pointer}
 .sn-flow li a::after{content:"";position:absolute;inset:0;z-index:2}
 .sn-flow li a:hover::before{content:none}
 .sn-flow li:has(a:hover)::before{border-color:var(--blue);color:var(--blue)}
+/* Long courses on a narrow screen: numbers only, with the current name, so the page does not scroll sideways. */
+@media (max-width:1099px){.sn-flow.many{min-width:0}.sn-flow.many li{font-size:0}.sn-flow.many li.cur{font-size:10.5px}}
 
 /* language switch (JA | EN) at the head of every Study Note */
 .sn-langsw{display:inline-flex;margin-left:auto;border:1.5px solid #2b2722;border-radius:999px;overflow:hidden;font:700 12px var(--ui)}
