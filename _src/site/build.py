@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the home and music pages (Japanese and English), the top bar script that every lesson page loads
-(assets/site/bar.js), and refreshes the bar and footer of the lesson index pages.
+"""Builds the home, music and privacy pages (Japanese and English), the scripts that every lesson page loads
+(assets/site/bar.js and stats.js) and sitemap.xml, and refreshes the bar and footer of the lesson index pages.
 
   python3 _src/site/build.py
 
 To feature another release, edit LATEST and add its cover as assets/site/<cover>-1000, -400 and -88.jpg.
 learn/index.html and ja/learn/index.html are edited by hand;
 only the parts between <!-- site:bar --> / <!-- site:foot --> markers are written here.
+Run it after adding a page, so that sitemap.xml lists it.
 """
 import html, json, pathlib, re
 
@@ -17,6 +18,8 @@ JPK = SP + '30PV2gqUbDDwvuWtKaok0x'
 APPLE = 'https://music.apple.com/us/artist/johan-plus-kei/519360150'
 X, IG = 'https://x.com/johanpluskei', 'https://www.instagram.com/johanpluskei'
 GH = 'https://github.com/kazufumi01/'
+# Account name on GoatCounter (<name>.goatcounter.com). Nothing is counted while it is empty.
+GOATCOUNTER = 'johanpluskei'
 
 # The one song shown at the top of the home and music pages and in the bar of every lesson page.
 LATEST = dict(ja='秋風', en='秋風 Akikaze', cover='akikaze', url=TR + '643ZtRaY96NXmK0ZKfViY2',
@@ -43,6 +46,9 @@ MSN = [('010', 'Gain & Meter', 'MeterBridgeLab'), ('020', 'Cleanup', 'CleanupLab
        ('080', 'Echo', 'MSN080Echo'), ('090', 'Bus', 'MSN090Bus')]
 # Sections of the lesson index. Old links to these on the home page are sent on.
 OLD_IDS = 'plugins notes compose tools after p-mix p-anatomy p-reverb p-eq p-dyn p-delay csn songcraft reading'.split()
+# Names used in the access counts for links to Spotify artists.
+ARTISTS = {'Johan Plus Kei': '30PV2gqUbDDwvuWtKaok0x', 'Lofi Code': '0hN7R2V5fDcUeUkX8rcuE5', 'Kaz.N': '16zM3JC9ppUXzjYwxOyCOL',
+           'Japone Tapes': '7KaFLK820wlTFBZoLO5mNf', 'Anne': '0eQNxyftmN6F08MZBYMhng', 'Emi Uruha': '7D2V0VxOvhPEprqA4EnmAr'}
 ALT_ROOM = {'ja': '雨の夜の部屋。電気スタンドに照らされた机に、シンセサイザーとヘッドフォンがある',
             'en': 'A room on a rainy night. A desk lamp lights a synthesizer and headphones'}
 
@@ -52,7 +58,7 @@ e = html.escape
 class Page:
     def __init__(self, lang, kind):
         self.ja, self.lang, self.kind = lang == 'ja', lang, kind
-        self.dir = ('ja/' if self.ja else '') + {'home': '', 'music': 'music/', 'learn': 'learn/'}[kind]
+        self.dir = ('ja/' if self.ja else '') + ('' if kind == 'home' else kind + '/')
         self.other = ('' if self.ja else 'ja/') + self.dir.removeprefix('ja/')
         self.r = '../' * self.dir.count('/')
 
@@ -86,10 +92,12 @@ class Page:
 
     def foot(self):
         b = f'{btn("Spotify", JPK, "hot")}{btn("Apple Music", APPLE)}{btn("X", X)}{btn("Instagram", IG)}'
-        side = self.t(f'<p>教材はすべて無料、広告なし、登録不要です。</p><p><a href="https://jpk.seesaa.net/">機材の記事（Seesaaブログ、広告を含みます）</a></p><p><a href="{self.to("support/#ja")}">開発を支援する</a></p>',
-                      f'<p>All lessons, apps and plug-ins are free. No ads, no sign-up.</p><p><a href="{self.to("support/")}">Support the work</a></p>')
+        side = self.t(f'<p>教材はすべて無料、広告なし、登録不要です。</p><p><a href="https://jpk.seesaa.net/">機材の記事（Seesaaブログ、広告を含みます）</a></p><p><a href="{self.to("support/#ja")}">開発を支援する</a></p><p><a href="{self.own("privacy/")}">アクセス計測と送信される情報</a></p>',
+                      f'<p>All lessons, apps and plug-ins are free. No ads, no sign-up.</p><p><a href="{self.to("support/")}">Support the work</a></p><p><a href="{self.own("privacy/")}">Privacy and access counts</a></p>')
+        # Loaded with the footer, so that the hand-edited lesson index gets it too.
+        stats = f'<script src="{self.to("assets/site/stats.js")}" defer></script>'
         return (f'<footer class="ft"><div class="in"><div><strong>{self.t("新しい曲と教材のお知らせ", "New music and new lessons")}</strong><div class="btns">{b}</div></div>'
-                f'<div>{side}<p>© 2026 Johan Plus Kei, Kazufumi Nishida</p></div></div></footer>')
+                f'<div>{side}<p>© 2026 Johan Plus Kei, Kazufumi Nishida</p></div></div></footer>{stats}')
 
     def shell(self, title, desc, body, extra=''):
         url = SITE + self.dir
@@ -210,6 +218,46 @@ class Page:
                             'Music by Johan Plus Kei: the new single Akikaze, two tracks to start with, releases as Lofi Code, Kaz.N and Japone Tapes, and work with Anne and Emi Uruha.'),
                           '\n'.join((big, start, disc, ppl, epk)))
 
+    def privacy(self):
+        t = self.t
+        link = lambda text, url: f'<a href="{url}">{text}</a>'
+        goat = link('GoatCounter', 'https://www.goatcounter.com/help/privacy')
+        parts = [
+            (t('アクセス数の計測', 'Counting visits'), t(
+                f'<p>どのページと曲が役に立っているかを知るために、{goat} で訪問を数えています。Cookie は使いません。</p>'
+                '<ul><li>送る情報：ページのアドレスと題名、どこから来たか、画面の幅、ブラウザの種類、IPアドレス。</li>'
+                '<li>曲、SNS、ブログ、支援、ダウンロードへのリンクを押したときは、そのリンクの種類も送ります。</li>'
+                '<li>IPアドレスは、国の判定と、同じ人を二重に数えないために使われます。GoatCounter の説明では、メモリーに最長8時間置かれ、保存はされません。</li></ul>',
+                f'<p>To learn which pages and songs are useful, visits are counted with {goat}. It uses no cookies.</p>'
+                '<ul><li>What is sent: the page address and title, where you came from, your screen width, your browser type and your IP address.</li>'
+                '<li>When you follow a link to music, a social profile, the blog, a tip or a download, the kind of link is sent too.</li>'
+                '<li>The IP address is used to work out the country and to avoid counting one person twice. GoatCounter states that it is held in memory for up to eight hours and never stored.</li></ul>')
+             + f'<p id="count-state" role="status"></p><div class="btns"><button class="btn" id="count-switch" type="button">{t("このブラウザを数えない", "Do not count this browser")}</button></div>'),
+            (t('ほかのサービスに送られる情報', 'What other services receive'), t(
+                f'<ul><li>文字の表示：{link("Google Fonts", "https://policies.google.com/privacy?hl=ja")} から書体を読み込むため、IPアドレスとブラウザの種類が Google に届きます。</li>'
+                f'<li>Spotify の再生画面：教材の一覧と支援のページに埋め込んでいます。表示すると {link("Spotify", "https://www.spotify.com/legal/privacy-policy/")} に接続し、Spotify が Cookie を使うことがあります。</li>'
+                f'<li>サイトの置き場所：{link("GitHub Pages", "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages")} は、安全のために訪問者のIPアドレスを記録します。</li></ul>',
+                f'<ul><li>Fonts: typefaces are loaded from {link("Google Fonts", "https://policies.google.com/privacy")}, so Google receives your IP address and browser type.</li>'
+                f'<li>Spotify player: it is embedded in the lesson index and the support page. Showing it connects to {link("Spotify", "https://www.spotify.com/legal/privacy-policy/")}, which may use cookies.</li>'
+                f'<li>Hosting: {link("GitHub Pages", "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages")} logs visitors’ IP addresses for security.</li></ul>')),
+            (t('このブラウザの中だけに残るもの', 'What stays in your browser'), t(
+                '<p>練習の記録、作った曲、言語などの設定は、このブラウザの中に保存します。教材やアプリで開いた音声ファイルやMIDIファイル、マイクの音も、このブラウザの中で処理し、送信しません。</p>',
+                '<p>Practice records, songs you make and settings such as language are saved in this browser. Audio and MIDI files you open in the lessons and apps, and microphone input, are processed in this browser and not sent anywhere.</p>')),
+            (t('問い合わせ', 'Contact'), f'<p>{link("X @johanpluskei", X)}{t("、", " or ")}{link("Instagram @johanpluskei", IG)}</p>')]
+        body = ''.join(f'<h2>{h}</h2>{b}' for h, b in parts)
+        words = json.dumps({'on': t('いまは、このブラウザの訪問を数えています。', 'Visits from this browser are being counted.'),
+                            'off': t('いまは、このブラウザの訪問を数えていません。', 'Visits from this browser are not counted.'),
+                            'stop': t('このブラウザを数えない', 'Do not count this browser'), 'start': t('このブラウザも数える', 'Count this browser again')}, ensure_ascii=False)
+        # 'skipgc' is the key that GoatCounter's own script checks before it counts.
+        script = f'''<script>(function(){{var W={words},b=document.getElementById("count-switch"),p=document.getElementById("count-state");
+function off(){{try{{return localStorage.getItem("skipgc")==="t"}}catch(e){{return false}}}}
+function show(){{p.textContent=off()?W.off:W.on;b.textContent=off()?W.start:W.stop}}
+b.onclick=function(){{try{{off()?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t")}}catch(e){{}}show()}};show()}})()</script>'''
+        head = t('アクセス計測と送信される情報', 'Privacy and access counts')
+        return self.shell(f'{head} — Johan Plus Kei',
+                          t('Johan Plus Kei のサイトが送信する情報と、アクセス計測の止め方。', 'What this site sends, to whom, and how to opt out of access counting.'),
+                          f'<div class="in doc"><h1>{head}</h1>{body}<p class="d">{t("2026年12月", "December 2026")}</p></div>{script}')
+
 
 def btn(text, href, kind=''):
     return f'<a class="{("btn " + kind).strip()}" href="{href}">{text}</a>'
@@ -246,10 +294,35 @@ def bar_js():
     return (ROOT / '_src/site/bar.js').read_text().replace('/*LATEST*/{}', data)
 
 
+def stats_js():
+    names = {url.rsplit('/', 1)[-1]: ja if not en else en for _, ja, en, _, _, _, url in RELEASES}
+    names |= {url.rsplit('/', 1)[-1]: RELEASES[i][2] or RELEASES[i][1] for i, _, url in FIRST if url}
+    names |= {LATEST['url'].rsplit('/', 1)[-1]: next(r[2] or r[1] for r in RELEASES if r[1] == LATEST['ja'])}
+    names |= {i: n + ' (artist)' for n, i in ARTISTS.items()}
+    src = (ROOT / '_src/site/stats.js').read_text()
+    return src.replace("/*CODE*/''", json.dumps(GOATCOUNTER)).replace('/*NAMES*/{}', json.dumps(names, ensure_ascii=False))
+
+
+def sitemap():
+    """Every page meant to be found: no drafts, redirects or pages marked noindex."""
+    urls = []
+    for f in ROOT.rglob('*.html'):
+        path = f.relative_to(ROOT).as_posix()
+        if any(part.startswith(('_', '.')) for part in path.split('/')) or path.startswith('reverb-lab-dev/'):
+            continue
+        text = f.read_text()
+        if 'http-equiv="refresh"' in text or 'noindex' in text:
+            continue
+        urls.append(SITE + path.removesuffix('index.html'))
+    rows = ''.join(f'<url><loc>{e(u)}</loc></url>\n' for u in sorted(urls))
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+
+
 if __name__ == '__main__':
     (ROOT / 'assets/site/bar.js').write_text(bar_js())
+    (ROOT / 'assets/site/stats.js').write_text(stats_js())
     for lang in ('en', 'ja'):
-        for kind in ('learn', 'home', 'music'):
+        for kind in ('learn', 'home', 'music', 'privacy'):
             p = Page(lang, kind)
             f = ROOT / p.dir / 'index.html'
             if kind == 'learn':
@@ -259,3 +332,4 @@ if __name__ == '__main__':
                 s = getattr(p, kind)()
             f.write_text(s)
             print(p.dir + 'index.html', len(s))
+    (ROOT / 'sitemap.xml').write_text(sitemap())

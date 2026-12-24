@@ -53,4 +53,7 @@
   window.jpkBar = put;
   put();
   document.addEventListener('DOMContentLoaded', put);
+  var stats = document.createElement('script');
+  stats.src = root + 'assets/site/stats.js';
+  document.head.appendChild(stats);
 })();
