@@ -65,6 +65,20 @@ $('#prev').onclick=()=>{const i=cur();if(i>0)setStep(PATH[i-1].k,PATH[i-1].v);el
 $('#newq').onclick=()=>{const i=cur();if(i>=0&&i<PATH.length-1)setStep(PATH[i+1].k,PATH[i+1].v);else if(i<0&&step<STEPS.length-1)setStep(step+1)};
 $('#song').onchange=e=>{e.target.blur();const v=[...SV,ALLV][+e.target.value];setStep(step,v)};
 $('#gen').onclick=()=>{stop();resetStep(P());$('#alt').textContent='このSTEPの選択を最初に戻しました';dirty()};
+// ---- 段階採点（ピアノ版 songapp.js と同じ仕様）：項目ごとに★1〜5、合計は★の平均×20の100点
+const STAR=x=>x.grade==='o'?5:x.grade==='d'?(x.n<=1?4:3):(x.n<=2?2:1);
+const STARW=['','ここを直そう','もう一息','あと少し','いい感じ','とても良い'];
+function showRes(r,learn){
+ if(!r.length){$('#res').innerHTML='<div class="card"><b>この区間はこのSTEPの判定がありません</b><small>ほかの区間も自由に選んで聴けます。NEXT で進みましょう。</small></div>';return}
+ const ok=r.every(x=>x.grade==='o'),want=ok?learn:r.filter(x=>x.grade!=='o').sort((a,b)=>STAR(a)-STAR(b)).map(x=>x.tag).slice(0,3);openHints(want);
+ const no=t=>HINT_TAGS.indexOf(t)+1,pt=Math.round(r.reduce((a,x)=>a+STAR(x),0)/r.length*20),where=V.all?'この曲全体':`いま開いている${V.b-V.a}小節`;
+ const star=n=>'<span class="stars">'+'★'.repeat(n)+'<span style="opacity:.3">'+'★'.repeat(5-n)+'</span></span>';
+ const worst=r.filter(x=>x.grade!=='o').sort((a,b)=>STAR(a)-STAR(b))[0];
+ const head=ok?`<div class="win">${where}は完成！<small>${pt}点。すべての項目が ★5 です。つぎは別の区間を選ぶか、NEXT で進みましょう</small></div>`
+  :`<div class="score"><b>${pt}</b><span>点（${where}）</span><small>${pt>=80?'いい感じです。あと少し！':pt>=60?'半分以上できています。':'まずは1か所だけ直してみましょう。'}いちばん伸びるのは「${worst.title}」</small></div>`;
+ $('#res').innerHTML=head+r.map((x,k)=>{const n=STAR(x);return `<div class="card ${x.grade==='o'?'':x.grade}"><b>${k+1} ${x.title}　${star(n)} <em style="font-style:normal;font-weight:400;font-size:12px">${STARW[n]}</em></b><small>${x.text}</small>${x.grade==='o'?'':`<span class="to">→ ヒント ${no(x.tag)}</span>`}</div>`}).join('');
+ $('#res').scrollIntoView({block:'nearest'});
+}
 $('#check').onclick=()=>{stop();const r=results();showRes(r,['how',...P().tags.slice(0,1)]);
  if(step===STEPS.length-1&&r.every(x=>x.grade==='o'))$('#alt').textContent=V.all?finishText:'この区間が完成！ 上の「区間」から別の区間を選んで広げましょう（順番は自由）。全部できたら ALL で通して聴きます'};
 $('#reveal').onclick=()=>{stop();const keep=JSON.parse(JSON.stringify(st)),found=solve();if(!found)st=keep;render();record();save();$('#check').click();$('#alt').textContent=found?'解答例を入れました':'全項目○の解答例は見つかりませんでした'};
