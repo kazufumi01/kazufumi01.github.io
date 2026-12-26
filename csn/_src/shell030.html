@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">%HEAD%
+<style>
+/*CSS020*/
+#ed{margin:0 0 8px;align-items:center}#ed .lbl{margin:0 8px 0 4px}#ed .seg{display:flex;gap:2px;margin-right:12px;align-items:center}
+.bar>*{width:100%}.bar select{text-align:center;background:var(--sel);height:28px;padding:0 2px}.bar span.sl{font-size:11px;color:var(--sub);text-align:center}
+.bar.four button{height:24px;font-size:12px}
+canvas{height:380px;touch-action:manipulation}.arr canvas{height:clamp(240px,calc(100vh - 500px),340px)}
+.hint.pick .chip{width:auto}.m030 .brand{min-width:0;margin-right:6px}.m030 #song{max-width:none;flex:none}.m030 #ed{flex-wrap:wrap;gap:4px}.m035 .bar .ch{font-size:11px;font-weight:700;text-align:center;color:#8BE9FF;min-height:15px;display:block}.m035 #ed .seg{flex-wrap:wrap}.m035 #demo button{text-transform:none}#ed button:disabled{opacity:.35;cursor:default}#task .terms{display:block;margin-top:6px;font-size:12px;line-height:1.7;color:var(--sub);font-weight:400}#task .terms>span{display:block}#task .terms b{color:var(--text)}.arr #demo button{text-transform:none}.arr .transport #play{min-height:60px}.arr .bar,.arr .bar button,.arr .bar select{min-width:0}.arr .bar button{overflow:hidden;white-space:nowrap}@media (max-width:600px){.arr .bar button{font-size:9px;letter-spacing:0;padding:0}.arr .bar .sl{font-size:9px}}.m025 canvas{height:clamp(240px,calc(100vh - 520px),340px)}.bar .base{font-size:12px;font-weight:700;text-align:center}.bar .split{background:var(--raised);height:24px;font-size:11px}.bar .split.sel{background:var(--target);color:var(--bg)}.bar .cols{display:flex;gap:2px;align-items:flex-start}.bar .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.m025 .bar button{height:24px;font-size:12px}.m025 .bar .col button{padding:0}.m025 .bar{min-width:0}.m025 .transport #play{min-height:60px}.m025 .brand{min-width:0;margin-right:6px}.m025 #song{max-width:none;flex:none}.m025 #ed .seg{flex-wrap:wrap;max-width:100%}.m025 .bar button{min-width:0;max-width:100%;overflow:hidden;white-space:nowrap}@media (max-width:600px){.m025 .bar button{font-size:10px;letter-spacing:0;padding:0}}.transport #play{min-height:64px}
+.row.act{display:flex;gap:6px;align-items:stretch}.act .sp{flex:1}.act button{height:48px}.act #play,.act #check,.act #newq{min-width:120px;font-size:14px}.act #play{min-width:140px;display:flex;align-items:center;justify-content:center;font-size:18px}.act #play small{font:700 12px sans-serif;letter-spacing:.12em;margin-left:8px}.act #loop{min-width:64px}.act .help{align-items:stretch}@media (max-width:600px){.row.act{flex-wrap:wrap}.act .sp{display:none}.act #play,.act #check,.act #newq{min-width:0;flex:2;order:-1}.act #loop{min-width:0;flex:1;order:-1}.act #prev{margin-right:auto}.act::before{content:"";flex-basis:100%}}
+/*NAVCSS*/
+</style></head><body class="%BODY%"><script src="/assets/site/bar.js"></script>
+%NAV%
+<div class="top"><div class="brand"><b>%BRAND%</b></div><span id="steps"></span><span style="flex:1"></span><select id="song" aria-label="問題を選ぶ"></select><button id="gen">%GEN%</button><span class="lbl" style="margin:0 0 0 8px" id="qno"></span></div>
+<div class="main">
+<div class="task"><span class="chip">1</span><b style="letter-spacing:.12em;font-size:12px">TASK</b><span id="task"></span></div>
+<div class="p hnt"><div class="lbl">Hint</div><div class="hint zero"><span class="chip">0</span><span>%HINT0%</span></div><div id="hints"></div><div id="alt" aria-live="polite"></div></div>
+<div class="p rol"><div class="row" id="ed"></div><div class="lane"><div class="transport"></div><div id="bars"></div></div><canvas id="roll"></canvas><div class="row act"><button id="prev" title="←キー">← Prev</button><span class="sp"></span><button id="play" class="hot">▶<small>PLAY</small></button><button id="loop" aria-pressed="true" class="sel">LOOP</button><button id="check" class="hot">Check</button><button id="newq" title="→キー">Next →</button><span class="sp"></span><span class="help"><button id="reveal" aria-describedby="rvtip">Reveal</button><button id="rvq" aria-label="Revealの説明" aria-expanded="false">?</button><span class="tip" role="tooltip" id="rvtip"><b>REVEAL（リビール）＝答えを見る</b>%RVTIP%</span></span></div><div class="row"><button id="mel" class="sel">Melody</button><button id="chd" class="sel">Chords</button><button id="nm">C D E</button><span id="pv" style="color:var(--target);font-size:11px;align-self:center;margin-left:8px"></span></div></div>
+<div class="p out"><div id="res" aria-live="polite"></div></div>
+</div>
+%FOOT%
+<script>
+/*SCRIPT*/
+</script></body></html>
