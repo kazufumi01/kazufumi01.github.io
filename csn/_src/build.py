@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """CSN（作曲・編曲）の練習アプリを組み立てる。実行：python3 csn/_src/build.py
+  csn/030〜050/                 日本語版と英語版（shell030.html・ui030.js・app*.js、英訳 en_csn2.py）
   csn/020/, csn/025/            日本語版（tpl020.html・judge.js / shell025.html・ui.js・app025.js から）
   csn/020/en/, csn/025/en/      英語版（en_csn.py の対応表で置き換え）
   songcraft/key-finder-en.html  songcraft/key-finder.html から英語版を作る（en_kf.py）
@@ -8,16 +9,25 @@ import re,sys
 from pathlib import Path
 D=Path(__file__).resolve().parent; ROOT=D.parent.parent; SITE='https://kazufumi01.github.io'
 sys.path.insert(0,str(D)); sys.dont_write_bytecode=True
-import en_csn,en_kf
+import en_csn,en_csn2,en_kf
 rd=lambda n:(D/n).read_text('utf8')
 JA=re.compile(r'[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]')
-APPS=[('010','Key Finder'),('020','Chord Fit'),('025','Chord Motion')]
+APPS=[('010','Key Finder'),('020','Chord Fit'),('025','Chord Motion'),
+      ('030','Melody Maker'),('035','Scale Shift'),('040','Piano Backing'),('050','Piano Solo')]
 DESC={
  ('010','ja'):('CSN010 Key Finder｜メロディーのキーを見つける','メロディーを聴いてキーを答える無料の練習アプリ。終わりの音・ドローン・使われている音・3度など、6つのヒントで判別の考え方を学ぶ。'),
  ('010','en'):('CSN010 Key Finder | Find the key of a melody','A free exercise: listen to a melody and name its key. Six hints teach the method, from the last note and a drone test to the scale and the 3rd.'),
  ('020','ja'):('CSN020 Chord Fit｜メロディーにコードを付ける','小節ごとにコードを選び、音で確かめて判定する無料の練習アプリ。3つの基本コードから、7th・セカンダリードミナント・分数コード・テンションまで6段階。'),
  ('020','en'):('CSN020 Chord Fit | Add chords to a melody','A free exercise: choose a chord for each bar, hear it, and check it. Six levels, from basic triads to 7ths, secondary dominants, slash chords and tensions.'),
  ('025','ja'):('CSN025 Chord Motion｜コードの響きを覚えて動かす','sus4・add9・aug・dim を聴き分け、ツーファイブやセカンダリードミナントで進行を作り替える無料の練習アプリ。'),
+ ('030','ja'):('CSN030 Melody Maker｜コードにメロディーを付ける','コード進行の上に自分でメロディーを置いて判定する無料の練習アプリ。コードトーン、経過音、マイナー、ペンタトニック、モチーフと終止の5段階。'),
+ ('030','en'):('CSN030 Melody Maker | Write a melody over chords','A free exercise: put your own melody over a chord progression and check it. Five steps: chord tones, passing notes, minor, pentatonic, motif and ending.'),
+ ('035','ja'):('CSN035 Scale Shift｜コードに合わせて音階を使い分ける','セカンダリードミナント、モーダルインターチェンジ、チャーチモード、ブルース、都節・琉球の上でメロディーを作る無料の練習アプリ。'),
+ ('035','en'):('CSN035 Scale Shift | Change scales with the chords','A free exercise: write melodies over secondary dominants, modal interchange, church modes, blues, and the Japanese Miyako-bushi and Ryukyu scales.'),
+ ('040','ja'):('CSN040 Piano Backing｜ピアノ伴奏を作る','転回形、右手の音域、伴奏パターンを選び、音で確かめて判定する無料の練習アプリ。5段階。MIDIで書き出し。'),
+ ('040','en'):('CSN040 Piano Backing | Arrange a piano accompaniment','A free exercise: choose inversions, register and patterns, hear the result and check it. Five steps, with MIDI export.'),
+ ('050','ja'):('CSN050 Piano Solo｜ピアノソロに編曲する','左手の形と右手の厚みを選んで、メロディーをピアノソロにする無料の練習アプリ。5段階。MIDIで書き出し。'),
+ ('050','en'):('CSN050 Piano Solo | Turn a melody into a piano solo','A free exercise: choose the left-hand shape and right-hand thickness to arrange a melody for solo piano. Five steps, with MIDI export.'),
  ('025','en'):('CSN025 Chord Motion | Learn chord colours and make them move','A free exercise: tell sus4, add9, aug and dim apart by ear, then rework progressions with ii–V, secondary dominants and passing chords.')}
 NAVCSS='''.csn-nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--sub)}.csn-nav a{color:var(--sub);text-decoration:none}.csn-nav a:hover{color:var(--text);text-decoration:underline}.csn-nav a[aria-current]{color:var(--text);font-weight:700}.csn-nav .lg{margin-left:auto}
 .task .chip{flex:none}
@@ -63,9 +73,21 @@ def page(s,n,l): return s.replace('%HEAD%',head(n,l)).replace('%NAV%',nav(n,l)).
 tpl=rd('tpl020.html'); css=tpl.split('<style>')[1].split('</style>')[0].replace('/*NAVCSS*/','')
 s020=tpl.replace('/*JUDGE*/',rd('judge.js'))
 s025=rd('shell025.html').replace('%BRAND%','CSN025').replace('%BODY%','m025').replace('%GEN%','∞ このSTEPの問題を作る').replace('%RVTIP%','このSTEPの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて一度答えてみましょう。').replace('/*SCRIPT*/',rd('ui.js')+rd('app025.js')).replace('/*CSS020*/',css)
-for n,s,p in (('020',s020,en_csn.C020),('025',s025,en_csn.C025)):
+def arr(num,body,rvtip,hint0,script):
+    return rd('shell030.html').replace('%BRAND%','CSN'+num).replace('%BODY%',body).replace('%GEN%','∞ このSTEPの問題を作る').replace('%RVTIP%',rvtip).replace('%HINT0%',hint0).replace('/*SCRIPT*/',script).replace('/*CSS020*/',css)
+ui=rd('ui030.js'); common=rd('common.js')
+note_tip='全項目○になるメロディーの例をロールに入れて、判定まで表示します。自分で置いた音は置き換わります。'
+pick_tip='全項目○になる組み合わせの例を入れて、判定まで表示します。今の選択は置き換わります。'
+EXTRA=[]
+for n,body,p in (('030','m030',en_csn2.C030),('035','m030 m035',en_csn2.C035)):
+    EXTRA.append((n,arr(n,body,note_tip,'まずコードを聴いて、音を置いてみましょう。',ui+rd(f'app{n}.js').replace('/*COMMON*/',common)),en_csn2.UI+p))
+for n in ('040','050'):
+    js="const APP='CSN%s';\n"%n+rd('judge.js')+'\n'+ui+rd('app040.js').replace('/*COMMON*/','const CHORDS=C;\n'+common)
+    s=arr(n,'arr m030',pick_tip,'まず聴いて一度答えてみましょう。',js)
+    EXTRA.append((n,s,en_csn2.UI+en_csn2.C040+[q for q in en_csn.C020 if q[0] in s]))
+for n,s,p in [('020',s020,en_csn.C020),('025',s025,en_csn.C025)]+EXTRA:
     out(f'csn/{n}/index.html',page(s,n,'ja'))
-    used=[q for q in en_csn.COMMON if q[0] in s]
+    used=[q for q in en_csn.COMMON if q[0] in s] if n in ('020','025') else []
     out(f'csn/{n}/en/index.html',page(english(s,used+p,'CSN'+n),n,'en'))
 kf=(ROOT/'songcraft/key-finder.html').read_text('utf8')
 bar=re.compile(r'<!--csn-nav-->.*?<!--/csn-nav-->',re.S)

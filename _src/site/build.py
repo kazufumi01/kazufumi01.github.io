@@ -186,7 +186,7 @@ class Page:
                 (t('上級コース', 'Advanced'), n['advanced'], t('エフェクターの内部構造', 'How effects work inside'), learn('?course=advanced#notes')),
                 (t('マスタリング編', 'Mastering'), n['mastering'], t('2MIXを配信用に仕上げる', 'Finish a stereo mix for streaming'), learn('?course=mastering#notes'))]),
             (t('作曲・編曲とエフェクター', 'Composing and effects'), [
-                (t('練習 CSN', 'Practice: CSN'), n['csn'], 'Key Finder, Chord Fit, Chord Motion', learn('#csn')),
+                (t('練習 CSN', 'Practice: CSN'), n['csn'], t('キー、コード付け、メロディー、ピアノ', 'Key, chords, melody, piano'), learn('#csn')),
                 (t('曲作り Songcraft', 'Songwriting: Songcraft'), n['songcraft'], t('8小節から1コーラスへ。MIDIで書き出し', 'From 8 bars to a chorus, with MIDI export (in Japanese)'), learn('#songcraft')),
                 (t('読みもの', 'Reading'), n['comp'] + n['arr'] + n['vox'], t('コード、メロディー、編曲、ボーカル', 'Chords, melody, arranging, vocals (in Japanese)'), learn('#reading')),
                 ('Anatomy Lab', n['anatomy'], t('リバーブ、EQ、コンプ、ディレイの中身を見る', 'Look inside reverb, EQ, compression and delay'), learn('#p-anatomy'))]),
