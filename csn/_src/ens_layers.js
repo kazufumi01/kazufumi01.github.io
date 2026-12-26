@@ -296,6 +296,7 @@ const UI={get:()=>JSON.parse(JSON.stringify(st)),set:v=>{st=v;clearRes(P().tags.
  view:i=>{setOff();return barNotes(V.a+i).filter(playFilter)},range:()=>RNG};
 // ---- MIDI（役割ごとのトラック・音色つき）
 const GM={vn:40,vns:48,vc:42,fl:73,ob:68,cl:71,fg:70,hn:60,tpt:56,tbn:57,tuba:58,sax:65,asax:65,tsax:66,pizz:45,harp:46,timp:47,pno:0,ubass:32,ride:0};
+const partInfo=(h,notes)=>{const role=ROLES.find(r=>r.hand===h);return h==='D'?{name:'Drums',drum:true,notes}:{name:role.label.split('（')[0].replace(/[^A-Za-z0-9 ]/g,'').trim()||h,program:GM[notes[0].ins]||0,notes}};
 function midiFile(){
  const PPQ=480,by={};
  for(let i=0;i<UI.bars();i++)UI.notes(i).forEach(x=>(by[x.hand]=by[x.hand]||[]).push({...x,start:x.start+i*4}));

@@ -286,6 +286,7 @@ const UI={get:()=>JSON.parse(JSON.stringify(st)),set:v=>{st=v;clearRes(P().tags.
  notes:i=>barNotes(V.a+i).map(x=>({...x,vel:Math.round((x.hand==='M'?[70,88,104]:[56,72,88])[st.dyn[secOf_(V.a+i)]]),d:DYNF[st.dyn[secOf_(V.a+i)]],ens:st.ens})),
  view:i=>barNotes(V.a+i).filter(playFilter),range:()=>RNG};
 // ---- MIDI（4トラック・音色つき）
+const partInfo=(h,notes)=>{const ch=h==='M'?0:VS.indexOf(h);return {name:VN[st.ens][ch],program:[[52,52,52,52],[40,40,41,42]][st.ens][ch],notes}};
 function midiFile(){
  const PPQ=480,by={M:[],A:[],T:[],B:[]};
  for(let i=0;i<UI.bars();i++)UI.notes(i).forEach(x=>by[x.hand].push({...x,start:x.start+i*4}));

@@ -25,14 +25,14 @@ HOWTO='''<details id="howto" open style="margin:6px 12px;font-size:12px;line-hei
 <li><b>PLAY</b>（またはスペースキー）で曲を聴きます。上の「聴く」を押すと、2つの形を聞き比べられます。「聴く声」「聴く役」で、ひとつの声や楽器だけも聴けます。</li>
 <li>下のボタンで、小節（または区間）ごとに選びます。選ぶたびに音と画面が変わります。迷ったら「<b>次の1手</b>」を押すと、いちばん効く1か所を教えます。</li>
 <li><b>CHECK</b> で判定します。△や×の項目は、左のヒントの番号を読みます。わからないときは <b>REVEAL</b> で解答例を入れられます。</li>
-<li><b>NEXT →</b> で次の区間、次のSTEPへ進みます。5 STEP終えると1曲が完成して、MIDIで書き出せます。</li></ol></details>'''
+<li><b>NEXT →</b> で次の区間、次のSTEPへ進みます。5 STEP終えると1曲が完成して、MIDIで書き出せます。</li><li><b>MIDI書出</b>：ZIPに、全パート入りの _ALL.mid と、パートごとのファイルが入ります。Live は複数チャンネルを1つにまとめるので、パート別のファイルを1本ずつ別トラックに貼って、好きな音源を選んでください。</li></ol></details>'''
 def nav(n):
     return '<nav class="csn-nav"><a href="/ja/#compose">← 作曲・編曲の目次</a>'+''.join(f'<a href="/csn/{a}/"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t}</a>' for a,t,*_ in APPS)+'</nav>'
 def build(n,t,mode,eng,jp,song,extra=''):
     songs=rd('songs.js')+rd('songs_ens.js')+extra
     obj={'ode':'ODE_C','bouquet':'BOUQUET'}[song]
     ui=rd('ui030.js').replace('bus=ac.createGain();bus.connect(ac.destination);','bus=ac.createGain();bus.connect(limiter(ac));').replace("const color={M:'#8BE9FF',R:'rgba(255,184,77,.75)',L:'rgba(176,139,255,.85)'}","const color={M:'#8BE9FF',R:'rgba(255,184,77,.75)',L:'rgba(176,139,255,.85)',A:'rgba(255,184,77,.85)',T:'rgba(176,139,255,.85)',B:'rgba(120,220,160,.85)',...(window.HCOL||{})}")
-    js=f"const APP='CSN{n}',MODE='{mode}';\n"+songs+f"\nconst SONG={obj};\n"+rd('judge.js')+'\n'+ui+rd(eng)+'\n'+rd('ens_core.js')
+    js=f"const APP='CSN{n}',MODE='{mode}';\n"+songs+f"\nconst SONG={obj};\n"+rd('judge.js')+'\n'+ui+rd(eng)+'\n'+rd('ens_core.js')+'\n'+rd('csn-sound.js')+'\n'+rd('csn-midi.js')+'\n'+rd('ens_snd.js')
     s=shell.replace('%BRAND%','CSN'+n).replace('%BODY%','ens arr m030').replace('%GEN%','↺ このSTEPをやり直す').replace('%RVTIP%','このSTEPで選べるものの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて、一度自分で選んでみましょう。').replace('/*SCRIPT*/',js).replace('/*CSS020*/',css).replace('/*NAVCSS*/',EXTRA)
     DESC={'070':'合唱と弦楽四重奏の編曲を、STEPを進めながら自分で選んで完成させる練習アプリ。メロディーは固定で、ベース・声の広げ方・内声を選び、平行5度などを判定して聴き比べ、MIDIで書き出せる。暗い青黒の楽器風の画面。','080':'オーケストラの編曲を、楽器を割り当てながら学ぶ練習アプリ。区間ごとにメロディー・和音・低音の楽器を選び、音域とバランスを判定し、聴き比べてMIDIで書き出せる。暗い青黒の楽器風の画面。','090':'ビッグバンドの編曲を、サックス・ブラス・リズム隊を割り当てながら学ぶ練習アプリ。スイングの有無を聴き比べ、音域とバランスを判定し、MIDIで書き出せる。暗い青黒の楽器風の画面。'}
     head=f'<title>CSN{n} {t}｜{jp}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0E1115"><link rel="icon" href="data:,"><meta name="claude:search" content="{DESC[n]}">'
