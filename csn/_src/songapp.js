@@ -274,6 +274,11 @@ function nudge(){
   for(const v of vals){st=JSON.parse(JSON.stringify(kp));f(v);const sc=score();if(sc<base0&&(!best||sc<best.sc)){const k=JSON.stringify(st);if(k!==JSON.stringify(kp))best={sc,f,v,text:lab(v)}}}}
  st=kp;nudgeMove=best;return best;
 }
+// ---- 音高ごとの音量補正：メロディーが跳躍したとき、高い音ほど大きく／低い音ほど小さく聞こえて音色が変わったように感じるのを防ぐ。
+// 合成音（三角波＋2倍音）のA特性音量を音高ごとに計算し、C4(60)の音量にそろえる（下げは最大−6 dB、上げは最大+3 dBまで）。メロディーは和音より小さく鳴らしているので、デモ音量の基準（RMS −18／ピーク −6 dBFS）は超えない。
+const AW=f=>{const q=f*f,r=12194**2*q*q/((q+20.6**2)*Math.sqrt((q+107.7**2)*(q+737.9**2))*(q+12194**2));return 20*Math.log10(r)+2};
+const LA=m=>{const f=440*2**((m-69)/12);let s=0;const add=(fr,a)=>{if(fr<20000)s+=(a*10**(AW(fr)/20))**2/2};for(let k=1;k<=39;k+=2)add(f*k,.8106/(k*k));add(2*f,.25);return 10*Math.log10(s)};
+const PC=[...Array(128).keys()].map(m=>{const d=Math.max(-6,Math.min(3,LA(60)-LA(m)));return 10**(d/20)}),pcomp=m=>PC[Math.max(0,Math.min(127,Math.round(m)))];
 // ---- 聴き比べ
 let asked=null;
 function demoNotes(fn){
@@ -281,7 +286,7 @@ function demoNotes(fn){
  for(let i=v.a;i<v.b;i++)[...barNotes(i),...mel(i)].forEach(x=>out.push({...x,start:x.start+(i-v.a)*BL,d:DYNF[st.dyn[secOf(i)]]}));st=keep;return out;
 }
 async function sound(k){const ns=demoNotes(P().demo[k][1]);await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
- ns.forEach(x=>note(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*x.d:.045*x.d))}
+ ns.forEach(x=>note(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*x.d*pcomp(x.midi):.045*x.d))}
 function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">聴く</span><button data-demo="0">${d[0][0]}</button><button data-demo="1">${d[1][0]}</button><button id="quiz">？どっち</button>${asked===null?'':`<button data-ans="0">${d[0][0]}だ</button><button data-ans="1">${d[1][0]}だ</button>`}`:'';
  if(!d)return;document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>sound(+b.dataset.demo));
  $('#quiz').onclick=()=>{if(asked===null)asked=Math.random()<.5?0:1;sound(asked);demoRow()};
@@ -326,11 +331,11 @@ const UI={get:()=>JSON.parse(JSON.stringify(st)),set:v=>{st=v;clearRes(P().tags.
  notes:i=>[...barNotes(V.a+i),...mel(V.a+i)].map(x=>({...x,vel:Math.round((x.hand==='M'?[72,92,110]:[54,72,90])[st.dyn[secOf(V.a+i)]])})),range:()=>RNG};
 // 音の大きさは STEP 4/5 の強弱（p/mf/f）で変わる。f が従来の最大（RMS −18 dBFS以下／ピーク −6 dBFS以下）
 function schedBar(ctx,dest,t0,i){const d=DYNF[st.dyn[secOf(V.a+i)]],all=UI.notes(i),acc=all.filter(x=>x.hand!=='M'),most=Math.max(1,...acc.map(a=>acc.filter(b=>b.start<=a.start&&a.start<b.start+b.dur).length)),amp=Math.min(.07,.2/most)*d;
- all.forEach(x=>{if(x.hand==='M'?showM:showC)note(ctx,dest,t0+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*d:amp)})}
+ all.forEach(x=>{if(x.hand==='M'?showM:showC)note(ctx,dest,t0+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*d*pcomp(x.midi):amp)})}
 const _exp=exportMidi;exportMidi=async()=>{const k=V;V=WHOLE;try{await _exp()}finally{V=k}}; // 書き出しは常に曲全体
 async function playRef(){ // v3のピアノ（お手本）をこの区間だけ聴く。メロディーと一緒に鳴らす
  await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.1;
- for(let i=V.a;i<V.b;i++){const o=(i-V.a)*BL;if(showM)mel(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,MEL*.9));refNotes(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,.045))}
+ for(let i=V.a;i<V.b;i++){const o=(i-V.a)*BL;if(showM)mel(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,MEL*.9*pcomp(x.midi)));refNotes(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,.045))}
  $('#alt').textContent='お手本（REAPER v3のピアノ）を鳴らしています。自分の伴奏はPLAYで聴いて比べましょう'}
 function showNudge(){
  stop();const m=nudge();
