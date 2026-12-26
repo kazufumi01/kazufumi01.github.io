@@ -279,6 +279,18 @@ function nudge(){
 const AW=f=>{const q=f*f,r=12194**2*q*q/((q+20.6**2)*Math.sqrt((q+107.7**2)*(q+737.9**2))*(q+12194**2));return 20*Math.log10(r)+2};
 const LA=m=>{const f=440*2**((m-69)/12);let s=0;const add=(fr,a)=>{if(fr<20000)s+=(a*10**(AW(fr)/20))**2/2};for(let k=1;k<=39;k+=2)add(f*k,.8106/(k*k));add(2*f,.25);return 10*Math.log10(s)};
 const PC=[...Array(128).keys()].map(m=>{const d=Math.max(-6,Math.min(3,LA(60)-LA(m)));return 10**(d/20)}),pcomp=m=>PC[Math.max(0,Math.min(127,Math.round(m)))];
+// ---- 音源（実サンプル）：csn-sound.js があれば、和音・お手本はピアノの実サンプルで鳴らす。メロディーは合成音のまま（歌の代わりのシンセメロ）。
+// 読み込み中・サンプルなしのときは従来の合成音。共通モジュール：compose-apps/sound/module/
+let snd=null,proxy=null,pdest=null;
+const SK=%SK%; // 合成音とサンプルの音量（RMS）をそろえる係数（実測）
+function sndInit(){if(snd||typeof CSNSound==='undefined'||!ac)return;proxy=ac.createGain();
+ const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:'snd/'};snd=CSNSound.create(ac,proxy,o);snd.use(['piano'])}
+function pn(ctx,dest,t,dur,x,amp){
+ if(x.hand==='M'||!snd||ctx!==ac||snd.mode==='synth'){note(ctx,dest,t,dur,x.midi,amp);return}
+ const st_=snd.status().piano;if(!st_||st_.state!=='ready'){note(ctx,dest,t,dur,x.midi,amp);return}
+ if(dest!==pdest){try{proxy.disconnect()}catch(e){}proxy.connect(dest);pdest=dest}
+ snd.note(t,dur,x.midi,Math.min(1,amp*SK*(1+Math.max(0,x.midi-72)/24)),'piano')}
+{const _r=ready;ready=async()=>{await _r();sndInit()};const _s=stop;stop=()=>{_s();if(snd)snd.stopAll()}}
 // ---- 聴き比べ
 let asked=null;
 function demoNotes(fn){
@@ -286,7 +298,7 @@ function demoNotes(fn){
  for(let i=v.a;i<v.b;i++)[...barNotes(i),...mel(i)].forEach(x=>out.push({...x,start:x.start+(i-v.a)*BL,d:DYNF[st.dyn[secOf(i)]]}));st=keep;return out;
 }
 async function sound(k){const ns=demoNotes(P().demo[k][1]);await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
- ns.forEach(x=>note(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*x.d*pcomp(x.midi):.045*x.d))}
+ ns.forEach(x=>pn(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x,x.hand==='M'?MEL*x.d*pcomp(x.midi):.045*x.d))}
 function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">聴く</span><button data-demo="0">${d[0][0]}</button><button data-demo="1">${d[1][0]}</button><button id="quiz">？どっち</button>${asked===null?'':`<button data-ans="0">${d[0][0]}だ</button><button data-ans="1">${d[1][0]}だ</button>`}`:'';
  if(!d)return;document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>sound(+b.dataset.demo));
  $('#quiz').onclick=()=>{if(asked===null)asked=Math.random()<.5?0:1;sound(asked);demoRow()};
@@ -331,11 +343,20 @@ const UI={get:()=>JSON.parse(JSON.stringify(st)),set:v=>{st=v;clearRes(P().tags.
  notes:i=>[...barNotes(V.a+i),...mel(V.a+i)].map(x=>({...x,vel:Math.round((x.hand==='M'?[72,92,110]:[54,72,90])[st.dyn[secOf(V.a+i)]])})),range:()=>RNG};
 // 音の大きさは STEP 4/5 の強弱（p/mf/f）で変わる。f が従来の最大（RMS −18 dBFS以下／ピーク −6 dBFS以下）
 function schedBar(ctx,dest,t0,i){const d=DYNF[st.dyn[secOf(V.a+i)]],all=UI.notes(i),acc=all.filter(x=>x.hand!=='M'),most=Math.max(1,...acc.map(a=>acc.filter(b=>b.start<=a.start&&a.start<b.start+b.dur).length)),amp=Math.min(.07,.2/most)*d;
- all.forEach(x=>{if(x.hand==='M'?showM:showC)note(ctx,dest,t0+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*d*pcomp(x.midi):amp)})}
-const _exp=exportMidi;exportMidi=async()=>{const k=V;V=WHOLE;try{await _exp()}finally{V=k}}; // 書き出しは常に曲全体
+ all.forEach(x=>{if(x.hand==='M'?showM:showC)pn(ctx,dest,t0+x.start*SPB,x.dur*SPB*.92,x,x.hand==='M'?MEL*d*pcomp(x.midi):amp)})}
+const _exp=exportMidi;exportMidi=async()=>{ // 書き出しは常に曲全体。CSNMidi があれば、パート別トラックの全体MIDI＋パート別MIDIをZIPで
+ if(typeof CSNMidi==='undefined'){const k=V;V=WHOLE;try{await _exp()}finally{V=k}return}
+ const say=t=>$('#alt').textContent=t,u=BL===3&&SONG.bpm?.5:1; // 3/8は1拍＝8分音符なので四分音符単位に直す
+ const parts={M:[],R:[],L:[]};
+ for(let i=0;i<NB;i++)[...barNotes(i),...mel(i)].forEach(x=>{const d=st.dyn[secOf(i)],vel=Math.round((x.hand==='M'?[72,92,110]:[54,72,90])[d]);(parts[x.hand]||parts.R).push({midi:x.midi,start:(i*BL+x.start)*u,dur:x.dur*u,vel})});
+ const kn=(SONG.shift&&st.tr===SONG.shift)?SONG.keyName:SONG.key,minor=/m$/.test(kn),tonic=kn.replace(/m$/,'');
+ const title=(document.title.split(' ')[0]||'CSN')+'_'+SONG.id,P=[];
+ if(parts.M.length)P.push({name:'Melody',program:80,notes:parts.M});
+ P.push({name:ACC?'Piano Chords':'Piano RH',program:0,notes:parts.R});P.push({name:ACC?'Piano Bass':'Piano LH',program:0,notes:parts.L});
+ await CSNMidi.save({title,bpm:BPM*u,ts:BL===3?[3,SONG.bpm?8:4]:[BL,4],key:{tonic,minor},markers:SEC.map(x=>({beat:x.a*BL*u,text:x.n})),parts:P.filter(p=>p.notes.length)},{say})};
 async function playRef(){ // v3のピアノ（お手本）をこの区間だけ聴く。メロディーと一緒に鳴らす
  await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.1;
- for(let i=V.a;i<V.b;i++){const o=(i-V.a)*BL;if(showM)mel(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,MEL*.9*pcomp(x.midi)));refNotes(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,.045))}
+ for(let i=V.a;i<V.b;i++){const o=(i-V.a)*BL;if(showM)mel(i).forEach(x=>pn(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x,MEL*.9*pcomp(x.midi)));refNotes(i).forEach(x=>pn(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x,.045))}
  $('#alt').textContent='お手本（REAPER v3のピアノ）を鳴らしています。自分の伴奏はPLAYで聴いて比べましょう'}
 function showNudge(){
  stop();const m=nudge();
