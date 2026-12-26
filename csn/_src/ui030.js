@@ -1,5 +1,6 @@
 // CSNシリーズ共通（配置・ロール・再生・ヒント・キー操作は CSN020 に合わせる）
-const $=s=>document.querySelector(s),KW=58,BPM=84,SPB=60/BPM,MEL=.156;
+let BPM=84,SPB=60/BPM,BL=4; // BL＝1小節の拍数（既定4。3拍子の曲は曲データ側で3にする）
+const $=s=>document.querySelector(s),KW=58,MEL=.156;
 const LET=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'],SOL=['ド','ド#','レ','ミb','ミ','ファ','ファ#','ソ','ラb','ラ','シb','シ'];
 const APP_R=document.title.startsWith('CSN04')||document.title.startsWith('CSN05')?'Right Hand':'Chords';
 let showM=true,showC=true,solfa=false,loop=true,view=null;
@@ -11,10 +12,10 @@ const nn=m=>(solfa?SOL:LET)[((m%12)+12)%12];
 function draw(pos){
  const c=$('#roll'),g=c.getContext('2d'),dpr=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
  c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
- const n=UI.bars(),[lo,hi]=UI.range(),ph=H/(hi-lo+1),bw=(W-KW)/(n*4),y=m=>(hi-m)*ph;view={lo,hi,ph,bw};
- const all=[];for(let i=0;i<n;i++)(UI.view||UI.notes)(i).forEach(x=>{if(x.hand==='M'?showM:showC)all.push({...x,start:x.start+i*4})});
+ const n=UI.bars(),[lo,hi]=UI.range(),ph=H/(hi-lo+1),bw=(W-KW)/(n*BL),y=m=>(hi-m)*ph;view={lo,hi,ph,bw};
+ const all=[];for(let i=0;i<n;i++)(UI.view||UI.notes)(i).forEach(x=>{if(x.hand==='M'?showM:showC)all.push({...x,start:x.start+i*BL})});
  const on={};if(pos!=null)all.forEach(x=>{if(pos>=x.start&&pos<x.start+x.dur)on[x.midi]=x.hand==='M'?'#8BE9FF':'#FFB84D'});
- document.querySelectorAll('.bar').forEach((e,i)=>e.classList.toggle('now',pos!=null&&Math.floor(pos/4)===i));
+ document.querySelectorAll('.bar').forEach((e,i)=>e.classList.toggle('now',pos!=null&&Math.floor(pos/BL)===i));
  const black=m=>[1,3,6,8,10].includes(m%12);
  for(let m=lo;m<=hi;m++){
   g.fillStyle=black(m)?'#0B0E12':UI.dot&&UI.dot(m)?'#171D25':'#12161C';g.fillRect(KW,y(m),W-KW,ph-1);
@@ -23,8 +24,8 @@ function draw(pos){
   else{g.fillStyle='#0E1115';g.font=`600 ${Math.min(10,ph-1)}px sans-serif`;g.textAlign='right';g.textBaseline='middle';g.fillText(nn(m)+(m%12===0?Math.floor(m/12)-1:''),KW-4,y(m)+ph/2)}
   if(UI.dot&&UI.dot(m)){g.fillStyle='#2AA9C9';g.fillRect(3,y(m)+ph/2-2,4,4)}
  }
- if(UI.mark)for(let i=0;i<n;i++)for(let m=lo;m<=hi;m++)if(UI.mark(i,m)){g.fillStyle='rgba(42,169,201,.28)';g.fillRect(KW+i*4*bw,y(m),4*bw,ph-1)}
- g.strokeStyle='#2B3542';g.lineWidth=1;for(let b=0;b<=n;b++){g.beginPath();g.moveTo(KW+b*4*bw,0);g.lineTo(KW+b*4*bw,H);g.stroke()}
+ if(UI.mark)for(let i=0;i<n;i++)for(let m=lo;m<=hi;m++)if(UI.mark(i,m)){g.fillStyle='rgba(42,169,201,.28)';g.fillRect(KW+i*BL*bw,y(m),BL*bw,ph-1)}
+ g.strokeStyle='#2B3542';g.lineWidth=1;for(let b=0;b<=n;b++){g.beginPath();g.moveTo(KW+b*BL*bw,0);g.lineTo(KW+b*BL*bw,H);g.stroke()}
  g.textAlign='left';g.textBaseline='middle';
  const color={M:'#8BE9FF',R:'rgba(255,184,77,.75)',L:'rgba(176,139,255,.85)',G:'rgba(255,255,255,.2)'};
  all.sort((a,b)=>(a.hand==='M')-(b.hand==='M')).forEach(x=>{const px=KW+x.start*bw+1,w=x.dur*bw-2;const bad=x.hand==='M'&&BAD[x.start+':'+x.midi];g.fillStyle=bad?(bad==='out'?'#FF5C7A':'#FFE45C'):color[x.hand];g.fillRect(px,y(x.midi),w,ph-1);if(bad){g.strokeStyle='#FFF';g.lineWidth=1.5;g.strokeRect(px,y(x.midi),w,ph-1)}g.font=`700 ${Math.min(10,ph)}px sans-serif`;const t=(bad?(bad==='out'?'×':'!'):'')+nn(x.midi);if(x.hand!=='G'&&g.measureText(t).width+3<=w){g.fillStyle='#0E1115';g.fillText(t,px+2,y(x.midi)+ph/2)}});
@@ -55,9 +56,9 @@ async function ready(){
 async function play(){
  playBtn(true);const my=++token;await ready();if(my!==token)return;bus=ac.createGain();bus.connect(ac.destination);
  const n=UI.bars(),t0=ac.currentTime+.15;let next=0;
- const feed=()=>{if(my!==token)return;const ahead=document.hidden?1.6:coarse?.5:.2;while((loop||next<n||next%n)&&t0+next*4*SPB<ac.currentTime+ahead){schedBar(ac,bus,t0+next*4*SPB,next%n);next++}};
+ const feed=()=>{if(my!==token)return;const ahead=document.hidden?1.6:coarse?.5:.2;while((loop||next<n||next%n)&&t0+next*BL*SPB<ac.currentTime+ahead){schedBar(ac,bus,t0+next*BL*SPB,next%n);next++}};
  feed();timer=setInterval(feed,25);
- const tick=()=>{if(my!==token)return;const beat=(ac.currentTime-(ac.outputLatency||ac.baseLatency||0)-t0)/SPB;if(!loop&&beat*SPB>Math.max(1,Math.ceil(next/n))*n*4*SPB+.3){stop();return}if(!coarse||performance.now()-lastDraw>32){lastDraw=performance.now();draw(beat<0?null:beat%(n*4))}raf=requestAnimationFrame(tick)};tick();
+ const tick=()=>{if(my!==token)return;const beat=(ac.currentTime-(ac.outputLatency||ac.baseLatency||0)-t0)/SPB;if(!loop&&beat*SPB>Math.max(1,Math.ceil(next/n))*n*BL*SPB+.3){stop();return}if(!coarse||performance.now()-lastDraw>32){lastDraw=performance.now();draw(beat<0?null:beat%(n*BL))}raf=requestAnimationFrame(tick)};tick();
 }
 async function tone(m){await ready();const g=ac.createGain();g.connect(ac.destination);note(ac,g,ac.currentTime+.02,.3,m,MEL)}
 // ---- ヒントと判定表示
@@ -82,9 +83,9 @@ function step_(d){const n=hpos+d;if(n<0||n>=hist.length)return;stop();hpos=n;$('
 // ---- MIDI書き出し（今の画面で鳴る音をトラックに分ける）
 function midiFile(){
  const PPQ=480,names={M:'Melody',R:APP_R,L:'Left Hand'},by={M:[],R:[],L:[]};
- for(let i=0;i<UI.bars();i++)UI.notes(i).forEach(x=>by[x.hand].push({...x,start:x.start+i*4}));
+ for(let i=0;i<UI.bars();i++)UI.notes(i).forEach(x=>by[x.hand].push({...x,start:x.start+i*BL}));
  const be=(v,n)=>Array.from({length:n},(_,k)=>(v>>>(8*(n-1-k)))&255),vl=v=>{const a=[v&127];while(v>>=7)a.unshift(v&127|128);return a},chunk=(id,d)=>[...id].map(c=>c.charCodeAt(0)).concat(be(d.length,4),d),name=t=>[0,255,3,t.length,...[...t].map(c=>c.charCodeAt(0))];
- const tracks=[chunk('MTrk',[0,255,81,3,...be(Math.round(6e7/BPM),3),0,255,88,4,4,2,24,8,0,255,47,0])];
+ const tracks=[chunk('MTrk',[0,255,81,3,...be(Math.round(6e7/BPM),3),0,255,88,4,BL,2,24,8,0,255,47,0])];
  Object.entries(by).filter(([,a])=>a.length).forEach(([h,a],ch)=>{const ev=[];a.forEach(n=>{const on=Math.round(n.start*PPQ),off=Math.round((n.start+n.dur)*PPQ);ev.push([on,1,0x90|ch,n.midi,n.vel||(h==='M'?96:72)],[off,0,0x80|ch,n.midi,0])});ev.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
   let t=0;const d=name(names[h]);ev.forEach(e=>{d.push(...vl(e[0]-t),e[2],e[3],e[4]);t=e[0]});d.push(0,255,47,0);tracks.push(chunk('MTrk',d))});
  return new Uint8Array(chunk('MThd',[...be(1,2),...be(tracks.length,2),...be(PPQ,2)]).concat(...tracks));

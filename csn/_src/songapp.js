@@ -1,5 +1,7 @@
 // 曲を完成させるアプリ。MODE（'acc'＝弾き語り伴奏／'solo'＝ピアノソロ）と SONG は build_songs.py が前に置く。
 // ロール・再生・ヒント・MIDI書出などの共通部分は ui030.js（CSN020準拠）。
+if(SONG.bl)BL=SONG.bl;if(SONG.bpm){BPM=SONG.bpm;SPB=60/BPM} // 3拍子など：1拍＝8分音符のときは bpm に8分音符の速さを入れる
+const isAcc=(s,d)=>BL===3?(s===0||d>=1.5):(s===0||s===2||d>1.5); // 強拍の音
 const ACC=MODE==='acc',BR=SONG.bars,NB=BR.length,SEC=SONG.sections,NS=SEC.length;
 const RT={C:0,'C#':1,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
 const QV={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],add9:[0,4,7,2],M7:[0,4,7,11],sus4:[0,5,7],dim:[0,3,6]};
@@ -12,9 +14,9 @@ const at=(pc,lo)=>lo+((pc-lo)%12+12)%12;
 const secOf=i=>SEC.findIndex(s=>i>=s.a&&i<s.b);
 const DYNF=[.55,.78,1],DYNL=['p','mf','f'];
 const PATN={block:'全音符',off:'裏打ち',beat:'4分刻み',arp:'8分分散'},BASSN={root:'根音',rootfifth:'根音→5度',oct:'オクターブ'};
-const LHN={root:'根音',fifth:'根音+5度',oct:'オクターブ',third:'根音+3度',broken:'分散1-5-10',alb:'アルベルティ'};
+const LHN={arp3:'分散3音',root:'根音',fifth:'根音+5度',oct:'オクターブ',third:'根音+3度',broken:'分散1-5-10',alb:'アルベルティ'};
 const INVN=['基本','1転','2転'];
-const LH_BASIC=['root','fifth','oct'],LH_ALL=Object.keys(LHN);
+const LH_BASIC=['root','fifth','oct'],LH_ALL=Object.keys(LHN).filter(k=>k!=='arp3'||BL===3);
 // ---- 状態（STEPをまたいで残る。曲全体で1つ）
 const fresh=()=>({tr:0,reg:ACC?1:0,inv:Array(NB).fill(0),pat:Array(NB).fill('block'),bass:Array(NB).fill('root'),lh:Array(NB).fill('root'),fill:Array(NB).fill(0),dbl:Array(NS).fill(0),dyn:Array(NS).fill(1)});
 let st=fresh();
@@ -47,9 +49,10 @@ function barNotes(i){
    if(t==='oct'){add(r,t0,L);add(r+12,t0,L)}
    if(t==='third'){add(r,t0,L);add(third,t0,L)}
    if(t==='broken')for(let b=0;b<L;b++)add([r,fifth,third+12,fifth][b%4],t0+b,1);
+   if(t==='arp3')[r,fifth,r+12].forEach((m,q)=>add(m,t0+q*.5,.5)); // 根音・5度・オクターブを16分で（「エリーゼのために」の左手の形）
    if(t==='alb')for(let q=0;q<L*2;q++)add([r,fifth,third,fifth][q%4],t0+q*.5,.5);
    if(!M.length)voicing(cn,0,60).forEach(m=>add(m,t0,L,'R')); // イントロなど旋律のない小節は右手で和音
-   else if(st.fill[i]){const p=triad(cn);M.forEach(([m,s,d])=>{if(s<t0||s>=t0+L||!(s===0||s===2||d>1.5))return;let n=0;for(let x=m-3;x>=m-11&&n<st.fill[i];x--)if(p.includes(((x%12)+12)%12)){add(x,s,d,'R');n++}})}
+   else if(st.fill[i]){const p=triad(cn);M.forEach(([m,s,d])=>{if(s<t0||s>=t0+L||!isAcc(s,d))return;let n=0;for(let x=m-3;x>=m-11&&n<st.fill[i];x--)if(p.includes(((x%12)+12)%12)){add(x,s,d,'R');n++}})}
   }
  }
  if(!ACC&&st.dbl[secOf(i)])M.forEach(([m,s,d])=>add(m-12,s,d,'R')); // 旋律のオクターブ下を重ねる
@@ -61,7 +64,7 @@ const bars_=f=>[...Array(NB).keys()].filter(f).map(i=>i+1);
 const onsets=i=>BR[i].m.length,busy=i=>onsets(i)>=5;
 function mud(ns){return ns.some(a=>ns.some(b=>a.start<b.start+b.dur&&b.start<a.start+a.dur&&a.midi<48&&b.midi<48&&b.midi>a.midi&&b.midi-a.midi<5))}
 const move=(a,b)=>a.reduce((s,m,k)=>s+Math.abs(m-b[k]),0);
-const melMin=i=>Math.min(999,...MS(i).filter(([,s,d])=>s===0||s===2||d>1.5).map(n=>n[0]));
+const melMin=i=>Math.min(999,...MS(i).filter(([,s,d])=>isAcc(s,d)).map(n=>n[0]));
 function plan(inv){let c=0,prev=null;for(let i=0;i<NB;i++)BR[i].c.forEach(x=>{const v=voicing(x[0],inv[i],base());if(prev)c+=move(prev,v);prev=v});return c}
 const _bi={},bestInv=()=>_bi[st.reg+':'+st.tr]||(_bi[st.reg+':'+st.tr]=bestInv0());
 function bestInv0(){ // 旋律より下で、移動量が最小の転回形（全小節）
@@ -71,7 +74,7 @@ function bestInv0(){ // 旋律より下で、移動量が最小の転回形（�
  for(let i=1;i<NB;i++)dp=[0,1,2].map(v=>{const x=vo(i,v),b=dp.map(d=>({c:d.c+move(vo(i-1,d.path[i-1]).slice(-1)[0],x[0]),mv:d.mv+move(vo(i-1,d.path[i-1]).slice(-1)[0],x[0]),path:d.path})).sort((a,b)=>a.c-b.c)[0];return {c:b.c+pen(i,v)+int(i,v),mv:b.mv+int(i,v),path:[...b.path,v]}});
  const b=dp.sort((a,b)=>a.c-b.c)[0];return {cost:b.mv,path:b.path};
 }
-const WL={root:1,fifth:1.5,oct:2,third:1.5,broken:2.5,alb:3},WP={block:1,off:2,beat:3,arp:3};
+const WL={arp3:1.5,root:1,fifth:1.5,oct:2,third:1.5,broken:2.5,alb:3},WP={block:1,off:2,beat:3,arp:3};
 const wBar=i=>ACC?WP[st.pat[i]]:WL[st.lh[i]]+st.fill[i]*.7+(st.dbl[secOf(i)]?2:0);
 const wSec=s=>{let t=0;for(let i=SEC[s].a;i<SEC[s].b;i++)t+=wBar(i);return t/(SEC[s].b-SEC[s].a)};
 function judge(){
@@ -92,6 +95,8 @@ function judge(){
   const bz=bars_(i=>busy(i)&&(st.lh[i]==='alb'||st.lh[i]==='broken'));
   add('dense','DENSITY',bz.length>TOL?'d':'o',bz.length?`${bz.join('・')}小節：旋律が細かいので、左手は伸ばす形が合います`:'旋律と左手の動きの量が合っています',bz.length);
  }
+ if(SONG.rhFixed){const bad=bars_(i=>{const r=SONG.ref[i];if(!r.length)return false;const lo=Math.min(...r.filter(x=>x[1]===0).map(x=>x[0]));const mine=barNotes(i).filter(x=>x.hand==='L'&&x.start===0);return !(mine.length&&Math.min(...mine.map(x=>x.midi))===lo+st.tr)});
+  add('match','LIKE THE SCORE',bad.length?'d':'o',bad.length?`${bad.join('・')}小節：原曲の左手の最初の音（根音）と違います。左手の音域を「低」にして、根音から始まる形にします`:'左手の最初の音が原曲と同じです',bad.length)}
  const d=wSec(SONG.peak)-wSec(SONG.first);
  add('contrast','CONTRAST',d>=.5?'o':d>0?'d':'m',d>=.5?`盛り上がり（${SEC[SONG.peak].n}）が最初（${SEC[SONG.first].n}）より厚く動きます`:`盛り上がり（${SEC[SONG.peak].n}）を、最初（${SEC[SONG.first].n}）より厚く・動きを多くしましょう`,Math.max(0,.5-d)*10);
  const dd=st.dyn[SONG.peak]-st.dyn[SONG.first];
@@ -131,6 +136,34 @@ const STEPS=ACC?[
   task:'ここまでの選択をすべてまとめて判定します。全項目が ○ になれば完成です。ALL で通しで聴いて、MIDIを書き出せます。',
   terms:[['ALL','曲の全体を通して聴く表示']],
   how:'直したいところは、前のSTEPに戻らなくてもこの画面で変えられます。仕上げは ALL で通して聴きます。',demo:null}]
+:SONG.rhFixed?[
+ {name:'1 左手の土台',bar:['lh'],lhOpts:LH_BASIC,ctl:['reg'],tags:['use','low','hands'],
+  use:()=>[new Set(st.lh).size>=2,'左手の形を2種類以上使いましょう'],hint:'曲の始まりと終わりは根音をしっかり、間は軽くします。',
+  task:'右手（メロディー）は原曲のままです。左手を「根音・根音+5度・オクターブ」から小節ごとに選びます。右手とぶつからず、濁らない形にします。',
+  terms:[['根音','コードのいちばん元になる1音（Am なら A）'],['5度','根音から数えて5番目の音（A なら E）'],['オクターブ','同じ名前の、8つ上の音']],
+  how:'「聴く」で根音だけと5度の厚みを比べます。「お手本」を重ねると、ベートーヴェンの左手が見えます。',
+  demo:[['根音だけ',(s,v)=>{for(let i=v.a;i<v.b;i++)s.lh[i]='root'}],['根音+5度',(s,v)=>{for(let i=v.a;i<v.b;i++)s.lh[i]='fifth'}]]},
+ {name:'2 左手の動き',bar:['lh'],lhOpts:LH_ALL,ctl:['reg'],tags:['use','low','hands','dense'],
+  use:()=>[st.lh.some(x=>x==='arp3'||x==='broken'||x==='alb'),'分散3音・分散1-5-10・アルベルティのどれかを1小節以上使いましょう'],hint:'右手が止まっている拍（小節の頭）に、左手を分散で動かすと、右手と交代で弾いている形になります。',
+  task:'左手に動く形を足します。右手が細かい小節は左手を伸ばし、右手が休む拍に左手が動くようにします。',
+  terms:[['分散3音','根音・5度・オクターブを16分音符で順に弾く形。「エリーゼのために」の左手'],['アルベルティ','下・上・中・上と16分音符で刻む形']],
+  how:'「エリーゼのために」は、右手と左手が交代で分散和音を弾きます。左手は小節の頭の16分音符3つです。',
+  demo:[['オクターブ',(s,v)=>{for(let i=v.a;i<v.b;i++)s.lh[i]='oct'}],['分散3音',(s,v)=>{for(let i=v.a;i<v.b;i++)s.lh[i]='arp3'}]]},
+ {name:'3 強弱',bar:[],ctl:['dyn'],tags:['dyn'],
+  task:'セクションごとの強さ（p・mf・f）を決めます。原曲は最初が pp（とても小さく）です。後半を少し強くします。',
+  terms:[['p / mf / f','小さく／中くらい／大きく']],
+  how:'p → mf → f の順に大きくなります。この曲は小さな音の中で、ほんの少し強くするだけで山になります。',
+  demo:[['p（小さく）',(s,v)=>{for(let k=secOf(v.a);k<=secOf(v.b-1);k++)s.dyn[k]=0}],['f（大きく）',(s,v)=>{for(let k=secOf(v.a);k<=secOf(v.b-1);k++)s.dyn[k]=2}]]},
+ {name:'4 原曲と比べる',bar:['lh'],lhOpts:LH_ALL,ctl:['reg'],tags:['match','low','hands'],
+  task:'ベートーヴェンの左手（お手本）と比べます。「お手本を重ねて表示」して、左手の最初の音（根音）をそろえます。',
+  terms:[['お手本','原曲の左手。灰色で重ねて表示し、▶で聴ける']],
+  how:'原曲の左手は、小節の頭に根音（Am は A2、E7 は E2）を弾きます。左手の音域を「低」にし、根音から始まる形を選びます。',
+  demo:null},
+ {name:'5 完成',bar:['lh'],lhOpts:LH_ALL,ctl:['reg','dyn'],tags:['use','low','hands','dense','dyn','ending','match'],
+  use:()=>[st.lh.some(x=>x==='arp3'||x==='broken'||x==='alb')&&new Set(st.lh).size>=2,'左手の形を2種類以上、動く形を1小節以上使いましょう'],hint:'左手の形に変化があり、動く形が1か所以上あるか確認します。',
+  task:'ここまでの選択をまとめて判定します。全項目が ○ になれば完成です。ALL で通して聴いて、MIDIを書き出せます。',
+  terms:[['ALL','曲の全体を通して聴く表示']],
+  how:'直したいところは、前のSTEPに戻らなくてもこの画面で変えられます。',demo:null}]
 :[
  {name:'1 左手の土台',bar:['lh'],lhOpts:LH_BASIC,ctl:['reg'],tags:['use','low','hands'],
   use:()=>[new Set(st.lh).size>=2,'左手の形を2種類以上使いましょう'],hint:'小節ごとに形を変えます。始まりと盛り上がりは厚め（オクターブ）、間は軽めにすると流れが出ます。',
@@ -177,7 +210,8 @@ const HINTS=ACC?{
  dense:'旋律が細かい小節は左手を伸ばし、旋律が長い音の小節は分散で動かします。',
  contrast:'盛り上がりのセクションを、左手の形・右手の厚み・オクターブ重ねで厚くします。',
  dyn:'p → mf → f。最初は控えめに、盛り上がりを一番大きくします。',
- ending:'最後の小節は左手を伸ばして、静かに終わると終止感が出ます。'};
+ ending:'最後の小節は左手を伸ばして、静かに終わると終止感が出ます。',
+ match:'原曲の左手は、小節の頭にコードの根音を弾きます。左手の音域を「低」にして、根音から始まる形を選びます。'};
 if(SONG.shift){const L=STEPS[STEPS.length-1];L.tags=[...L.tags,'key'];L.ctl=[...L.ctl,'tr']}
 let step=0,V=null;
 const ALLV={a:0,b:NB,all:true,n:'ALL（通し）'},SV=SEC.flatMap(s=>{const n=s.b-s.a,k=Math.ceil(n/8),w=n/k;return Array.from({length:k},(_,j)=>({a:s.a+j*w,b:s.a+(j+1)*w,n:k>1?`${s.n} ${j+1}/${k}`:s.n}))}); // 8小節を超える区間は前半・後半に分けて表示
@@ -199,7 +233,7 @@ function buildVars(S){
   if(bv.includes('pat'))each(NB,Object.keys(PATN),(i,v)=>st.pat[i]=v,(i,v)=>`${B_(i)}伴奏を「${PATN[v]}」に`);
   if(bv.includes('bass'))each(NB,Object.keys(BASSN),(i,v)=>st.bass[i]=v,(i,v)=>`${B_(i)}ベースを「${BASSN[v]}」に`);
  }else{
-  if(bv.includes('lh'))each(NB,S.lhOpts,(i,v)=>st.lh[i]=v,(i,v)=>`${B_(i)}左手を「${LHN[v]}」に`);
+  if(bv.includes('lh'))each(NB,S.lhOpts,(i,v)=>st.lh[i]=v,(i,v)=>`${B_(i)}左手を「${LHN[v]}」に`,i=>BR[i].c.length>0);
   if(bv.includes('fill'))each(NB,[0,1,2],(i,v)=>st.fill[i]=v,(i,v)=>`${B_(i)}右手に足す音を ${v} 個に`,hasM);
   if(cv.includes('dbl'))each(NS,[0,1],(k,v)=>st.dbl[k]=v,(k,v)=>`${SEC[k].n} のオクターブ重ねを「${v?'あり':'なし'}」に`,k=>!SEC[k].intro);
  }
@@ -209,7 +243,7 @@ function buildVars(S){
 function solve(){
  const S=P(),R=a=>a[Math.floor(Math.random()*a.length)],vars=buildVars(S),bv=S.bar||[];
  const copy=()=>JSON.parse(JSON.stringify(st)),keep=copy();
- for(let t=0;t<8;t++){
+ for(let t=0;t<14;t++){
   if(t>0){st=JSON.parse(JSON.stringify(keep));vars.forEach(([f,vals])=>f(R(vals)));if(ACC&&bv.includes('inv'))st.inv=bestInv().path.slice()}
   let best=score();
   for(let pass=0;pass<4&&!allOk();pass++){ // 1つずつ、全部の値を試して一番よいものを残す
@@ -236,7 +270,7 @@ function nudge(){
 let asked=null;
 function demoNotes(fn){
  const keep=st;st=JSON.parse(JSON.stringify(st));const v=V.all?SV.find(x=>x.a===SEC[SONG.first].a):V;fn(st,v);const out=[];
- for(let i=v.a;i<v.b;i++)[...barNotes(i),...mel(i)].forEach(x=>out.push({...x,start:x.start+(i-v.a)*4,d:DYNF[st.dyn[secOf(i)]]}));st=keep;return out;
+ for(let i=v.a;i<v.b;i++)[...barNotes(i),...mel(i)].forEach(x=>out.push({...x,start:x.start+(i-v.a)*BL,d:DYNF[st.dyn[secOf(i)]]}));st=keep;return out;
 }
 async function sound(k){const ns=demoNotes(P().demo[k][1]);await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
  ns.forEach(x=>note(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*x.d:.045*x.d))}
@@ -247,7 +281,7 @@ function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">�
 // ---- 画面
 const btn=(k,i,v,t,on)=>`<button data-k="${k}" data-i="${i}" data-v="${v}" class="${on?'sel':''}">${t}</button>`;
 const seg=(label,k,i,opts,cur)=>`<div class="seg"><span class="lbl">${label}</span>${opts.map(([v,t])=>btn(k,i,v,t,String(cur)===String(v))).join('')}</div>`;
-const barHTML=i=>{const S=P(),bv=S.bar;let h=`<span class="n">${i+1}</span><span class="ch">${BR[i].c.map(c=>lab(c[0])).join(' ')}</span>`;
+const barHTML=i=>{const S=P(),bv=S.bar;if(!BR[i].c.length)return `<div class="bar four"><span class="n">${i+1}</span><span class="ch">—</span><span class="sl">左手は休み（弱起）</span></div>`;let h=`<span class="n">${i+1}</span><span class="ch">${BR[i].c.map(c=>lab(c[0])).join(' ')}</span>`;
  const row=(label,k,opts,cur)=>`<span class="sl">${label}</span>`+Object.entries(opts).map(([v,t])=>btn(k,i,v,t,cur===v)).join('');
  if(bv.includes('pat'))h+=row('伴奏','pat',PATN,st.pat[i]);
  if(bv.includes('inv'))h+=`<span class="sl">転回形</span>`+INVN.map((t,v)=>btn('inv',i,v,t,st.inv[i]===v)).join('');
@@ -288,7 +322,7 @@ function schedBar(ctx,dest,t0,i){const d=DYNF[st.dyn[secOf(V.a+i)]],all=UI.notes
 const _exp=exportMidi;exportMidi=async()=>{const k=V;V=ALLV;try{await _exp()}finally{V=k}}; // 書き出しは常に曲全体
 async function playRef(){ // v3のピアノ（お手本）をこの区間だけ聴く。メロディーと一緒に鳴らす
  await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.1;
- for(let i=V.a;i<V.b;i++){const o=(i-V.a)*4;if(showM)mel(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,MEL*.9));refNotes(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,.045))}
+ for(let i=V.a;i<V.b;i++){const o=(i-V.a)*BL;if(showM)mel(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,MEL*.9));refNotes(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,.045))}
  $('#alt').textContent='お手本（REAPER v3のピアノ）を鳴らしています。自分の伴奏はPLAYで聴いて比べましょう'}
 function showNudge(){
  stop();const m=nudge();
