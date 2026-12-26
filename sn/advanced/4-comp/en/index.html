@@ -40,7 +40,7 @@ window.SN={lang:'en',course:'advanced',slug:'4-comp',panel:'dyn',mode:'comp',too
    touch:'Compare Peak and RMS detection and watch the red line',val:'Peak → RMS (20 ms window)',
    see:'RMS measures average level rather than instant peaks, so ① the red dot and ② GR move smoothly. Peak transients get through more easily',look:[{n:1,k:'curve'},{n:2,k:'lower'}],hear:'Peak stops peaks; RMS evens out the average level',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,det:'peak'}},
-  {why:"Feed-forward reads the input and feedback reads the output. With the same settings, feedback acts more gently.",judge:{"ratio": [4, 0.8, "Ratio", "x"], "att": [10, 4, "Attack", "ms"]},t:'Feed-forward and feedback',hot:['topo'],
+  {why:"Feed-forward reads the input and feedback reads the output. With the same numbers, feedback tends to act more gently.",judge:{"ratio": [4, 0.8, "Ratio", "x"], "att": [10, 4, "Attack", "ms"]},t:'Feed-forward and feedback',hot:['topo'],
    touch:'Switch between Feed-forward and Feedback',val:'Ratio 4:1, Attack 10 ms',
    see:'Feedback listens to the already-reduced sound, so ① GR is shallower and smoother',look:[{n:1,k:'lower'}],hear:'Feedback sounds soft, like old optical or tube compressors',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,topo:'ff'}}

@@ -40,7 +40,7 @@ window.SN={lang:'ja',course:'advanced',slug:'4-comp',panel:'dyn',mode:'comp',too
    touch:'検出を Peak と RMS で比べ、赤い線の動き方を見ます',val:'Peak → RMS（窓 20 ms）',
    see:'RMS は一瞬の山より「平均の大きさ」を測るので、①の赤い点と ②の GR の動きがなめらかになる。ピークの頭は通りやすい',look:[{n:1,k:'curve'},{n:2,k:'lower'}],hear:'Peak は「ピークを止める」、RMS は「平均の大きさをそろえる」',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,det:'peak'}},
-  {why:"フィードフォワードは入力を見て、フィードバックは出力を見てかけます。同じ設定でも、フィードバックのほうが効きが穏やかです。",judge:{"ratio": [4, 0.8, "Ratio", "x"], "att": [10, 4, "Attack", "ms"]},t:'フィードフォワードとフィードバック',hot:['topo'],
+  {why:"フィードフォワードは入力を見て、フィードバックは出力を見てかけます。同じ数値でも、フィードバックのほうが効きが穏やかになりやすいとされます。",judge:{"ratio": [4, 0.8, "Ratio", "x"], "att": [10, 4, "Attack", "ms"]},t:'フィードフォワードとフィードバック',hot:['topo'],
    touch:'Feed-forward と Feedback を切り替えます',val:'Ratio 4:1・Attack 10 ms',
    see:'Feedback は下げたあとの音を見て判断するので、①の GR が浅く、動きがなめらか',look:[{n:1,k:'lower'}],hear:'Feedback は古い光学式や真空管コンプのような、柔らかいかかり方',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:10,rel:120,topo:'ff'}}

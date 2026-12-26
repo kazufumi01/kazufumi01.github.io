@@ -33,7 +33,7 @@ window.SN={lang:"ja",course:"mbasic",slug:"3-eq",panel:"strip",devices:["eq"],ta
  note:"Tips：Live では EQ Eight をマスターに置きます。大きく動かしたくなったら、マスターではなくミックスの該当トラックへ戻ります。",
  after:"次は、ダイナミクス（タテ）。コンプで軽くまとめます。",
  steps:[
-  {why:"20〜30 Hz 以下は聴こえず、リミッターの負担になるだけです。12 dB/oct で軽く切ります。",judge:{"b1.type": ["lc", 0, "Type", "txt"], "b1.f": [25, 8, "Freq", "Hz"], "b1.slope": [12, 6, "Slope", "n"]},t:"超低域を切る",hot:["freq"],
+  {why:"20〜30 Hz 以下はほとんど聴こえず、リミッターの負担になるだけです。12 dB/oct で軽く切ります。",judge:{"b1.type": ["lc", 0, "Type", "txt"], "b1.f": [25, 8, "Freq", "Hz"], "b1.slope": [12, 6, "Slope", "n"]},t:"超低域を切る",hot:["freq"],
    touch:"ローカットを 25 Hz にして、Bypass と比べます",val:"20〜30 Hz・12 dB/oct",
    see:"①の 30 Hz より下が下がる",look:[{n:1,f:[20,40]}],hear:"音の印象はほとんど変わらないのが正解。不要な帯域だけを切る",
    state:ST('eq',{eq:{lc:25}})},

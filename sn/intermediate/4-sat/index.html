@@ -30,7 +30,7 @@ window.SN={lang:'ja',course:'intermediate',slug:'4-sat',panel:'strip',devices:['
    touch:'ベースで Drive を 0 → 6 → 12 → 18 dB と上げます',val:'6〜9 dB（小さいスピーカーで音程が分かる所）',
    see:'①のスペクトルで、元の音の上（倍音）が増える。②の線の端が丸くなる',look:[{n:1,k:'spec'},{n:2,k:'curve'}],hear:'6 dB でスマホでも聴こえるベースに、18 dB では歪んで音程がぼやける',
    state:{target:'bass',tracks:TR,strips:{bass:SAT({drive:0})}}},
-  {why:"テープは奇数倍音中心で締まり、チューブは偶数倍音も足して甘くなります。甘さを足すならチューブ、締めるならテープです。",t:'テープとチューブ',hot:[],
+  {why:"一般に、テープは奇数倍音中心で締まり、チューブは偶数倍音も足して甘くなります。甘さを足すならチューブ、締めるならテープです。",t:'テープとチューブ',hot:[],
    touch:'キーで、同じ Drive 12 dB のままテープとチューブを切り替えます',val:'甘さを足すならチューブ、締めるならテープ',
    see:'チューブでは、①の線が上下で非対称になる（偶数次の倍音）',look:[{n:1,k:'curve'}],hear:'チューブは太く甘く、テープは角が取れてまとまる',
    state:{target:'keys',tracks:TR,strips:{keys:SAT({drive:12,type:'tape'})}}},
