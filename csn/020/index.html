@@ -73,6 +73,8 @@ canvas{width:100%;height:380px;display:block;background:var(--bg);touch-action:m
 .bar.lock button{opacity:.3;cursor:default}.bar.lock button.sel{opacity:1;background:var(--sel);color:var(--text)}.bar.lock button.sel i{color:var(--sub)}.bar.lock .sev{opacity:1;cursor:pointer}.bar.lock .sev.on{background:var(--target);color:var(--bg)}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "roll" "result" "hint"}.main .hnt{margin-top:12px}}
 .note{color:var(--sub);font-size:12px;padding:8px 16px}
+/* 何をするかの指示は画面で一番読ませる */
+.task{background:var(--raised);border-left:6px solid var(--target);padding:16px}#task{font-size:19px;font-weight:700;line-height:1.55}@media(max-width:600px){#task{font-size:17px}}
 .csn-nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--sub)}.csn-nav a{color:var(--sub);text-decoration:none}.csn-nav a:hover{color:var(--text);text-decoration:underline}.csn-nav a[aria-current]{color:var(--text);font-weight:700}.csn-nav .lg{margin-left:auto}
 .task .chip{flex:none}
 .csn-foot{padding:14px 12px 20px;font-size:12px;color:var(--sub)}.csn-foot a{color:var(--sub)}
