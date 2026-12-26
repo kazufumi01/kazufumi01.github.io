@@ -14,6 +14,11 @@ EXTRA='''.song .bar .ch{font-size:12px;font-weight:700;text-align:center;color:#
 APPS=[('045','Song Backing','acc','practice','弾き語り伴奏'),('055','Song Solo','solo','practice','ピアノソロ'),('057','Classic Solo','solo','ode','クラシックのピアノソロ')]
 BANNER={'bouquet':'曲：<b>明日からの花束</b>（Emi Uruha／Johan Plus Kei）。非公開の試作です。原曲のホ長調を、はじめは弾きやすい C に移して作り、最後の STEP でホ長調に戻します。メロディーは8分音符に丸めています。','practice':'曲：<b>Practice Song</b>（学習用のオリジナル8小節・仮）。『明日からの花束』の曲データが入るまでの練習用で、完成した仕組みはそのまま差し替えられます。',
  'ode':'曲：<b>歓喜の歌</b>（ベートーヴェン 交響曲第9番 第4楽章の主題、1824年。作曲者の著作権は消滅）。原曲のニ長調をハ長調にした学習用の独自編曲で、メロディーは原曲、伴奏はこのアプリで自分で作ります。'}
+HOWTO='''<details id="standin" open style="margin-top:0"><summary style="cursor:pointer;font-weight:700;color:var(--text)">はじめての人へ：使い方（30秒）</summary><ol style="margin:6px 0 0 18px;padding:0">
+<li><b>PLAY</b>（またはスペースキー）で曲を聴きます。上の「聴く」を押すと、2つの弾き方を聞き比べられます。</li>
+<li>画面の下のボタンで、小節ごとに弾き方を選びます。選ぶたびに音と画面が変わります。迷ったら「<b>次の1手</b>」を押すと、いちばん効く1か所を教えます。</li>
+<li><b>CHECK</b> で判定します。△や×の項目は、左のヒントの番号を読みます。わからないときは <b>REVEAL</b> で解答例を入れられます。</li>
+<li><b>NEXT →</b> で次の区間、次のSTEPへ進みます。5 STEP終えると1曲が完成して、MIDIで書き出せます。</li></ol></details>'''
 def nav(n):
     return '<nav class="csn-nav"><a href="/ja/#compose">← 作曲・編曲の目次</a>'+''.join(f'<a href="/csn/{a}/"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t}</a>' for a,t,*_ in APPS)+'</nav>'
 def build(n,t,mode,song,jp,standalone=False,extra=''):
@@ -22,7 +27,7 @@ def build(n,t,mode,song,jp,standalone=False,extra=''):
     s=shell.replace('%BRAND%','CSN'+n).replace('%BODY%','song arr m030').replace('%GEN%','↺ このSTEPをやり直す').replace('%RVTIP%','このSTEPで選べるものの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて、一度自分で選んでみましょう。').replace('/*SCRIPT*/',js).replace('/*CSS020*/',css).replace('/*NAVCSS*/',EXTRA)
     title=f'CSN{n} {t}｜{jp}'
     head=f'<title>{title}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0E1115"><link rel="icon" href="data:,">'
-    s=s.replace('%HEAD%',head).replace('%NAV%',nav(n)+f'<div id="standin">{BANNER[song]}</div>').replace('%FOOT%','<footer class="csn-foot">by <a href="/ja/#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida</footer>')
+    s=s.replace('%HEAD%',head).replace('%NAV%',nav(n)+f'<div id="standin">{BANNER[song]}</div>'+HOWTO).replace('%FOOT%','<footer class="csn-foot">by <a href="/ja/#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida</footer>')
     if standalone:
         s=s.replace('<script src="/assets/site/bar.js"></script>','').replace('<meta name="robots" content="noindex">','<meta name="claude:search" content="ピアノの伴奏やソロを、STEPを進めながら自分で選んで曲を完成させる練習アプリ。ピアノロールの画面で転回形・伴奏パターン・左手の形・右手の厚み・強弱を選び、音で聴いて判定し、最後にMIDIで書き出せる。暗い青黒の楽器風の画面。">')
     return s

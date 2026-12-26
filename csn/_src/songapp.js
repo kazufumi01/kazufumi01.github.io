@@ -19,12 +19,14 @@ const LH_BASIC=['root','fifth','oct'],LH_ALL=Object.keys(LHN);
 const fresh=()=>({tr:0,reg:ACC?1:0,inv:Array(NB).fill(0),pat:Array(NB).fill('block'),bass:Array(NB).fill('root'),lh:Array(NB).fill('root'),fill:Array(NB).fill(0),dbl:Array(NS).fill(0),dyn:Array(NS).fill(1)});
 let st=fresh();
 const KEY='csn:'+APP;
+let showRef=false;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.song===SONG.id&&s.st&&s.st.inv.length===NB&&s.st.tr!==undefined&&s.st.dyn.length===NS)st=s.st}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({song:SONG.id,st}))}catch(e){}};
 // ---- 音符
 const MS=i=>BR[i].m.map(([m,s,d])=>[m+st.tr,s,d]);
 const mel=i=>MS(i).map(([midi,start,dur])=>({midi,start,dur,hand:'M'}));
 const hasM=i=>BR[i].m.length>0;
+const refNotes=i=>SONG.ref?SONG.ref[i].map(([m,s,d])=>({midi:m+st.tr,start:s,dur:d,hand:'G'})):[];
 const base=()=>st.reg===0?48:55;
 function voicing(cn,inv,b){const p=triad(cn);let m=at(p[inv%3],b);const o=[m];for(let k=1;k<3;k++){m=at(p[(inv+k)%3],m+1);o.push(m)}return o}
 function barNotes(i){
@@ -185,14 +187,27 @@ const results=()=>{const S=P(),r=judge();if(S.use){const [ok,t]=S.use();r.unshif
 const score=()=>results().reduce((a,x)=>a+(x.grade==='o'?0:(x.grade==='d'?1000:2000)+x.n),0);
 const allOk=()=>results().every(x=>x.grade==='o');
 // ---- 解答例：このSTEPで選べるものだけを変えて、全項目○になる組み合わせを探す
+// このSTEPで選べるものの一覧：[setter, 値の候補, 説明文を作る関数, 小節番号（なければ-1）]
+function buildVars(S){
+ const vars=[],bv=S.bar||[],cv=S.ctl||[];
+ const each=(n,vals,f,lab,ok=()=>true)=>{for(let i=0;i<n;i++)if(ok(i))vars.push([v=>f(i,v),vals,v=>lab(i,v),i,n])};
+ if(cv.includes('reg'))vars.push([v=>st.reg=v,[0,1],v=>`${ACC?'右手':'左手'}の音域を「${v?'中':'低'}」に`,-1]);
+ if(cv.includes('tr'))vars.push([v=>st.tr=v,[0,SONG.shift],v=>`曲のキーを ${v?SONG.keyName:'C'} に`,-1]);
+ const B_=i=>`${i+1}小節の`;
+ if(ACC){
+  if(bv.includes('inv'))each(NB,[0,1,2],(i,v)=>st.inv[i]=v,(i,v)=>`${B_(i)}転回形を「${INVN[v]}」に`);
+  if(bv.includes('pat'))each(NB,Object.keys(PATN),(i,v)=>st.pat[i]=v,(i,v)=>`${B_(i)}伴奏を「${PATN[v]}」に`);
+  if(bv.includes('bass'))each(NB,Object.keys(BASSN),(i,v)=>st.bass[i]=v,(i,v)=>`${B_(i)}ベースを「${BASSN[v]}」に`);
+ }else{
+  if(bv.includes('lh'))each(NB,S.lhOpts,(i,v)=>st.lh[i]=v,(i,v)=>`${B_(i)}左手を「${LHN[v]}」に`);
+  if(bv.includes('fill'))each(NB,[0,1,2],(i,v)=>st.fill[i]=v,(i,v)=>`${B_(i)}右手に足す音を ${v} 個に`,hasM);
+  if(cv.includes('dbl'))each(NS,[0,1],(k,v)=>st.dbl[k]=v,(k,v)=>`${SEC[k].n} のオクターブ重ねを「${v?'あり':'なし'}」に`,k=>!SEC[k].intro);
+ }
+ if(cv.includes('dyn'))each(NS,[0,1,2],(k,v)=>st.dyn[k]=v,(k,v)=>`${SEC[k].n} の強さを ${DYNL[v]} に`);
+ return vars;
+}
 function solve(){
- const S=P(),R=a=>a[Math.floor(Math.random()*a.length)],vars=[],bv=S.bar||[],cv=S.ctl||[];
- const each=(n,vals,f,ok=()=>true)=>{for(let i=0;i<n;i++)if(ok(i))vars.push([v=>f(i,v),vals])};
- if(cv.includes('reg'))vars.push([v=>st.reg=v,[0,1]]);
- if(cv.includes('tr'))vars.push([v=>st.tr=v,[0,SONG.shift]]);
- if(ACC){if(bv.includes('inv'))each(NB,[0,1,2],(i,v)=>st.inv[i]=v);if(bv.includes('pat'))each(NB,Object.keys(PATN),(i,v)=>st.pat[i]=v);if(bv.includes('bass'))each(NB,Object.keys(BASSN),(i,v)=>st.bass[i]=v)}
- else{if(bv.includes('lh'))each(NB,S.lhOpts,(i,v)=>st.lh[i]=v);if(bv.includes('fill'))each(NB,[0,1,2],(i,v)=>st.fill[i]=v,hasM);if(cv.includes('dbl'))each(NS,[0,1],(k,v)=>st.dbl[k]=v,k=>!SEC[k].intro)}
- if(cv.includes('dyn'))each(NS,[0,1,2],(k,v)=>st.dyn[k]=v);
+ const S=P(),R=a=>a[Math.floor(Math.random()*a.length)],vars=buildVars(S),bv=S.bar||[];
  const copy=()=>JSON.parse(JSON.stringify(st)),keep=copy();
  for(let t=0;t<8;t++){
   if(t>0){st=JSON.parse(JSON.stringify(keep));vars.forEach(([f,vals])=>f(R(vals)));if(ACC&&bv.includes('inv'))st.inv=bestInv().path.slice()}
@@ -206,6 +221,16 @@ function solve(){
   if(allOk())return true;
  }
  st=keep;return false;
+}
+// 「次の1手」：いま見ている区間で、いちばん判定がよくなる1か所の変更を探す
+let nudgeMove=null;
+function nudge(){
+ const S=P(),vars=buildVars(S),kp=JSON.parse(JSON.stringify(st)),base0=score();let best=null;
+ if(allOk()){nudgeMove=null;return null}
+ const inView=([,,,i,n])=>i<0||V.all||(n===NB?(i>=V.a&&i<V.b):(secOf(V.a)===i));
+ for(const [f,vals,lab,i,n] of vars){if(!inView([0,0,0,i,n]))continue;
+  for(const v of vals){st=JSON.parse(JSON.stringify(kp));f(v);const sc=score();if(sc<base0&&(!best||sc<best.sc)){const k=JSON.stringify(st);if(k!==JSON.stringify(kp))best={sc,f,v,text:lab(v)}}}}
+ st=kp;nudgeMove=best;return best;
 }
 // ---- 聴き比べ
 let asked=null;
@@ -233,6 +258,8 @@ const barHTML=i=>{const S=P(),bv=S.bar;let h=`<span class="n">${i+1}</span><span
 let RNG=[36,76];
 function render(){
  const S=P(),cv=S.ctl||[];let ed='<div class="seg" id="demo"></div>';
+ if(SONG.ref)ed+=`<div class="seg"><span class="lbl">お手本</span><button id="refplay">▶ 聴く</button><button id="refshow" class="${showRef?'sel':''}">重ねて表示</button></div>`;
+ ed+='<div class="seg"><button id="nudge" title="いま見ている区間で、判定がいちばんよくなる1か所を教えます">次の1手</button></div>';
  if(cv.includes('tr'))ed+=seg('曲のキー','tr',0,[[0,'C（練習用）'],[SONG.shift,SONG.keyName+'（原曲）']],st.tr);
  if(cv.includes('reg'))ed+=seg(ACC?'右手の音域':'左手の音域','reg',0,[[0,'低'],[1,'中']],st.reg);
  if(!V.all){const k0=secOf(V.a);
@@ -240,6 +267,8 @@ function render(){
   if(cv.includes('dyn'))ed+=seg(`強さ（${SEC[k0].n}）`,'dyn',k0,[[0,'p'],[1,'mf'],[2,'f']],st.dyn[k0]);
   if(cv.includes('dbl')&&!SEC[k0].intro)ed+=seg(`オクターブ重ね（${SEC[k0].n}）`,'dbl',k0,[[0,'なし'],[1,'あり']],st.dbl[k0])}
  $('#ed').innerHTML=ed;demoRow();
+ if(SONG.ref){$('#refshow').onclick=()=>{showRef=!showRef;render()};$('#refplay').onclick=playRef}
+ $('#nudge').onclick=showNudge;
  const n=V.b-V.a;$('#bars').style.display=V.all?'none':'';
  if(!V.all){$('#bars').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;$('#bars').innerHTML=Array.from({length:n},(_,k)=>barHTML(V.a+k)).join('')}
  const a=[...Array(NB).keys()].flatMap(i=>[...barNotes(i),...mel(i)].map(x=>x.midi));RNG=[Math.min(36,...a)-1,Math.max(76,...a)+1];
@@ -251,11 +280,21 @@ document.querySelector('.rol').addEventListener('click',e=>{const b=e.target.clo
  if(d.k==='copy'){const A=SEC[i],B=SEC[A.like];if(A.b-A.a===B.b-B.a){for(const a of ['inv','pat','bass','lh','fill'])for(let j=0;j<A.b-A.a;j++)st[a][A.a+j]=st[a][B.a+j];st.dyn[i]=st.dyn[A.like];st.dbl[i]=st.dbl[A.like]}}
  else if(d.k==='reg'||d.k==='tr')st[d.k]=v;else st[d.k][i]=v;dirty()});
 const UI={get:()=>JSON.parse(JSON.stringify(st)),set:v=>{st=v;clearRes(P().tags.length);render();save()},bars:()=>V.b-V.a,
+ view:i=>[...(showRef?refNotes(V.a+i):[]),...UI.notes(i)],
  notes:i=>[...barNotes(V.a+i),...mel(V.a+i)].map(x=>({...x,vel:Math.round((x.hand==='M'?[72,92,110]:[54,72,90])[st.dyn[secOf(V.a+i)]])})),range:()=>RNG};
 // 音の大きさは STEP 4/5 の強弱（p/mf/f）で変わる。f が従来の最大（RMS −18 dBFS以下／ピーク −6 dBFS以下）
 function schedBar(ctx,dest,t0,i){const d=DYNF[st.dyn[secOf(V.a+i)]],all=UI.notes(i),acc=all.filter(x=>x.hand!=='M'),most=Math.max(1,...acc.map(a=>acc.filter(b=>b.start<=a.start&&a.start<b.start+b.dur).length)),amp=Math.min(.07,.2/most)*d;
  all.forEach(x=>{if(x.hand==='M'?showM:showC)note(ctx,dest,t0+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL*d:amp)})}
 const _exp=exportMidi;exportMidi=async()=>{const k=V;V=ALLV;try{await _exp()}finally{V=k}}; // 書き出しは常に曲全体
+async function playRef(){ // v3のピアノ（お手本）をこの区間だけ聴く。メロディーと一緒に鳴らす
+ await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.1;
+ for(let i=V.a;i<V.b;i++){const o=(i-V.a)*4;if(showM)mel(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,MEL*.9));refNotes(i).forEach(x=>note(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x.midi,.045))}
+ $('#alt').textContent='お手本（REAPER v3のピアノ）を鳴らしています。自分の伴奏はPLAYで聴いて比べましょう'}
+function showNudge(){
+ stop();const m=nudge();
+ if(!m){$('#alt').innerHTML=allOk()?'このSTEPの判定はすべて ○ です。CHECK を押して確かめましょう':'この区間では、1か所の変更でよくなる所が見つかりませんでした。ほかの区間を見るか、REVEAL で解答例を見ます';return}
+ $('#alt').innerHTML=`次の1手：<b>${m.text}</b>　<button id="nudgego">この1手を入れる</button>`;
+ $('#nudgego').onclick=()=>{m.f(m.v);dirty();$('#alt').textContent=`入れました：${m.text}。聴いてみましょう`}}
 function header(){
  $('#steps').innerHTML=STEPS.map((s,k)=>`<button data-s="${k}" class="${k===step?'sel':''}">${s.name}</button>`).join('');
  document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));
