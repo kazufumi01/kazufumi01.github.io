@@ -18,7 +18,7 @@ const SONGS={
    mk('C5 0 4',[['C',0,4]])]},
  // ベートーヴェン「歓喜の歌」（交響曲第9番 第4楽章の主題、1824年。著作権は消滅）。原曲D→Cに移調した学習用の独自編曲
  ode:{id:'ode',title:'歓喜の歌',sub:'ベートーヴェン 交響曲第9番 第4楽章の主題',key:'C',
-  sections:[{n:'Intro',a:0,b:2,intro:true},{n:'A',a:2,b:6},{n:"A'",a:6,b:10},{n:'B',a:10,b:14},{n:"A''",a:14,b:18}],first:1,peak:4,
+  sections:[{n:'Intro',a:0,b:2,intro:true,ch:0},{n:'A',a:2,b:6,ch:0},{n:"A'",a:6,b:10,ch:0},{n:'B',a:10,b:14,ch:1},{n:"A''",a:14,b:18,ch:1}],chapters:[{n:'1 主題（A）',first:1,peak:2},{n:'2 中間部（B）と終わり',first:3,peak:4}],first:1,peak:4,
   bars:(()=>{
    const a1='E4 0 1,E4 1 1,F4 2 1,G4 3 1',a2='G4 0 1,F4 1 1,E4 2 1,D4 3 1',a3='C4 0 1,C4 1 1,D4 2 1,E4 3 1',
     a4='E4 0 1.5,D4 1.5 .5,D4 2 2',a8='D4 0 1.5,C4 1.5 .5,C4 2 2',

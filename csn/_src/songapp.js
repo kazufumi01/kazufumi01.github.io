@@ -6,6 +6,8 @@ const ACC=MODE==='acc',BR=SONG.bars,NB=BR.length,SEC=SONG.sections,NS=SEC.length
 // 章：長い曲は章ごとに5 STEPを進める（選んだ内容は曲全体に残る。判定は今の章の小節だけ）
 const CHS=(SONG.chapters||[{n:'',first:SONG.first,peak:SONG.peak}]).map((c,i)=>{const ss=SEC.filter(x=>(x.ch||0)===i);return {...c,a:Math.min(...ss.map(x=>x.a)),b:Math.max(...ss.map(x=>x.b))}});
 let chap=0;const CH=()=>CHS[chap];
+let V=null; // いま開いている区間（8小節ずつ。ALL=この章全体）
+const SC=()=>V&&!V.all?V:CH(); // 判定の範囲：開いている8小節だけ（ALL のときは章全体）
 const RT={C:0,'C#':1,Db:1,D:2,Eb:3,'D#':3,E:4,F:5,'F#':6,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
 const QV={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],dim7:[0,3,6,9],add9:[0,4,7,2],M7:[0,4,7,11],sus4:[0,5,7],dim:[0,3,6]};
 function cinfo(n){const [a,b]=n.split('/'),m=a.match(/^([A-G][b#]?)(.*)$/),r=(RT[m[1]]+st.tr)%12,iv=QV[m[2]];return {root:r,tones:iv.map(x=>(r+x)%12),bass:b?(RT[b]+st.tr)%12:r,seventh:iv.includes(10)||iv.includes(11)}}
@@ -64,12 +66,12 @@ function barNotes(i){
 }
 // ---- 判定（決定的なルール。耳で聴いた好みは別に残る）
 const TOL=()=>Math.floor((CH().b-CH().a)*.05); // 長い曲では、1〜2小節のはみ出しまでは許す
-const bars_=f=>[...Array(NB).keys()].filter(i=>i>=CH().a&&i<CH().b&&f(i)).map(i=>i+1);
+const bars_=f=>[...Array(NB).keys()].filter(i=>i>=SC().a&&i<SC().b&&f(i)).map(i=>i+1);
 const onsets=i=>BR[i].m.length,busy=i=>onsets(i)>=5;
 function mud(ns){return ns.some(a=>ns.some(b=>a.start<b.start+b.dur&&b.start<a.start+a.dur&&a.midi<48&&b.midi<48&&b.midi>a.midi&&b.midi-a.midi<5))}
 const move=(a,b)=>a.reduce((s,m,k)=>s+Math.abs(m-b[k]),0);
 const melMin=i=>Math.min(999,...MS(i).filter(([,s,d])=>isAcc(s,d)).map(n=>n[0]));
-function plan(inv){let c=0,prev=null;for(let i=0;i<NB;i++)BR[i].c.forEach(x=>{const v=voicing(x[0],inv[i],base());if(prev)c+=move(prev,v);prev=v});return c}
+function plan(inv,a=0,b=NB){let c=0,prev=null;for(let i=a;i<b;i++)BR[i].c.forEach(x=>{const v=voicing(x[0],inv[i],base());if(prev)c+=move(prev,v);prev=v});return c}
 const _bi={},bestInv=()=>_bi[st.reg+':'+st.tr]||(_bi[st.reg+':'+st.tr]=bestInv0());
 function bestInv0(){ // 旋律より下で、移動量が最小の転回形（全小節）
  const bs=base(),vo=(i,v)=>BR[i].c.map(x=>voicing(x[0],v,bs)),pen=(i,v)=>hasM(i)&&Math.max(...vo(i,v).flat())>melMin(i)?1000:0,
@@ -85,7 +87,7 @@ function judge(){
  const out=[],add=(tag,title,grade,text,n=0)=>out.push({tag,title,grade,text,n}),muddy=bars_(i=>mud(barNotes(i)));
  add('low','LOW END',muddy.length?'m':'o',muddy.length?`${muddy.join('・')}小節：C3より下で音の間隔が狭く、濁ります`:'低音は濁りません',muddy.length);
  if(ACC){
-  const cost=plan(st.inv),min=bestInv().cost;
+  const cost=plan(st.inv,SC().a,SC().b),min=plan(bestInv().path,SC().a,SC().b);
   add('lead','VOICE LEADING',cost<=min*1.25+2?'o':cost<=min*1.8+4?'d':'m',`右手の移動は合計 ${cost} 半音（最小 ${min}）`,Math.max(0,cost-min*1.25-2));
   const cross=bars_(i=>hasM(i)&&Math.max(...barNotes(i).filter(x=>x.hand==='R').map(x=>x.midi))>melMin(i));
   add('space','VOCAL SPACE',cross.length<=TOL()?'o':cross.length<=NB/4?'d':'m',cross.length?`${cross.join('・')}小節：右手の和音が歌のメロディーより上に出ます`:'歌のメロディーが一番上で聞こえます',cross.length);
@@ -94,19 +96,19 @@ function judge(){
  }else{
   const hit=bars_(i=>{const ns=[...barNotes(i),...mel(i)],r=ns.filter(x=>x.hand!=='L'),l=ns.filter(x=>x.hand==='L');return l.some(a=>r.some(b=>a.start<b.start+b.dur&&b.start<a.start+a.dur&&a.midi>=b.midi))});
   add('hands','HANDS',hit.length?'m':'o',hit.length?`${hit.join('・')}小節：左手と右手の音域がぶつかります`:'左手と右手は分かれています',hit.length);
-  const mb=[...Array(NB).keys()].filter(i=>hasM(i)&&i>=CH().a&&i<CH().b),thick=mb.filter(i=>st.fill[i]===2).length/mb.length,none=mb.every(i=>!st.fill[i]);
-  add('fill','MELODY',thick>.7||none?'d':'o',thick>.7?'ほとんどの小節が厚く、旋律が埋もれがちです':none?'右手が単音だけです。節目の小節に音を足してみましょう':'厚みに差があり、旋律が聞こえます');
+  const mb=[...Array(NB).keys()].filter(i=>hasM(i)&&i>=SC().a&&i<SC().b),thick=mb.filter(i=>st.fill[i]===2).length/Math.max(1,mb.length),none=mb.every(i=>!st.fill[i]);
+  add('fill','MELODY',thick>.7||(none&&mb.length)?'d':'o',thick>.7?'ほとんどの小節が厚く、旋律が埋もれがちです':(none&&mb.length)?'右手が単音だけです。節目の小節に音を足してみましょう':'厚みに差があり、旋律が聞こえます');
   const bz=bars_(i=>busy(i)&&(st.lh[i]==='alb'||st.lh[i]==='broken'));
   add('dense','DENSITY',bz.length>TOL()?'d':'o',bz.length?`${bz.join('・')}小節：旋律が細かいので、左手は伸ばす形が合います`:'旋律と左手の動きの量が合っています',bz.length);
  }
  if(SONG.rhFixed){const bad=bars_(i=>{const r=SONG.ref[i].filter(x=>x[1]===0&&x[0]<60);if(!r.length||!(BR[i].c&&BR[i].c.length))return false;const lo=Math.min(...r.map(x=>x[0]));if(((lo+st.tr-cinfo(BR[i].c[0][0]).root)%12+12)%12!==0)return false;/* 原曲の最低音が根音でない小節は対象外 */const mine=barNotes(i).filter(x=>x.hand==='L'&&x.start===0);return !(mine.length&&((Math.min(...mine.map(x=>x.midi))-lo-st.tr)%12+12)%12===0)});
   add('match','LIKE THE SCORE',bad.length?'d':'o',bad.length?`${bad.join('・')}小節：原曲の左手の最初の音（根音）と違います。左手の音域を「低」にして、根音から始まる形にします`:'左手の最初の音が原曲と同じです',bad.length)}
- const F=CH().first,Pk=CH().peak,d=wSec(Pk)-wSec(F);
- add('contrast','CONTRAST',d>=.5?'o':d>0?'d':'m',d>=.5?`盛り上がり（${SEC[Pk].n}）が最初（${SEC[F].n}）より厚く動きます`:`盛り上がり（${SEC[Pk].n}）を、最初（${SEC[F].n}）より厚く・動きを多くしましょう`,Math.max(0,.5-d)*10);
+ const F=CH().first,Pk=CH().peak,d=wSec(Pk)-wSec(F),multi=F!==Pk;
+ if(multi)add('contrast','CONTRAST',d>=.5?'o':d>0?'d':'m',d>=.5?`盛り上がり（${SEC[Pk].n}）が最初（${SEC[F].n}）より厚く動きます`:`盛り上がり（${SEC[Pk].n}）を、最初（${SEC[F].n}）より厚く・動きを多くしましょう`,Math.max(0,.5-d)*10);
  const dd=st.dyn[Pk]-st.dyn[F];
- add('dyn','DYNAMICS',dd>0?'o':dd===0?'d':'m',dd>0?`${SEC[F].n} は ${DYNL[st.dyn[F]]}、${SEC[Pk].n} は ${DYNL[st.dyn[Pk]]}。盛り上がりが大きく聞こえます`:dd===0?`${SEC[F].n} と ${SEC[Pk].n} が同じ強さです。盛り上がりを強く（または最初を弱く）しましょう`:`${SEC[F].n} より ${SEC[Pk].n} が弱くなっています`);
+ if(!multi)add('dyn','DYNAMICS','o',`${SEC[F].n} の強さは ${DYNL[st.dyn[F]]} です。聴いて、曲に合う強さを選びましょう`);else add('dyn','DYNAMICS',dd>0?'o':dd===0?'d':'m',dd>0?`${SEC[F].n} は ${DYNL[st.dyn[F]]}、${SEC[Pk].n} は ${DYNL[st.dyn[Pk]]}。盛り上がりが大きく聞こえます`:dd===0?`${SEC[F].n} と ${SEC[Pk].n} が同じ強さです。盛り上がりを強く（または最初を弱く）しましょう`:`${SEC[F].n} より ${SEC[Pk].n} が弱くなっています`);
  const L=CH().b-1,calm=ACC?st.pat[L]==='block'||st.pat[L]==='off':['root','fifth','oct'].includes(st.lh[L]);
- add('ending','ENDING',calm?'o':'d',calm?'最後の小節は静かに終わります':`最後（${L+1}小節）は動かさず、伸ばして終わると終止感が出ます`);
+ if(CH().b===NB)add('ending','ENDING',calm?'o':'d',calm?'最後の小節は静かに終わります':`最後（${L+1}小節）は動かさず、伸ばして終わると終止感が出ます`);
  if(SONG.shift){const ok=st.tr===SONG.shift;add('key','KEY',ok?'o':'d',ok?`原曲のキー（${SONG.keyName}）で仕上がっています`:`ここまでは弾きやすい C で作りました。最後に原曲のキー（${SONG.keyName}）へ移して仕上げます`)}
  return out;
 }
@@ -217,19 +219,19 @@ const HINTS=ACC?{
  ending:'最後の小節は左手を伸ばして、静かに終わると終止感が出ます。',
  match:'原曲の左手は、小節の頭にコードの根音を弾きます。左手の音域を「低」にして、根音から始まる形を選びます。'};
 if(SONG.shift){const L=STEPS[STEPS.length-1];L.tags=[...L.tags,'key'];L.ctl=[...L.ctl,'tr']}
-let step=0,V=null;
+let step=0;
 const SV=SEC.flatMap(s=>{const n=s.b-s.a,k=Math.ceil(n/8),w=n/k;return Array.from({length:k},(_,j)=>({a:s.a+j*w,b:s.a+(j+1)*w,n:k>1?`${s.n} ${j+1}/${k}`:s.n,c:s.ch||0}))}); // 8小節を超える区間は前半・後半に分けて表示
 const ALLS=CHS.map((c,i)=>({a:c.a,b:c.b,all:true,n:CHS.length>1?'ALL（この章）':'ALL（通し）',c:i})),WHOLE={a:0,b:NB,all:true};
 const PATH=[];CHS.forEach((_,c)=>STEPS.forEach((S,k)=>{SV.filter(v=>v.c===c).forEach(v=>PATH.push({c,k,v}));if(k===STEPS.length-1)PATH.push({c,k,v:ALLS[c]})}));
 const P=()=>STEPS[step];
-const results=()=>{const S=P(),r=judge();if(S.use){const [ok,t]=S.use();r.unshift({tag:'use',title:'VARIATION',grade:ok?'o':'m',text:ok?'形の変化がついています':t})}return r.filter(x=>S.tags.includes(x.tag))};
+const results=()=>{const S=P(),r=judge();if(S.use&&(V.all||V.b-V.a>=2)){const [ok,t]=S.use();r.unshift({tag:'use',title:'VARIATION',grade:ok?'o':'m',text:ok?'形の変化がついています':t})}const F=CH().first,Pk=CH().peak;return r.filter(x=>S.tags.includes(x.tag)).filter(x=>V.all||(!['contrast','ending','key'].includes(x.tag)&&(x.tag!=='dyn'||F===Pk||[F,Pk].includes(secOf(V.a)))))};
 const score=()=>results().reduce((a,x)=>a+(x.grade==='o'?0:(x.grade==='d'?1000:2000)+x.n),0);
 const allOk=()=>results().every(x=>x.grade==='o');
 // ---- 解答例：このSTEPで選べるものだけを変えて、全項目○になる組み合わせを探す
 // このSTEPで選べるものの一覧：[setter, 値の候補, 説明文を作る関数, 小節番号（なければ-1）]
 function buildVars(S){
  const vars=[],bv=S.bar||[],cv=S.ctl||[];
- const each=(n,vals,f,lab,ok0=()=>true)=>{const ok=i=>ok0(i)&&(n===NB?(i>=CH().a&&i<CH().b):((SEC[i].ch||0)===chap));for(let i=0;i<n;i++)if(ok(i))vars.push([v=>f(i,v),vals,v=>lab(i,v),i,n])};
+ const each=(n,vals,f,lab,ok0=()=>true)=>{const ok=i=>ok0(i)&&(n===NB?(i>=SC().a&&i<SC().b):((SEC[i].ch||0)===chap));for(let i=0;i<n;i++)if(ok(i))vars.push([v=>f(i,v),vals,v=>lab(i,v),i,n])};
  if(cv.includes('reg'))vars.push([v=>st.reg=v,[0,1],v=>`${ACC?'右手':'左手'}の音域を「${v?'中':'低'}」に`,-1]);
  if(cv.includes('tr'))vars.push([v=>st.tr=v,[0,SONG.shift],v=>`曲のキーを ${v?SONG.keyName:'C'} に`,-1]);
  const B_=i=>`${i+1}小節の`;
@@ -245,10 +247,11 @@ function buildVars(S){
  if(cv.includes('dyn'))each(NS,[0,1,2],(k,v)=>st.dyn[k]=v,(k,v)=>`${SEC[k].n} の強さを ${DYNL[v]} に`);
  return vars;
 }
-function solve(){
- const S=P(),R=a=>a[Math.floor(Math.random()*a.length)],vars=buildVars(S),bv=S.bar||[];
+function solve(){for(let k=0;k<4;k++)if(solve0(k<3))return true;return false} // 乱数の運が悪い場合に備えて数回やり直す
+function solve0(fixReg){ // fixReg：ほかの章で決めた「音域」は動かさずに探す
+ const S=P(),R=a=>a[Math.floor(Math.random()*a.length)],bv=S.bar||[];let vars=buildVars(S);if(fixReg)vars=vars.filter(v=>v[3]!==-1||/キー/.test(v[2](0)));
  const copy=()=>JSON.parse(JSON.stringify(st)),keep=copy();
- for(let t=0;t<14;t++){
+ for(let t=0;t<30;t++){
   if(t>0){st=JSON.parse(JSON.stringify(keep));vars.forEach(([f,vals])=>f(R(vals)));if(ACC&&bv.includes('inv'))st.inv=bestInv().path.slice()}
   let best=score();
   for(let pass=0;pass<4&&!allOk();pass++){ // 1つずつ、全部の値を試して一番よいものを残す
@@ -353,8 +356,22 @@ $('#newq').onclick=()=>{const i=cur();if(i>=0&&i<PATH.length-1)goto(PATH[i+1]);e
 $('#song').onchange=e=>{e.target.blur();const v=[...SV.filter(v=>v.c===chap),ALLS[chap]][+e.target.value];setStep(step,v)};
 $('#gen').onclick=()=>{stop();const f=fresh(),S=P();for(const k of [...(S.bar||[]),...(S.ctl||[])])st[k]=Array.isArray(f[k])?f[k].slice():f[k];$('#alt').textContent='このSTEPの選択を最初に戻しました';dirty()};
 $('#check').onclick=()=>{stop();const r=results();showRes(r,['how',...P().tags.slice(0,1)]);
- if(step===STEPS.length-1&&r.every(x=>x.grade==='o'))$('#alt').textContent='完成！ ALL で通して聴いて、MIDI書出で保存できます'};
+ if(step===STEPS.length-1&&V.all&&r.every(x=>x.grade==='o'))$('#alt').textContent='完成！ ALL で通して聴いて、MIDI書出で保存できます'};
 $('#reveal').onclick=()=>{stop();const keep=JSON.parse(JSON.stringify(st)),found=solve();if(!found)st=keep;render();record();save();$('#check').click();$('#alt').textContent=found?'解答例を入れました':'全項目○の解答例は見つかりませんでした'};
+// ---- 段階採点：各項目を★1〜5で。点数は★の平均を100点満点に直したもの（合唱以降のアプリも同じ）
+const STAR=x=>x.grade==='o'?5:x.grade==='d'?(x.n<=1?4:3):(x.n<=2?2:1);
+const STARW=['','ここを直そう','もう一息','あと少し','いい感じ','とても良い'];
+function RESFMT(r,learn){
+ if(!r.length){$('#res').innerHTML='<div class="card"><b>この区間はこのSTEPの判定がありません</b><small>強さ（p・mf・f）は、章のいちばん最初と盛り上がりの区間で決めます。ほかの区間でも自由に選んで聴けます。NEXT で進みましょう。</small></div>';return}
+ const ok=r.every(x=>x.grade==='o'),want=ok?learn:r.filter(x=>x.grade!=='o').sort((a,b)=>STAR(a)-STAR(b)).map(x=>x.tag).slice(0,3);openHints(want);
+ const no=t=>HINT_TAGS.indexOf(t)+1,pt=Math.round(r.reduce((a,x)=>a+STAR(x),0)/r.length*20),where=V.all?'この章全体':`いま開いている${V.b-V.a}小節`;
+ const star=n=>'<span class="stars">'+'★'.repeat(n)+'<span style="opacity:.3">'+'★'.repeat(5-n)+'</span></span>';
+ const worst=r.filter(x=>x.grade!=='o').sort((a,b)=>STAR(a)-STAR(b))[0];
+ const head=ok?`<div class="win">${where}は完成！<small>${pt}点。すべての項目が ★5 です。つぎは別の区間を選ぶか、NEXT で進みましょう</small></div>`
+  :`<div class="score"><b>${pt}</b><span>点（${where}）</span><small>${pt>=80?'いい感じです。あと少し！':pt>=60?'半分以上できています。':'まずは1か所だけ直してみましょう。'}いちばん伸びるのは「${worst.title}」</small></div>`;
+ $('#res').innerHTML=head+r.map((x,k)=>{const n=STAR(x);return `<div class="card ${x.grade==='o'?'':x.grade}"><b>${k+1} ${x.title}　${star(n)} <em style="font-style:normal;font-weight:400;font-size:12px">${STARW[n]}</em></b><small>${x.text}</small>${x.grade==='o'?'':`<span class="to">→ ヒント ${no(x.tag)}</span>`}</div>`}).join('');
+ $('#res').scrollIntoView({block:'nearest'});
+}
 /*COMMON*/
 bindCommon();
 setStep(0);

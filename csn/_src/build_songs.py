@@ -8,7 +8,7 @@ D=Path(__file__).resolve().parent;ROOT=D.parent.parent
 rd=lambda n:(D/n).read_text('utf8')
 css=rd('tpl020.html').split('<style>')[1].split('</style>')[0].replace('/*NAVCSS*/','')
 shell=rd('shell030.html')
-EXTRA='''.song .bar .ch{font-size:12px;font-weight:700;text-align:center;color:#8BE9FF;min-height:15px;display:block}.song .bar .sl{display:block}#standin{margin:6px 12px;padding:8px 12px;font-size:12px;line-height:1.6;color:var(--sub);border-left:3px solid var(--target)}
+EXTRA='''#res .score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--target)}#res .score b{font-size:30px;color:var(--target);line-height:1}#res .score small{flex-basis:100%;color:var(--sub);font-size:12px}.stars{color:#FFC857;letter-spacing:1px}#chap{margin-right:6px}.song .bar .ch{font-size:12px;font-weight:700;text-align:center;color:#8BE9FF;min-height:15px;display:block}.song .bar .sl{display:block}#standin{margin:6px 12px;padding:8px 12px;font-size:12px;line-height:1.6;color:var(--sub);border-left:3px solid var(--target)}
 .csn-nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--sub)}.csn-nav a{color:var(--sub);text-decoration:none}.csn-nav a:hover{color:var(--text);text-decoration:underline}.csn-nav a[aria-current]{color:var(--text);font-weight:700}.task .chip{flex:none}
 .csn-foot{padding:14px 12px 20px;font-size:12px;color:var(--sub)}.csn-foot a{color:var(--sub)}'''
 APPS=[('045','Song Backing','acc','practice','弾き語り伴奏'),('055','Song Solo','solo','practice','ピアノソロ'),('057','Classic Solo','solo','ode','クラシックのピアノソロ（編曲）'),('058','Classic Original','solo','elise','クラシックのピアノソロ（原曲）')]
@@ -17,8 +17,9 @@ BANNER={'elise':'曲：<b>エリーゼのために</b>（ベートーヴェン W
 HOWTO='''<details id="standin" open style="margin-top:0"><summary style="cursor:pointer;font-weight:700;color:var(--text)">はじめての人へ：使い方（30秒）</summary><ol style="margin:6px 0 0 18px;padding:0">
 <li><b>PLAY</b>（またはスペースキー）で曲を聴きます。上の「聴く」を押すと、2つの弾き方を聞き比べられます。</li>
 <li>画面の下のボタンで、小節ごとに弾き方を選びます。選ぶたびに音と画面が変わります。迷ったら「<b>次の1手</b>」を押すと、いちばん効く1か所を教えます。</li>
-<li><b>CHECK</b> で判定します。△や×の項目は、左のヒントの番号を読みます。わからないときは <b>REVEAL</b> で解答例を入れられます。</li>
-<li><b>NEXT →</b> で次の区間、次のSTEPへ進みます。5 STEP終えると1曲が完成して、MIDIで書き出せます。</li></ol></details>'''
+<li><b>CHECK</b> で、いま開いている8小節だけを採点します（項目ごとに★1〜5と100点満点）。点が低い項目は、左のヒントの番号を読みます。わからないときは <b>REVEAL</b> で解答例を入れられます。</li>
+<li><b>NEXT →</b> で次の区間、次のSTEPへ進みます。5 STEP終えると1曲が完成して、MIDIで書き出せます。</li>
+<li>作る順番は自由です。上の「章」はサビ（または主題）から始まります。区間の選択で、好きな8小節から作ってかまいません。</li></ol></details>'''
 def nav(n):
     return '<nav class="csn-nav"><a href="/ja/#compose">← 作曲・編曲の目次</a>'+''.join(f'<a href="/csn/{a}/"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t}</a>' for a,t,*_ in APPS)+'</nav>'
 def build(n,t,mode,song,jp,standalone=False,extra=''):

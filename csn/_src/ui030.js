@@ -67,6 +67,7 @@ function setHints(H){HINT_TAGS=Object.keys(H);$('#hints').innerHTML=Object.value
 function openHints(want){document.querySelectorAll('#hints .hint').forEach((e,i)=>{const on=want.includes(HINT_TAGS[i]);e.classList.toggle('on',on);e.classList.toggle('pick',on)})}
 const clearRes=n=>{if(Object.keys(BAD).length){BAD={};draw()}$('#res').innerHTML=`<span style="color:var(--sub)">CHECK を押すと${n}観点で判定します。</span>`;document.querySelectorAll('.hint.pick').forEach(e=>e.classList.remove('pick'))};
 function showRes(r,learn){
+ if(typeof RESFMT==='function')return RESFMT(r,learn);
  const ok=r.every(x=>x.grade==='o'),want=ok?learn:r.filter(x=>x.grade!=='o').map(x=>x.tag).slice(0,3);openHints(want);
  const no=t=>HINT_TAGS.indexOf(t)+1,mk={o:'○',d:'△',m:'×'};
  $('#res').innerHTML=(ok?'<div class="win">正解！<small>すべての項目が ○ です</small></div>':'')+r.map((x,k)=>`<div class="card ${x.grade==='o'?'':x.grade}"><b>${k+1} ${x.title}　${mk[x.grade]}</b><small>${x.text}</small>${x.grade==='o'?'':`<span class="to">→ ヒント ${no(x.tag)}</span>`}</div>`).join('')+(ok?`<div style="font-size:12px;color:var(--target);font-weight:700">この問題で押さえること → ヒント ${want.map(no).join('・')}</div>`:'');
