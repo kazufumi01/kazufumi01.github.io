@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""曲を完成させるCSN（045 弾き語り伴奏／055 ピアノソロ／057 クラシックのピアノソロ）を作る。
+実行：python3 csn/_src/build_songs.py [出力先ディレクトリ]   既定は csn/045 csn/055 csn/057 （noindex、サイトのメニューには未掲載）
+曲データは songs.js、エンジンは songapp.js、共通部分は ui030.js・common.js・tpl020.html のCSS。"""
+import re,sys,json
+from pathlib import Path
+D=Path(__file__).resolve().parent;ROOT=D.parent.parent
+rd=lambda n:(D/n).read_text('utf8')
+css=rd('tpl020.html').split('<style>')[1].split('</style>')[0].replace('/*NAVCSS*/','')
+shell=rd('shell030.html')
+EXTRA='''.song .bar .ch{font-size:12px;font-weight:700;text-align:center;color:#8BE9FF;min-height:15px;display:block}.song .bar .sl{display:block}#standin{margin:6px 12px;padding:8px 12px;font-size:12px;line-height:1.6;color:var(--sub);border-left:3px solid var(--target)}
+.csn-nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--sub)}.csn-nav a{color:var(--sub);text-decoration:none}.csn-nav a:hover{color:var(--text);text-decoration:underline}.csn-nav a[aria-current]{color:var(--text);font-weight:700}.task .chip{flex:none}
+.csn-foot{padding:14px 12px 20px;font-size:12px;color:var(--sub)}.csn-foot a{color:var(--sub)}'''
+APPS=[('045','Song Backing','acc','practice','弾き語り伴奏'),('055','Song Solo','solo','practice','ピアノソロ'),('057','Classic Solo','solo','ode','クラシックのピアノソロ')]
+BANNER={'bouquet':'曲：<b>明日からの花束</b>（Emi Uruha／Johan Plus Kei）。非公開の試作です。原曲のホ長調を、はじめは弾きやすい C に移して作り、最後の STEP でホ長調に戻します。メロディーは8分音符に丸めています。','practice':'曲：<b>Practice Song</b>（学習用のオリジナル8小節・仮）。『明日からの花束』の曲データが入るまでの練習用で、完成した仕組みはそのまま差し替えられます。',
+ 'ode':'曲：<b>歓喜の歌</b>（ベートーヴェン 交響曲第9番 第4楽章の主題、1824年。作曲者の著作権は消滅）。原曲のニ長調をハ長調にした学習用の独自編曲で、メロディーは原曲、伴奏はこのアプリで自分で作ります。'}
+def nav(n):
+    return '<nav class="csn-nav"><a href="/ja/#compose">← 作曲・編曲の目次</a>'+''.join(f'<a href="/csn/{a}/"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t}</a>' for a,t,*_ in APPS)+'</nav>'
+def build(n,t,mode,song,jp,standalone=False,extra=''):
+    songs=rd('songs.js')+extra
+    js=f"const APP='CSN{n}',MODE='{mode}';\n"+songs+(f"\nconst SONG=BOUQUET;\n" if song=='bouquet' else f"\nconst SONG=SONGS['{song}'];\n")+rd('judge.js')+'\n'+rd('ui030.js')+rd('songapp.js').replace('/*COMMON*/',rd('common.js'))
+    s=shell.replace('%BRAND%','CSN'+n).replace('%BODY%','song arr m030').replace('%GEN%','↺ このSTEPをやり直す').replace('%RVTIP%','このSTEPで選べるものの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて、一度自分で選んでみましょう。').replace('/*SCRIPT*/',js).replace('/*CSS020*/',css).replace('/*NAVCSS*/',EXTRA)
+    title=f'CSN{n} {t}｜{jp}'
+    head=f'<title>{title}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0E1115"><link rel="icon" href="data:,">'
+    s=s.replace('%HEAD%',head).replace('%NAV%',nav(n)+f'<div id="standin">{BANNER[song]}</div>').replace('%FOOT%','<footer class="csn-foot">by <a href="/ja/#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida</footer>')
+    if standalone:
+        s=s.replace('<script src="/assets/site/bar.js"></script>','').replace('<meta name="robots" content="noindex">','<meta name="claude:search" content="ピアノの伴奏やソロを、STEPを進めながら自分で選んで曲を完成させる練習アプリ。ピアノロールの画面で転回形・伴奏パターン・左手の形・右手の厚み・強弱を選び、音で聴いて判定し、最後にMIDIで書き出せる。暗い青黒の楽器風の画面。">')
+    return s
+if __name__=='__main__':
+    out=Path(sys.argv[1]) if len(sys.argv)>1 else None
+    if len(sys.argv)>2: # 非公開の曲データ（リポジトリに入れない）：python3 build_songs.py 出力先 bouquet.js
+        ex=Path(sys.argv[2]).read_text('utf8')
+        for a,t,mode,song,jp in APPS[:2]:
+            p=out/f'csn{a}-bouquet.html';p.write_text(build(a,t,mode,'bouquet',jp,True,ex),'utf8');print('wrote',p)
+        sys.exit()
+    for a,t,mode,song,jp in APPS:
+        if out: p=out/f'csn{a}.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(build(a,t,mode,song,jp,True),'utf8')
+        else: p=ROOT/f'csn/{a}/index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(build(a,t,mode,song,jp),'utf8')
+        print('wrote',p,p.stat().st_size)
