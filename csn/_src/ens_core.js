@@ -22,7 +22,7 @@ const btn=(k,i,v,t,on,dis)=>`<button data-k="${k}" data-i="${i}" data-v="${v}" c
 const seg=(label,k,i,opts,cur)=>`<div class="seg"><span class="lbl">${label}</span>${opts.map(([v,t])=>btn(k,i,v,t,String(cur)===String(v))).join('')}</div>`;
 let RNG=[36,76];
 function render(){
- const S=P();$('#ed').innerHTML='<div class="seg" id="demo"></div>'+edHTML();demoRow();
+ const S=P();$('#ed').innerHTML='<div class="seg" id="demo"></div>'+'<div class="seg"><button id="nudge" title="いま見ている区間で、判定がいちばんよくなる1か所を教えます">次の1手</button></div>'+edHTML();demoRow();$('#nudge').onclick=showNudge;
  const n=V.b-V.a;const NOB=typeof NOBARS!=='undefined'&&NOBARS;$('#bars').style.display=V.all||NOB?'none':'';
  if(!V.all&&!NOB){$('#bars').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;$('#bars').innerHTML=Array.from({length:n},(_,k)=>barHTML(V.a+k)).join('')}
  const a=allNotes().map(x=>x.midi);RNG=[Math.min(...a)-2,Math.max(...a)+2];
@@ -33,6 +33,20 @@ document.querySelector('.rol').addEventListener('click',e=>{const b=e.target.clo
 // 画面に出す小節ぶんの音（再生・書き出し・ロールが使う）
 function schedBar(ctx,dest,t0,i){const all=UI.notes(i);all.forEach(x=>{if(playFilter(x)&&(x.hand==='M'?showM:showC))playNote(ctx,dest,t0+tm(x.start)*SPB,(tm(x.start+x.dur)-tm(x.start))*SPB*.92,x)})}
 const _exp=exportMidi;exportMidi=async()=>{const k=V;V=ALLV;try{await _exp()}finally{V=k}};
+// 次の1手：いま見ている区間で、判定がいちばんよくなる1か所を教える（REVEALと同じ「選べるもの」から探す）
+function nudge(){
+ const kp=JSON.stringify(st),base0=score();let best=null;if(allOk())return null;
+ for(const wide of [false,true]){ // 見ている区間で見つからなければ、曲全体から探す
+  for(const [f,vals,lab,inv] of nudgeVars(P())){if(!wide&&!inv())continue;
+   for(const v of vals){st=JSON.parse(kp);f(v);const sc=score();if(sc<base0&&(!best||sc<best.sc)&&JSON.stringify(st)!==kp)best={sc,f,v,text:lab(v),wide}}}
+  if(best)break}
+ st=JSON.parse(kp);return best;
+}
+function showNudge(){
+ stop();const m=nudge();
+ if(!m){$('#alt').innerHTML=allOk()?'このSTEPの判定はすべて ○ です。CHECK を押して確かめましょう':'この区間では、1か所の変更でよくなる所が見つかりませんでした。ほかの区間を見るか、REVEAL で解答例を見ます';return}
+ $('#alt').innerHTML=`次の1手：${m.wide?'（この区間ではなく）':''}<b>${m.text}</b>　<button id="nudgego">この1手を入れる</button>`;
+ $('#nudgego').onclick=()=>{m.f(m.v);dirty();$('#alt').textContent=`入れました：${m.text}。聴いてみましょう`}}
 function header(){
  $('#steps').innerHTML=STEPS.map((s,k)=>`<button data-s="${k}" class="${k===step?'sel':''}">${s.name}</button>`).join('');
  document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));

@@ -92,6 +92,14 @@ function overlap(p,q){if(big(p,q))return false;for(let x=0;x<3;x++){if(q[x+1]>p[
 const par_=j=>j>0&&parallel(vs(j-1),vs(j));
 const innerMove=(a,b)=>Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
 const bassLeap=(a,b)=>{if(big(a,b))return false;const d=Math.abs(a[3]-b[3]);return d>9&&d!==12};
+function nudgeVars(S){
+ const out=[],nm={b:'ベース',sp:'ひろげ方',db:'かさねる音'},vn={b:v=>ROLE[v],sp:v=>v?'Open':'Close',db:v=>ROLE[v]};
+ for(let j=0;j<NSL;j++){const sl=SL[j],inv=()=>V.all||(sl.i>=V.a&&sl.i<V.b);
+  for(const d of S.bar){if(d==='db'&&!sl.tri)continue;const vals=(d==='b'?[0,1,2,3]:d==='sp'?[0,1]:[0,1,2]).filter(v=>AVAIL(j,d,v));
+   out.push([v=>{const w=wantOf(j);w[d]=v;st.pick[j]=resolve(j,w,cur_(j).v)},vals,v=>`${sl.i+1}小節（${chLab(sl.cn)}）の${nm[d]}を ${vn[d](v)} に`,inv])}}
+ return out;
+}
+const _mic={};
 function minInner(){ // 内声の動きの最小（このSTEPの判定項目を守ったうえで。動かせない項目は今の選択のまま）
  const dims=P().bar,T=P().tags,ok=(j,c)=>{const f=wantOf(j),sl=SL[j];
   if(!(dims.includes('b')||c.b===f.b)||!(dims.includes('sp')||c.sp===f.sp)||!(dims.includes('db')||!sl.tri||c.db===f.db||c.db===-1))return false;
@@ -104,7 +112,7 @@ function minInner(){ // 内声の動きの最小（このSTEPの判定項目を�
  for(let j=1;j<NSL;j++)dp=use(j).map(c=>{const g=dp.filter(d=>good(d,c)),src=g.length?g:dp;return {c:Math.min(...src.map(d=>d.c+innerMove(d.v,c.v))),v:c.v}});
  return Math.min(...dp.map(d=>d.c));
 }
-const minI=minInner;
+const minI=()=>{const dims=P().bar,k=STEPS.indexOf(P())+':'+st.tr+':'+st.ens+':'+SL.map((s,j)=>{const f=wantOf(j);return (dims.includes('b')?'':f.b)+(dims.includes('sp')?'':f.sp)+(dims.includes('db')?'':f.db)}).join('');return _mic[k]===undefined?(_mic[k]=minInner()):_mic[k]};
 const LT=()=>(keyRoot()+11)%12; // 導音
 const isLT=(j,v)=>{const s=SL[j];return v%12===LT()&&s.pcs.some(p=>(p+st.tr)%12===LT())};
 const openR=k=>{let n=0,o=0;for(let j=0;j<NSL;j++)if(SEC[k].a<=SL[j].i&&SL[j].i<SEC[k].b&&AVAIL(j,'sp',1)){n++;o+=cur_(j).sp}return n?o/n:0};
@@ -122,7 +130,7 @@ function judge(){
  // 内声のなめらかさ
  let mv=0,ov=[];for(let j=1;j<NSL;j++){mv+=innerMove(vs(j-1),vs(j));if(overlap(vs(j-1),vs(j)))ov.push(j)}
  const mi=minI(),ratio=mv/Math.max(1,mi);
- add('smooth','SMOOTH',ratio<=1.35&&!ov.length?'o':ratio<=2?'d':'m',`内声（A・T）の動きは合計 ${mv} 半音（いちばん少ない場合 ${mi}）${ov.length?`。声が追い越す所：${ov.map(j=>SL[j].i+1).join('・')}小節`:''}`,Math.max(0,mv-mi*1.35)+ov.length*5);
+ add('smooth','SMOOTH',ratio<=1.6&&!ov.length?'o':ratio<=2.4?'d':'m',`内声（A・T）の動きは合計 ${mv} 半音（いちばん少ない場合 ${mi}）${ov.length?`。声が追い越す所：${ov.map(j=>SL[j].i+1).join('・')}小節`:''}`,Math.max(0,mv-mi*1.6)+ov.length*5);
  // 重ねる音
  const lt=bars_(j=>{const v=vs(j);return v.filter(m=>isLT(j,m)).length>1||v.filter(m=>m%12===(SL[j].pcs[3]+st.tr)%12&&SL[j].sev).length>1}),th=SL.filter((s,j)=>s.tri&&cur_(j).db===1).length/Math.max(1,SL.filter(s=>s.tri).length);
  add('dbl','DOUBLING',lt.length?'m':th>.5?'d':'o',lt.length?`${lt.join('・')}小節：導音（シ）か7th を重ねています。ここは重ねないでください`:th>.5?'3rdを重ねる所が半分を超えています。基本はルートを重ねます':'重ねる音は適切です',lt.length);
@@ -181,19 +189,19 @@ function runDP(s,v,dims,mode){
  const keep=st;st=s;const js=[...Array(NSL).keys()].filter(j=>SL[j].i>=v.a&&SL[j].i<v.b),fixed={};
  js.forEach(j=>fixed[j]=wantOf(j));
  const ok=(j,c)=>{const f=fixed[j];if(!dims.includes('b')&&c.b!==f.b)return false;if(!dims.includes('sp')&&c.sp!==f.sp)return false;if(!dims.includes('db')&&SL[j].tri&&c.db!==f.db&&c.db!==-1)return false;return true};
- const node=(j,c)=>{const sl=SL[j];let x=0;
+ const T=P().tags,node=(j,c)=>{const sl=SL[j];let x=0;
   if(sl.pcs.length&&c.v.some((m,k)=>isLT(j,m)&&(k>0?true:false)&&c.v.filter(n=>isLT(j,n)).length>1))x+=1000;
   if(c.v.filter(m=>isLT(j,m)).length>1)x+=1000;
   if(sl.sev&&c.v.filter(m=>m%12===(sl.pcs[3]+st.tr)%12).length>1)x+=1000;
   if(c.db===1)x+=8;if(c.db===2)x+=3;
-  if(sl.slash===undefined&&c.b===2&&!sl.last)x+=300;
+  if(sl.slash===undefined&&c.b===2&&!sl.last)x+=T.includes('bass')?300:30;
   if(sl.last&&c.b!==0&&sl.slash===undefined)x+=3000;
   if(dims.includes('sp')&&mode!=='wild'&&P().tags.includes('contrast')){const k=secOf_(sl.i);if(k===SF&&c.sp===1)x+=WC;if(k===SP&&c.sp===0)x+=WC}
   return x};
  const tr_=(p,c)=>{let x=mode==='wild'?-3*innerMove(p.v,c.v):6*innerMove(p.v,c.v)+Math.abs(p.v[3]-c.v[3])*.6;
-  if(mode!=='wild'&&mode!=='par'&&parallel(p.v,c.v))x+=1500;
+  if(mode!=='wild'&&mode!=='par'&&parallel(p.v,c.v))x+=T.includes('par')?1500:20;
   if(mode!=='wild'&&overlap(p.v,c.v))x+=60;
-  if(mode!=='wild'&&bassLeap(p.v,c.v))x+=400;
+  if(mode!=='wild'&&bassLeap(p.v,c.v))x+=T.includes('bass')?400:10;
   if(dims.includes('sp')&&mode!=='wild'&&p.sp!==c.sp)x+=P().tags.includes('space')?WC*.7+1:1;
   return x};
  let layer=null,prevJ=null;const back=[];

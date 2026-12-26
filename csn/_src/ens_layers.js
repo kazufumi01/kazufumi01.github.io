@@ -208,6 +208,14 @@ function edHTML(){
  return h;
 }
 const barHTML=i=>'';
+function nudgeVars(S){
+ const out=[],bv=S.bar,cv=S.ctl||[];
+ SEC.forEach((sc,k)=>{if(sc.intro)return;const inv=()=>V.all||secOf_(V.a)===k,nm=sc.n;
+  if(bv.includes('M')||cv.includes('oct'))out.push([v=>st.oct[k]=v,[-1,0,1],v=>`${nm}：メロディーの高さを ${['1オクターブ下','そのまま','1オクターブ上'][v+1]} に`,inv]);
+  bv.forEach(r=>out.push([v=>st.sel[r][k]=v,ROLE[r].opts.map((_,q)=>q),v=>`${nm}：${ROLE[r].label.split('（')[0]} を ${ROLE[r].opts[v].n} に`,inv]));
+  if(cv.includes('dyn'))out.push([v=>st.dyn[k]=v,[0,1,2],v=>`${nm}：強さを ${DYNL[v]} に`,inv])});
+ return out;
+}
 // ---- 解答探し：楽器の割り当てを1つずつ全部試して、いちばん点がよいものを残す
 const score=()=>results().reduce((a,x)=>a+(x.grade==='o'?0:(x.grade==='d'?1000:2000)+x.n),0)+activeSecs().reduce((a,k)=>a+(3.5-opt('M',k).pw)*.02,0); // 同点なら、よく通る楽器を
 const results=()=>judge().filter(x=>P().tags.includes(x.tag));
