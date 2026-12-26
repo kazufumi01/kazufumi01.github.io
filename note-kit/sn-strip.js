@@ -17,6 +17,9 @@ const SATT={tape:['テープ','Tape'],tube:['真空管','Tube']};
 const SVC={spotify:[-14,true,['Spotify（−14）','Spotify (−14)']],apple:[-16,true,['Apple Music（約 −16）','Apple Music (about −16)']],youtube:[-14,false,['YouTube（約 −14・下げのみ）','YouTube (about −14, down only)']]};
 const DEFSTRIP=()=>({sat:{on:false,drive:0,type:'tape',mix:1},comp:{on:false,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0},mod:{on:false,type:'chorus',rate:0.8,depth:3,delay:12,fb:0,mix:0.5},img:{on:false,width:1,haas:0,pol:false},lim:{on:false,gain:0,ceil:-1,rel:80,la:0,clip:'off',clthr:-3,tpm:false}});
 function mount(root,C,L){
+  // Flat Instrument palette (same tokens as the MSN plugins): the SVG code below is written with the paper colours, remapped here when C.flat.
+  const FM={'#2b2722':'#8be9ff','#a5472a':'#ff6b5e','#a5472b':'#ffb84d','#aea493':'#a3b1c2','#efe7d6':'#1c242e','#ebe2cf':'#1c242e','#c4ad82':'#2b3542','#776d60':'#a3b1c2','#ffffff':'#151a21','#d2c6af':'#2b3542','#e5dbc8':'#2b3542','#2c4a6e':'#8be9ff'};
+  const FX=C.flat?h=>h.replace(/#[0-9a-fA-F]{6}\b/g,m=>FM[m.toLowerCase()]||m).replace(/fill="#fff"/g,'fill="#0e1115"').replace(/opacity="\.35"/g,'opacity=".14"'):h=>h;
   const T=(ja,en)=>L==='en'?en:ja,tn=t=>TYPE[t][L==='en'?1:0],zone=f=>{const z=ZONES.find(z=>f<z[1])||ZONES[ZONES.length-1];return z[L==='en'?3:2];};
   const E=SNEQ.create({target:C.target||'lead'});
   const DEVS=C.devices||['eq'];
@@ -53,6 +56,44 @@ function mount(root,C,L){
     <div class="sn-now" id="q-now"></div>
   </div>`;
   const $=s=>root.querySelector(s),svg=$('#q-g');
+  // ---------- Flat Instrument side column (comp pages): VU, READOUT, JUDGE — same parts as MSN040 ----------
+  const FLATC=!!C.flat&&DEVS.includes('comp');
+  let vuDb=-30,jres=null;
+  if(FLATC){
+    const tk=[[-20,'20'],[-10,'10'],[-5,'5'],[0,'0'],[3,'+3']],ang=v=>(-50+100*(v+20)/23)*Math.PI/180,pt=(a,r)=>[(120+r*Math.sin(a)).toFixed(1),(118-r*Math.cos(a)).toFixed(1)];
+    const vuStatic=tk.map(([v,l])=>{const a=ang(v),p1=pt(a,92),p2=pt(a,100),p3=pt(a,112);return `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${v>=0?'#ff6b5e':'#a3b1c2'}" stroke-width="2"/><text x="${p3[0]}" y="${p3[1]}" font-size="11" fill="${v>=0?'#ff6b5e':'#a3b1c2'}" text-anchor="middle" font-family="IBM Plex Mono,monospace">${l}</text>`;}).join('');
+    const arc=(v0,v1)=>{const a=pt(ang(v0),96),b=pt(ang(v1),96);return `M${a[0]} ${a[1]} A96 96 0 0 1 ${b[0]} ${b[1]}`;};
+    const RD=[['grp','GR peak',T('強い音でどれだけ下がったか（最大）。初級の目安は 3〜6 dB。','How far the loud notes were pushed down (maximum). Aim for 3–6 dB at this level.')],
+      ['act','Active time',T('コンプが働いていた時間の割合。ずっと働きっぱなしだと、音が潰れた感じになります。','Share of time the compressor was working. If it never lets go, the sound feels squashed.')],
+      ['rng','Range shrink',T('大きい音と小さい音の差が、何 dB 縮んだか。このステップの狙いの数字です。','How many dB the gap between loud and quiet parts shrank. This is the number this step aims for.')],
+      ['dif','Level diff',T('出力の平均が入力より何 dB 下がったか。Makeup で戻すと 0 dB に近づきます。','How much lower the output sits than the input on average. Makeup brings it back toward 0 dB.')]];
+    const side=document.createElement('aside');side.className='sn-side';
+    side.innerHTML=`<div class="sn-box"><h3>VU <small>${T('OUT ／ 0 VU = −18 dBFS','OUT / 0 VU = −18 dBFS')}</small></h3>
+      <svg id="q-vu" viewBox="0 0 240 134" role="img" aria-label="VU meter (output)"><path d="${arc(-20,0)}" fill="none" stroke="#2b3542" stroke-width="3"/><path d="${arc(0,3)}" fill="none" stroke="#ff6b5e" stroke-width="3"/>${vuStatic}<line id="q-vun" x1="120" y1="118" x2="120" y2="30" stroke="#e8eaed" stroke-width="2.5"/><circle cx="120" cy="118" r="4" fill="#e8eaed"/><text id="q-vut" x="226" y="130" font-size="11" fill="#a3b1c2" text-anchor="end" font-family="IBM Plex Mono,monospace">—</text></svg></div>
+      <div class="sn-box"><h3>READOUT <small>${T('項目にポインターを合わせると解説','Hover a label for help')}</small></h3><div class="sn-rd">${RD.map(r=>`<div title="${r[2]}"><span>${r[1]}</span><b id="q-rd-${r[0]}">—</b></div>`).join('')}</div></div>
+      <div class="sn-box sn-judge"><h3>JUDGE</h3><div class="sn-jb"><button type="button" class="sn-btn" id="q-judge">JUDGE</button><button type="button" class="sn-btn line" id="q-ans">ANSWER</button></div><div id="q-jres" class="sn-jres">${T('設定できたら JUDGE を押します。合否と点数が出ます。ANSWER で目標が分かります。','Set the tools, then press JUDGE for a pass/fail and a score. ANSWER shows the target.')}</div></div>`;
+    root.appendChild(side);
+    $('#q-judge').onclick=()=>judge(false);$('#q-ans').onclick=()=>judge(true);
+  }
+  const pct=(a,q)=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.floor(q*b.length))];};
+  function judge(ans){const J=step&&step.judge,o=strip().comp;if(!J){$('#q-jres').textContent=T('このステップは判定がありません。','No judging for this step.');return;}
+    const NM={thr:['Threshold',v=>KD.cthr.fmt(v)],ratio:['Ratio',v=>v+':1'],att:['Attack',v=>v+' ms'],rel:['Release',v=>v+' ms'],makeup:['Makeup',v=>'+'+v+' dB'],knee:['Knee',v=>v+' dB']};
+    const ks=Object.keys(J),rows=ks.map(k=>{const [t,tol]=J[k],v=o[k],e=Math.abs(v-t)/tol;return {k,t,tol,v,e,ok:e<=1,sc:e<=1?100-20*e:Math.max(0,80-60*(e-1))};});
+    if(ans){S.ans={thr:J.thr?J.thr[0]:null};draw();}
+    const sc=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length),pass=o.on&&rows.every(r=>r.ok);
+    const tab=`<table>${'<tr><th></th><th>'+T('目標','Target')+'</th><th>'+T('あなた','You')+'</th><th>'+T('許容','Tol.')+'</th></tr>'}${rows.map(r=>`<tr class="${r.ok?'ok':'ng'}"><th>${NM[r.k][0]}</th><td>${NM[r.k][1](r.t)}</td><td>${NM[r.k][1](r.v)}</td><td>±${r.tol}</td></tr>`).join('')}</table>`;
+    if(!o.on){$('#q-jres').innerHTML=T('コンプが OFF です。ON にしてから判定します。','The compressor is OFF. Turn it ON first.');return;}
+    $('#q-jres').innerHTML=(ans?'':`<div class="sn-score ${pass?'pass':'miss'}">${pass?'✓ PASS':'✗ TRY AGAIN'} <b>${sc}</b> / 100</div>`)+tab+(ans?'':`<p>${pass?T('目標の範囲に入りました。耳でも確かめましょう。','Within range. Now confirm it by ear.'):T('赤い行がずれています。値を動かして、もう一度 JUDGE。','Rows in red are off. Adjust and press JUDGE again.')}</p>`);}
+  function updateSide(){if(!FLATC)return;
+    const N=560,h=hist.slice(-N).filter(v=>v[0]>-50),on=E.playing&&h.length>40;
+    const set=(k,t)=>{$('#q-rd-'+k).textContent=t;};
+    if(on){const gr=h.map(v=>v[2]),ci=h.map(v=>v[0]),co=h.map(v=>v[1]),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+      set('grp',(-Math.min(...gr)).toFixed(1)+' dB');set('act',Math.round(100*gr.filter(v=>v<-0.5).length/gr.length)+' %');
+      set('rng',Math.max(0,(pct(ci,.95)-pct(ci,.5))-(pct(co,.95)-pct(co,.5))).toFixed(1)+' dB');set('dif',(mean(co)-mean(ci)).toFixed(1)+' dB');}
+    else for(const k of ['grp','act','rng','dif'])set(k,'—');
+    const tgt=on&&!E.byp.comp?lvNow[1]-3+18:E.playing?lvNow[1]-3+18:-30;vuDb+=(Math.max(-30,tgt)-vuDb)*(1-Math.exp(-(1000/60)/300));
+    const a=(-50+100*(Math.max(-22,Math.min(4,vuDb))+20)/23)*Math.PI/180;const n=$('#q-vun');n.setAttribute('x2',(120+90*Math.sin(a)).toFixed(1));n.setAttribute('y2',(118-90*Math.cos(a)).toFixed(1));
+    $('#q-vut').textContent=E.playing?(vuDb>=0?'+':'−')+Math.abs(vuDb).toFixed(1)+' VU':'—';}
   // ---------- knobs ----------
   const KD={
     freq:{lab:'Freq',min:20,max:20000,log:1,get:b=>b.f,set:(b,v)=>b.f=v,fmt:fHz},
@@ -86,6 +127,8 @@ function mount(root,C,L){
   const norm=(d,v)=>d.steps?d.steps.indexOf(v)/(d.steps.length-1):d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.steps?d.steps[Math.round(r*(d.steps.length-1))]:d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
   function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
+    if(C.flat){const e=Math.PI*0.75,P=t=>`${(26+R*Math.cos(t)).toFixed(2)} ${(26+R*Math.sin(t)).toFixed(2)}`;
+      return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${P(a0)} A${R} ${R} 0 1 1 ${P(e)}" fill="none" stroke="#2b3542" stroke-width="4"/><path class="face" d="M${P(a0)} A${R} ${R} 0 ${l} 1 ${P(a)}" fill="none" stroke="#e8eaed" stroke-width="4"/><line x1="${26+6*Math.cos(a)}" y1="${26+6*Math.sin(a)}" x2="${26+15*Math.cos(a)}" y2="${26+15*Math.sin(a)}" stroke="#e8eaed" stroke-width="2.4"/></svg>`;}
     return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function knobs(){
     root.querySelectorAll('.q-eq').forEach(e=>e.style.display=S.dev==='eq'?'':'none');root.querySelectorAll('.q-nq').forEach(e=>e.style.display=S.dev==='eq'?'none':'');
@@ -178,8 +221,10 @@ function mount(root,C,L){
       h+=`<path d="${pi} L${x0+(hs.length-1)*2} ${H-PADB} Z" fill="#aea493" opacity=".35"/><path d="${po}" fill="none" stroke="#2b2722" stroke-width="1.4"/>`;
       let pg='';hs.forEach((v,i)=>{pg+=(i?' L':'M')+(x0+i*2)+' '+(8+(-v[2])/24*(H-PADB-8)*0.5).toFixed(1);});h+=`<path d="${pg}" fill="none" stroke="#a5472a" stroke-width="2"/>`;}
     LOC.io=[X0,8,X1-X0,H-PADB-8];LOC.gr=[X0,8,X1-X0,(H-PADB-8)*0.25];if(o.on)LOC.thr=[X0,ly(o.thr)-16,X1-X0,22];
-    if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.thr)}" y2="${ly(o.thr)}" stroke="#a5472a" stroke-dasharray="5 4"/><text x="${X0+4}" y="${ly(o.thr)-4}" font-size="10.5" fill="#a5472a">Threshold ${KD.cthr.fmt(o.thr)}</text>`;
-    h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${T('灰＝入力　黒＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, black = output, red = gain reduction (from the top)')}</text>`;
+    const CT=C.flat?'#a5472b':'#a5472a';
+    if(o.on)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(o.thr)}" y2="${ly(o.thr)}" stroke="${CT}" stroke-dasharray="5 4"/><text x="${X0+4}" y="${ly(o.thr)-4}" font-size="10.5" fill="${CT}">Threshold ${KD.cthr.fmt(o.thr)}</text>`;
+    if(C.flat&&S.ans&&S.ans.thr!=null)h+=`<line x1="${X0}" x2="${X1}" y1="${ly(S.ans.thr)}" y2="${ly(S.ans.thr)}" stroke="#ffb84d" stroke-width="2"/><text x="${X1-4}" y="${ly(S.ans.thr)-5}" font-size="10.5" fill="#ffb84d" text-anchor="end">TARGET ${KD.cthr.fmt(S.ans.thr)}</text>`;
+    h+=`<text x="${X1-4}" y="${H-6}" font-size="10" fill="#776d60" text-anchor="end">${C.flat?T('灰＝入力　シアン＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, cyan = output, red = gain reduction (from the top)'):T('灰＝入力　黒＝出力　赤＝ゲインリダクション（上から下へ）','grey = input, black = output, red = gain reduction (from the top)')}</text>`;
     h+=transfer(W-Math.min(130,W*0.3)-20,14,Math.min(130,W*0.3),(x)=>{if(!o.on)return x;const ov=x-o.thr,K=o.knee;let g=0;if(2*ov<-K)g=0;else if(2*Math.abs(ov)<=K)g=(1/o.ratio-1)*Math.pow(ov+K/2,2)/(2*Math.max(K,1e-6));else g=(1/o.ratio-1)*ov;return x+g+o.makeup;},lvNow[0],T('入出力カーブ','In → out'));
     return h;}
   function transfer(x,y,sz,fn,cur,lab){LOC.curve=[x,y,sz,sz];const m=v=>(v-LMIN)/(-LMIN)*sz;let h=`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#ffffff" stroke="#d2c6af"/><line x1="${x}" y1="${y+sz}" x2="${x+sz}" y2="${y}" stroke="#e5dbc8"/>`;
@@ -249,7 +294,7 @@ function mount(root,C,L){
     return h;}
   function draw(){
     W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||320);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);LOC={dev:S.dev};
-    if(S.dev!=='eq'){svg.innerHTML=S.dev==='comp'?drawComp():S.dev==='mod'?drawMod():S.dev==='img'?drawImg():S.dev==='lim'?drawLim():drawSat();return;}
+    if(S.dev!=='eq'){svg.innerHTML=FX(S.dev==='comp'?drawComp():S.dev==='mod'?drawMod():S.dev==='img'?drawImg():S.dev==='lim'?drawLim():drawSat());return;}
     let h='';LOC.plot=LOC.spec=[X0,0,W-8-X0,H-PADB];
     S.zones.forEach((z,i)=>LOC['zone'+i]=[fx(z[0]),0,fx(z[1])-fx(z[0]),H-PADB]);{const b=S.bands[S.sel];if(b&&b.on!==false){const lo=fx(Math.max(FMIN,b.f/2.2)),hi=fx(Math.min(FMAX,b.f*2.2));LOC.selband=[lo,0,hi-lo,H-PADB];}}
     for(const z of S.zones)h+=`<rect x="${fx(z[0])}" y="0" width="${fx(z[1])-fx(z[0])}" height="${H-PADB}" fill="#a5472a" opacity=".06"/><text x="${fx(z[0])+4}" y="13" font-size="10.5" fill="#a5472a">${z[L==='en'?3:2]}</text>`;
@@ -263,7 +308,7 @@ function mount(root,C,L){
     S.bands.forEach((b,i)=>{if(b.on===false)return;const y=cut(b.type)?dy(live[Math.round(Math.log(b.f/FMIN)/Math.log(FMAX/FMIN)*360)]):dy(b.dyn&&amt&&amt[i]!=null?b.g*amt[i]:b.g);
       LOC['b'+(i+1)]=[fx(b.f)-10,Math.max(8,Math.min(H-PADB-4,y))-10,20,20];
       h+=`<g data-n="${i}" style=""cursor:${cut(b.type)?'ew-resize':'move'}"><circle cx="${fx(b.f)}" cy="${Math.max(8,Math.min(H-PADB-4,y))}" r="${i===S.sel?9:7}" fill="${i===S.sel?'#a5472a':'#2c4a6e'}" stroke="#ffffff" stroke-width="2"/><text x="${fx(b.f)}" y="${Math.max(8,Math.min(H-PADB-4,y))+3.5}" font-size="10" fill="#fff" text-anchor="middle" pointer-events="none">${i+1}</text></g>`;});
-    svg.innerHTML=h;
+    svg.innerHTML=FX(h);
   }
   svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-n]');if(!g)return;S.sel=+g.dataset.n;dragging=S.sel;svg.setPointerCapture(e.pointerId);bandsUI();knobs();e.preventDefault();});
   svg.addEventListener('pointermove',e=>{if(dragging==null)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,b=S.bands[dragging];
@@ -296,7 +341,7 @@ function mount(root,C,L){
     if(E.solo)t+=`<br>${T('<b>Solo 中</b>：このトラックだけを聴いています。','<b>Solo</b>: this track alone.')}`;
     $('#q-now').innerHTML=`<small>${T('いまの音の変化','What you hear now')}</small>${t}`;}
   function changed(fast){if(S.dev==='eq')E.setBands(S.bands);else E.setStrip(strip());knobs();if(!E.playing)draw();now();}
-  let fr=0;function loop(){fr++;draw();meters();if(fr%6===0){outGain();now();}raf=requestAnimationFrame(loop);}
+  let fr=0;function loop(){fr++;draw();meters();updateSide();if(fr%6===0){outGain();now();}raf=requestAnimationFrame(loop);}
   // ---------- step ----------
   function apply(st){step=st;const s=st.state||{};const tg=s.target||S.target;
     S.tracks=JSON.parse(JSON.stringify(s.tracks||{[tg]:s.bands||[]}));S.sel=s.sel||0;S.hot=st.hot||[];S.zones=st.zones||C.zones||[];
@@ -307,6 +352,7 @@ function mount(root,C,L){
     if(s.mix)E.setMix(s.mix);
     if($('#q-mono')){const mv=!!s.mono;$('#q-mono').setAttribute('aria-pressed',mv);E.setMono(mv);}
     if(s.solo!=null){$('#q-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
+    S.ans=null;if(FLATC)$('#q-jres').innerHTML=T('設定できたら JUDGE を押します。合否と点数が出ます。ANSWER で目標が分かります。','Set the tools, then press JUDGE for a pass/fail and a score. ANSWER shows the target.');
     E.setBands(S.bands);bandsUI();knobs();draw();now();}
   $('#q-trk').value=S.target;
   self.__eng={E,S,changed,LM,loudCalc};

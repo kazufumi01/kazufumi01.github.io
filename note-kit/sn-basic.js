@@ -64,7 +64,7 @@ function place(){let h='';if(marks.length){const pr=pEl.getBoundingClientRect();
 function render(){
   document.getElementById('sn-steps').innerHTML=C.steps.map((s,i)=>`<li class="sn-step ${i===cur?'on':''} ${done.has(i)?'ok':''}">
     <button type="button" data-i="${i}" aria-expanded="${i===cur}"><span class="no">${i+1}</span>${s.t}</button>
-    <div class="body">${R(T('触る','Touch'),s.touch)}${R(T('値','Value'),s.val,'v')}${R(T('見る','Look'),s.see)}${R(T('聴く','Listen'),s.hear)}
+    <div class="body">${R(T('触る','Touch'),s.touch)}${R(C.flat?T('合格の目安','Pass criteria'):T('値','Value'),s.val,'v')}${R(T('見る','Look'),s.see)}${R(T('聴く','Listen'),s.hear)}${R(T('仕組み','Why'),s.why,'why')}
     <label class="sn-check"><input type="checkbox" data-c="${i}" ${done.has(i)?'checked':''}> ${T('できた','Done')}</label></div></li>`).join('');
 }
 function go(i){cur=i;render();panel.apply(C.steps[i]);marks=C.steps[i].look||[];}

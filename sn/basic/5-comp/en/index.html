@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 5: shrink only the loud notes with a compressor. Threshold, Ratio, Attack/Release, Makeup, in that order.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -19,7 +19,7 @@
 <script src="/note-kit/sn-strip.js"></script>
 <script>
 const EQ=SN_CHAIN.eq(4),CP=o=>({comp:{on:true,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0,...o}});
-window.SN={lang:'en',course:'basic',slug:'5-comp',panel:'strip',devices:['comp'],tool:'Comp 1',target:'lead',home:'/',
+window.SN={lang:'en',course:'basic',slug:'5-comp',panel:'strip',flat:true,devices:['comp'],tool:'Comp 1',target:'lead',home:'/',
  title:'Even it out: first steps with a compressor',
  goal:'Shrink only the loud parts a little, so the level differences get 3–6 dB smaller. Watch GR (gain reduction): 3–6 dB on the loud notes is enough.',
  deeper:{href:'/comp-note/en/?level=intermediate',label:'Go deeper (Intermediate Comp)'},
@@ -29,18 +29,22 @@ window.SN={lang:'en',course:'basic',slug:'5-comp',panel:'strip',devices:['comp']
   {t:'Threshold: where it starts to work',hot:['cthr'],
    touch:'Track: Lead. While playing, lower Threshold from 0 dB',val:'around −18 dB',
    see:'① the red line (GR) dips only on loud notes. In ② the red dot moves past the bend',look:[{n:1,k:'gr'},{n:2,k:'curve'}],hear:'the gap between loud and soft notes shrinks',
+   why:'Threshold is the line where the compressor starts working. Near 0 dB nothing happens; at −40 dB even quiet notes are squashed flat. Around −18 dB only the loud peaks are shrunk.',judge:{thr:[-18,4]},
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({})}}},
   {t:'Ratio: how much it shrinks',hot:['ratio'],
    touch:'Compare Ratio 2:1 → 3:1 → 6:1',val:'3:1 (2:1–4:1 for vocals)',
    see:'① the curve bends harder and ② the red line (GR) goes deeper',look:[{n:1,k:'curve'},{n:2,k:'gr'}],hear:'6:1 sounds squashed; go back to 3:1',
+   why:'Ratio says how much of the overshoot is kept. At 3:1 a note 9 dB over the threshold ends up 3 dB over, so GR is 6 dB. Higher ratios sound more “clamped”.',judge:{thr:[-18,4],ratio:[3,1]},
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18,ratio:2})}}},
   {t:'Attack and Release: the front and the recovery',hot:['att','rel'],
    touch:'Switch to Drums and compare Attack 1 ms with 30 ms. Leave Release at 150 ms',val:'Attack 30 ms, Release 150 ms',
    see:'The faster the attack, the sooner ① the red line (GR) dips at the start of each hit',look:[{n:1,k:'gr'}],hear:'at 1 ms the kick’s click disappears; at 30 ms the front survives and it punches',
+   why:'Attack is how long it waits before reacting: too fast and it squashes the kick’s front, losing the click. Release is the recovery: too short makes the level wobble (pumping), too long keeps holding down the next note.',judge:{att:[30,12],rel:[150,80]},
    state:{target:'drums',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:1})}}},
   {t:'Makeup: win back the level, then compare',hot:['makeup'],
    touch:'Go back to Lead, raise Makeup, then compare with Bypass',val:'about +3 dB (roughly the average GR)',
    see:'① the OUT meter reaches about the same height as ② IN',look:[{n:1,sel:'.sn-meter>div:last-child'},{n:2,sel:'.sn-meter>div:first-child'}],hear:'now you compare evenness, not loudness',
+   why:'Shrinking makes everything quieter, so Makeup puts the level back. Compare with Bypass at matched level, or the louder one will always seem better; judge how even the notes are.',judge:{makeup:[3,1.5]},
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:30})}}}
  ]};
 </script>

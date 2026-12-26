@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="初級コース 5：コンプで強い音だけを縮め、音量差を 3〜6 dB 小さくする。Threshold・Ratio・Attack／Release・Makeup の順に。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -19,7 +19,7 @@
 <script src="/note-kit/sn-strip.js"></script>
 <script>
 const EQ=SN_CHAIN.eq(4),CP=o=>({comp:{on:true,thr:0,ratio:3,att:10,rel:150,knee:6,makeup:0,...o}});
-window.SN={lang:'ja',course:'basic',slug:'5-comp',panel:'strip',devices:['comp'],tool:'コンプ ①',target:'lead',
+window.SN={lang:'ja',course:'basic',slug:'5-comp',panel:'strip',flat:true,devices:['comp'],tool:'コンプ ①',target:'lead',
  title:'粒をそろえる：コンプ入門',
  goal:'強い音だけを少し縮めて、音量の差を 3〜6 dB くらい小さくします。見るのは GR（ゲインリダクション）です。強い音で 3〜6 dB 振れれば十分です。',
  deeper:{href:'/comp-note/?level=intermediate',label:'コンプを深く（中級）'},
@@ -29,18 +29,22 @@ window.SN={lang:'ja',course:'basic',slug:'5-comp',panel:'strip',devices:['comp']
   {t:'Threshold：どこから効かせるか決める',hot:['cthr'],
    touch:'トラックは「リード」。再生しながら Threshold を 0 dB から下げていきます',val:'−18 dB 前後',
    see:'①の赤い線（GR）が強い音のときだけ下がる。②のカーブで、赤い点が折れ目より右に来る',look:[{n:1,k:'gr'},{n:2,k:'curve'}],hear:'大きい音と小さい音の差が縮まる',
+   why:'Threshold は「ここを超えたら働く」という境目です。0 dB 付近だと何も起きず、−40 dB まで下げると小さい音まで縮めて平らになります。−18 dB 前後だと、強い音のピークだけが縮みます。',judge:{thr:[-18,4]},
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({})}}},
   {t:'Ratio：どれだけ縮めるか決める',hot:['ratio'],
    touch:'Ratio を 2:1 → 3:1 → 6:1 と変えて比べます',val:'3:1（歌なら 2:1〜4:1）',
    see:'①のカーブの折れ方が強くなり、②の赤い線（GR）が深くなる',look:[{n:1,k:'curve'},{n:2,k:'gr'}],hear:'6:1 では押さえつけた感じになる。3:1 に戻す',
+   why:'Ratio は、超えた分を何分の1にするかです。3:1 なら Threshold を 9 dB 超えた音は 3 dB 超えにそろえられ、GR は 6 dB。数字が大きいほど「押さえつける」音になります。',judge:{thr:[-18,4],ratio:[3,1]},
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18,ratio:2})}}},
   {t:'Attack と Release：音の頭と戻り方',hot:['att','rel'],
    touch:'トラックを「ドラム」に替え、Attack を 1 ms と 30 ms で比べます。Release は 150 ms のまま',val:'Attack 30 ms・Release 150 ms',
    see:'Attack が速いほど、①の赤い線（GR）が音の頭から下がる',look:[{n:1,k:'gr'}],hear:'1 ms ではキックの「パツッ」が消える。30 ms では頭が残ってパンチが出る',
+   why:'Attack は反応するまでの時間です。短いとキックの頭まで押さえて「パツッ」が消えます。Release は戻る時間で、短すぎると音が揺れ（ポンピング）、長すぎると次の音まで押さえたままです。',judge:{att:[30,12],rel:[150,80]},
    state:{target:'drums',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:1})}}},
   {t:'Makeup：下がった分を戻して比べる',hot:['makeup'],
    touch:'トラックを「リード」に戻し、Makeup を上げてから Bypass で前後を比べます',val:'+3 dB 前後（GR の平均くらい）',
    see:'①の OUT メーターが、②の IN と同じくらいの高さになる',look:[{n:1,sel:'.sn-meter>div:last-child'},{n:2,sel:'.sn-meter>div:first-child'}],hear:'音量差ではなく、粒のそろい方で比べられる',
+   why:'縮めた分だけ全体が小さくなるので、Makeup で戻します。音量をそろえて Bypass と比べないと、大きいほうが良く聴こえてしまいます。比べるのは粒のそろい方です。',judge:{makeup:[3,1.5]},
    state:{target:'lead',dev:'comp',tracks:EQ,strips:{lead:CP({thr:-18}),drums:CP({thr:-18,ratio:4,att:30})}}}
  ]};
 </script>
