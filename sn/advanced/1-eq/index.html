@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="上級コース 1：EQ は振幅と同時に位相も変える。Q とリンギング、ハイパスのスロープ、リニアフェイズのプリリンギングを、振幅・位相・インパルス応答の3つの図で見る。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'ja',course:'advanced',slug:'1-eq',panel:'filt',tool:'クリッ�
  note:'Tips：Live の EQ Eight は最小位相、Pro-Q などは Natural／Linear Phase を選べます。上の図は振幅、中は位相、下はクリック1回への反応（インパルス応答）です。',
  after:'位相だけを回すフィルター（オールパス）は上級 2 で。',
  steps:[
-  {t:'上げると位相も回る',hot:['g'],
+  {why:"普通の EQ（最小位相）は、振幅を変えると位相も一緒に回ります。+9 dB のブーストでは、中心の少し手前で位相が進み、後で遅れる「S 字」になります。",judge:{"type": ["peaking", 0, "Type", "txt"], "f": [1000, 200, "Freq", "Hz"], "g": [9, 2, "Gain", "dB"], "q": [1, 0.4, "Q", "n"]},t:'上げると位相も回る',hot:['g'],
    touch:'クリック音で再生し、Gain を 0 から +9 dB まで上げます',val:'ピーキング 1 kHz・Q 1・+9 dB',
    see:'①の赤（振幅）が山になると、②の青（位相）が 1 kHz の手前で進み、後で遅れる S 字になる。中心の 1 kHz では 0°',look:[{n:1,k:'amp',x:[250,4000]},{n:2,k:'phase',x:[250,4000]}],hear:'クリックに「ポン」と短い響きが付く',
    state:{src:'click',bands:[{type:'peaking',f:1000,g:0,q:1}]}},
-  {t:'Q とリンギング',hot:['q'],
+  {why:"Q を上げると、帯域が狭くなる代わりに「響きが尾を引く」ようになります。インパルス応答に小さな揺れが出るのがリンギングです。",judge:{"g": [9, 2, "Gain", "dB"], "q": [8, 2, "Q", "n"]},t:'Q とリンギング',hot:['q'],
    touch:'Q を 1 から 8 まで上げ、下の図の伸び方を見ます',val:'ピーキング 1 kHz・+9 dB・Q 8',
    see:'①の山が細くなるほど、②のインパルス応答が 1 kHz で長く揺れ続ける（リンギング）',look:[{n:1,k:'amp',x:[400,2500]},{n:2,k:'imp'}],hear:'「ポーン」と音程のある残響が付く。鋭いブーストが「ピーキー」に聴こえる理由',
    state:{src:'click',bands:[{type:'peaking',f:1000,g:9,q:1}]}},
-  {t:'ハイパスのスロープと位相',hot:['slope'],
+  {why:"ハイパスは傾きが急なほど、境目の近くで位相が大きく回ります。位相が回ると、低音の「頭」の形が変わって聴こえます。",judge:{"type": ["highpass", 0, "Type", "txt"], "f": [100, 30, "Freq", "Hz"]},t:'ハイパスのスロープと位相',hot:['slope'],
    touch:'ハイパス 100 Hz を 12 → 24 dB/oct に切り替えます',val:'ハイパス 100 Hz',
    see:'①の 100 Hz での位相のずれが 90° から 180° に増え、低域ほど大きく回る',look:[{n:1,k:'phase',x:[25,300]}],hear:'キックの低音が少し遅れて聴こえる。急なカットほど低域のタイミングが崩れる',
    state:{src:'click',bands:[{type:'highpass',f:100,g:0,q:0.71,slope:12}]}},
-  {t:'リニアフェイズとプリリンギング',hot:['lin'],
+  {why:"リニアフェイズは位相を回さない代わりに、音の「前」にも小さな響き（プリリンギング）が出ます。急なブーストで確認します。",judge:{"g": [9, 2, "Gain", "dB"], "q": [8, 2, "Q", "n"], "lin": [1, 0.5, "Linear phase", "n"]},t:'リニアフェイズとプリリンギング',hot:['lin'],
    touch:'鋭いブーストのまま「リニアフェイズ」に切り替えます',val:'ピーキング 1 kHz・+9 dB・Q 8',
    see:'①の位相の線は 0° で真っ直ぐ。代わりに ②のインパルス応答が 0 ms の左（前）にも同じだけ揺れる',look:[{n:1,k:'phase'},{n:2,k:'imp'}],hear:'クリックの前から「ポーン」が始まる（プリリンギング）。全体が 40〜50 ms 遅れる（レイテンシー）',
    state:{src:'click',bands:[{type:'peaking',f:1000,g:9,q:8}]}},
-  {t:'実際の音で使い分ける',hot:['src','lin'],
+  {why:"低音を強く動かすなら最小位相、位相を保ちたい仕上げならリニア、と使い分けます。80 Hz の +9 dB・Q 3 は違いが大きく出る確認用の設定です。",judge:{"f": [80, 20, "Freq", "Hz"], "g": [9, 2, "Gain", "dB"], "q": [3, 1, "Q", "n"]},t:'実際の音で使い分ける',hot:['src','lin'],
    touch:'ドラムで、最小位相とリニアフェイズを切り替えて比べます',val:'ピーキング 80 Hz・+9 dB・Q 3',
    see:'①の振幅の図は同じ。違うのは ②の位相と ③のインパルス応答だけ',look:[{n:1,k:'amp'},{n:2,k:'phase'},{n:3,k:'imp'}],hear:'リニアフェイズはキックの前に低い「ふわっ」が出てアタックがにじむ。トラックには最小位相、マスターや帯域を足し合わせるときはリニアフェイズ、が目安',
    state:{src:'drums',bands:[{type:'peaking',f:80,g:9,q:3}]}}

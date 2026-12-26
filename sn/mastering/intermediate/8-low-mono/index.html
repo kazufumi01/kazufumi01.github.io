@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング中級 8：サイドの低域カット（ローモノ化）の周波数 80・150・300 Hz、モノ互換の確認。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,19 +24,19 @@ window.SN={lang:"ja",course:"mint",slug:"8-low-mono",panel:"ms",tool:"2MIX＋M/S
  note:"Tips：Live の Utility には Bass Mono があり、周波数を決めてそれより下をモノにできます。100〜150 Hz が出発点です。",
  after:"M/S の計算そのものは上級 6 で。",
  steps:[
-  {t:"80 Hz：最小限",hot:["f"],
+  {why:"80 Hz 以下をモノにするのは最小限の設定です。キックとベースの中心が安定します。",judge:{"tgt": ["side", 0, "Target", "txt"], "f": [80, 20, "Freq", "Hz"]},t:"80 Hz：最小限",hot:["f"],
    touch:"「サイドだけ」にハイパス 80 Hz をかけて、Bypass と比べます",val:"ハイパス 80 Hz・サイドだけ",
    see:"①の 80 Hz より下で、青（S）が消える",look:[{n:1,f:[20,80]}],hear:"違いはほとんど分からない。超低域だけを真ん中に",
    state:{tgt:'side',band:{type:'highpass',f:80,g:0,q:0.71}}},
-  {t:"150 Hz：よく使う所",hot:["f"],
+  {why:"100〜150 Hz からモノにするのが、よく使われる範囲です。低域の定位が整い、モノ互換も上がります。",judge:{"tgt": ["side", 0, "Target", "txt"], "f": [125, 30, "Freq", "Hz"]},t:"150 Hz：よく使う所",hot:["f"],
    touch:"ハイパスを 150 Hz にして、Bypass と比べます",val:"ハイパス 100〜150 Hz・サイドだけ",
    see:"①（キックとベースの帯域）で、サイドがなくなる",look:[{n:1,f:[20,150]}],hear:"低域が真ん中で締まる。ステレオの広がりはほとんど変わらない",
    state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71}}},
-  {t:"300 Hz：やりすぎ",hot:["f"],
+  {why:"300 Hz まで上げると、ローミッドの広がりも消えて、音が狭く平らになります。やりすぎです。",judge:{"tgt": ["side", 0, "Target", "txt"], "f": [300, 60, "Freq", "Hz"]},t:"300 Hz：やりすぎ",hot:["f"],
    touch:"ハイパスを 300 Hz にして、キーの広がりを聴きます",val:"ローミッドの広がりまで消える",
    see:"①の 300 Hz より下で、青（S）が消える",look:[{n:1,f:[20,300]}],hear:"キーの厚みのある広がりが細くなる。必要以上に上げない",
    state:{tgt:'side',band:{type:'highpass',f:300,g:0,q:0.71}}},
-  {t:"モノ互換を確かめる",hot:["lis"],
+  {why:"モノにしたとき、低域の量が変わらなければ、モノ互換は問題ありません。",t:"モノ互換を確かめる",hot:["lis"],
    touch:"ハイパス 150 Hz のまま、「Mono」と「ステレオ」を切り替えます",val:"モノでも低域の量が変わらない",
    see:"Mono では S が消えるが、①の低域にはもともと S がない",look:[{n:1,f:[20,150]}],hear:"低域がモノで変わらなければ、スマホでもクラブでも安定する",
    state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71},lis:'mono'}}

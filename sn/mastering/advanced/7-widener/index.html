@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング上級 7：M/S 型・Haas 型・コーラス型ワイドナーの仕組み、極性反転、相関メーターとベクトルスコープの読み方。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,23 +33,23 @@ window.SN={lang:"ja",course:"madv",slug:"7-widener",panel:"strip",devices:["img"
  note:"Tips：Live の Utility の Width は M/S 型です。相関メーター（−1〜＋1）が 0 を下回る時間が長いと、モノで音が痩せます。",
  after:"M/S の計算そのものは上級 6、使い分けは中級 7 で。",
  steps:[
-  {t:"M/S 型：S の量を変える",hot:["width"],
+  {why:"M/S 型は S の量を変えて広げます。Width 150% で、S が約 +3.5 dB になります。",judge:{"img.width": [1.5, 0.15, "Width", "pct"]},t:"M/S 型：S の量を変える",hot:["width"],
    touch:"Width を 100 → 150% にして、ベクトルスコープと相関を見ます",val:"Width 150%（S を約 +3.5 dB）",
    see:"①のベクトルスコープが横に広がり、②の相関が少し下がる",look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:"Mono では 100% と同じ音に戻るだけ。音色は変わらない",
    state:ST('img',{img:{width:1.5}})},
-  {t:"Width 0%＝モノ、200%＝S が2倍",hot:["width"],
+  {why:"Width 0% は S がなくなってモノ、200% は S が 2 倍です。両端を聴くと、効き方が分かります。",t:"Width 0%＝モノ、200%＝S が2倍",hot:["width"],
    touch:"Width を 0% と 200% にして比べます",val:"Width 0%・200%",
    see:"0% では ①のベクトルスコープが縦の1本、②の相関は ＋1。200% は横に大きく広がる",look:[{n:1,k:'scope'},{n:2,k:'corr'}],hear:"200% では真ん中が遠く薄くなる。2MIX は 120% 前後まで",
    state:ST('img',{img:{width:2}})},
-  {t:"Haas 型：片側を遅らせる",hot:["haas"],
+  {why:"Haas 型は片側を遅らせて広げます。12 ms ほどで広がりますが、モノで音色が変わります。",judge:{"img.haas": [12, 4, "Haas", "ms"]},t:"Haas 型：片側を遅らせる",hot:["haas"],
    touch:"Width を 100% に戻し、Haas を 12 ms にして、Mono を押します",val:"Haas 12 ms",
    see:"①の相関が 0 付近まで下がる",look:[{n:1,k:'corr'}],hear:"ステレオでは広いが、Mono では「シュワッ」とこもる。12 ms なら 42 Hz から 83 Hz おきに谷ができる",
    state:ST('img',{img:{haas:12}})},
-  {t:"コーラス型：揺れる遅れ",hot:["mmix"],
+  {why:"コーラス型は揺れる遅れで広げます。Rate 0.8 Hz・Mix 30% が目安で、位相が揺れるのでモノで不安定になります。",judge:{"mod.rate": [0.8, 0.3, "Rate", "n"], "mod.mix": [0.3, 0.1, "Mix", "pct"]},t:"コーラス型：揺れる遅れ",hot:["mmix"],
    touch:"Haas を 0 に戻し、モジュレーション（コーラス）を Mix 30% で ON にします",val:"コーラス・Rate 0.8 Hz・Mix 30%",
    see:"①の遅れ時間が左右で逆向きに揺れ、相関がゆっくり上下する",look:[{n:1,k:'mod'}],hear:"広がりに動きが出る。Mono ではくし形の谷が動き、音程も少し揺れる。ベースやボーカルには不向き",
    state:ST('mod',{mod:{mix:0.3}})},
-  {t:"極性反転：モノで消える",hot:["pol"],
+  {why:"R の極性を反転すると、モノで L と R が打ち消し合い、ほとんど消えます。",judge:{"img.pol": [true, 0, "Polarity Ø", "txt"]},t:"極性反転：モノで消える",hot:["pol"],
    touch:"モジュレーションを OFF にし、ステレオの「R の極性 反転」を押してから Mono を押します",val:"R の極性 反転",
    see:"①の相関が −1 側に振れ、②のベクトルスコープが横向きになる",look:[{n:1,k:'corr'},{n:2,k:'scope'}],hear:"ステレオでは「頭の外に広がる」ような変な広さ。Mono では真ん中の音が消える。相関がマイナスに張り付いたら、どこかで極性が逆になっている",
    state:ST('img',{img:{pol:true}})}

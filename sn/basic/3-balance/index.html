@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="初級コース 3：フェーダーとパンで、ドラム → ベース → 主役 → 残りの順に音量と左右の位置を決める。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -27,23 +27,23 @@ window.SN={lang:'ja',course:'basic',slug:'3-balance',panel:'mixer',tool:'フェ�
  after:'できたら「4 クリーニング」へ。Live ではミキサーの Vol と Pan。パンは Live の表示だと半分の数字（L35 → 17L 前後）です。',
  plug:[{"name": "MSN060 Balance", "img": "/assets/msn060-main.png", "url": "https://github.com/kazufumi01/MixBalanceLab/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。8トラックでジャンル別のバランスを、判定つきの課題で練習。"}, {"name": "MSN065 Pan & Width", "img": "/assets/msn065-main.png", "url": "https://github.com/kazufumi01/PanWidthLab/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。パンとステレオ幅を、判定つきの課題で練習。"}],
  steps:[
-  {t:'ドラムだけで基準を作る',hot:['vol'],hotOn:['drums'],
+  {why:"基準はドラムのフェーダーです。ほかを全部下げて 1 本ずつ足せば、足すたびに「前の音とどちらが大きいか」だけを判断できます。マスターのピークは −6 dBFS 以下に残します。",t:'ドラムだけで基準を作る',hot:['vol'],hotOn:['drums'],
    touch:'ほかを全部下げた状態で、ドラムのフェーダーを動かします',val:'ドラム −3 dB（マスターのピーク −10 dBFS 前後）',
    see:'①マスターの横線（ピーク）が −10 付近に来る',look:[{n:1,k:'m:master'}],hear:'ここが曲全体の基準。ほかはこれに合わせて足していく',
    state:{route:R,vol:{drums:0,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
-  {t:'ベースを足す',hot:['vol'],hotOn:['bass'],
+  {why:"ベースは小さすぎても大きすぎても曲が痩せます。ドラムのキックと同じくらいの存在感になるまで足し、Solo をやめて全体で聴いて決めます。",t:'ベースを足す',hot:['vol'],hotOn:['bass'],
    touch:'ベースのフェーダーを −∞ から上げていきます',val:'−7 dB 前後',
    see:'①ベースの丸が、②ドラムの丸より少し下に来る',look:[{n:1,k:'d:bass',alt:{sel:'[data-ch="bass"]'}},{n:2,k:'d:drums'}],hear:'キックとベースが1つの低音に聴こえる所で止める。上げすぎるとキックが埋もれる',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:OFF,keys:OFF,lead:OFF}}},
-  {t:'主役（リード）を足す',hot:['vol'],hotOn:['lead'],
+  {why:"主役（リード）は「一番大きい音」ではなく「一番よく聴こえる音」にします。伴奏と同じ音量でも、前に聴こえる位置（パン・EQ・リバーブ）があとで決まるので、ここでは伴奏より少し上に置きます。",t:'主役（リード）を足す',hot:['vol'],hotOn:['lead'],
    touch:'リードのフェーダーを上げます',val:'−3 dB 前後',
    see:'①リードの丸が、一番上の方に来る',look:[{n:1,k:'d:lead',alt:{sel:'[data-ch="lead"]'}}],hear:'言葉（メロディ）がいつでもはっきり聴こえる所',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:OFF}}},
-  {t:'キーとハットで埋める',hot:['vol'],hotOn:['keys','hats'],
+  {why:"キーとハットは「足しすぎない」が基本です。聴こえなくなる少し手前まで下げ、止めたときだけ「足りない」と感じる量が正解です。",t:'キーとハットで埋める',hot:['vol'],hotOn:['keys','hats'],
    touch:'キーとハットを上げます。リードより前に出ないように',val:'キー −9 dB、ハット −5 dB',
    see:'①キーの丸はリードより下、②ハットの丸は一番下の方',look:[{n:1,k:'d:keys',alt:{sel:'[data-ch="keys"]'}},{n:2,k:'d:hats',alt:{sel:'[data-ch="hats"]'}}],hear:'ないと寂しいが、あっても主役を邪魔しない所',
    state:{route:R,vol:{drums:-3,hats:OFF,bass:-7,keys:OFF,lead:-3}}},
-  {t:'パンで左右に置く',hot:['pan'],hotOn:['keys','hats'],
+  {why:"定位（パン）は低音を中央、高い音を左右へ、が基本です。低音は左右に振ると再生環境でバランスが崩れやすいためです。",t:'パンで左右に置く',hot:['pan'],hotOn:['keys','hats'],
    touch:'キーを左、ハットを右へ。ドラム・ベース・リードは真ん中のまま',val:'キー L35、ハット R25',
    see:'丸が左右に分かれ、①の真ん中（C の線のまわり）が空く',look:[{n:1,k:'center'}],hear:'リードの周りが空いて、さらに聴きやすくなる。M（Mute）で1本ずつ抜いて確認',
    state:{route:R,vol:{drums:-3,hats:-5,bass:-7,keys:-9,lead:-3}}}

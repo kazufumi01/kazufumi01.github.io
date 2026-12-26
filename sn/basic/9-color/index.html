@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="初級コース 9：EQ のハイシェルフ・サチュレーション・遅いコンプで、少しだけ質感を足す。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -27,19 +27,19 @@ window.SN={lang:'ja',course:'basic',slug:'9-color',panel:'strip',devices:['eq','
  after:'4つできたら「10 バス処理」へ進みます。',
  plug:{"name": "MSN050 Color", "img": "/assets/msn050-main.png", "url": "https://github.com/kazufumi01/MSN050Color/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。サチュレーションの Drive・Type・Mix・Trim を、スペクトルと倍音を見ながら判定つきで練習。自分の曲にも使えます。"},
  steps:[
-  {t:'EQ：ハイシェルフで空気感を足す',hot:['gain'],
+  {why:"ハイシェルフでの +2〜+3 dB は、音を明るく「空気感」を足すための小さな足し方です。多いと耳につく硬い音になります。",judge:{"b1.type": ["hs", 0, "Type", "txt"], "b1.g": [2.5, 1, "Gain", "dB"]},t:'EQ：ハイシェルフで空気感を足す',hot:['gain'],
    touch:'トラックは「リード」、上の枠で「EQ」。4番のハイシェルフ（10 kHz）の Gain を上げます',val:'+2〜+3 dB',
    see:'①の 10 kHz から上が、なだらかに持ち上がる',look:[{n:1,f:[10000,20000],dev:'eq'}],hear:'上に空気感が足される。4で削った 3.5 kHz の刺さりは戻らない',
    state:{target:'lead',dev:'eq',sel:3,tracks:SN_CHAIN.eq(6,{lead:[HS(0)]})}},
-  {t:'サチュ（テープ）：ベースを太くする',hot:['drive'],
+  {why:"テープ風のサチュレーションは倍音を足して、細いベースを太く聴かせます。Drive +6〜+9 dB が出発点で、小さいスピーカーでも音程が分かるかを確かめます。",judge:{"sat.type": ["tape", 0, "Type", "txt"], "sat.drive": [7.5, 2, "Drive", "dB"]},t:'サチュ（テープ）：ベースを太くする',hot:['drive'],
    touch:'トラックを「ベース」、上の枠を「サチュレーション」にし、ON にして Drive を上げます',val:'+6〜+9 dB',
    see:'①のスペクトルで、ベースの音の上に倍音の山が増える。②のカーブの両端が丸まる',look:[{n:1,k:'spec',f:[60,1200],dev:'sat'},{n:2,k:'curve',dev:'sat'}],hear:'小さいスピーカーでもベースの音程が聞こえやすくなる',
    state:{target:'bass',dev:'sat',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:{sat:{on:false,drive:0,type:'tape',mix:1}}}}},
-  {t:'サチュ（真空管）と Mix：温かさを混ぜる',hot:['mix'],
+  {why:"真空管風は偶数倍音も足して「温かい」音にします。Mix 40〜60% で、元の音と混ぜるパラレル処理にします。",judge:{"sat.type": ["tube", 0, "Type", "txt"], "sat.mix": [0.5, 0.12, "Mix", "pct"]},t:'サチュ（真空管）と Mix：温かさを混ぜる',hot:['mix'],
    touch:'トラックを「キーボード」にし、真空管で Drive +12 dB。Mix を 100% から下げます',val:'Mix 40〜60%',
    see:'①のカーブが、元の直線と歪んだカーブの中間になる',look:[{n:1,k:'curve',dev:'sat'}],hear:'元の音の輪郭は残ったまま、温かさだけが足される',
    state:{target:'keys',dev:'sat',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:SAT({drive:8}),keys:SAT({type:'tube',drive:12,mix:1})}}},
-  {t:'遅いコンプ：音をまとめる',hot:['att','rel'],
+  {why:"遅いコンプは音を「まとめる」ために GR 1〜2 dB だけ軽くかけます。強い効果を狙わず、全体がつながって聴こえることを目指します。",t:'遅いコンプ：音をまとめる',hot:['att','rel'],
    touch:'キーボードのまま上の枠を「コンプ」にし、Attack 30 ms・Release 300 ms・Ratio 2:1 で Threshold を下げます',val:'GR 1〜2 dB',
    see:'①の赤い線（GR）が、ゆっくり浅く動く',look:[{n:1,k:'gr',dev:'comp'}],hear:'音の粒ではなく、全体の質感が平らにまとまる',
    state:{target:'keys',dev:'comp',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:SAT({drive:8}),keys:{...SAT({type:'tube',drive:12,mix:0.5}),...CMP({thr:0})}}}}

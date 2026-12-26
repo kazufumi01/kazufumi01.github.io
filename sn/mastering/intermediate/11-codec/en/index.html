@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering intermediate 11: peaks after conversion, Ceiling 0, −1 and −2 dB, True Peak mode, and how to check.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"mint",slug:"11-codec",panel:"strip",devices:["lim"]
  note:"Tip: convert your exported WAV to MP3/AAC and compare to check. Apple provides afclip, a tool that finds clipping after conversion.",
  after:"True-peak detection: Advanced 2. How codecs work: Advanced 9.",
  steps:[
-  {t:"A 0 dB ceiling is risky",hot:["ceil"],
+  {why:"A master with a 0 dB ceiling exceeds 0 after MP3 or AAC conversion and clips.",judge:{"lim.ceil": [0, 0.1, "Ceiling", "dB"]},t:"A 0 dB ceiling is risky",hot:["ceil"],
    touch:"With Gain +6 and Ceiling 0, read True peak",val:"True peak goes above 0",
    see:"① Peak stops at 0 but ② True peak goes over 0",look:[{n:1,k:'peak'},{n:2,k:'tp'}],hear:"Converted as is, peaks can grow further and clip",
    state:ST('lim',{lim:{gain:6,ceil:0}})},
-  {t:"A −1 dBTP margin",hot:["tpm"],
+  {why:"With a −1 dBTP margin the peaks stay below 0 after conversion.",judge:{"lim.ceil": [-1, 0.3, "Ceiling", "dB"], "lim.tpm": [true, 0, "True Peak", "txt"]},t:"A −1 dBTP margin",hot:["tpm"],
    touch:"Set Ceiling −1 dB, Lookahead 1.5 ms and True Peak ON",val:"True peak −1 dBTP or lower",
    see:"① True peak stays within −1",look:[{n:1,k:'tp'}],hear:"Even if conversion adds a little, it rarely passes 0",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})},
-  {t:"Loud masters: −2 dBTP",hot:["ceil"],
+  {why:"Louder masters (above −14 LUFS) gain more peak on conversion, so use −2 dBTP.",judge:{"lim.ceil": [-2, 0.3, "Ceiling", "dB"]},t:"Loud masters: −2 dBTP",hot:["ceil"],
    touch:"Set Ceiling to −2 dB (Gain stays +6)",val:"Louder than −14 LUFS: −2 dBTP or lower",
    see:"① True peak stays within −2 and ② loudness drops by about 1 dB",look:[{n:1,k:'tp'},{n:2,k:'st'}],hear:"The louder the source, the larger the peaks conversion adds",
    state:ST('lim',{lim:{gain:6,ceil:-2,la:1.5,tpm:true}})},
-  {t:"Convert and check",hot:[],
+  {why:"Convert for real and check for smeared highs, distortion and peak overshoots.",t:"Convert and check",hot:[],
    touch:"Convert the exported WAV to MP3 or AAC and compare with the original (the screen does not change)",val:"Listen for smeared highs, distortion and overs",
    see:"Measure the converted file with a loudness meter too",hear:"Cymbals and reverb tails show the difference most",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering basic 7: comparing with Bypass, loudness matching, each process on and off, mono check.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"mbasic",slug:"7-match",panel:"strip",devices:["eq",
  note:"Tip: in Live, put a Utility at the end of the master and match the level with its Gain while watching Short-term on a loudness meter.",
  after:"Last: export and final checks.",
  steps:[
-  {t:"Compare without matching",hot:[],
+  {why:"Without level matching, the processed version just sounds better because it is louder. Add EQ ±1 dB, 1–2 dB of compression and +2.5 dB limiter gain to experience the illusion.",t:"Compare without matching",hot:[],
    touch:"Press Bypass and compare with the unprocessed mix",val:"EQ ±1 dB, comp GR 1 to 2 dB, limiter Gain +2.5 dB",
-   see:"With Bypass, ① the black line (loudness) drops a few dB",look:[{n:1,k:'loud'}],hear:"The processed one sounds “better”, but mostly because it is louder",
+   see:"With Bypass, ① the cyan line (loudness) drops a few dB",look:[{n:1,k:'loud'}],hear:"The processed one sounds “better”, but mostly because it is louder",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5}})},
-  {t:"Compare matched",hot:[],
+  {why:"With the matching gain both play equally loud, so only the real change remains.",t:"Compare matched",hot:[],
    touch:"Press “Match level” and compare with Bypass. Play a few seconds in each state to set the correction",val:"A match gain (green) appears",
-   see:"Even with Bypass, ① the black line stays at about the same height",look:[{n:1,k:'loud'}],hear:"Is it still better at the same loudness? The difference is smaller than you thought",
+   see:"Even with Bypass, ① the cyan line stays at about the same height",look:[{n:1,k:'loud'}],hear:"Is it still better at the same loudness? The difference is smaller than you thought",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true})},
-  {t:"Check each process",hot:[],
+  {why:"Remove each process in turn; if it does not make a difference, leave it out.",t:"Check each process",hot:[],
    touch:"Pick EQ, Comp and Limiter in the slots and untick ON for each to compare",val:"Remove whatever is not helping",
-   see:"Pick the limiter in ② and turn it OFF: ① the black line (loudness) drops (the match gain only applies with Bypass)",look:[{n:1,k:'loud',dev:'lim'},{n:2,sel:'[data-dev="lim"]'}],hear:"EQ and comp do the “little” shaping; the limiter takes care of loudness",
+   see:"Pick the limiter in ② and turn it OFF: ① the cyan line (loudness) drops (the match gain only applies with Bypass)",look:[{n:1,k:'loud',dev:'lim'},{n:2,sel:'[data-dev="lim"]'}],hear:"EQ and comp do the “little” shaping; the limiter takes care of loudness",
    state:ST('eq',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true})},
-  {t:"Check in mono",hot:[],
+  {why:"In mono, the balance must not change between before and after.",t:"Check in mono",hot:[],
    touch:"Press Mono and compare with Bypass",val:"Mono balance does not change between before and after",
    see:"Only the panned parts get a little smaller",hear:"Imagine phones and in-store speakers: does it hold up?",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true,mono:true})}

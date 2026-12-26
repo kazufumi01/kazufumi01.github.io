@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 4: with the balance set, play the whole mix and gently cut mud and harshness with EQ. Includes a first look at dynamic EQ.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -27,14 +27,14 @@ window.SN={lang:'en',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ 2',tar
  zones:[[150,350,'ローミッド','low mids'],[2500,6000,'刺さり','harsh']],
  plug:{"name": "MSN020 Cleanup", "img": "/assets/msn020-main.png", "url": "https://github.com/kazufumi01/CleanupLab/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Practise cleaning with filters, EQ and notches, with judging; also works on your own mix."},
  steps:[
-  {t:'Cut the low-mid build-up',hot:['freq'],
+  {why:"200–400 Hz, the low mids, often turns muddy when instruments overlap. A narrow cut tests whether the boxy, closed-in sound clears up.",t:'Cut the low-mid build-up',hot:['freq'],
    touch:'Track: Keys. Keep Solo off, press Play and move the Freq of bell 2 between 150 and 350 Hz (it is boosted +6 dB for searching)',
    val:'When found: Gain −2 dB, Q 1.2',see:'The bump in ① turns into a wide, gentle dip',look:[{n:1,f:[150,350]}],hear:'stop where the whole mix clears up. Don’t decide in Solo',
    state:{target:'keys',sel:1,solo:false,bands:[LK,{type:'bell',f:150,g:6,q:1.2}]}},
-  {t:'Tame the harshness',hot:['freq','gain','q'],
+  {why:"Harshness in the 2–5 kHz region sits where the ear is most sensitive. About −3 dB is usually enough; more makes the sound dull.",judge:{"b1.g": [-3, 1.5, "Gain", "dB"]},t:'Tame the harshness',hot:['freq','gain','q'],
    touch:'Switch the track to Lead; on bell 3 set Freq to 3.5 kHz and Q to 3',val:'Gain −3 dB',see:'A narrow dip appears at ① 3.5 kHz',look:[{n:1,f:3500}],hear:'the “ouch” on loud notes softens',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},
-  {t:'Cut only when it pokes out (dynamic EQ)',hot:['thr'],
+  {why:"A dynamic EQ cuts only when that band swells. A static cut would also remove what you want to keep, so set the threshold fairly deep.",t:'Cut only when it pokes out (dynamic EQ)',hot:['thr'],
    touch:'On bell 3, turn Dynamic ON and move Threshold',val:'start at −25 dB; lower = acts more often',see:'The dip in ① deepens and recovers with the sound (the dotted line is its deepest)',look:[{n:1,f:3500}],hear:'normally untouched; only the loud, harsh moments get softer',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-6,q:2,dyn:true,thr:-25,spd:1}]}}
  ]};

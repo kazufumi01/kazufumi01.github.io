@@ -131,3 +131,20 @@ self.SN_CHAIN={
     return m;
   }
 };
+
+// ===== Flat Instrument theme (html.flat): the panels are written with paper colours; remap them to the plugin palette at the DOM boundary. =====
+(function(){
+if(!document.documentElement.classList.contains('flat'))return;
+const M={'#a5472a':'#ff6b5e','#a5472b':'#ffb84d','#776d60':'#a3b1c2','#aea493':'#a3b1c2','#8a7f70':'#6b7a8d','#8a8073':'#6b7a8d','#6f6658':'#6b7a8d','#9c9282':'#6b7a8d','#b7ab97':'#4b5a6e','#bcae8f':'#4b5a6e',
+ '#efe7d6':'#1c242e','#ebe2cf':'#1c242e','#eee7d8':'#1c242e','#e7dfcf':'#1c242e','#e5dbc8':'#1c242e','#e2d8c4':'#1c242e','#e2d9c6':'#1c242e','#e9e2d2':'#1c242e','#ece4d3':'#1c242e','#f1ebdd':'#1c242e',
+ '#c4ad82':'#2b3542','#d2c6af':'#2b3542','#c9bda6':'#2b3542','#c2b8a6':'#2b3542','#cfc4b0':'#2b3542','#efe8d8':'#222a35','#fbf8f0':'#151a21','#ffffff':'#151a21','#fff':'#0e1115',
+ '#2c4a6e':'#5b9dff','#2f5d8a':'#5b9dff','#3d5a80':'#5b9dff','#5d7a4a':'#6fe0a0','#3c7a3c':'#6fe0a0','#b0741c':'#ffb84d','#8a5a2b':'#c98a4b','#f0b35a':'#ffb84d','#f2c94c':'#ffb84d','#b8922c':'#ffb84d','#f3dcc9':'#3a2326','#6b8a3a':'#6fe0a0','#b9ad98':'#4b5a6e'};
+self.SN_FLATMAP=s=>typeof s!=='string'||s.indexOf('#')<0?s:s.replace(/#aea493" opacity="\.35"/g,'#a3b1c2" opacity=".14"').replace(/rgba\(44,74,110,\.35\)/g,'rgba(139,233,255,.3)').replace(/fill="#2b2722" opacity="\.35"/g,'fill="#a3b1c2" opacity=".3"').replace(/stroke="#2b2722"/g,'stroke="#8be9ff"').replace(/#[0-9a-fA-F]{3,6}\b/g,m=>{m=m.toLowerCase();return M[m]||(m==='#2b2722'?'#e8eaed':m);});
+const map=self.SN_FLATMAP,d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+Object.defineProperty(Element.prototype,'innerHTML',{get:d.get,set(v){d.set.call(this,map(v));},configurable:true});
+for(const k of ['fillStyle','strokeStyle']){const g=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,k);Object.defineProperty(CanvasRenderingContext2D.prototype,k,{get:g.get,set(v){g.set.call(this,typeof v==='string'?map(v):v);},configurable:true});}
+const sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){return sa.call(this,n,(n==='fill'||n==='stroke'||n==='style')&&typeof v==='string'?map(v):v);};
+// arc knob (no body), as in the plugins: track, value arc (.face, turns amber when hot), pointer. size = viewBox (52, or 40 for the mixer)
+self.SN_KNOB=(r,vb)=>{const c=(vb||52)/2,R=(vb||52)*22/52,a0=-225*Math.PI/180,a=(-225+270*r)*Math.PI/180,e=Math.PI*0.75,l=(a-a0)>Math.PI?1:0,P=t=>`${(c+R*Math.cos(t)).toFixed(2)} ${(c+R*Math.sin(t)).toFixed(2)}`,k=c/26;
+ return `<svg viewBox="0 0 ${vb||52} ${vb||52}" tabindex="0" role="slider"><path d="M${P(a0)} A${R} ${R} 0 1 1 ${P(e)}" fill="none" stroke="#3b485a" stroke-width="${4*k}"/><path class="face" d="M${P(a0)} A${R} ${R} 0 ${l} 1 ${P(a)}" fill="none" stroke="#e8eaed" stroke-width="${4*k}"/><line x1="${c+6*k*Math.cos(a)}" y1="${c+6*k*Math.sin(a)}" x2="${c+15*k*Math.cos(a)}" y2="${c+15*k*Math.sin(a)}" stroke="#e8eaed" stroke-width="${2.4*k}"/></svg>`;};
+})();

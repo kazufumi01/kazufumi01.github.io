@@ -34,7 +34,7 @@ function mount(root,C,L){
   const IDS=['time','fb','lc','hc','drive','wow','mix'];
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
-  function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
+  function knobSVG(r){if(self.SN_KNOB)return SN_KNOB(r);const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const bt=(m,k,on,lab,hot)=>`<button type="button" class="sn-btn ${hot?'hot':''}" data-${m}="${k}" aria-pressed="${on}">${lab}</button>`;
   function ui(){$('#y-k').innerHTML=IDS.map(id=>{const d=KD[id],v=S[id];return `<div class="sn-knob ${S.hot.includes(id)?'hot':''} ${id==='wow'&&S.mode!=='tape'?'dim':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
@@ -101,7 +101,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__dl={get st(){return S},changed,get resp(){return resp},get cur(){return cur}};
-  return {apply,toggle,locate:LC.locate};
+  return {read:()=>({...S}),apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.dly={mount};
 })();

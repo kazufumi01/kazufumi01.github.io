@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering advanced 3: limiter lookahead, release time with its distortion and pumping, and how efficient extra gain is, shown in the waveform and GR.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,23 +33,23 @@ window.SN={lang:"en",course:"madv",slug:"3-limiter",panel:"strip",devices:["lim"
  note:"Tip: Live’s Limiter offers 1.5, 3 or 6 ms Lookahead, and an Auto release that adapts to the shape of each peak.",
  after:"The other way to cut tops (the clipper): Advanced 4.",
  steps:[
-  {t:"No lookahead",hot:["la"],
+  {why:"Without lookahead the limiter reacts too late and clips the waveform front, causing distortion.",judge:{"lim.gain": [6, 1, "Gain", "dB"], "lim.ceil": [-1, 0.3, "Ceiling", "dB"], "lim.la": [0, 0.3, "Lookahead", "ms"]},t:"No lookahead",hot:["la"],
    touch:"Play with 0 ms lookahead and watch the zoomed waveform",val:"Gain +6, Ceiling −1, Lookahead 0 ms",
    see:"In ① the close-up the waveform is bent sharply at the peak, leaving a corner",look:[{n:1,k:'scope'}],hear:"A crackly distortion; the corners become high harmonics",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
-  {t:"Lookahead 1.5 ms",hot:["la"],
+  {why:"1.5 ms of lookahead is the minimum in Live's Limiter; it starts reducing before the peak and reduces distortion.",judge:{"lim.la": [1.5, 0.4, "Lookahead", "ms"]},t:"Lookahead 1.5 ms",hot:["la"],
    touch:"Set Lookahead to 1.5 ms and compare",val:"1.5 ms (the minimum in Live’s Limiter)",
    see:"In ① the close-up it eases down before the peak and the corner disappears",look:[{n:1,k:'scope'}],hear:"The distortion is gone; the output is 1.5 ms late (the DAW compensates)",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5}})},
-  {t:"A short release",hot:["lrel"],
+  {why:"A short release (5 ms) makes the gain move rapidly, so the bass wobbles and distorts.",judge:{"lim.rel": [5, 3, "Release", "ms"]},t:"A short release",hot:["lrel"],
    touch:"Lower Release from 80 to 5 ms",val:"Release 5 ms",
    see:"① GR moves up and down with every cycle and distorts the bass waveform",look:[{n:1,k:'gr'}],hear:"The bass buzzes, because GR recovers faster than one bass cycle (20 ms at 50 Hz)",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,rel:5}})},
-  {t:"A long release",hot:["lrel"],
+  {why:"A long release (500 ms) leaves the gain down and the sound ducks.",judge:{"lim.rel": [500, 100, "Release", "ms"]},t:"A long release",hot:["lrel"],
    touch:"Set Release to 500 ms",val:"Release 500 ms",
    see:"① GR goes deep on every kick and the next kick arrives before it recovers",look:[{n:1,k:'gr'}],hear:"Everything ducks on each kick (pumping). Start between 50 and 150 ms",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,rel:500}})},
-  {t:"More gain does not mean the same amount of LUFS",hot:["lgain"],
+  {why:"Raising Gain by 4 dB lifts the integrated loudness by only about 2 dB because the limiter trims the peaks.",judge:{"lim.gain": [4, 1, "Gain", "dB"]},t:"More gain does not mean the same amount of LUFS",hot:["lgain"],
    touch:"Return Release to 80 ms, raise Gain from +6 to +10 dB and read Integrated",val:"+4 dB of gain gives only about +2 dB of Integrated",
    see:"As ① GR grows, ② LUFS rises less than the gain you added",look:[{n:1,k:'gr'},{n:2,k:'st'}],hear:"From here on you trade a lot of GR for a little loudness. Watch PLR and how crowded it sounds, and stop",
    state:ST('lim',{lim:{gain:10,ceil:-1,la:1.5}})}

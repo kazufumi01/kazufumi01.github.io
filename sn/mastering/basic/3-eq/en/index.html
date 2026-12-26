@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering basic 3: EQ on the 2-mix. Low cut, ±1 dB shelves, and a little off the harshness.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"mbasic",slug:"3-eq",panel:"strip",devices:["eq"],ta
  note:"Tip: in Live, put EQ Eight on the master. If you want to move something a lot, go back to that track in the mix instead.",
  after:"Next: dynamics. Glue the mix lightly with a compressor.",
  steps:[
-  {t:"Cut the sub-bass",hot:["freq"],
+  {why:"Below 20–30 Hz almost nothing is audible and it only loads the limiter, so cut gently at 12 dB/oct.",judge:{"b1.type": ["lc", 0, "Type", "txt"], "b1.f": [25, 8, "Freq", "Hz"], "b1.slope": [12, 6, "Slope", "n"]},t:"Cut the sub-bass",hot:["freq"],
    touch:"Set the low cut to 25 Hz and compare with Bypass",val:"20 to 30 Hz, 12 dB/oct",
    see:"① everything below 30 Hz drops",look:[{n:1,f:[20,40]}],hear:"Hardly any change in the sound is the right result. Cut only what is not needed",
    state:ST('eq',{eq:{lc:25}})},
-  {t:"Body in the lows",hot:["gain"],
+  {why:"Add low-end body with a small +1 dB move; ±2 dB is the limit on a master.",judge:{"b1.g": [1, 1, "Gain", "dB"]},t:"Body in the lows",hot:["gain"],
    touch:"Raise the low shelf (100 Hz) to +1 dB and compare with Bypass",val:"About +1 dB (up to ±2 dB)",
    see:"① everything below 100 Hz rises gently",look:[{n:1,f:[20,100]}],hear:"Kick and bass get a little fuller. Too much makes it muddy",
    state:ST('eq',{eq:{lc:25,ls:1},sel:1})},
-  {t:"Air in the highs",hot:["gain"],
+  {why:"About +1 dB is enough for top-end air; on a master small moves affect everything.",judge:{"b1.g": [1, 1, "Gain", "dB"]},t:"Air in the highs",hot:["gain"],
    touch:"Raise the high shelf (10 kHz) to +1 dB and compare with Bypass",val:"About +1 dB (up to ±2 dB)",
    see:"① everything above 10 kHz rises gently",look:[{n:1,f:[10000,20000]}],hear:"Hats and reverb open up a little. Too much gets tiring",
    state:ST('eq',{eq:{lc:25,ls:1,hs:1},sel:3})},
-  {t:"Take a little off the harshness",hot:["gain"],
+  {why:"Reduce harshness by trimming only that band slightly, about −1 dB at Q 1, within what is not noticeable.",judge:{"b1.g": [-1, 0.8, "Gain", "dB"], "b1.q": [1, 0.5, "Q", "n"]},t:"Take a little off the harshness",hot:["gain"],
    touch:"Set the bell (3 kHz) to −1 dB and compare",val:"−1 dB, Q 1 (only when it is harsh)",
    see:"① the area around 3 kHz dips gently",look:[{n:1,f:3000}],hear:"The lead’s edge softens a little. Leave it alone if nothing is harsh",
    state:ST('eq',{eq:{lc:25,ls:1,hs:1,bell:-1},sel:2})}

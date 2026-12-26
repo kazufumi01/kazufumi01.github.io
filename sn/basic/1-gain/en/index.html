@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 1: even out the recorded levels with Gain. Peaks around −6 dBFS, average around −18 dBFS. Faders stay at 0 dB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'basic',slug:'1-gain',panel:'mixer',tool:'Gain (clip
  after:'Then go to “2 Prep clean”. In Live, use the clip Gain, or put a Utility first on the track and move its Gain.',
  plug:{"name": "MSN010 Gain & Meter", "img": "/assets/msn010-main.png", "url": "https://github.com/kazufumi01/MeterBridgeLab/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Practise meter reading and gain staging with judged missions; also works on your own mix."},
  steps:[
-  {t:'Read the meters',hot:[],
+  {why:"The meter shows how far the signal is swinging. Peaks of −12 to −4 dBFS leave room to add or cut later; near 0 dBFS, any later effect can push you over.",t:'Read the meters',hot:[],
    touch:'Play and see which tracks are too hot or too low (no touching yet)',val:'Peaks −12 to −4 dBFS',
    see:'The lines (peaks) of ① drums and ② keys sit near 0 dB. Lead, bass and hats are low',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'Keys and drums jump out; the lead is far away',
    state:{}},
-  {t:'Turn the two hot tracks down',hot:['gain'],hotOn:['drums','keys'],
+  {why:"Gain sets the level at the track's input. With faders still at 0 dB, lowering the two hottest inputs keeps the faders' travel free and gives you a sound base for the balance.",t:'Turn the two hot tracks down',hot:['gain'],hotOn:['drums','keys'],
    touch:'Lower Gain on Drums and Keys',val:'Drums −9 dB, Keys −6 dB',
    see:'The lines of ① drums and ② keys drop to about −6 dBFS and CLIP disappears',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'Nothing hurts any more',
    state:{}},
-  {t:'Bring the three low tracks up',hot:['gain'],hotOn:['hats','bass','lead'],
+  {why:"Quiet tracks are raised, but noise goes up with them. The goal is not loudness but peaks landing around −12 to −4 dBFS.",t:'Bring the three low tracks up',hot:['gain'],hotOn:['hats','bass','lead'],
    touch:'Raise Gain on Hats, Bass and Lead',val:'Hats +7 dB, Bass +9 dB, Lead +12 dB',
    see:'The five lines (peaks) in ① line up at about the same height. Hats can have a lower average; match the peaks',look:[{n:1,k:'bars'}],hear:'Every track sounds about as loud as the others',
    state:{trim:{drums:-9,keys:-6}}},
-  {t:'Compare with Bypass',hot:[],
+  {why:"RMS is close to perceived loudness. Matching tracks around −18 dBFS echoes the 0 VU habit of analogue gear and makes compressors behave predictably (what dBFS counts as 0 VU varies by standard and studio; −18 and −20 are both used).",t:'Compare with Bypass',hot:[],
    touch:'Press Bypass to hear the levels before Gain',val:'Faders stay at 0 dB',
    see:'With ② Bypass on, the lines in ① scatter; turn it off and they line up',look:[{n:1,k:'bars'},{n:2,sel:'#m-byp'}],hear:'With even levels, the faders barely need to move in “Balance”',
    state:{trim:{drums:-9,keys:-6,hats:7,bass:9,lead:12}}}

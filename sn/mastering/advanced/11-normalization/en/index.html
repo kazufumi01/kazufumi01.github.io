@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering advanced 11: the loudness normalization formula, the peak limit on turning up, turn-down-only services, and PLR at equal playback level.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"madv",slug:"11-normalization",panel:"strip",devices
  note:"Tip: Spotify targets −14 LUFS (Loud −11, Quiet −19). In album playback one gain is used for the whole album, keeping the differences between songs. Apple Music (about −16) and YouTube (about −14, turn-down only) figures come from outside reports, not official documents.",
  after:"How LUFS is measured: Advanced 1. Service differences: Intermediate 2.",
  steps:[
-  {t:"Loud masters are turned down",hot:["norm"],
+  {why:"A loud master at −9 LUFS is turned down by about 5 dB on playback: −14 −(−9).",t:"Loud masters are turned down",hot:["norm"],
    touch:"With Gain +9, press Play as streamed and read the playback gain",val:"Integrated about −9 LUFS → gain −14 − (−9) = about −5 dB",
    see:"① the playback gain goes negative and ② Short-term falls to about −14",look:[{n:1,k:'sgain'},{n:2,k:'st'}],hear:"Every dB of extra loudness is simply taken away",
    state:ST('lim',{lim:{gain:9,ceil:-1},norm:true,svc:'spotify'})},
-  {t:"Quiet masters go up only as far as the peaks allow",hot:["norm"],
+  {why:"Quiet masters are raised only as far as peak headroom allows: although +1.6 dB is needed, it stops at +1 dB when true peak reaches −1.",t:"Quiet masters go up only as far as the peaks allow",hot:["norm"],
    touch:"Do the same with the limiter off (about −16 LUFS)",val:"Needs +1.6 dB → gets +1 dB (it stops when the −2 dBTP true peak reaches −1)",
    see:"① the playback gain is smaller than the gap to the target",look:[{n:1,k:'sgain'}],hear:"A master with high peaks and a low average plays back slightly under the target",
    state:ST('lim',{norm:true,svc:'spotify'})},
-  {t:"YouTube only turns down",hot:["svc"],
+  {why:"YouTube is said to turn down only, so a master near −16 LUFS stays at 0 dB.",t:"YouTube only turns down",hot:["svc"],
    touch:"Same master, switch the service to YouTube",val:"About −16 LUFS → gain 0 dB",
    see:"① the playback gain stays at 0",look:[{n:1,k:'sgain'}],hear:"Quiet tracks stay quiet. Because some services only turn down, mastering very quiet has a cost too",
    state:ST('lim',{norm:true,svc:'youtube'})},
-  {t:"Equal level, different PLR",hot:["lgain"],
+  {why:"Played at the same loudness (about −14 LUFS), a squashed track with PLR 8.5 and one with 13.5 are equally loud; only the dynamics differ.",t:"Equal level, different PLR",hot:["lgain"],
    touch:"Back on Spotify, switch between Gain +9 and Gain +1.5 with Play as streamed on",val:"Both play at about −14 LUFS; PLR about 8.5 versus 13.5",
    see:"① Short-term is about the same. ② True peak is higher at Gain +1.5",look:[{n:1,k:'st'},{n:2,k:'tp'}],hear:"Gain +1.5 has a punchier kick and snare and can even sound louder. With normalization, PLR becomes the punch",
    state:ST('lim',{lim:{gain:1.5,ceil:-1},norm:true,svc:'spotify'})}

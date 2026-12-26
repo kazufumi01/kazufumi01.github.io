@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering advanced 5: linear-phase EQ on a 2-mix. Phase compared with minimum phase, steep low cuts and pre-ringing, and when to use which.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:"en",course:"madv",slug:"5-linear-eq",panel:"filt",tool:"2-mix /
  note:"Tip: Live’s EQ Eight is minimum phase. Pro-Q offers Zero Latency, Natural Phase and Linear Phase; Ozone’s EQ has Linear Phase too. Shorter linear-phase resolution reduces both low-frequency precision and pre-ringing.",
  after:"Phase and ringing in minimum-phase EQ: MIX Advanced 1. All-pass filters: MIX Advanced 2.",
  steps:[
-  {t:"A gentle shelf: little difference",hot:["lin"],
+  {why:"A gentle shelf shows little difference between minimum and linear phase.",judge:{"type": ["lowshelf", 0, "Type", "txt"], "f": [100, 30, "Freq", "Hz"], "g": [2, 1, "Gain", "dB"]},t:"A gentle shelf: little difference",hot:["lin"],
    touch:"On the 2-mix, apply a +2 dB low shelf at 100 Hz and switch between minimum and linear phase",val:"Low shelf 100 Hz, +2 dB",
    see:"Even in minimum phase ① the phase shift is small and ② the impulse response settles quickly",look:[{n:1,k:'phase'},{n:2,k:'imp'}],hear:"Almost impossible to tell apart. For gentle mastering moves, minimum phase is usually fine",
    state:{src:'mix',bands:[{type:'lowshelf',f:100,g:2,q:0.71}],lin:false}},
-  {t:"A steep low cut",hot:["type","slope"],
+  {why:"A steep low cut rotates phase a lot; at 30 Hz, 24 dB/oct it changes the shape of low-end attacks.",judge:{"type": ["highpass", 0, "Type", "txt"], "f": [30, 10, "Freq", "Hz"]},t:"A steep low cut",hot:["type","slope"],
    touch:"Switch to a 30 Hz, 24 dB/oct high-pass and look at the minimum-phase curve",val:"High-pass 30 Hz, 24 dB/oct",
    see:"At ① 30–100 Hz the phase turns a lot (the lower, the later)",look:[{n:1,k:'phase',x:[20,120]}],hear:"The low part of the kick lags, pulling the body away from the attack a little",
    state:{src:'mix',bands:[{type:'highpass',f:30,g:0,q:0.71,slope:24}],lin:false}},
-  {t:"Going linear phase",hot:["lin"],
+  {why:"Linear phase does not rotate phase; instead a faint ring appears before the sound (pre-ringing).",judge:{"type": ["highpass", 0, "Type", "txt"], "f": [30, 10, "Freq", "Hz"], "lin": [1, 0.5, "Linear phase", "n"]},t:"Going linear phase",hot:["lin"],
    touch:"Keep the same high-pass and switch to Linear phase",val:"High-pass 30 Hz, 24 dB/oct, linear phase",
    see:"① phase stays flat at 0°. ② the impulse response rings long on both sides of 0 ms",look:[{n:1,k:'phase'},{n:2,k:'imp'}],hear:"The kick stays together, at the cost of long latency",
    state:{src:'mix',bands:[{type:'highpass',f:30,g:0,q:0.71,slope:24}],lin:true}},
-  {t:"Hearing pre-ringing",hot:["src","g"],
+  {why:"Hear pre-ringing with a sharp boost: +9 dB at 60 Hz, Q 4 in linear phase lets you hear a ring before the attack.",judge:{"f": [60, 15, "Freq", "Hz"], "g": [9, 2, "Gain", "dB"], "q": [4, 1, "Q", "n"], "lin": [1, 0.5, "Linear phase", "n"]},t:"Hearing pre-ringing",hot:["src","g"],
    touch:"Switch the source to Click and set a 60 Hz bell, +9 dB, Q 4, still linear phase",val:"Peak 60 Hz, +9 dB, Q 4",
    see:"① the impulse response shows a long, low ripple before 0 ms (to the left)",look:[{n:1,k:'imp',x:[-10,0]}],hear:"A soft low swell starts before the click. Sharp low boosts make it worse, so avoid big low boosts in linear phase",
    state:{src:'click',bands:[{type:'peaking',f:60,g:9,q:4}],lin:true}},
-  {t:"Choosing",hot:["lin"],
+  {why:"Use minimum phase for strong low-end work and linear phase where the phase must be preserved.",t:"Choosing",hot:["lin"],
    touch:"Go back to the 2-mix and compare minimum and linear phase with the same setting",val:"Peak 60 Hz, +9 dB, Q 4 (exaggerated)",
    see:"① the level graph is the same. Only ② phase and ③ the impulse response differ",look:[{n:1,k:'amp'},{n:2,k:'phase'},{n:3,k:'imp'}],hear:"Minimum phase keeps attacks tight; linear phase smears them forward. Use linear phase for steep cuts and M/S or band splits, minimum phase for boosts and tone shaping",
    state:{src:'mix',bands:[{type:'peaking',f:60,g:9,q:4}],lin:false}}

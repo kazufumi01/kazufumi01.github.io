@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="上級コース 11：ディレイは「録って、遅らせて、足す」。フィードバックの回り方、ループの中のフィルターとサチュ、短い Time のコムフィルター、テープ風の揺れとピッチ。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'ja',course:'advanced',slug:'11-delay',panel:'dly',tool:'クリ�
  note:'Tips：Live の Delay は Repitch（時間を変えるとピッチが動くテープ型）・Fade・Jump を選べ、Echo にはノイズ・Wobble・Reverb まで入っています。',
  after:'こだまをたくさん重ねて密にするとリバーブになります（上級 12）。',
  steps:[
-  {t:'こだま1回',hot:['time'],
+  {why:"ディレイの中身は、音を一時的にためるメモリー（ディレイライン）です。Feedback 0%・Mix 50% なら、1 回だけ遅れて返ります。",judge:{"fb": [0, 0.05, "Feedback", "pct"], "mix": [0.5, 0.1, "Mix", "pct"]},t:'こだま1回',hot:['time'],
    touch:'クリックで再生し、Time を 300 ms から 500 ms まで動かします',val:'Feedback 0%・Mix 50%',
    see:'①の上の図で、0 ms のクリックのあと、Time の位置にこだまが1つだけ出る',look:[{n:1,k:'echo'}],hear:'「パッ…パッ」と1回だけ遅れて聴こえる',
    state:{src:'click',time:300,fb:0}},
-  {t:'フィードバックで回す',hot:['fb'],
+  {why:"出た音を入口に戻すのがフィードバックです。50% なら返りが半分ずつ小さくなって何度も繰り返されます。",judge:{"fb": [0.5, 0.1, "Feedback", "pct"]},t:'フィードバックで回す',hot:['fb'],
    touch:'Feedback を 0 から 50% まで上げます',val:'Feedback 50%',
    see:'①のこだまが Time ごとに並び、1回ごとに約 −6 dB ずつ小さくなる',look:[{n:1,k:'echo'}],hear:'50% なら半分ずつ減っていく。90% を超えるとなかなか消えない',
    state:{src:'click',time:300,fb:0}},
-  {t:'ループの中で音色を変える',hot:['hc','drive'],
+  {why:"戻る経路にフィルターやドライブを入れると、返るたびに音が暗く、歪んでいきます。テープエコーの音色の元です。",judge:{"hc": [3000, 800, "High cut", "Hz"], "drive": [9, 3, "Drive", "dB"], "fb": [0.6, 0.1, "Feedback", "pct"]},t:'ループの中で音色を変える',hot:['hc','drive'],
    touch:'High cut を 3 kHz に下げ、Drive も +9 dB にします',val:'High cut 3 kHz・Drive +9 dB・Feedback 60%',
    see:'①のこだまが回るたびに波形がなまり、背が低くなる',look:[{n:1,k:'echo'}],hear:'回るたびに暗く、少しざらつく。アナログやテープのディレイの「消え方」',
    state:{src:'click',time:300,fb:0.6}},
-  {t:'短くするとコムフィルター',hot:['time'],
+  {why:"Time を 5 ms ほどに短くすると、返りが元の音に重なって「くし形」の谷ができ、ディレイではなくフィルターの音になります。",judge:{"time": [5, 3, "Time", "ms"], "fb": [0.5, 0.1, "Feedback", "pct"]},t:'短くするとコムフィルター',hot:['time'],
    touch:'リードにして、Time を 5 ms まで短くします',val:'Time 5 ms・Feedback 50%',
    see:'①の下の図に、200 Hz ごとの山と谷（くし形）が並ぶ',look:[{n:1,k:'freq'}],hear:'こだまではなく、金属的な「シュワッ」とした音色に変わる。フランジャーの正体',
    state:{src:'lead',time:120,fb:0.5}},
-  {t:'テープ風：揺れとピッチ',hot:['mode','time','wow'],
+  {why:"テープ風は Time を動かすとピッチが変わり、Wow（ゆらぎ）で音程が揺れます。古い機械の質感が出ます。",judge:{"mode": ["tape", 0, "Mode", "txt"], "wow": [1.5, 0.6, "Wow", "ms"]},t:'テープ風：揺れとピッチ',hot:['mode','time','wow'],
    touch:'「テープ風」にして Wow を 1.5 ms にし、再生中に Time を大きく動かします',val:'Time 200 → 450 ms・Wow 1.5 ms',
    see:'①の「いまの遅れ」が、目標へ少しずつ動く',look:[{n:1,sel:'#y-now'}],hear:'Time を動かすとこだまのピッチが上下する。Wow でゆったり揺れる。デジタルは音程を変えずに切り替わる',
    state:{src:'lead',time:200,fb:0.45,mode:'digital',wow:0,hc:6000}}

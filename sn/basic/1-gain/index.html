@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="初級コース 1：録れたままの大きさを Gain でそろえる。ピーク −6 dBFS 前後、平均 −18 dBFS 前後。フェーダーは 0 dB のまま。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -29,19 +29,19 @@ window.SN={lang:'ja',course:'basic',slug:'1-gain',panel:'mixer',tool:'Gain（ク
  after:'できたら「2 下ごしらえ」へ。Live ではクリップの Gain か、トラックの先頭に Utility を置いて Gain を動かします。',
  plug:{"name": "MSN010 Gain & Meter", "img": "/assets/msn010-main.png", "url": "https://github.com/kazufumi01/MeterBridgeLab/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。メーターの読み方とゲインを、判定つきの課題で練習。自分の曲でも使えます。"},
  steps:[
-  {t:'メーターを読む',hot:[],
+  {why:"メーターが示すのは「今どこまで振れているか」です。ピークが −12〜−4 dBFS なら、あとで足しても削っても余裕があります。0 dBFS に近いと、後のエフェクトで簡単に超えてしまいます。",t:'メーターを読む',hot:[],
    touch:'再生して、どのトラックが大きすぎ・小さすぎかを見ます（まだ触らない）',val:'ピーク −12〜−4 dBFS が目安',
    see:'①ドラムと ②キーの横線（ピーク）が 0 dB 付近。リード・ベース・ハットは低い',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'キーとドラムだけが前に出て、リードが遠い',
    state:{}},
-  {t:'大きすぎる 2 本を下げる',hot:['gain'],hotOn:['drums','keys'],
+  {why:"ゲインはトラックの入口で量をそろえる作業です。フェーダーを 0 dB のまま、大きすぎる 2 本の入口を下げれば、フェーダーの動く範囲を残したまま全体のバランスの土台ができます。",t:'大きすぎる 2 本を下げる',hot:['gain'],hotOn:['drums','keys'],
    touch:'ドラムとキーの Gain を下げます',val:'ドラム −9 dB、キー −6 dB',
    see:'①ドラムと ②キーの横線が −6 dBFS 前後に下がり、上の CLIP が消える',look:[{n:1,k:'pk:drums'},{n:2,k:'pk:keys'}],hear:'耳に痛い大きさがなくなる',
    state:{}},
-  {t:'小さすぎる 3 本を上げる',hot:['gain'],hotOn:['hats','bass','lead'],
+  {why:"小さい音は上げます。ただし上げた分だけノイズも上がるので、「小さいまま」より「ピークが −12〜−4 dBFS に入る」ことを目標にします。",t:'小さすぎる 3 本を上げる',hot:['gain'],hotOn:['hats','bass','lead'],
    touch:'ハット・ベース・リードの Gain を上げます',val:'ハット +7 dB、ベース +9 dB、リード +12 dB',
    see:'①の横線（ピーク）5本が、ほぼ同じ高さにそろう。ハットは平均が低めでもピークで合わせればよい',look:[{n:1,k:'bars'}],hear:'どのトラックも同じくらいの大きさで聴こえる',
    state:{trim:{drums:-9,keys:-6}}},
-  {t:'Bypass で前後を比べる',hot:[],
+  {why:"平均（RMS）は人が感じる大きさに近い値です。−18 dBFS 付近をそろえると、アナログ機器の 0 VU の感覚に近づき、コンプなどの効きも安定します（0 VU を何 dBFS とするかは規格や現場で違い、−18 や −20 が使われます）。",t:'Bypass で前後を比べる',hot:[],
    touch:'Bypass を押して、Gain を付ける前と比べます',val:'フェーダーは 0 dB のまま',
    see:'②の Bypass 中は ①の横線がバラバラ、戻すとそろう',look:[{n:1,k:'bars'},{n:2,sel:'#m-byp'}],hear:'ここでそろえておくと、次の「バランス」でフェーダーを大きく動かさずに済む',
    state:{trim:{drums:-9,keys:-6,hats:7,bass:9,lead:12}}}

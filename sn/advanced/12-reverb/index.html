@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="上級コース 12：リバーブはディレイをたくさん重ねたもの。プリディレイ、初期反射、ディフューザー、遅延ネットワークとフィードバック、RT60、ダンピングを図で見る。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'ja',course:'advanced',slug:'12-reverb',panel:'rev',tool:'クリ
  note:'Tips：Live の Reverb は Predelay・Early Reflections（Spin／Shape）・Diffusion Network（High／Low の減衰）・Chorus が、下の図の各ブロックに当たります。',
  after:'響きの元の部屋そのもの（低音のこもり＝ルームモード）は上級 13 で。',
  steps:[
-  {t:'プリディレイ：原音と響きのすき間',hot:['pre'],
+  {why:"プリディレイは、原音と響きのすき間です。40 ms ほど空けると、原音がはっきり先に聴こえます。",judge:{"pre": [40, 12, "Pre-delay", "ms"]},t:'プリディレイ：原音と響きのすき間',hot:['pre'],
    touch:'Pre-delay を 0 から 40 ms まで上げます',val:'Pre-delay 40 ms',
    see:'①の左上の図で、0 ms のクリックから最初の反射までのすき間が広がる',look:[{n:1,k:'early'}],hear:'ドラムなら、アタックが響きに埋もれず前に残る。広い部屋ほど最初の反射は遅れて届く',
    state:{src:'drums',pre:0,decay:1.4,mix:0.35}},
-  {t:'初期反射と部屋の大きさ',hot:['er','size'],
+  {why:"初期反射は部屋の壁から最初に返る音で、部屋の大きさの手がかりになります。Size ×1.6 で広い部屋になります。",judge:{"er": [0, 2, "Early ref.", "dB"], "size": [1.6, 0.2, "Size", "n"]},t:'初期反射と部屋の大きさ',hot:['er','size'],
    touch:'Early ref. を −24 から 0 dB に上げ、Size を ×0.5 から ×1.6 へ',val:'Early ref. 0 dB・Size ×1.6',
    see:'①の青い線（初期反射）が大きくなり、間隔が広がる。②の右の灰色の立ち上がりも変わる',look:[{n:1,k:'early'},{n:2,k:'whole'}],hear:'×0.5 は小さな部屋、×1.6 は広いホール。初期反射は「部屋の形と距離」の手がかり',
    state:{src:'click',er:-24,size:0.5,decay:1.4}},
-  {t:'Decay＝RT60（残響時間）',hot:['decay'],
+  {why:"Decay（RT60）は響きが −60 dB まで減る時間です。3 秒なら、大きな空間の長い響きになります。",judge:{"decay": [3, 0.5, "Decay", "s"]},t:'Decay＝RT60（残響時間）',hot:['decay'],
    touch:'Decay を 1.2 s から 3 s へ',val:'Decay 3 s',
    see:'①の赤い線（エネルギーの減り方）の傾きがゆるくなり、②の RT60 の点線（−60 dB に届く所）が右へ動く。実測値は設定とほぼ同じ',look:[{n:1,k:'whole'},{n:2,k:'rt'}],hear:'響きが長く残る。中身は「ループを1周するたびに少しずつ小さくする」量で、8本とも同じ速さで −60 dB に届くよう計算している',
    state:{src:'click',decay:1.2}},
-  {t:'Damp：高域から先に消える',hot:['damp'],
+  {why:"Damp は高域を先に減らします。実際の空間では高い音ほど空気に吸われて早く消えるので、自然な響きになります。",judge:{"damp": [3000, 800, "Damp", "Hz"]},t:'Damp：高域から先に消える',hot:['damp'],
    touch:'Damp を Off から 3 kHz まで下げます',val:'Damp 3 kHz',
    see:'①の左下のバーで、2 kHz・8 kHz の RT60 が短くなり、125 Hz はほぼそのまま',look:[{n:1,k:'bands'}],hear:'響きが暗く、自然な部屋に近づく。空気や壁が高域を吸うのと同じ',
    state:{src:'keys',decay:2.5,damp:20000,mix:0.4}},
-  {t:'ディフュージョンと揺らぎ',hot:['diff','mod'],
+  {why:"ディフュージョンは反射の密度で、高いほどなめらかになります。Mod で揺らすと、金属的な響きが目立たなくなります。",judge:{"diff": [0.9, 0.1, "Diffusion", "pct"], "mod": [0.5, 0.15, "Mod", "pct"]},t:'ディフュージョンと揺らぎ',hot:['diff','mod'],
    touch:'クリックで、Diffusion を 0 から 90% へ、Mod を 0 から 50% へ',val:'Diffusion 90%・Mod 50%',
    see:'①の左上の図で、ぱらぱらの反射が細かく詰まり、帯のようになる',look:[{n:1,k:'early'}],hear:'0 では「パラパラ」「バネのような」金属感。上げると滑らか。Mod は残響の中に残る特定の音程（鳴き）を散らす',
    state:{src:'click',diff:0,mod:0,decay:2}}

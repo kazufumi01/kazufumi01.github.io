@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering intermediate 4: band splitting, controlling only the lows, only the highs (de-essing), and overdoing it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -24,19 +24,19 @@ window.SN={lang:"en",course:"mint",slug:"4-deess-mb",panel:"dyn",mode:"mb",tool:
  note:"Tip: Live’s Multiband Dynamics has three bands; using just the High band works as a de-esser. First ask whether EQ alone would do.",
  after:"How the crossover filters work: Mix advanced 6, Multiband.",
  steps:[
-  {t:"Hear the bands",hot:["solo"],
+  {why:"Listening to the bands shows where a problem lives; crossovers at 200 Hz and 2.5 kHz.",t:"Hear the bands",hot:["solo"],
    touch:"Press Solo on Low, Mid and High in turn and hear which sounds live in which band",val:"Splits at 200 Hz and 2.5 kHz",
    see:"① Low is kick and bass, ② Mid is lead and keys, ③ High is hats and consonants",look:[{n:1,k:'band0'},{n:2,k:'band1'},{n:3,k:'band2'}],hear:"Decide which band misbehaves by listening first",
    state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],solo:0}},
-  {t:"Control only the lows",hot:["b0"],
+  {why:"To control only the lows start with a low threshold around −26 dB at 3:1.",judge:{"l.thr": [-26, 4, "Low Thr", "dB"], "l.ratio": [3, 0.8, "Low ratio", "x"]},t:"Control only the lows",hot:["b0"],
    touch:"Lower the Low threshold and stop where its GR is 2 to 3 dB",val:"Low Thr about −26 dB, 3:1",
    see:"In ① the lower lane only the Low line dips on kick and bass (② the Low bar grows too)",look:[{n:1,k:'lower'},{n:2,k:'band0'}],hear:"The low end settles while the other bands stay as they were",
    state:{src:'mix',bands:[{thr:-26,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}]}},
-  {t:"Control only the highs (de-essing)",hot:["b2","x2"],
+  {why:"Controlling only the highs makes a de-esser: crossover at 5 kHz, high threshold about −30 dB.",judge:{"x2": [5000, 1200, "Mid/High", "Hz"], "h.thr": [-30, 4, "High Thr", "dB"]},t:"Control only the highs (de-essing)",hot:["b2","x2"],
    touch:"Set the Mid/High split to 5 kHz and lower the High threshold",val:"Split at 5 kHz, High Thr about −30 dB",
    see:"Only where hats and consonants are strong, the High line in ① the lower lane dips (② the High bar grows too)",look:[{n:1,k:'lower'},{n:2,k:'band2'}],hear:"The harshness goes, the everyday brightness stays",
    state:{src:'mix',x2:5000,bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:-30,ratio:3}]}},
-  {t:"Every band, hard (too much)",hot:["b0","b1","b2"],
+  {why:"Strong compression on every band changes the character; it is only a test setting and not for masters.",t:"Every band, hard (too much)",hot:["b0","b1","b2"],
    touch:"Lower all three thresholds to −30 dB and compare with Bypass",val:"A setting not to use on a master",
    see:"In ① the lower lane the three lines move independently, so the balance changes moment to moment",look:[{n:1,k:'lower'}],hear:"The tone itself changes. Multiband is a tool for local fixes",
    state:{src:'mix',bands:[{thr:-30,ratio:3},{thr:-30,ratio:3},{thr:-30,ratio:3}]}}

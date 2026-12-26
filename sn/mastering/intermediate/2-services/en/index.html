@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering intermediate 2: how Spotify, Apple Music and YouTube normalise, down only versus up and down, and normalisation off.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"mint",slug:"2-services",panel:"strip",devices:["lim
  note:"Tip: Spotify Premium also offers Loud (−11 LUFS, with a limiter) and Quiet (−19 LUFS). When playing an album, it normalises the album as a whole. Figures checked December 2026.",
  after:"How a loud master ends up sounding: Intermediate 10.",
  steps:[
-  {t:"Spotify: loud tracks go down",hot:["lgain"],
+  {why:"Spotify turns tracks louder than −14 LUFS down, so a louder master is lowered on playback.",t:"Spotify: loud tracks go down",hot:["lgain"],
    touch:"Choose Spotify and listen with “Play as streamed” (a 2-mix pushed up with Gain +7)",val:"Turned down by however much it exceeds −14 LUFS",
    see:"① the playback gain is about −4 dB",look:[{n:1,k:'sgain'}],hear:"Whatever extra loudness you added is simply taken away",
    state:ST('lim',{lim:{gain:7,ceil:-1},norm:true,svc:'spotify'})},
-  {t:"YouTube: never turns up",hot:["svc"],
+  {why:"YouTube is reported to turn tracks down only, never up (external reports).",t:"YouTube: never turns up",hot:["svc"],
    touch:"Choose YouTube and listen to the 2-mix with the limiter off",val:"About −14 LUFS, down only (outside reports)",
    see:"Even a 2MIX around −16 LUFS keeps ① the playback gain at 0 dB",look:[{n:1,k:'sgain'}],hear:"A quiet master simply plays quietly",
    state:ST('lim',{norm:true,svc:'youtube'})},
-  {t:"Apple Music: a slightly lower target",hot:["svc"],
+  {why:"Apple Music is reported to use a slightly lower reference, about −16 LUFS (external reports; no official figure).",t:"Apple Music: a slightly lower target",hot:["svc"],
    touch:"Choose Apple Music and listen",val:"About −16 LUFS (outside reports; Apple’s documents give no figure)",
    see:"A 2MIX around −16 LUFS plays back at ① almost 0 dB",look:[{n:1,k:'sgain'}],hear:"The same master plays a few dB louder or quieter depending on the service",
    state:ST('lim',{norm:true,svc:'apple'})},
-  {t:"Some listeners turn it off",hot:[],
+  {why:"Some listeners switch normalisation off; a single master around −14 LUFS and under −1 dBTP works acceptably both ways.",judge:{"lim.ceil": [-1, 0.3, "Ceiling", "dB"]},t:"Some listeners turn it off",hot:[],
    touch:"Turn “Play as streamed” off and hear the master at its own level",val:"One master: about −14 LUFS, −1 dBTP or lower",
    see:"At Gain +1.5, ① reads about −14. No service is far off",look:[{n:1,k:'int',alt:{k:'st'}}],hear:"No need for a separate master per service",
    state:ST('lim',{lim:{gain:1.5,ceil:-1}})}

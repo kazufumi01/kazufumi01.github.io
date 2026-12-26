@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 8: delay on a send. Time locked to the tempo, Feedback for the number of repeats, Low cut / High cut to push the echoes back.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -31,19 +31,19 @@ window.SN={lang:'en',course:'basic',slug:'8-delay',panel:'send',fx:'dly',tool:'D
  after:'Then go to “9 Color”.',
  plug:{"name": "MSN080 Echo", "img": "/assets/msn080-main.png", "url": "https://github.com/kazufumi01/MSN080Echo/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Practise delay Time, Mix, Feedback and cuts with a repeat graph with beat lines, with judging; also works on your own mix."},
  steps:[
-  {t:'Send and Time: echo on the quarter',hot:['send'],
+  {why:"A delay adds a slightly late copy of the sound. Returning it on quarter notes adds depth without disturbing the groove.",judge:{"dly:send": [-15, 6, "Send", "dB"]},t:'Send and Time: echo on the quarter',hot:['send'],
    touch:'Track: “Lead”. Leave Time at 1/4 and raise Send',val:'About −15 dB',
    see:'① the red echoes (bars) line up exactly with ② the beat ruler',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'The melody comes back quietly one beat later, as clear separate repeats',
    state:{tracks:TR,strips:STR,sends:SD,fx:DL({})}},
-  {t:'Pick the note value',hot:['time'],
+  {why:"Choosing Time by note length locks the echoes to the tempo. A dotted eighth gives a bouncy feel, busier than quarter notes.",judge:{"dly:time": [489, 40, "Time", "ms"]},t:'Pick the note value',hot:['time'],
    touch:'Compare Time at 1/8, 1/8. (dotted eighth) and 1/4',val:'1/8. (dotted eighth, 489 ms)',
    see:'With a dotted 8th, ① the echoes fall between ② the beat lines',look:[{n:1,k:'echo'},{n:2,k:'beats'}],hear:'Pick the value whose echoes fill the gaps instead of clashing with the melody',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652/4})}},
-  {t:'Feedback: how many repeats',hot:['fb'],
+  {why:"Feedback sets how many repeats you hear. At 20–30% you get two or three, which keeps lyrics intelligible.",judge:{"dly:fb": [0.25, 0.07, "Feedback", "pct"]},t:'Feedback: how many repeats',hot:['fb'],
    touch:'Lower Feedback from 70%',val:'20–30% (2–3 clear repeats)',
    see:'① there are fewer red bars',look:[{n:1,k:'echo'}],hear:'Too many and they spill into the next phrase. For a vocal, 2–3 is plenty',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.7})}},
-  {t:'Low cut and High cut: push the echoes back',hot:['lc','hc'],
+  {why:"Trimming the lows and highs of the repeats pushes them behind the original so they do not compete with the lead.",judge:{"dly:lc": [300, 120, "Low cut", "Hz"], "dly:hc": [3000, 1000, "High cut", "Hz"]},t:'Low cut and High cut: push the echoes back',hot:['lc','hc'],
    touch:'Raise the echoes’ Low cut, lower their High cut, then compare with Bypass',val:'Low cut 300 Hz, High cut 3 kHz',
    see:'① each echo gets fainter (the highs are trimmed away)',look:[{n:1,k:'echo'}],hear:'The echoes go dark and distant and the vocal stands out. Bypassed, the space feels smaller',
    state:{tracks:TR,strips:STR,sends:SS(-15),fx:DL({time:652*0.75,fb:0.25,lc:20})}}

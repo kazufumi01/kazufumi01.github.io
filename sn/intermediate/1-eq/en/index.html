@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Intermediate course 1: Q width, sweeping to find problems, narrow cuts and wide boosts, shelf or bell, low-cut slope, dynamic EQ threshold. Sharpen the basic EQ moves.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -27,28 +27,28 @@ window.SN={lang:'en',course:'intermediate',slug:'1-eq',panel:'strip',devices:['e
  deeper:{href:'/eq-note/en/?level=advanced',label:'How EQ works (Advanced)'},
  after:'Next: “Intermediate 3 Comp”, or go back to the basic notes and redo the same spots.',
  steps:[
-  {t:'Q: learn the width by ear',hot:['q'],
+  {why:"Q is the width of the band: Q 1.4 is about an octave, Q 4 about a third. Learning the width by ear lets you say how large a problem really is.",judge:{"b1.q": [4, 1.2, "Q", "n"]},t:'Q: learn the width by ear',hot:['q'],
    touch:'On the keys (Solo), keep the 1 kHz bell at +6 dB and set Q to 4 → 1.4 → 0.5',val:'Q 1.4 ≈ one octave, Q 4 ≈ a third of an octave',
    see:'The lower the Q, the wider ① the bump',look:[{n:1,k:'selband'}],hear:'Q 4 changes one note; Q 0.5 changes the overall brightness',
    state:{target:'keys',solo:true,sel:3,tracks:W('keys',[B(1000,6,4,'ベル（練習）','Bell (practice)')])}},
-  {t:'Sweep: boost to find',hot:['freq','gain','q'],
+  {why:"Boost narrowly and sweep slowly: the problem band jumps out so it is easy to find. Then cut at the same spot.",judge:{"b1.g": [-3, 1.5, "Gain", "dB"], "b1.q": [2.5, 1, "Q", "n"]},t:'Sweep: boost to find',hot:['freq','gain','q'],
    touch:'Move the +9 dB, Q 6 peak from 150 to 500 Hz, stop where it booms most, then turn Gain negative and widen Q',val:'At that spot: −2 to −4 dB, Q 2–3',
    see:'① the bump moves across ② the low-mid band',look:[{n:1,k:'selband'},{n:2,k:'zone0'}],hear:'One spot suddenly gets loud and boomy: that is where to cut. Re-tune the 250 Hz cut from basic 4 by ear',
    zones:[[150,500,'ローミッド','low mids']],
    state:{target:'keys',solo:true,sel:3,tracks:W('keys',[B(150,9,6,'ベル（探す）','Bell (search)')])}},
-  {t:'Cut narrow, boost wide',hot:['q'],
+  {why:"Cut narrow, boost wide. Narrow boosts sound resonant and unnatural; wide cuts remove wanted sound.",t:'Cut narrow, boost wide',hot:['q'],
    touch:'Widen the Q of the lead’s 2.5 kHz boost (+2 dB) from 4 to 1',val:'Boost Q 0.7–1.2, cut Q 2–4',
    see:'In ① a narrow boost is a sharp peak, a wide one a gentle hill',look:[{n:1,k:'selband'}],hear:'A narrow boost adds a nasal, honky colour; a wide one just brings the lead forward',
    state:{target:'lead',solo:false,sel:2,tracks:(()=>{const t=JSON.parse(JSON.stringify(TR));t.lead[2].q=4;return t;})()}},
-  {t:'Shelf or bell?',hot:['gain'],
+  {why:"A shelf moves everything above (or below) a point; a bell moves only the area around it. Use a shelf for air, a bell when only part of the brightness needs help.",t:'Shelf or bell?',hot:['gain'],
    touch:'Set the lead’s high shelf (10 kHz +3 dB) to 0, and raise the 12 kHz bell (Q 0.7) to +3 dB instead',val:'Shelf for air; bell for part of the brightness',
    see:'In ① (above 10 kHz) the shelf lifts everything; the bell makes a hump near 12 kHz and falls back above it',look:[{n:1,f:[8000,20000]}],hear:'The shelf lifts breath and fizz too; the bell stays open without lifting the very top noise',
    state:{target:'lead',solo:false,sel:4,tracks:W('lead',[{type:'hs',f:10000,g:3,q:0.707,label:['ハイシェルフ','High shelf']},B(12000,0,0.7,'ベル（12k）','Bell (12k)')])}},
-  {t:'Low-cut slope and position',hot:['slope','freq'],
+  {why:"A low cut changes character with slope and position. 24 dB/oct at 35–40 Hz removes only the inaudible subsonics and leaves the foundation.",judge:{"b1.type": ["lc", 0, "Type", "txt"], "b1.f": [38, 8, "Freq", "Hz"], "b1.slope": [24, 6, "Slope", "n"]},t:'Low-cut slope and position',hot:['slope','freq'],
    touch:'On the bass (Solo), set the low cut to 40 Hz and compare Slope 12 → 24 → 48 dB/oct',val:'24 dB/oct, 35–40 Hz',
    see:'The steeper ① the slope, the clearer the cut-off',look:[{n:1,k:'selband'}],hear:'48 is tight but can thin the low end it shares with the kick. Place it as low as still removes the rumble',
    state:{target:'bass',solo:true,sel:0,tracks:(()=>{const t=JSON.parse(JSON.stringify(TR));t.bass[0].f=40;t.bass[0].slope=12;return t;})()}},
-  {t:'Dynamic EQ: tune the threshold',hot:['thr'],
+  {why:"A dynamic EQ works only above its threshold. Around −25 dB it cuts on loud notes while leaving quiet passages alone.",t:'Dynamic EQ: tune the threshold',hot:['thr'],
    touch:'Raise the Threshold of the lead’s 3.5 kHz band (dynamic ON) from −45 dB',val:'About −25 dB (50–100% only on loud notes)',
    see:'In ① compare the red dotted line (deepest) with the solid line (now). On quiet notes the solid line returns to 0',look:[{n:1,k:'selband'}],hear:'At −45 dB it cuts all the time and dulls the lead. Set right, it removes harshness only when the singer pushes',
    state:{target:'lead',solo:false,sel:1,tracks:(()=>{const t=JSON.parse(JSON.stringify(TR));t.lead[1].g=-6;t.lead[1].dyn=true;t.lead[1].thr=-45;return t;})()}}

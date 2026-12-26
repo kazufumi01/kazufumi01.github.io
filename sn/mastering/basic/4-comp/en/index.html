@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering basic 4: master glue compression. Threshold, 2:1, Attack, Release, GR of 1 to 2 dB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"mbasic",slug:"4-comp",panel:"strip",devices:["comp"
  note:"Tip: in Live, the Glue Compressor is the usual choice. A compressor makes the mix slightly quieter, so use “Match level” when you compare.",
  after:"Next: shape the space, meaning width and the low end.",
  steps:[
-  {t:"Gentle glue",hot:["cthr"],
+  {why:"A mastering compressor only glues lightly. Start at −17 dB, 2:1, attack 30 ms, release 100 ms.",judge:{"thr": [-17, 4, "Threshold", "dB"], "ratio": [2, 0.6, "Ratio", "x"], "att": [30, 12, "Attack", "ms"], "rel": [100, 50, "Release", "ms"]},t:"Gentle glue",hot:["cthr"],
    touch:"Lower Threshold until GR reads 1 to 2 dB, then stop",val:"Threshold about −17 dB, 2:1, Attack 30 ms, Release 100 ms",
    see:"① the red line (GR) dips only 1–2 dB on the loud parts",look:[{n:1,k:'gr'}],hear:"The mix holds together. The change is subtle",
    state:ST('comp',{comp:{thr:-17,ratio:2,att:30,rel:100}})},
-  {t:"Too much",hot:["cthr","ratio"],
+  {why:"If gain reduction goes well beyond 3 dB it is too much; on a master 1–2 dB is typical.",t:"Too much",hot:["cthr","ratio"],
    touch:"Set Threshold to −26 dB and Ratio to 4:1, and watch GR",val:"If GR goes well past 3 dB, it is too much",
    see:"① the red line (GR) stays deep",look:[{n:1,k:'gr'}],hear:"Kick and snare heads sink back and the sound flattens",
    state:ST('comp',{comp:{thr:-26,ratio:4,att:30,rel:100}})},
-  {t:"Keep Attack slow",hot:["att"],
+  {why:"For glue compression start attack at 10–30 ms: the fronts pass and the whole is held together.",judge:{"att": [20, 10, "Attack", "ms"]},t:"Keep Attack slow",hot:["att"],
    touch:"Change Attack from 30 ms to 3 ms and compare",val:"For glue, start with Attack 10 to 30 ms",
    see:"At 3 ms, ① GR cuts deep into the initial peaks too",look:[{n:1,k:'gr'}],hear:"The sharp fronts are shaved off and the sound gets tame",
    state:ST('comp',{comp:{thr:-17,ratio:2,att:3,rel:100}})},
-  {t:"Compare at matched level",hot:[],
+  {why:"Without matching level, the louder one wins; use the matching gain so both play equally loud when comparing.",t:"Compare at matched level",hot:[],
    touch:"Press “Match level” and compare with Bypass. Play a few seconds in each state to set the correction",val:"A match gain (green) appears",
    see:"With the level matched, the difference gets small",hear:"Judge only the cohesion, not the loudness difference",
    state:ST('comp',{comp:{thr:-17,ratio:2,att:30,rel:100},match:true})}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング初級 4：マスターのグルーコンプ。Threshold、Ratio 2:1、Attack、Release、GR 1〜2 dB。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"ja",course:"mbasic",slug:"4-comp",panel:"strip",devices:["comp"
  note:"Tips：Live では Glue Compressor が定番です。コンプを入れると少し小さくなるので、比べるときは「音量そろえ」を使います。",
  after:"次は、立体（幅と低域）を整えます。",
  steps:[
-  {t:"軽くまとめる",hot:["cthr"],
+  {why:"マスターのコンプは「軽くまとめる」ためです。Threshold −17 dB・2:1・Attack 30 ms・Release 100 ms から始めます。",judge:{"thr": [-17, 4, "Threshold", "dB"], "ratio": [2, 0.6, "Ratio", "x"], "att": [30, 12, "Attack", "ms"], "rel": [100, 50, "Release", "ms"]},t:"軽くまとめる",hot:["cthr"],
    touch:"Threshold を下げ、GR が 1〜2 dB になる所で止めます",val:"Threshold −17 dB 前後・2:1・Attack 30 ms・Release 100 ms",
    see:"①の赤い線（GR）が、強い所で 1〜2 dB だけ下がる",look:[{n:1,k:'gr'}],hear:"全体が1つにまとまる。変化は「少し」",
    state:ST('comp',{comp:{thr:-17,ratio:2,att:30,rel:100}})},
-  {t:"かけすぎ",hot:["cthr","ratio"],
+  {why:"GR が 3 dB を大きく越えたら、かけすぎです。マスターでは 1〜2 dB の浅いかかりが基本です。",t:"かけすぎ",hot:["cthr","ratio"],
    touch:"Threshold を −26 dB、Ratio を 4:1 にして、GR を見ます",val:"GR が 3 dB を大きく越えたら、かけすぎ",
    see:"①の赤い線（GR）が大きく下がり続ける",look:[{n:1,k:'gr'}],hear:"キックやスネアの頭が引っ込み、平らな音になる",
    state:ST('comp',{comp:{thr:-26,ratio:4,att:30,rel:100}})},
-  {t:"Attack は遅めに",hot:["att"],
+  {why:"グルー用のコンプは Attack を 10〜30 ms から始め、頭を通して全体をまとめます。",judge:{"att": [20, 10, "Attack", "ms"]},t:"Attack は遅めに",hot:["att"],
    touch:"Attack を 30 ms → 3 ms にして聴き比べます",val:"グルー用は Attack 10〜30 ms から",
    see:"3 ms では、頭のピークにも ①の GR が深く入る",look:[{n:1,k:'gr'}],hear:"頭の鋭さが削れて、おとなしい音になる",
    state:ST('comp',{comp:{thr:-17,ratio:2,att:3,rel:100}})},
-  {t:"音量をそろえて比べる",hot:[],
+  {why:"音量をそろえて Bypass と比べないと、大きい方が良く聴こえます。そろえ用のゲインで、同じ大きさにして比べます。",t:"音量をそろえて比べる",hot:[],
    touch:"「音量そろえ」を押して、Bypass と比べます。数秒ずつ両方を再生すると補正が決まります",val:"そろえ用ゲイン（緑）が表示される",
    see:"コンプを外すと、そろえたあとは差が小さくなる",hear:"大きさの差に頼らず、まとまりだけを判断する",
    state:ST('comp',{comp:{thr:-17,ratio:2,att:30,rel:100},match:true})}

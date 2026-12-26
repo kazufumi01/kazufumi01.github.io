@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="中級コース 2：耳に刺さる共振（レゾナンス）を、ブーストで探し、Q 8〜15 で細く削る。動く共振はダイナミックEQで。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -29,19 +29,19 @@ window.SN={lang:'ja',course:'intermediate',slug:'2-resonance',panel:'strip',devi
  after:'次は「中級 4 サチュ」へ。',
  plug:{"name": "MSN025 Dynamic Cleanup", "img": "/assets/msn025-main.png", "url": "https://github.com/kazufumi01/CleanupLab/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。ダイナミックEQ・ゲート・共振サプレッサーを、判定つきの課題で練習。"},
  steps:[
-  {t:'ブーストして共振を探す',hot:['freq'],
+  {why:"狭くブーストして動かすと、共振（ある周波数だけが鳴り続ける所）が極端に大きくなります。この素材では 3.5 kHz 付近です。",judge:{"b1.f": [3500, 700, "Freq", "Hz"]},t:'ブーストして共振を探す',hot:['freq'],
    touch:'リード（Solo）で、+10 dB・Q 12 の細い山を 2 kHz から右へ動かします',val:'3〜4 kHz のどこか（この素材では 3.5 kHz 付近）',
    see:'①の中で、スペクトルの尖りと山が重なる所',look:[{n:1,k:'selband'}],hear:'ある1点で「キーン」と耳が痛くなる。そこが共振',
    state:{target:'lead',solo:true,sel:1,tracks:L({})}},
-  {t:'細く削る',hot:['gain','q'],
+  {why:"共振が分かったら、同じ周波数を Q 10 で細く削ります。細いほど周りの音を傷めずに、問題だけが消えます。",judge:{"b1.f": [3500, 700, "Freq", "Hz"], "b1.g": [-4, 1.5, "Gain", "dB"], "b1.q": [10, 3, "Q", "n"]},t:'細く削る',hot:['gain','q'],
    touch:'見つけた所で Gain をマイナスに、Q は 8〜15 のまま',val:'−4 dB・Q 10',
    see:'①に細い谷。両隣の帯域はほとんど変わらない',look:[{n:1,k:'selband'}],hear:'痛さだけが消えて、明るさは残る',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:10,q:12})}},
-  {t:'広く削った場合と比べる',hot:['q'],
+  {why:"同じ深さで広く削ると、共振は減りますが、必要な明るさも一緒に失われます。細いカットとの違いを聴き比べます。",t:'広く削った場合と比べる',hot:['q'],
    touch:'同じ −4 dB のまま、Q を 1 まで広げてから 10 に戻します',val:'Q 10 に戻す',
    see:'Q 1 では、①の中高域全体がへこむ',look:[{n:1,f:[2000,6000]}],hear:'Q 1 だと痛さは消えるが、歌がこもって遠くなる',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:-4,q:10})}},
-  {t:'強い音だけ削る（ダイナミック）',hot:['thr'],
+  {why:"共振が強い音の時だけ出るなら、ダイナミック EQ が向いています。Threshold を −25 dB 前後にすると、その時だけ削れます。",judge:{"b1.g": [-6, 2, "Gain", "dB"], "b1.q": [10, 3, "Q", "n"]},t:'強い音だけ削る（ダイナミック）',hot:['thr'],
    touch:'Dynamic を ON にし、Threshold を上げて強い音のときだけ効かせます',val:'−6 dB・Q 10・Threshold −25 dB 前後',
    see:'①の赤い点線（最大）まで下がるのは、強い音のときだけ',look:[{n:1,k:'selband'}],hear:'静かな所は元のまま、強く歌った所だけ痛さが消える。Solo を外して全体で確認',
    state:{target:'lead',solo:false,sel:1,tracks:L({f:3500,g:-6,q:10,dyn:true,thr:-45})}}

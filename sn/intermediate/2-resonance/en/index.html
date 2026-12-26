@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Intermediate course 2: find a ringing resonance by boosting, then cut it with a narrow Q 8–15 bell. Use dynamic EQ when it moves.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -29,19 +29,19 @@ window.SN={lang:'en',course:'intermediate',slug:'2-resonance',panel:'strip',devi
  after:'Next: “Intermediate 4 Saturation”.',
  plug:{"name": "MSN025 Dynamic Cleanup", "img": "/assets/msn025-main.png", "url": "https://github.com/kazufumi01/CleanupLab/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Practise dynamic EQ, gate and the resonance suppressor with judged missions."},
  steps:[
-  {t:'Boost to find the resonance',hot:['freq'],
+  {why:"A narrow boost swept around makes a resonance—one frequency that keeps ringing—stand out. In this material it sits around 3.5 kHz.",judge:{"b1.f": [3500, 700, "Freq", "Hz"]},t:'Boost to find the resonance',hot:['freq'],
    touch:'On the lead (Solo), move the +10 dB, Q 12 spike to the right from 2 kHz',val:'Somewhere at 3–4 kHz (about 3.5 kHz on this track)',
    see:'In ① where a spike in the spectrum meets the bump',look:[{n:1,k:'selband'}],hear:'At one spot it suddenly rings and hurts. That is the resonance',
    state:{target:'lead',solo:true,sel:1,tracks:L({})}},
-  {t:'Cut it narrow',hot:['gain','q'],
+  {why:"Once found, cut the same frequency with Q 10. A narrow notch removes the problem without hurting the sound around it.",judge:{"b1.f": [3500, 700, "Freq", "Hz"], "b1.g": [-4, 1.5, "Gain", "dB"], "b1.q": [10, 3, "Q", "n"]},t:'Cut it narrow',hot:['gain','q'],
    touch:'At that spot, turn Gain negative and keep Q at 8–15',val:'−4 dB, Q 10',
    see:'A narrow dip in ①; the bands on either side barely change',look:[{n:1,k:'selband'}],hear:'The pain goes, the brightness stays',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:10,q:12})}},
-  {t:'Compare with a wide cut',hot:['q'],
+  {why:"Cutting the same depth broadly lowers the resonance but also takes away wanted brightness. Compare it with the narrow cut.",t:'Compare with a wide cut',hot:['q'],
    touch:'Keep −4 dB, widen Q to 1, then go back to 10',val:'Back to Q 10',
    see:'At Q 1 the whole upper-mid range in ① sinks',look:[{n:1,f:[2000,6000]}],hear:'At Q 1 the pain goes too, but the vocal gets dull and distant',
    state:{target:'lead',solo:true,sel:1,tracks:L({f:3500,g:-4,q:10})}},
-  {t:'Cut only the loud notes (dynamic)',hot:['thr'],
+  {why:"If the resonance appears only on loud notes, a dynamic EQ fits: with a threshold near −25 dB it cuts only then.",judge:{"b1.g": [-6, 2, "Gain", "dB"], "b1.q": [10, 3, "Q", "n"]},t:'Cut only the loud notes (dynamic)',hot:['thr'],
    touch:'Turn Dynamic ON and raise the Threshold so it acts only on loud notes',val:'−6 dB, Q 10, Threshold about −25 dB',
    see:'① only reaches the red dotted line (deepest) on loud notes',look:[{n:1,k:'selband'}],hear:'Quiet passages stay untouched; only the pushed notes lose their sting. Un-solo and check in the mix',
    state:{target:'lead',solo:false,sel:1,tracks:L({f:3500,g:-6,q:10,dyn:true,thr:-45})}}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング中級 4：マルチバンドの帯域分け、低域だけ抑える、高域だけ抑える（ディエッサー）、かけすぎ。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,19 +24,19 @@ window.SN={lang:"ja",course:"mint",slug:"4-deess-mb",panel:"dyn",mode:"mb",tool:
  note:"Tips：Live の Multiband Dynamics は 3 帯域で、High の帯域だけを使えばディエッサーの代わりになります。まず EQ で足りないかを考えてから使います。",
  after:"分け目のフィルターの仕組みは、ミックス編の上級 6 マルチバンドで。",
  steps:[
-  {t:"帯域を聴き分ける",hot:["solo"],
+  {why:"帯域を分けて聴くと、どこに問題があるかが分かります。分け目は 200 Hz と 2.5 kHz です。",t:"帯域を聴き分ける",hot:["solo"],
    touch:"Low・Mid・High の Solo を順に押して、どの音がどの帯域にいるかを聴きます",val:"分け目 200 Hz と 2.5 kHz",
    see:"①の Low はキックとベース、②の Mid はリードとキー、③の High はハットと子音",look:[{n:1,k:'band0'},{n:2,k:'band1'},{n:3,k:'band2'}],hear:"どの帯域が暴れているかを、先に聴いて決める",
    state:{src:'mix',bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}],solo:0}},
-  {t:"低域だけ抑える",hot:["b0"],
+  {why:"低域だけを抑えるときは、Low Thr −26 dB 前後・3:1 から試します。",judge:{"l.thr": [-26, 4, "Low Thr", "dB"], "l.ratio": [3, 0.8, "Low ratio", "x"]},t:"低域だけ抑える",hot:["b0"],
    touch:"Low の Threshold を下げ、低域の GR が 2〜3 dB になる所で止めます",val:"Low Thr −26 dB 前後・3:1",
    see:"①の下の段で、Low の線だけがキックとベースのたびに下がる（②の Low の棒も伸びる）",look:[{n:1,k:'lower'},{n:2,k:'band0'}],hear:"低域のふくらみが落ち着き、ほかの帯域はそのまま",
    state:{src:'mix',bands:[{thr:-26,ratio:3},{thr:0,ratio:3},{thr:0,ratio:3}]}},
-  {t:"高域だけ抑える（ディエッサー）",hot:["b2","x2"],
+  {why:"高域だけを抑えると、ディエッサー（歯擦音の抑制）になります。分け目 5 kHz・High Thr −30 dB 前後です。",judge:{"x2": [5000, 1200, "Mid/High", "Hz"], "h.thr": [-30, 4, "High Thr", "dB"]},t:"高域だけ抑える（ディエッサー）",hot:["b2","x2"],
    touch:"Mid/High の分け目を 5 kHz にして、High の Threshold を下げます",val:"分け目 5 kHz・High Thr −30 dB 前後",
    see:"ハットや子音が強い所だけ、①の下の段で High の線が下がる（②の High の棒も伸びる）",look:[{n:1,k:'lower'},{n:2,k:'band2'}],hear:"刺さりだけが減り、ふだんの明るさは残る",
    state:{src:'mix',x2:5000,bands:[{thr:0,ratio:3},{thr:0,ratio:3},{thr:-30,ratio:3}]}},
-  {t:"全帯域を強く（かけすぎ）",hot:["b0","b1","b2"],
+  {why:"全帯域を強くかけると、音の性格が変わるので、マスターでは使いません。確認のための設定です。",t:"全帯域を強く（かけすぎ）",hot:["b0","b1","b2"],
    touch:"3 つの帯域の Threshold を −30 dB まで下げて、Bypass と比べます",val:"マスターでは使わない設定",
    see:"①の下の段で 3 本の線が別々に動き、バランスが場面ごとに変わる",look:[{n:1,k:'lower'}],hear:"音色そのものが変わる。マルチバンドは「部分修正」の道具",
    state:{src:'mix',bands:[{thr:-30,ratio:3},{thr:-30,ratio:3},{thr:-30,ratio:3}]}}

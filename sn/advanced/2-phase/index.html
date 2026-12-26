@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="上級コース 2：振幅を変えず位相だけを回すオールパス。元の音と混ぜると打ち消し合い、動かすとフェイザーになる。ピークの高さも変わる。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'ja',course:'advanced',slug:'2-phase',panel:'filt',mode:'ap',too
  note:'Tips：位相の問題（マイク2本の打ち消し、パラレル処理のにじみ）は、どれも「同じ音が少しずれて足される」ことで起きます。Live の Utility の Phase、各種フェイザーで確かめられます。',
  after:'左右の差で位相を扱う M/S 処理は上級 3 で。',
  steps:[
-  {t:'振幅は平ら、位相だけ回る',hot:['type'],
+  {why:"オールパスは振幅を変えず、位相だけを回します。聴いても音量は変わらないのに、波形の形が変わっているのが分かります。",judge:{"type": ["allpass", 0, "Type", "txt"], "f": [1000, 200, "Freq", "Hz"], "q": [0.7, 0.3, "Q", "n"], "mix": [1, 0.1, "Mix", "pct"]},t:'振幅は平ら、位相だけ回る',hot:['type'],
    touch:'リードで再生し、Bypass と比べます',val:'オールパス 1 kHz・Q 0.7・Mix 100%',
    see:'①の赤（振幅）は 0 dB のまま平ら。②の青（位相）だけが 1 kHz で −180° まで回る',look:[{n:1,k:'amp'},{n:2,k:'phase',x:[250,4000]}],hear:'ほとんど違いが分からない。耳は位相の回転だけには鈍い',
    state:{src:'lead',mix:1,bands:[{type:'allpass',f:1000,q:0.7}]}},
-  {t:'元の音と混ぜると消える',hot:['mix'],
+  {why:"位相を回した音を元の音と混ぜると、ある周波数で逆位相になって打ち消し合い、くし形の谷ができます。",judge:{"mix": [0.5, 0.1, "Mix", "pct"]},t:'元の音と混ぜると消える',hot:['mix'],
    touch:'Mix を 100% から 50% まで下げます',val:'Mix 50%',
    see:'①の赤に 1 kHz の深い谷（ノッチ）ができる。位相が 180° ずれた所で、元の音と打ち消し合う',look:[{n:1,k:'amp',x:[400,2500]}],hear:'中域が抜けて、細く遠い音になる',
    state:{src:'lead',mix:1,bands:[{type:'allpass',f:1000,q:0.7}]}},
-  {t:'Q で回り方が変わる',hot:['q'],
+  {why:"Q が大きいほど、位相の回り方は急になります。Q 4 では、中心付近の位相が一気に回ります。",judge:{"q": [4, 1, "Q", "n"]},t:'Q で回り方が変わる',hot:['q'],
    touch:'Mix 50% のまま、Q を 0.7 から 4 まで上げます',val:'Q 4',
    see:'①の青の回り方が急になり、②の谷が細くなる',look:[{n:1,k:'phase',x:[400,2500]},{n:2,k:'amp',x:[400,2500]}],hear:'抜ける帯域が狭くなり、ピンポイントの「くぼみ」に',
    state:{src:'lead',mix:0.5,bands:[{type:'allpass',f:1000,q:0.7}]}},
-  {t:'位相でピークの高さが変わる',hot:['src'],
+  {why:"位相が変わると、波形のピーク（山の高さ）も変わります。60 Hz のオールパスで、最大ピークが −6.0 → −4.4 dBFS 前後に変わるのを確認します。",judge:{"f": [60, 15, "Freq", "Hz"], "q": [0.7, 0.3, "Q", "n"]},t:'位相でピークの高さが変わる',hot:['src'],
    touch:'ベースにして Mix 100% に戻し、Bypass と比べます',val:'オールパス 60 Hz・Q 0.7：最大ピーク −6.0 → −4.4 dBFS 前後',
    see:'音色はほぼ同じなのに、①のループ全体の最大ピークが変わる。波形の山の重なり方が変わるため',look:[{n:1,sel:'#e-now'}],hear:'違いはほぼ聴こえないのに、ピークは上がることも下がることもある。逆にこれを利用して、放送やマスタリングでピークを下げる処理もある',
    state:{src:'bass',mix:1,bands:[{type:'allpass',f:60,q:0.7}]}},
-  {t:'動かすとフェイザー',hot:['lfo'],
+  {why:"オールパスの周波数をゆっくり動かし、元の音と混ぜるとフェイザーになります。4 秒で往復するスイープで、谷が動くのを聴きます。",t:'動かすとフェイザー',hot:['lfo'],
    touch:'リードに戻し、Mix 50% で「Freq を揺らす」を押します',val:'200 Hz〜3 kHz を 4 秒で往復',
    see:'①の谷が左右に行き来する',look:[{n:1,k:'amp'}],hear:'「シュワー」と動くフェイザーの音。実機は 4〜12 段のオールパスで谷を複数作る',
    state:{src:'lead',mix:0.5,bands:[{type:'allpass',f:1000,q:0.7}]}}

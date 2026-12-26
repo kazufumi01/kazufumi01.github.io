@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering advanced 4: hard and soft clipping, clipper into limiter, and how cut corners relate to true peak, seen in the waveform.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"madv",slug:"4-clipper",panel:"strip",devices:["lim"
  note:"Tip: In Live, Saturator’s soft clip or Roar can do the job. Dedicated clippers include StandardCLIP and KClip. Oversampling reduces aliasing from the cut harmonics.",
  after:"Aliasing from the cut harmonics: MIX Advanced 9. How the curve shapes the sound: MIX Advanced 8.",
  steps:[
-  {t:"Hard clip: cut the tops",hot:["clip","clthr"],
+  {why:"A hard clipper cuts the top of the waveform; with Clip −1 dB and Ceiling −1 dB the limiter hardly acts.",judge:{"lim.clip": ["hard", 0, "Clip", "txt"], "lim.clthr": [-1, 0.5, "Clip thr", "dB"], "lim.ceil": [-1, 0.3, "Ceiling", "dB"]},t:"Hard clip: cut the tops",hot:["clip","clthr"],
    touch:"Choose Hard and set Clip to −1 dB",val:"Clip −1 dB, Ceiling −1 dB (the limiter barely works)",
    see:"In ① the close-up the top is cut flat. ② GR is almost 0",look:[{n:1,k:'scope'},{n:2,k:'limgr'}],hear:"Kick and snare attacks come forward. Too much and it gets gritty",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'hard',clthr:-1}})},
-  {t:"The corners overshoot in true peak",hot:[],
+  {why:"The clipped corner exceeds the limit between samples: at Peak −1.0 the true peak still passes −1.",t:"The corners overshoot in true peak",hot:[],
    touch:"Read True peak on the right",val:"Peak −1.0 dBFS, true peak above −1",
    see:"In ① the close-up the corners at each end of the flat top overshoot between samples",look:[{n:1,k:'scope'}],hear:"A clipper at the very end breaks up more easily after encoding. Put a true-peak limiter after it",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'hard',clthr:-1}})},
-  {t:"Soft clip",hot:["clip"],
+  {why:"Soft clipping rounds the corners, so the distortion is gentler than hard clipping.",judge:{"lim.clip": ["soft", 0, "Clip", "txt"], "lim.clthr": [-1, 0.5, "Clip thr", "dB"]},t:"Soft clip",hot:["clip"],
    touch:"Switch to Soft and compare",val:"Soft, Clip −1 dB",
    see:"In ① the close-up the top rounds off early with no corners",look:[{n:1,k:'scope'}],hear:"Softer than hard clipping and less obviously distorted, but with a little less punch",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'soft',clthr:-1}})},
-  {t:"Clipper into limiter",hot:["clip","clthr"],
+  {why:"Shave peaks with a clipper before the limiter to reduce its load, and switch True Peak ON.",judge:{"lim.ceil": [-1, 0.3, "Ceiling", "dB"], "lim.tpm": [true, 0, "True Peak", "txt"]},t:"Clipper into limiter",hot:["clip","clthr"],
    touch:"Set Hard with Clip at 0 dB and compare the limiter’s GR with clipping off",val:"Clip 0 dB → limiter Ceiling −1, True Peak on",
    see:"① the limiter GR falls from 3–4 dB to about 1 dB",look:[{n:1,k:'limgr'}],hear:"The sharpest peaks go to the clipper and the rest to the limiter. Splitting the work keeps both pumping and distortion low",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,clip:'hard',clthr:0,tpm:true}})}

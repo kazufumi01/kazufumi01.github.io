@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング中級 11：変換後のピーク超過、Ceiling 0・−1・−2 dB、True Peak モード、確認の方法。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"ja",course:"mint",slug:"11-codec",panel:"strip",devices:["lim"]
  note:"Tips：書き出した WAV を MP3／AAC に変換して聴き比べると確認できます。Apple は変換後のクリップを調べる afclip というツールを公開しています。",
  after:"トゥルーピークの検出方法は上級 2、コーデックの仕組みは上級 9 で。",
  steps:[
-  {t:"天井 0 dB は危ない",hot:["ceil"],
+  {why:"天井 0 dB で作ると、MP3 や AAC に変換したときにピークが 0 を越え、歪みます。",judge:{"lim.ceil": [0, 0.1, "Ceiling", "dB"]},t:"天井 0 dB は危ない",hot:["ceil"],
    touch:"Gain +6・Ceiling 0 で、True peak を読みます",val:"True peak が 0 を越える",
    see:"①の Peak は 0 で止まるのに、②の True peak は 0 を越える",look:[{n:1,k:'peak'},{n:2,k:'tp'}],hear:"このまま変換すると、ピークがさらに増えて割れることがある",
    state:ST('lim',{lim:{gain:6,ceil:0}})},
-  {t:"−1 dBTP の余白",hot:["tpm"],
+  {why:"−1 dBTP の余白があれば、変換後も 0 を越えません。",judge:{"lim.ceil": [-1, 0.3, "Ceiling", "dB"], "lim.tpm": [true, 0, "True Peak", "txt"]},t:"−1 dBTP の余白",hot:["tpm"],
    touch:"Ceiling −1 dB・Lookahead 1.5 ms・True Peak ON にします",val:"True peak −1 dBTP 以下",
    see:"①の True peak が −1 に収まる",look:[{n:1,k:'tp'}],hear:"変換で少し増えても 0 を越えにくい",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})},
-  {t:"大きい曲は −2 dBTP",hot:["ceil"],
+  {why:"大きい曲（−14 LUFS より大きい）は、ピークの増え方が大きいので −2 dBTP にします。",judge:{"lim.ceil": [-2, 0.3, "Ceiling", "dB"]},t:"大きい曲は −2 dBTP",hot:["ceil"],
    touch:"Ceiling を −2 dB にします（Gain +6 のまま）",val:"−14 LUFS より大きいなら −2 dBTP 以下",
    see:"①の True peak が −2 に収まり、②のラウドネスは 1 dB ほど下がる",look:[{n:1,k:'tp'},{n:2,k:'st'}],hear:"大きい音源ほど、変換で増えるピークも大きい",
    state:ST('lim',{lim:{gain:6,ceil:-2,la:1.5,tpm:true}})},
-  {t:"変換して確かめる",hot:[],
+  {why:"実際に変換して聴き、高域のにじみ・ひずみ・ピーク超過がないか確かめます。",t:"変換して確かめる",hot:[],
    touch:"書き出した WAV を MP3 や AAC に変換し、元の WAV と聴き比べます（画面は変わりません）",val:"高域のにじみ・ひずみ・ピーク超過がないか",
    see:"変換後のファイルもラウドネスメーターで測る",hear:"シンバルやリバーブの余韻で違いが出やすい",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,tpm:true}})}

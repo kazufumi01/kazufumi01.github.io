@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Intermediate course 7: delay and reverb side by side, sending only the echoes into the reverb, and balancing them so the vocal stays in front.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -27,19 +27,19 @@ window.SN={lang:'en',course:'intermediate',slug:'7-delay-reverb',panel:'send',fx
  note:'In Live, use the Send on the Delay return track to feed the Reverb return (the “→ Reverb” knob here). Related basic notes: 7, 8.',
  after:'Next: “Intermediate 8 Stereo & phase”.',
  steps:[
-  {t:'Side by side',hot:['dly:send','rev:send'],
+  {why:"Using delay and reverb side by side gives a repeat that then blooms into space. Keep both modest.",judge:{"dly:send": [-15, 5, "Delay send", "dB"], "rev:send": [-14, 5, "Reverb send", "dB"]},t:'Side by side',hot:['dly:send','rev:send'],
    touch:'Send the lead to both the delay and the reverb',val:'Delay −15 dB, Reverb −14 dB',
    see:'① shows both blue (echoes) and red (reverb)',look:[{n:1,k:'upper'}],hear:'Depth, but the space around the vocal gets busy',
    state:ST({},{lead:{dly:-60,rev:-60}})},
-  {t:'Send the echoes into the reverb',hot:['dly:toRev'],
+  {why:"Sending the delay's repeats into the reverb melts them into the distance, as if the echo lived in the room.",judge:{"dly:toRev": [-6, 4, "→ Reverb", "dB"]},t:'Send the echoes into the reverb',hot:['dly:toRev'],
    touch:'Raise the delay’s “→ Reverb” from −∞',val:'−6 dB',
    see:'Red reverb follows ① the echoes too',look:[{n:1,k:'echo'}],hear:'The echoes sink back, as if bouncing off a far wall',
    state:ST({},{lead:{dly:-15,rev:-14}})},
-  {t:'Less reverb on the vocal itself',hot:['rev:send'],
+  {why:"Reduce the reverb on the vocal itself; only the echoes dissolve into the space, so the words stay in front.",judge:{"rev:send": [-24, 6, "Reverb send", "dB"]},t:'Less reverb on the vocal itself',hot:['rev:send'],
    touch:'Lower the lead’s send to the reverb',val:'−24 dB or less (or none)',
    see:'① the red right after the dry hit shrinks, while ② the red after the echoes stays',look:[{n:1,k:'tail'},{n:2,k:'echo'}],hear:'Dry vocal in front, space behind. The words stay clear while the mix opens up',
    state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-14}})},
-  {t:'Compare with Bypass',hot:[],
+  {why:"Comparing with Bypass reveals how much space you added; add more if it feels dry, back off if it is obvious.",t:'Compare with Bypass',hot:[],
    touch:'Press Bypass to hear both effects off',val:'Delay −15, Reverb −24, → Reverb −6',
    see:'With Bypass on, the red in ① the lower lane disappears',look:[{n:1,k:'lower'}],hear:'Off, the vocal feels naked. On, it stays where it was and the space opens behind it',
    state:ST({dly:{toRev:-6}},{lead:{dly:-15,rev:-24}})}

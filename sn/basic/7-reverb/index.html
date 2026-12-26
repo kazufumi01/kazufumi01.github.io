@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="初級コース 7：リバーブはセンドで。Send・Decay・Pre-delay・Low cut／High cut の順に、主役が遠くならない響きを付ける。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -29,23 +29,23 @@ window.SN={lang:'ja',course:'basic',slug:'7-reverb',panel:'send',fx:'rev',tool:'
  after:'できたら「8 ディレイ」へ。',
  plug:{"name": "MSN070 Ambience", "img": "/assets/msn070-main.png", "url": "https://github.com/kazufumi01/MSN070Ambience/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。リバーブの Mix・Decay・Pre-delay・カット・Type を、減衰カーブとスペクトルを見ながら判定つきで練習。自分の曲にも使えます。"},
  steps:[
-  {t:'Send：少しずつ送る',hot:['send'],
+  {why:"センド（Send）は「元の音は残して、響きだけを足す」ための道具です。少しずつ上げて、「あるのが分かる」より少し手前で止めます。",judge:{"rev:send": [-12, 6, "Send", "dB"]},t:'Send：少しずつ送る',hot:['send'],
    touch:'トラックは「リード」。Send を −∞ から上げていきます',val:'−12 dB 前後',
    see:'①の下の段で、赤（響き）が灰（元の音）の後ろに尾を引く',look:[{n:1,k:'lower'}],hear:'響きが「あるのが分かる」所から少し戻す。Bypass で消すと寂しく感じれば十分',
    state:ST({fx:RV({})})},
-  {t:'Decay：テンポに合わせる',hot:['decay'],
+  {why:"Decay（響きの長さ）は曲のテンポに合わせると、次の音の頭を濁らせません。92 BPM なら半小節が約 1.3 秒です。",judge:{"rev:decay": [1.4, 0.3, "Decay", "s"]},t:'Decay：テンポに合わせる',hot:['decay'],
    touch:'Decay を 3.5 s から短くしていきます',val:'1.2〜1.6 s（92 BPM の半小節前後）',
    see:'①の赤い斜線の終わり（Decay の点線）が、②の拍の目盛りで次のフレーズが始まる前に来る',look:[{n:1,k:'decay'},{n:2,k:'beats'}],hear:'長いと次の言葉に響きがかぶって濁る。短すぎると箱のように狭い',
    state:ST({sends:{lead:{rev:-12}},fx:RV({decay:3.5})})},
-  {t:'Pre-delay：主役を前に残す',hot:['pre'],
+  {why:"Pre-delay は響きの始まりを遅らせる時間です。20〜40 ms 空けると、元の音がはっきり先に聴こえ、そのあとに響きが広がります。",judge:{"rev:pre": [30, 12, "Pre-delay", "ms"]},t:'Pre-delay：主役を前に残す',hot:['pre'],
    touch:'Pre-delay を 0 ms と 30 ms で比べます',val:'20〜40 ms',
    see:'①元の音と響きの始まりの間に、青い隙間ができる（右上の拡大図の①と同じ）',look:[{n:1,k:'pre'}],hear:'0 ms では歌が奥に下がる。30 ms では歌は前、響きは後ろに分かれる',
    state:ST({sends:{lead:{rev:-12}},fx:RV({pre:0})})},
-  {t:'Low cut と High cut：響きを濁らせない',hot:['lc','hc'],
+  {why:"低域と高域の響きは濁りと耳障りの原因になります。Low cut 300 Hz、High cut 6 kHz あたりで、中域の響きだけが残ります。",judge:{"rev:lc": [300, 120, "Low cut", "Hz"], "rev:hc": [6000, 2000, "High cut", "Hz"]},t:'Low cut と High cut：響きを濁らせない',hot:['lc','hc'],
    touch:'響きの Low cut を上げ、High cut を下げます',val:'Low cut 300 Hz・High cut 6 kHz',
    see:'（響きの帯域が狭くなる）①の下の段の赤が少し細くなる',look:[{n:1,k:'lower'}],hear:'低音のモヤと「サ行」のシャリシャリが消え、響きだけが後ろに広がる',
    state:ST({sends:{lead:{rev:-12}},fx:RV({pre:30,lc:20,hc:20000})})},
-  {t:'キーも同じ部屋に入れる',hot:['send'],
+  {why:"同じ空間に全部の楽器を入れると、バラバラの音が一つの部屋で鳴っているように聴こえます。ただしリードより少なめにして、主役の位置を保ちます。",judge:{"rev:send": [-20, 6, "Send", "dB"]},t:'キーも同じ部屋に入れる',hot:['send'],
    touch:'トラックを「キーボード」に替え、同じリバーブに少し送ります',val:'−20 dB 前後（リードより少なめ）',
    see:'①の下の段で、キーの後ろにも赤い尾が出る',look:[{n:1,k:'lower'}],hear:'リードとキーが同じ場所で鳴っているようにまとまる。Bypass で前後を比べる',
    state:ST({target:'keys',sends:{lead:{rev:-12}},fx:RV({pre:30,lc:300,hc:6000})})}

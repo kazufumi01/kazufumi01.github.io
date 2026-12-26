@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Advanced course 11: a delay records, waits and adds. How feedback circulates, filters and saturation in the loop, the comb filter at short times, and tape-style wobble and pitch.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'en',course:'advanced',slug:'11-delay',panel:'dly',tool:'Click /
  note:'Tip: Live\'s Delay offers Repitch (tape-like: moving Time bends pitch), Fade and Jump; Echo adds noise, wobble and even reverb.',
  after:'Stack many repeats densely and you get reverb (Advanced 12).',
  steps:[
-  {t:'One echo',hot:['time'],
+  {why:"A delay is a memory—a delay line—that holds the sound for a moment. With 0% feedback and 50% mix you hear one late copy.",judge:{"fb": [0, 0.05, "Feedback", "pct"], "mix": [0.5, 0.1, "Mix", "pct"]},t:'One echo',hot:['time'],
    touch:'Play the click and move Time from 300 to 500 ms',val:'Feedback 0%, Mix 50%',
    see:'In ① the upper graph, one echo appears at the Time position after the click at 0 ms',look:[{n:1,k:'echo'}],hear:'One repeat, a little later',
    state:{src:'click',time:300,fb:0}},
-  {t:'Feedback goes round',hot:['fb'],
+  {why:"Feedback sends the output back to the input. At 50% each repeat is half the previous one and repeats several times.",judge:{"fb": [0.5, 0.1, "Feedback", "pct"]},t:'Feedback goes round',hot:['fb'],
    touch:'Raise Feedback from 0 to 50%',val:'Feedback 50%',
    see:'① the echoes line up every Time, each about 6 dB quieter',look:[{n:1,k:'echo'}],hear:'At 50% each repeat is half the last; above 90% they barely die',
    state:{src:'click',time:300,fb:0}},
-  {t:'Colour inside the loop',hot:['hc','drive'],
+  {why:"Putting a filter and drive in the loop darkens and distorts the sound with each repeat—the basis of tape-echo character.",judge:{"hc": [3000, 800, "High cut", "Hz"], "drive": [9, 3, "Drive", "dB"], "fb": [0.6, 0.1, "Feedback", "pct"]},t:'Colour inside the loop',hot:['hc','drive'],
    touch:'Lower High cut to 3 kHz and set Drive to +9 dB',val:'High cut 3 kHz, Drive +9 dB, Feedback 60%',
    see:'① with every pass the echo gets duller and shorter',look:[{n:1,k:'echo'}],hear:'Darker and grittier every time round: how analog and tape delays fade',
    state:{src:'click',time:300,fb:0.6}},
-  {t:'Short time = comb filter',hot:['time'],
+  {why:"Shortening Time to about 5 ms makes the repeat overlap the original, creating comb notches—it sounds like a filter instead of an echo.",judge:{"time": [5, 3, "Time", "ms"], "fb": [0.5, 0.1, "Feedback", "pct"]},t:'Short time = comb filter',hot:['time'],
    touch:'Pick the lead and shorten Time to 5 ms',val:'Time 5 ms, Feedback 50%',
    see:'① the lower graph shows peaks and notches every 200 Hz (a comb)',look:[{n:1,k:'freq'}],hear:'Not an echo any more but a metallic swoosh: what a flanger really is',
    state:{src:'lead',time:120,fb:0.5}},
-  {t:'Tape: wobble and pitch',hot:['mode','time','wow'],
+  {why:"In tape mode, changing Time bends the pitch and Wow makes it waver, giving the feel of old machines.",judge:{"mode": ["tape", 0, "Mode", "txt"], "wow": [1.5, 0.6, "Wow", "ms"]},t:'Tape: wobble and pitch',hot:['mode','time','wow'],
    touch:'Choose Tape-like, set Wow to 1.5 ms, and move Time a lot while playing',val:'Time 200 → 450 ms, Wow 1.5 ms',
    see:'① the current delay moves step by step toward the target',look:[{n:1,sel:'#y-now'}],hear:'Moving Time bends the echo pitch; Wow adds a slow sway. Digital switches without changing pitch',
    state:{src:'lead',time:200,fb:0.45,mode:'digital',wow:0,hc:6000}}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 7: reverb on a send. Send, Decay, Pre-delay, then Low cut / High cut, so the lead gets space without moving back.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -29,23 +29,23 @@ window.SN={lang:'en',course:'basic',slug:'7-reverb',panel:'send',fx:'rev',tool:'
  after:'Then go to “8 Delay”.',
  plug:{"name": "MSN070 Ambience", "img": "/assets/msn070-main.png", "url": "https://github.com/kazufumi01/MSN070Ambience/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Practise reverb Mix, Decay, Pre-delay, cuts and Type with a decay curve and spectrum, with judging; also works on your own mix."},
  steps:[
-  {t:'Send: a little at a time',hot:['send'],
+  {why:"A send keeps the dry sound and adds only the reverb. Raise it gradually and stop just short of the point where the reverb is obvious.",judge:{"rev:send": [-12, 6, "Send", "dB"]},t:'Send: a little at a time',hot:['send'],
    touch:'Track: “Lead”. Raise Send from −∞',val:'About −12 dB',
    see:'In ① the lower lane, red (reverb) trails behind grey (dry)',look:[{n:1,k:'lower'}],hear:'Back off a little from where you clearly hear it. If Bypass makes it feel empty, that is enough',
    state:ST({fx:RV({})})},
-  {t:'Decay: match the tempo',hot:['decay'],
+  {why:"Decay should fit the tempo so the tail does not muddy the next attack. At 92 BPM half a bar is about 1.3 seconds.",judge:{"rev:decay": [1.4, 0.3, "Decay", "s"]},t:'Decay: match the tempo',hot:['decay'],
    touch:'Shorten Decay from 3.5 s',val:'1.2–1.6 s (about half a bar at 92 BPM)',
    see:'① the end of the red slope (Decay line) falls before the next phrase on ② the beat ruler',look:[{n:1,k:'decay'},{n:2,k:'beats'}],hear:'Too long and the tail smears the next words; too short and it sounds like a box',
    state:ST({sends:{lead:{rev:-12}},fx:RV({decay:3.5})})},
-  {t:'Pre-delay: keep the lead in front',hot:['pre'],
+  {why:"Pre-delay holds back the start of the reverb. With 20–40 ms the dry sound is heard clearly first and the space opens up afterwards.",judge:{"rev:pre": [30, 12, "Pre-delay", "ms"]},t:'Pre-delay: keep the lead in front',hot:['pre'],
    touch:'Compare Pre-delay 0 ms with 30 ms',val:'20–40 ms',
    see:'① a blue gap opens between the dry hit and the start of the reverb (the same ① as in the close-up)',look:[{n:1,k:'pre'}],hear:'At 0 ms the vocal moves back. At 30 ms the vocal stays in front and the space sits behind',
    state:ST({sends:{lead:{rev:-12}},fx:RV({pre:0})})},
-  {t:'Low cut and High cut: a clean space',hot:['lc','hc'],
+  {why:"Reverb in the lows turns muddy and in the highs turns harsh. A low cut around 300 Hz and a high cut around 6 kHz keep only the midrange wash.",judge:{"rev:lc": [300, 120, "Low cut", "Hz"], "rev:hc": [6000, 2000, "High cut", "Hz"]},t:'Low cut and High cut: a clean space',hot:['lc','hc'],
    touch:'Raise the reverb’s Low cut and lower its High cut',val:'Low cut 300 Hz, High cut 6 kHz',
    see:'(the reverb band narrows) the red in ① the lower lane gets a little thinner',look:[{n:1,k:'lower'}],hear:'Low mud and splashy “s” sounds leave the reverb; only the space remains behind',
    state:ST({sends:{lead:{rev:-12}},fx:RV({pre:30,lc:20,hc:20000})})},
-  {t:'Put the keys in the same room',hot:['send'],
+  {why:"Putting every instrument into the same room makes the parts sound like one band in one space; keep the keys a little drier than the lead.",judge:{"rev:send": [-20, 6, "Send", "dB"]},t:'Put the keys in the same room',hot:['send'],
    touch:'Switch to “Keys” and send a little to the same reverb',val:'About −20 dB (less than the lead)',
    see:'In ① the lower lane, a red tail also follows the keys',look:[{n:1,k:'lower'}],hear:'Lead and keys sound like they play in one place. Compare with Bypass',
    state:ST({target:'keys',sends:{lead:{rev:-12}},fx:RV({pre:30,lc:300,hc:6000})})}

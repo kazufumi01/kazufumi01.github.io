@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング中級 9：リミッターの Release、Lookahead、コンプとのゲイン配分、−1 と −2 dBTP の使い分け。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"ja",course:"mint",slug:"9-limiter",panel:"strip",devices:["comp
  note:"Tips：Live の Limiter は Lookahead 1.5／3／6 ms、Release（Auto あり）、True Peak を選べます。リミッターの中身（ルックアヘッドとゲインの平滑化）は上級 3 で。",
  after:"音量とダイナミクスの関係は「中級 10」で。",
  steps:[
-  {t:"Release：速いとひずむ、遅いと沈む",hot:["lrel"],
+  {why:"Release が速いとひずみ、遅いと沈みます。50〜100 ms（または Auto）が出発点です。",judge:{"lim.rel": [75, 30, "Release", "ms"]},t:"Release：速いとひずむ、遅いと沈む",hot:["lrel"],
    touch:"Gain +6 dB のまま、Release を 10 ms と 300 ms で比べます",val:"出発点は 50〜100 ms（Auto でも可）",
    see:"10 ms では ①の GR がすぐ戻り、300 ms では下がったまま長く残る",look:[{n:1,k:'gr'}],hear:"速いと低域がひずみやすく、遅いとドラムのあとで全体が沈む",
    state:ST('lim',{lim:{gain:6,ceil:-1,rel:10}})},
-  {t:"Lookahead：先読みでひずみを減らす",hot:["la"],
-   touch:"Lookahead を 0 → 1.5 ms にして、拡大図の黒い線を比べます",val:"1.5 ms 以上",
+  {why:"Lookahead（先読み）を 1.5 ms 以上にすると、ピークの手前から下げ始めてひずみが減ります。",judge:{"lim.la": [1.5, 0.5, "Lookahead", "ms"]},t:"Lookahead：先読みでひずみを減らす",hot:["la"],
+   touch:"Lookahead を 0 → 1.5 ms にして、拡大図の水色の線を比べます",val:"1.5 ms 以上",
    see:"①の拡大図で、0 ms はピークの所で急に曲がり、1.5 ms は手前からなめらかに下がる",look:[{n:1,k:'scope'}],hear:"先読みすると、同じ GR でもひずみが少ない",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
-  {t:"コンプと分けて上げる",hot:["lgain"],
+  {why:"コンプで 1〜2 dB、リミッターで 3 dB 以内と、役割を分けて上げると、1 つの機器に頼らずに済みます。",t:"コンプと分けて上げる",hot:["lgain"],
    touch:"コンプ（GR 1〜2 dB）を入れて、リミッターの Gain を 6 → 4.5 dB に下げます。両方の GR を見ます",val:"コンプ 1〜2 dB ＋ リミッター 3 dB 以内",
    see:"①のリミッターの GR（赤い線）が浅くなる",look:[{n:1,k:'gr'}],hear:"同じ大きさでも、1 台で無理をするより自然に聴こえる",
    state:ST('lim',{comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:4.5,ceil:-1,la:1.5}})},
-  {t:"大きく仕上げるなら −2 dBTP",hot:["ceil","tpm"],
+  {why:"大きく仕上げるときは −2 dBTP にします。−14 LUFS より大きい曲では、変換で増えるピークに余裕が必要です。",judge:{"lim.ceil": [-2, 0.3, "Ceiling", "dB"]},t:"大きく仕上げるなら −2 dBTP",hot:["ceil","tpm"],
    touch:"Ceiling を −2 dB、True Peak ON にします",val:"−14 LUFS より大きいなら −2 dBTP 以下（Spotify の推奨）",
    see:"①の True peak が −2 以下に収まる",look:[{n:1,k:'tp'}],hear:"大きい音源ほど、変換（AAC・Ogg）でピークが増えやすい",
    state:ST('lim',{comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:4.5,ceil:-2,la:1.5,tpm:true}})}

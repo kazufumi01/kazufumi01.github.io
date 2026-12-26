@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="初級コース 10：ドラムバスにコンプ（GR 1〜3 dB）、楽器バスと ドラムバスに EQ。まとめて少しだけ動かす。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -31,23 +31,26 @@ window.SN={lang:'ja',course:'basic',slug:'10-bus',panel:'strip',devices:['eq','c
  after:'これで初級コースは1周です。最初から通して、自分の曲でも同じ順番で試してください。',
  plug:{"name": "MSN090 Bus", "img": "/assets/msn090-main.png", "url": "https://github.com/kazufumi01/MSN090Bus/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。バスコンプとバスEQを判定つきで練習。自分の曲にも使えます。"},
  steps:[
-  {t:'ドラムバスにコンプ：Threshold',hot:['cthr'],
+  {why:"バスのコンプはドラム全体を一つの楽器のように扱います。GR は 1〜3 dB の浅いかかりで十分です。",t:'ドラムバスにコンプ：Threshold',hot:['cthr'],
    touch:'トラックは「ドラムバス」。Threshold を 0 dB から下げていきます',val:'−20 dB 前後（GR 1〜3 dB）',
    see:'①の赤い線（GR）が、キックとスネアで 1〜3 dB だけ下がる',look:[{n:1,k:'gr',dev:'comp'}],hear:'キックとスネアとハットが1つにまとまる（「のり」で貼ったように）',
+   judge:{thr:[-20,4]},
    state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({}))}},
-  {t:'Attack と Release：ノリを残す',hot:['att','rel'],
+  {why:"Attack を遅め（30 ms）にするとキックやスネアの頭が通り、Release を 100 ms 前後にすると次のヒットまでに戻って、ノリが残ります。",t:'Attack と Release：ノリを残す',hot:['att','rel'],
    touch:'Attack を 3 ms と 30 ms、Release を 100 ms と 600 ms で比べます',val:'Attack 30 ms・Release 100 ms',
    see:'Release が長いと、①の赤い線（GR）が次の拍まで戻らない',look:[{n:1,k:'gr',dev:'comp'}],hear:'Attack 30 ms でアタックが残る。Release 600 ms ではずっと押さえられて息苦しい。92 BPM なら 100〜300 ms',
+   judge:{att:[30,12],rel:[100,50]},
    state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({thr:-20,att:3,rel:600}))}},
-  {t:'Makeup をして Bypass で比べる',hot:['makeup'],
+  {why:"かかった分だけ音量が下がるので、Makeup で戻して Bypass と同じ大きさにして比べます。大きいほうが良く聴こえる錯覚を避けるためです。",t:'Makeup をして Bypass で比べる',hot:['makeup'],
    touch:'Makeup で下がった分を戻し、Bypass で前後を比べます',val:'+1.5 dB 前後',
    see:'①の OUT と ②の IN のメーターが、ほぼ同じ高さ',look:[{n:1,sel:'.sn-meter>div:last-child'},{n:2,sel:'.sn-meter>div:first-child'}],hear:'大きさは同じで、まとまりと勢いだけが変わる',
+   judge:{makeup:[1.5,1]},
    state:{target:'drbus',dev:'comp',tracks:{...TR,...BE()},strips:ST(BC({thr:-20}))}},
-  {t:'楽器バスの EQ：まとめて濁りを抜く',hot:['gain'],
+  {why:"楽器バス（ベース＋キー）は 300 Hz 付近が重なって濁りやすい所です。−1.5 dB を広め（Q 0.8）に削ると、全体の濁りが抜けます。",judge:{"b1.f": [300, 80, "Freq", "Hz"], "b1.g": [-1.5, 0.8, "Gain", "dB"], "b1.q": [0.8, 0.4, "Q", "n"]},t:'楽器バスの EQ：まとめて濁りを抜く',hot:['gain'],
    touch:'トラックを「楽器バス」に替え、ベル（300 Hz）を少し下げます',val:'300 Hz −1.5 dB・Q 0.8',
    see:'①に広いなだらかな谷ができる。バスでは狭く深くしない',look:[{n:1,f:[150,600],dev:'eq'}],hear:'ベースとキーの重なりがすっきりして、リードの下が空く',
    state:{target:'inbus',dev:'eq',sel:0,tracks:{...TR,...BE()},strips:ST(BC({thr:-20,makeup:1.5}))},zones:[[150,500,'ベースとキーが重なる所','where bass and keys overlap']]},
-  {t:'ドラムバスの EQ：全体の明るさ',hot:['gain'],
+  {why:"ドラムバスの高域をほんの少し持ち上げると、全体の明るさが変わります。8 kHz の +1.5 dB は、ハットとシンバルの空気感が増える程度の小さな足し方です。",judge:{"b1.f": [8000, 2000, "Freq", "Hz"], "b1.g": [1.5, 0.8, "Gain", "dB"]},t:'ドラムバスの EQ：全体の明るさ',hot:['gain'],
    touch:'トラックを「ドラムバス」に戻し、ハイシェルフを少し上げます',val:'8 kHz +1.5 dB',
    see:'①の 8 kHz から上が、なだらかに持ち上がる',look:[{n:1,f:[8000,20000],dev:'eq'}],hear:'キットまとめて明るくなる。1本ずつ上げるより自然。Bypass で比べる',
    state:{target:'drbus',dev:'eq',sel:1,tracks:{...TR,...BE({inbus:[{type:'bell',f:300,g:-1.5,q:0.8,label:['ベル','Bell']},{...HS(0,8000),label:['ハイシェルフ','High shelf']}]})},strips:ST(BC({thr:-20,makeup:1.5}))}}

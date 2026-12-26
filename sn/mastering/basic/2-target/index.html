@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング初級 2：−14 LUFS・−1 dBTP、ラウドネス正規化、大きく作っても下げられること。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"ja",course:"mbasic",slug:"2-target",panel:"strip",devices:["lim
  note:"Tips：Apple Music（約 −16）や YouTube（約 −14）などの数値は、外部の測定・報告にもとづく目安です。まず「−14 LUFS 前後・−1 dBTP 以下」の1本を作れば、どのサービスにも出せます。Spotify は −14 より大きい音源に −2 dBTP 以下を推奨しています。",
  after:"次は、ヨコ（周波数）・タテ（ダイナミクス）・立体（幅）の順に、2MIX の中身を整えます。",
  steps:[
-  {t:"基準は −14 LUFS 前後",hot:[],
-   touch:"緑の点線（−14 LUFS）と黒い線を比べます",val:"Spotify の基準：−14 LUFS（公式）。他社は −14〜−16 前後の目安",
+  {why:"Spotify は −14 LUFS を基準に再生します。他のサービスは −14〜−16 前後が目安です。この基準を知っておくと、大きく作ったときにどれくらい下げられるかが分かります。",t:"基準は −14 LUFS 前後",hot:[],
+   touch:"緑の点線（−14 LUFS）と水色の線を比べます",val:"Spotify の基準：−14 LUFS（公式）。他社は −14〜−16 前後の目安",
    see:"①の数字は −16 LUFS 前後で、②の目安（緑の線 −14）より少し小さい",look:[{n:1,k:'int'},{n:2,k:'target'}],hear:"まだ何も処理していない。ここから「何 dB 上げるか」が決まる",
    state:ST('lim')},
-  {t:"大きく作っても下げられる",hot:["lgain"],
+  {why:"−14 LUFS より大きい分は、再生時に下げられます。大きく作っても音量では得をせず、潰した分だけ損をします。",t:"大きく作っても下げられる",hot:["lgain"],
    touch:"「配信で再生」を押して聴きます（Gain +7 で大きく作った 2MIX）",val:"−14 LUFS より大きい分だけ、再生時に下げられる",
    see:"①の「配信の再生ゲイン」がマイナスになる。測定が落ち着くまで数秒かかる",look:[{n:1,k:'sgain'}],hear:"大きく作っても、配信では同じ大きさに聴こえる。残るのは潰れた音だけ",
    state:ST('lim',{lim:{gain:7,ceil:-1},norm:true})},
-  {t:"小さい音源は上げられることも",hot:[],
+  {why:"小さい音源は、ピークの余裕の範囲内で持ち上げられることがあります（サービスにより異なる）。",t:"小さい音源は上げられることも",hot:[],
    touch:"リミッターを OFF にしたまま「配信で再生」を聴きます",val:"Spotify は小さい音源を持ち上げる（ピークの余裕の範囲まで）。YouTube は下げるだけとされる（外部報告）",
    see:"①の再生ゲインがプラス、またはピークの余裕で止まる",look:[{n:1,k:'sgain'}],hear:"小さく作って損をするとは限らない。サービスによって扱いが違う",
    state:ST('lim',{norm:true})},
-  {t:"天井は −1 dBTP",hot:["ceil","tpm"],
+  {why:"天井（Ceiling）は −1 dBTP にします。配信での変換（MP3 や AAC）でピークが増えるため、余裕を持たせるのです。",judge:{"lim.ceil": [-1, 0.3, "Ceiling", "dB"], "lim.tpm": [true, 0, "True Peak", "txt"]},t:"天井は −1 dBTP",hot:["ceil","tpm"],
    touch:"Ceiling −1.0 dB にして「True Peak」を押し、右の True peak を読みます",val:"Ceiling −1 dB・True Peak ON・True peak が −1 以下",
    see:"True Peak ON は、サンプルの間のピークも見て少し早めに下げる（①の True peak が −1 以下に収まる）",look:[{n:1,k:'tp'}],hear:"変換後（AAC・Ogg）にピークが少し増えるので、−1 dBTP の余白を残す",
    state:ST('lim',{lim:{gain:3,ceil:-1,la:1.5,tpm:true}})}

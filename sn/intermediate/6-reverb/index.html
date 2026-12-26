@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="中級コース 6：Pre-delay を音符で、Damping で響きの明るさ、Decay を小節で決める、送る量で前後を作る。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -28,19 +28,19 @@ window.SN={lang:'ja',course:'intermediate',slug:'6-reverb',panel:'send',fx:'rev'
  deeper:{href:'/reverb-lab-dev/',label:'リバーブのラボ'},
  after:'次は「中級 7 ディレイ×リバーブ」へ。',
  steps:[
-  {t:'Pre-delay を音符で',hot:['pre'],
+  {why:"Pre-delay を音符で決めると、曲のリズムと響きの始まりが合います。ゆっくりした曲では 41 ms（1/64）から 82 ms（1/32）が目安です。",judge:{"rev:pre": [41, 18, "Pre-delay", "ms"]},t:'Pre-delay を音符で',hot:['pre'],
    touch:'Pre-delay を 0 → 41 → 82 ms と変えます',val:'41 ms（1/64）、ゆっくりした曲なら 82 ms（1/32）',
    see:'右上の拡大図で、①青い帯（Pre-delay）の右端が、②下の目盛り 1/64・1/32 の線にぴったり重なる（重なると線が緑になる）',hear:'テンポに合った隙間だと、響きが拍に乗って邪魔にならない',
    state:ST({rev:{pre:0}},{lead:{rev:-12}})},
-  {t:'Damping：響きの明るさ',hot:['damp'],
+  {why:"Damping は響きの明るさです。5〜7 kHz から上を削ると、金属的な響きが消え、自然な空間になります。",judge:{"rev:damp": [6000, 1500, "Damping", "Hz"]},t:'Damping：響きの明るさ',hot:['damp'],
    touch:'Damping を 16 kHz から 4 kHz まで下げます',val:'5〜7 kHz',
    see:'（響きの高域が時間とともに早く減る）①の下の段の赤が、少し低くなる',look:[{n:1,k:'lower'}],hear:'高いままだと金属っぽく派手。下げると自然な部屋の響きに近づく',
    state:ST({rev:{pre:41,damp:16000,hc:16000}},{lead:{rev:-12}})},
-  {t:'Decay を小節で決める',hot:['decay'],
+  {why:"Decay を小節で決めると、響きが次のコードに食い込みません。1.3 秒は半小節、バラードなら 2.6 秒の 1 小節です。",judge:{"rev:decay": [1.3, 0.3, "Decay", "s"]},t:'Decay を小節で決める',hot:['decay'],
    touch:'Decay を 0.8 → 1.3 → 2.6 s で比べます',val:'1.3 s（半小節）。バラードなら 2.6 s（1小節）',
    see:'①の赤い斜線の終わりが、②の拍の線（半小節・小節）にそろう',look:[{n:1,k:'decay'},{n:2,k:'beats'}],hear:'切れ目がテンポに合うと、響きが長くても濁りにくい',
    state:ST({rev:{pre:41,damp:6000,decay:0.8}},{lead:{rev:-12}})},
-  {t:'送る量で前後を作る',hot:['send'],
+  {why:"送る量で前後の位置を作ります。リードを前に、キーを少し奥にして、同じ部屋の中で距離感が出ます。",judge:{"rev:send": [-8, 4, "Send", "dB"]},t:'送る量で前後を作る',hot:['send'],
    touch:'トラックを「キーボード」に替え、リードより多めに送ります',val:'キー −8 dB、リード −16 dB',
    see:'①の下の段で、キーの赤い尾が長く大きい',look:[{n:1,k:'lower'}],hear:'響きの多いキーは奥へ、少ないリードは前へ。同じリバーブで前後の距離ができる',
    state:ST({rev:{pre:41,damp:6000,decay:1.3}},{lead:{rev:-16},keys:{rev:-20}},{target:'keys'})}

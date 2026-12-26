@@ -45,7 +45,7 @@ function mount(root,C,L){
   const set=(id,v)=>{const {d,k}=sp(id);if(k==='send'){send()[d]=v<=-59.5?-60:Math.round(v);return;}KD[k].set(S.fx[d],v);};
   const norm=(d,v)=>d.steps?Math.max(0,d.steps.findIndex(s=>Math.abs(s-v)<1))/(d.steps.length-1):d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.steps?d.steps[Math.round(r*(d.steps.length-1))]:d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
-  function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
+  function knobSVG(r){if(self.SN_KNOB)return SN_KNOB(r);const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const kd_=id=>KD[sp(id).k];
   const hotq=id=>S.hot.includes(id)||(DEVS.length===1&&S.hot.includes(sp(id).k));
@@ -130,7 +130,7 @@ function mount(root,C,L){
     if(s.solo!=null){$('#f-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
     changed();draw();}
   self.__eng={E,S,changed};
-  return {apply,toggle:()=>E.toggle(),engine:E,locate};
+  return {read:()=>{const o={};for(const d of DEVS)for(const k of ['send','toRev','damp','ms','pre','decay','time','fb','lc','hc']){try{const v=get(d+':'+k);if(v!=null&&!isNaN(v))o[d+':'+k]=v;}catch(e){}}return o;},apply,toggle:()=>E.toggle(),engine:E,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.send={mount};
 })();

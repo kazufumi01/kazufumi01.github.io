@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering intermediate 6: using M/S EQ. Lifting the mid, cleaning the side, side highs, side gain, overdoing it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:"en",course:"mint",slug:"6-ms",panel:"ms",tool:"2-mix + M/S EQ",
  note:"Tip: in Live, set EQ Eight’s Mode to M/S. Utility’s Width changes the overall amount of side (the gain of S).",
  after:"Other ways to widen: Intermediate 7. Making the lows mono: Intermediate 8.",
  steps:[
-  {t:"Bring the lead forward in the mid",hot:["tgt","g"],
+  {why:"Raising the mid by +2 dB at 2.5 kHz brings the lead forward; apply it to mid only.",judge:{"tgt": ["mid", 0, "Target", "txt"], "f": [2500, 600, "Freq", "Hz"], "g": [2, 1, "Gain", "dB"], "q": [1, 0.5, "Q", "n"]},t:"Bring the lead forward in the mid",hot:["tgt","g"],
    touch:"Apply a 2.5 kHz +2 dB peak to “Mid only” and compare with “Stereo”",val:"Peak 2.5 kHz, +2 dB, Q 1, mid only",
    see:"At ① 2.5 kHz only grey (M) rises; blue (S) stays",look:[{n:1,f:2500}],hear:"The lead comes forward while the width stays the same",
    state:{tgt:'mid',band:{type:'peaking',f:2500,g:2,q:1}}},
-  {t:"Clean up the side",hot:["f","g"],
+  {why:"Cutting the side by −3 dB at 300 Hz reduces mud and cleans up the sides.",judge:{"tgt": ["side", 0, "Target", "txt"], "f": [300, 80, "Freq", "Hz"], "g": [-3, 1.2, "Gain", "dB"], "q": [1, 0.5, "Q", "n"]},t:"Clean up the side",hot:["f","g"],
    touch:"Apply a 300 Hz −3 dB peak to “Side only”",val:"Peak 300 Hz, −3 dB, Q 1, side only",
    see:"Around ① 300 Hz only blue (S) dips",look:[{n:1,f:300}],hear:"The haze on the sides clears and the centre gets clearer",
    state:{tgt:'side',band:{type:'peaking',f:300,g:-3,q:1}}},
-  {t:"Widen with the side highs",hot:["g"],
+  {why:"A +2 dB high shelf at 8 kHz on the side adds air to the left and right.",judge:{"tgt": ["side", 0, "Target", "txt"], "type": ["highshelf", 0, "Type", "txt"], "f": [8000, 2000, "Freq", "Hz"], "g": [2, 1, "Gain", "dB"]},t:"Widen with the side highs",hot:["g"],
    touch:"Set an 8 kHz high shelf on “Side only” to +2 dB",val:"High shelf 8 kHz, +2 dB, side only",
    see:"Above ① 8 kHz only blue (S) rises",look:[{n:1,f:[8000,20000]}],hear:"Only the top opens to the sides; lows and centre stay put",
    state:{tgt:'side',band:{type:'highshelf',f:8000,g:2,q:0.71}}},
-  {t:"Overall width with side gain",hot:["sgain"],
+  {why:"Side gain changes the overall width; keep it within ±2 dB on a master.",judge:{"sgain": [2, 1.2, "Side gain", "dB"]},t:"Overall width with side gain",hot:["sgain"],
    touch:"Compare the Side knob at +2 dB and −2 dB",val:"On a master, within ±2 dB",
    see:"At +2 dB ① the whole blue (S) line rises",look:[{n:1,k:'spec'}],hear:"Everything widens, lows included. Widening selected bands is safer",
    state:{tgt:'side',band:{type:'peaking',f:1000,g:0,q:1},sgain:2}},
-  {t:"Hear overdoing it in mono",hot:["lis"],
+  {why:"Overdoing it shows up in mono; keep side boosts to +3 dB at most.",judge:{"sgain": [3, 1, "Side gain", "dB"]},t:"Hear overdoing it in mono",hot:["lis"],
    touch:"Boost the side highs to +6 dB, then listen in “Mono”",val:"Keep side boosts within +3 dB",
    see:"In mono ① S disappears completely",look:[{n:1,k:'spec'}],hear:"Whatever you widened in stereo turns thin in mono",
    state:{tgt:'side',band:{type:'highshelf',f:8000,g:6,q:0.71},lis:'mono'}}

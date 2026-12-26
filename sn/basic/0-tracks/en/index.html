@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 0: listen and name each track, put them in order, colour them and route them to drum and instrument buses before mixing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -26,19 +26,19 @@ window.SN={lang:'en',course:'basic',slug:'0-tracks',panel:'mixer',tool:'Mixer',v
  note:'The “Before” button shows the session as it arrived, any time.',
  after:'When all four are done, go to “1 Gain”. In Live: rename ⌘R, group ⌘G, colour with right-click.',
  steps:[
-  {t:'Listen and name',hot:['name','solo'],
+  {why:"Names are the base for every later decision. Knowing it is the bass tells you to tidy the lows; knowing it is the lead tells you to bring it forward. With Audio 1–5 you cannot tell what is safe to touch.",t:'Listen and name',hot:['name','solo'],
    touch:'Solo (S) one track at a time and pick its name below',val:'Five: Drums, Hats, Bass, Keys, Lead',
    see:'In ① the name boxes turn green when right and red when wrong. ② the meters show which track is playing',look:[{n:1,sel:'#m-ch'},{n:2,k:'bars'}],hear:'low sustained = bass, chords = keys, melody = lead, fast ticks = hats',
    state:{named:false,order:RAW}},
-  {t:'Order: rhythm → bass → chords → melody',hot:['order'],
+  {why:"Order follows how a listener builds the picture: rhythm (foundation), bass, chords, melody. Stacked bottom-up, you spend less time searching during the mix.",t:'Order: rhythm → bass → chords → melody',hot:['order'],
    touch:'Move tracks with ◀ ▶',val:'Drums → Hats → Bass → Keys → Lead',
    see:'① “Order” gets a ✓',look:[{n:1,sel:'#m-now'}],hear:'(No change in sound.) The same order every time means no hunting in any song',
    state:{order:RAW}},
-  {t:'Colour: same family, same colour',hot:['color'],
+  {why:"Colour is for seeing at a glance. Giving drums and hats the same colour makes the groups obvious across the faders, so the later bus targets are never in doubt.",t:'Colour: same family, same colour',hot:['color'],
    touch:'Click the colour strip on each track',val:'Drums and Hats the same; Bass, Keys and Lead each different',
    see:'Change a colour in ① and ② the meter takes the same colour',look:[{n:1,sel:'#m-ch'},{n:2,k:'bars'}],hear:'(No change in sound.)',
    state:{}},
-  {t:'Route to buses',hot:['route'],
+  {why:"A bus treats several tracks as one. Move the drums together and you set their overall level and processing without upsetting the balance among them.",t:'Route to buses',hot:['route'],
    touch:'Choose each output',val:'Drums, Hats → DRUMS / Bass, Keys → INST / Lead → Master',
    see:'① DRUMS and INST buses appear on the right. Their S solos the whole group',look:[{n:1,sel:['.sn-chsep~.sn-ch','#m-ch [data-rt]']}],hear:'M (mute) on a bus silences the group. Processing comes in “10 Bus”',
    state:{color:COLS}}

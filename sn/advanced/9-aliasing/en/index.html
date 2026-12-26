@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Advanced course 9: harmonics a clipper makes above Nyquist fold back down as unrelated tones. See oversampling remove them on a spectrum.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'en',course:'advanced',slug:'9-aliasing',panel:'alias',tool:'Tes
  note:'Tip: Live\'s Saturator has Hi Quality, and Roar and many saturators and limiters have Oversampling: they raise the sample rate inside, process, and come back down. It costs CPU and latency, so raise it only where you can hear it.',
  after:'How much folds back depends on the shape of the curve; that continues in Advanced 8 (inside saturation). Using clippers is in Mastering Advanced 4.',
  steps:[
-  {t:'Harmonics and Nyquist',hot:['shape'],
+  {why:"Digital audio cannot represent anything above half the sampling rate (Nyquist). Harmonics created by distortion above it fold back down.",judge:{"f": [440, 100, "Freq", "Hz"], "drive": [12, 3, "Drive", "dB"], "os": [1, 0.5, "Oversampling", "n"]},t:'Harmonics and Nyquist',hot:['shape'],
    touch:'Play with Clean, then choose Hard',val:'440 Hz, Drive +12 dB, 1x',
    see:'With hard clipping, ① the 3rd, 5th, 7th… harmonics (blue marks) line up to the right. The note is low, so most stay below Nyquist',look:[{n:1,k:'marks'}],hear:'A round tone turns buzzy. So far it is ordinary distortion',
    state:{f:440,shape:'none',drive:12,os:1}},
-  {t:'A high note folds back',hot:['f'],
+  {why:"Hard clipping a high note (3.5 kHz) pushes harmonics past Nyquist, where they land at frequencies unrelated to the note. That is aliasing.",judge:{"f": [3500, 800, "Freq", "Hz"], "shape": ["hard", 0, "Shape", "txt"], "drive": [12, 3, "Drive", "dB"], "os": [1, 0.5, "Oversampling", "n"]},t:'A high note folds back',hot:['f'],
    touch:'Raise Freq from 440 Hz to 3.5 kHz',val:'3.5 kHz, Hard, Drive +12 dB, 1x',
    see:'① only a few blue marks (real harmonics). Between them, peaks rise at ② the red marks = aliases folded back from Nyquist',look:[{n:1,k:'marks'},{n:2,k:'spec'}],hear:'Lower, unrelated tones muddy the sound',
    state:{f:440,shape:'hard',drive:12,os:1}},
-  {t:'Hear it as a sweep',hot:['sweep'],
+  {why:"In a sweep, true harmonics move in the same direction as the note while aliased ones move the opposite way—your clue to hear aliasing.",t:'Hear it as a sweep',hot:['sweep'],
    touch:'Tick Sweep and listen to the rising tone',val:'200 Hz → 12 kHz in 8 s',
    see:'In ① real harmonics move right while the folded lines move down to the left',look:[{n:1,k:'spec'}],hear:'The note rises, yet another whistle falls. That is aliasing at its clearest',
    state:{f:3500,shape:'hard',drive:12,os:1}},
-  {t:'Oversampling',hot:['os'],
+  {why:"Oversampling processes at a higher rate and comes back down; aliasing falls from about −21 dB (1x) to −38, −49 and −63 dB at 2x, 4x and 8x.",judge:{"os": [8, 0.5, "Oversampling", "n"]},t:'Oversampling',hot:['os'],
    touch:'Untick Sweep, switch 1x → 2x → 4x → 8x and read "Aliases now"',val:'About 1x −21 dB → 2x −38 → 4x −49 → 8x −63 dB',
    see:'The higher the oversampling, the lower the peaks between the blue marks in ①',look:[{n:1,k:'spec'}],hear:'At 8x the muddiness is almost gone and only the buzz remains',
    state:{f:3500,shape:'hard',drive:12,os:1}},
-  {t:'The curve matters too',hot:['shape'],
+  {why:"The shape matters too: hard clipping gives about −21 dB, while rounded soft clipping gives about −25 dB.",judge:{"shape": ["soft", 0, "Shape", "txt"], "os": [1, 0.5, "Oversampling", "n"]},t:'The curve matters too',hot:['shape'],
    touch:'Go back to 1x and compare Hard with Soft (tanh)',val:'About Hard −21 dB → Soft −25 dB (1x)',
    see:'Soft clipping makes ① the high harmonics fade sooner, so there are fewer aliases',look:[{n:1,k:'spec'}],hear:'Even at 1x Soft is a little less muddy. Sharper corners mean more high harmonics and more aliasing',
    state:{f:3500,shape:'hard',drive:12,os:1}}

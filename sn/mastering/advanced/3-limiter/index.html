@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング上級 3：リミッターのルックアヘッド、リリースの長さとひずみ・ポンピング、Gain を上げたときの効率を、波形と GR で見る。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,23 +33,23 @@ window.SN={lang:"ja",course:"madv",slug:"3-limiter",panel:"strip",devices:["lim"
  note:"Tips：Live の Limiter は Lookahead 1.5／3／6 ms、Release は Auto も選べます。Auto はピークの形に合わせてリリースを変えます。",
  after:"頭を切るもう一つの方法（クリッパー）は上級 4 で。",
  steps:[
-  {t:"ルックアヘッドなし",hot:["la"],
+  {why:"ルックアヘッドなしでは、ピークに間に合わず、波形の頭が切れて歪みます。",judge:{"lim.gain": [6, 1, "Gain", "dB"], "lim.ceil": [-1, 0.3, "Ceiling", "dB"], "lim.la": [0, 0.3, "Lookahead", "ms"]},t:"ルックアヘッドなし",hot:["la"],
    touch:"Lookahead 0 ms で再生し、拡大図の波形を見ます",val:"Gain +6・Ceiling −1・Lookahead 0 ms",
    see:"①の拡大図で、ピークの所で波形が急に曲げられ、角ができる",look:[{n:1,k:'scope'}],hear:"「バリッ」とした細かいひずみ。角は高い倍音になる",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
-  {t:"ルックアヘッド 1.5 ms",hot:["la"],
+  {why:"1.5 ms の先読みは、Live の Limiter の最小値です。ピークの手前から下げ始め、ひずみが減ります。",judge:{"lim.la": [1.5, 0.4, "Lookahead", "ms"]},t:"ルックアヘッド 1.5 ms",hot:["la"],
    touch:"Lookahead を 1.5 ms にして比べます",val:"1.5 ms（Live の Limiter の最小値）",
    see:"①の拡大図で、ピークの手前からなめらかに下がり、角がなくなる",look:[{n:1,k:'scope'}],hear:"ひずみが消える。代わりに出力が 1.5 ms 遅れる（DAW が自動で補正）",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5}})},
-  {t:"リリースが短いと",hot:["lrel"],
+  {why:"リリースが短い（5 ms）と、ゲインが細かく動き、低音が揺れて歪みます。",judge:{"lim.rel": [5, 3, "Release", "ms"]},t:"リリースが短いと",hot:["lrel"],
    touch:"Release を 80 → 5 ms に下げます",val:"Release 5 ms",
    see:"①の GR が波形の1周ごとに上下し、ベースの波形がゆがむ",look:[{n:1,k:'gr'}],hear:"低音が「ブツブツ」とひずむ。GR が低音の周期（50 Hz なら 20 ms）より速く戻るため",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,rel:5}})},
-  {t:"リリースが長いと",hot:["lrel"],
+  {why:"リリースが長い（500 ms）と、一度下がったゲインが戻らず、音が沈みます。",judge:{"lim.rel": [500, 100, "Release", "ms"]},t:"リリースが長いと",hot:["lrel"],
    touch:"Release を 500 ms にします",val:"Release 500 ms",
    see:"キックのたびに ①の GR が深く入り、戻りきる前に次のキックが来る",look:[{n:1,k:'gr'}],hear:"キックのたびに全体が沈む（ポンピング）。50〜150 ms が出発点",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:1.5,rel:500}})},
-  {t:"Gain を上げても LUFS は同じだけ上がらない",hot:["lgain"],
+  {why:"Gain を +4 dB 上げても、Integrated が +2 dB 前後しか上がらないのは、リミッターが山を削っているためです。",judge:{"lim.gain": [4, 1, "Gain", "dB"]},t:"Gain を上げても LUFS は同じだけ上がらない",hot:["lgain"],
    touch:"Release を 80 ms に戻し、Gain を +6 → +10 dB にして Integrated を読みます",val:"Gain +4 dB に対して Integrated は +2 dB 前後",
    see:"①の GR が増えた分だけ、上げた量より ②の LUFS の伸びが小さい",look:[{n:1,k:'gr'},{n:2,k:'st'}],hear:"ここから先は「GR を増やして少しだけ大きくする」領域。PLR と音の詰まり方を見て止める",
    state:ST('lim',{lim:{gain:10,ceil:-1,la:1.5}})}

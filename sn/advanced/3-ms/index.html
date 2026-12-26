@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="上級コース 3：L/R をミッド（L+R）とサイド（L−R）に分けて別々に EQ する。サイドの低域を切る、サイドの高域で広げる、ミッドだけ前に出す、モノで確かめる。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'ja',course:'advanced',slug:'3-ms',panel:'ms',tool:'2MIX＋M/S E
  note:'Tips：Live の EQ Eight は Mode を M/S にすると、Edit で M と S を切り替えられます。Utility の Width や Mid/Side モードでも M/S を聴けます。',
  after:'帯域ごとに強さを変えるマルチバンド処理は上級 6、M/S の測り方は中級 8 ステレオと位相で。',
  steps:[
-  {t:'M と S を聴き分ける',hot:['lis'],
+  {why:"M（ミッド）は左右の和、S（サイド）は左右の差です。それぞれを聴き分けると、どの楽器がどこに居るかが分かります。",t:'M と S を聴き分ける',hot:['lis'],
    touch:'再生し、「M だけ聴く」と「S だけ聴く」を切り替えます',val:'EQ なし（Bypass）',
    see:'①の灰（M）には全帯域、青（S）には中高域だけ。②の低域の S はほとんどない',look:[{n:1,k:'spec',at:'tr'},{n:2,f:[20,150],pad:0}],hear:'M にはキック・ベース・リード、S には広げたキーとハットの残り',
    state:{byp:true,lis:'st'}},
-  {t:'サイドの低域を切る',hot:['tgt','f'],
+  {why:"サイドの低域を切ると、低音が中央に集まり、モノラルでも安定します。150 Hz のハイパスをサイドだけにかけます。",judge:{"tgt": ["side", 0, "Target", "txt"], "type": ["highpass", 0, "Type", "txt"], "f": [150, 40, "Freq", "Hz"]},t:'サイドの低域を切る',hot:['tgt','f'],
    touch:'「サイドだけ」に 150 Hz のハイパスをかけ、Bypass と比べます',val:'ハイパス 150 Hz → サイドだけ',
    see:'①の 150 Hz より下で青（S）が消える。灰（M）は変わらない',look:[{n:1,f:[20,150]}],hear:'ステレオでは違いが小さいのに、低域が締まる。レコードのカッティングや小さいスピーカーで効く処理',
    state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71}}},
-  {t:'サイドの高域で広げる',hot:['g'],
+  {why:"サイドの高域を持ち上げると、空気感が左右に広がります。6 kHz のハイシェルフ +4 dB をサイドだけにかけます。",judge:{"tgt": ["side", 0, "Target", "txt"], "type": ["highshelf", 0, "Type", "txt"], "f": [6000, 1500, "Freq", "Hz"], "g": [4, 1.5, "Gain", "dB"]},t:'サイドの高域で広げる',hot:['g'],
    touch:'「サイドだけ」のハイシェルフ 6 kHz を +4 dB にします',val:'ハイシェルフ 6 kHz・+4 dB → サイドだけ',
    see:'①の 6 kHz より上で、青（S）だけが持ち上がる。ループ全体のサイドの量はほとんど変わらない＝高域だけが広がる',look:[{n:1,f:[6000,20000]}],hear:'真ん中のリードはそのままで、上の方だけ左右に広がる',
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71}}},
-  {t:'ミッドだけを前に',hot:['tgt','g'],
+  {why:"ミッドだけを動かすと、中央にあるリードやキックだけが前に出ます。2.5 kHz の +3 dB で試します。",judge:{"tgt": ["mid", 0, "Target", "txt"], "type": ["peaking", 0, "Type", "txt"], "f": [2500, 600, "Freq", "Hz"], "g": [3, 1.5, "Gain", "dB"], "q": [1, 0.5, "Q", "n"]},t:'ミッドだけを前に',hot:['tgt','g'],
    touch:'「ミッドだけ」にピーキング 2.5 kHz +3 dB をかけ、「ステレオ」と比べます',val:'ピーキング 2.5 kHz・+3 dB・Q 1 → ミッドだけ',
    see:'①の 2.5 kHz で、灰（M）だけが上がり、青（S）は変わらない',look:[{n:1,f:2500}],hear:'リードが前に出るのに、キーの広がりは変わらない。ステレオで上げると両方が前に出る',
    state:{tgt:'mid',band:{type:'peaking',f:2500,g:0,q:1}}},
-  {t:'モノで確かめる',hot:['lis','sgain'],
+  {why:"サイドを上げたら、必ずモノラルでも聴きます。サイドは打ち消し合うので、上げすぎると主役が小さくなります。",judge:{"sgain": [3, 1.2, "Side gain", "dB"]},t:'モノで確かめる',hot:['lis','sgain'],
    touch:'Side を +3 dB にしてから「Mono」を押します',val:'Side +3 dB → Mono',
    see:'Mono では、①の S がすべて消える（L+R で S は打ち消し合う）',look:[{n:1,k:'spec'}],hear:'広げた分はモノで消え、キーが細く小さくなる。S を上げすぎると、モノでのバランスが崩れる',
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:4,q:0.71},sgain:0,lis:'st'}}

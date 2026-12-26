@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Basic course 9: add a little character with a high shelf, saturation and slow compression.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -27,19 +27,19 @@ window.SN={lang:'en',course:'basic',slug:'9-color',panel:'strip',devices:['eq','
  after:'When all four are done, move on to “10 Bus”.',
  plug:{"name": "MSN050 Color", "img": "/assets/msn050-main.png", "url": "https://github.com/kazufumi01/MSN050Color/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Practise saturation Drive, Type, Mix and Trim with spectra, a transfer curve and harmonics, with judging; also works on your own mix."},
  steps:[
-  {t:'EQ: add air with a high shelf',hot:['gain'],
+  {why:"A +2–3 dB high shelf adds air and brightness; much more becomes hard and fatiguing.",judge:{"b1.type": ["hs", 0, "Type", "txt"], "b1.g": [2.5, 1, "Gain", "dB"]},t:'EQ: add air with a high shelf',hot:['gain'],
    touch:'Track: Lead, slot: EQ. Raise the Gain of the high shelf (band 4, 10 kHz)',val:'+2 to +3 dB',
    see:'① everything above 10 kHz rises gently',look:[{n:1,f:[10000,20000],dev:'eq'}],hear:'air on top; the 3.5 kHz harshness you cut in step 4 stays away',
    state:{target:'lead',dev:'eq',sel:3,tracks:SN_CHAIN.eq(6,{lead:[HS(0)]})}},
-  {t:'Saturation (tape): thicken the bass',hot:['drive'],
+  {why:"Tape-style saturation adds harmonics that fatten a thin bass. Start at +6 to +9 dB and check that the pitch is still audible on small speakers.",judge:{"sat.type": ["tape", 0, "Type", "txt"], "sat.drive": [7.5, 2, "Drive", "dB"]},t:'Saturation (tape): thicken the bass',hot:['drive'],
    touch:'Switch to Bass and the Saturation slot, turn it ON and raise Drive',val:'+6 to +9 dB',
    see:'In ① the spectrum, harmonic bumps grow above the bass notes. ② the curve rounds off at both ends',look:[{n:1,k:'spec',f:[60,1200],dev:'sat'},{n:2,k:'curve',dev:'sat'}],hear:'the bass notes are easier to hear, even on small speakers',
    state:{target:'bass',dev:'sat',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:{sat:{on:false,drive:0,type:'tape',mix:1}}}}},
-  {t:'Saturation (tube) and Mix: blend in warmth',hot:['mix'],
+  {why:"Tube-style saturation adds even harmonics for warmth. Blend it at 40–60% so it works as parallel processing.",judge:{"sat.type": ["tube", 0, "Type", "txt"], "sat.mix": [0.5, 0.12, "Mix", "pct"]},t:'Saturation (tube) and Mix: blend in warmth',hot:['mix'],
    touch:'Switch to Keys, use Tube with Drive +12 dB, then lower Mix from 100%',val:'Mix 40–60%',
    see:'① the curve sits halfway between the straight line and the bent one',look:[{n:1,k:'curve',dev:'sat'}],hear:'the outline stays, only warmth is added',
    state:{target:'keys',dev:'sat',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:SAT({drive:8}),keys:SAT({type:'tube',drive:12,mix:1})}}},
-  {t:'Slow compression: glue it together',hot:['att','rel'],
+  {why:"A slow compressor glues the sound with only 1–2 dB of gain reduction. Aim for cohesion, not a strong effect.",t:'Slow compression: glue it together',hot:['att','rel'],
    touch:'Stay on Keys, switch to the Comp slot, set Attack 30 ms, Release 300 ms, Ratio 2:1 and lower Threshold',val:'GR 1–2 dB',
    see:'① the red line (GR) moves slowly and shallowly',look:[{n:1,k:'gr',dev:'comp'}],hear:'not the individual notes but the overall texture evens out',
    state:{target:'keys',dev:'comp',tracks:SN_CHAIN.eq(6,{lead:[HS(2)]}),strips:{bass:SAT({drive:8}),keys:{...SAT({type:'tube',drive:12,mix:0.5}),...CMP({thr:0})}}}}

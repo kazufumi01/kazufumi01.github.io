@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Advanced course 3: turn L/R into Mid (L+R) and Side (L−R) and EQ them separately: cut Side lows, widen with Side highs, lift only the Mid, and check in mono.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -24,23 +24,23 @@ window.SN={lang:'en',course:'advanced',slug:'3-ms',panel:'ms',tool:'2-mix + M/S 
  note:'Tip: set Live\'s EQ Eight Mode to M/S and switch Edit between M and S. Utility\'s Width and Mid/Side mode also let you hear M/S.',
  after:'Changing strength per band (multiband) is Advanced 6; measuring M/S is Intermediate 8 (stereo and phase).',
  steps:[
-  {t:'Hear M and S apart',hot:['lis'],
+  {why:"Mid is the sum of left and right, Side is their difference. Listening to each shows where every instrument sits.",t:'Hear M and S apart',hot:['lis'],
    touch:'Play and switch between Mid solo and Side solo',val:'No EQ (Bypass)',
    see:'In ① grey (M) covers everything, blue (S) only the mids and highs. ② there is almost no S in the lows',look:[{n:1,k:'spec',at:'tr'},{n:2,f:[20,150],pad:0}],hear:'M holds kick, bass and lead; S holds the widened keys and some hats',
    state:{byp:true,lis:'st'}},
-  {t:'Cut the Side lows',hot:['tgt','f'],
+  {why:"Cutting the side lows gathers the bass in the centre and keeps it stable in mono. Apply a 150 Hz high-pass to the side only.",judge:{"tgt": ["side", 0, "Target", "txt"], "type": ["highpass", 0, "Type", "txt"], "f": [150, 40, "Freq", "Hz"]},t:'Cut the Side lows',hot:['tgt','f'],
    touch:'Put a 150 Hz high-pass on Side only and compare with Bypass',val:'High-pass 150 Hz → Side only',
    see:'Below ① 150 Hz blue (S) disappears. Grey (M) stays the same',look:[{n:1,f:[20,150]}],hear:'Little change in stereo, but the low end tightens: useful for vinyl cutting and small speakers',
    state:{tgt:'side',band:{type:'highpass',f:150,g:0,q:0.71}}},
-  {t:'Widen with Side highs',hot:['g'],
+  {why:"Lifting the side highs spreads air to the sides. Apply a +4 dB high shelf at 6 kHz to the side only.",judge:{"tgt": ["side", 0, "Target", "txt"], "type": ["highshelf", 0, "Type", "txt"], "f": [6000, 1500, "Freq", "Hz"], "g": [4, 1.5, "Gain", "dB"]},t:'Widen with Side highs',hot:['g'],
    touch:'Set a Side-only high shelf at 6 kHz to +4 dB',val:'High shelf 6 kHz, +4 dB → Side only',
    see:'Above ① 6 kHz only blue (S) rises. The total side level barely changes = only the highs get wider',look:[{n:1,f:[6000,20000]}],hear:'The lead stays centred; only the top spreads out',
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:0,q:0.71}}},
-  {t:'Lift only the Mid',hot:['tgt','g'],
+  {why:"Moving only the mid brings forward what sits in the centre—lead and kick. Try +3 dB at 2.5 kHz.",judge:{"tgt": ["mid", 0, "Target", "txt"], "type": ["peaking", 0, "Type", "txt"], "f": [2500, 600, "Freq", "Hz"], "g": [3, 1.5, "Gain", "dB"], "q": [1, 0.5, "Q", "n"]},t:'Lift only the Mid',hot:['tgt','g'],
    touch:'Put a peak at 2.5 kHz, +3 dB on Mid only, and compare with Stereo',val:'Peak 2.5 kHz, +3 dB, Q 1 → Mid only',
    see:'At ① 2.5 kHz only grey (M) rises; blue (S) stays',look:[{n:1,f:2500}],hear:'The lead comes forward while the keys keep their width; in Stereo both come forward',
    state:{tgt:'mid',band:{type:'peaking',f:2500,g:0,q:1}}},
-  {t:'Check in mono',hot:['lis','sgain'],
+  {why:"After raising the side, always listen in mono. Side cancels there, so too much makes the lead smaller.",judge:{"sgain": [3, 1.2, "Side gain", "dB"]},t:'Check in mono',hot:['lis','sgain'],
    touch:'Set Side to +3 dB, then press Mono',val:'Side +3 dB → Mono',
    see:'In mono ① S disappears completely (L + R cancels S)',look:[{n:1,k:'spec'}],hear:'The added width vanishes and the keys get thin and small; too much S upsets the mono balance',
    state:{tgt:'side',band:{type:'highshelf',f:6000,g:4,q:0.71},sgain:0,lis:'st'}}

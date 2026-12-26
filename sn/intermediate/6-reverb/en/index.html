@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Intermediate course 6: pre-delay in note values, Damping for the tail's brightness, Decay set by bars, depth set by send amounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -28,19 +28,19 @@ window.SN={lang:'en',course:'intermediate',slug:'6-reverb',panel:'send',fx:'rev'
  deeper:{href:'/reverb-lab-dev/',label:'Reverb lab'},
  after:'Next: “Intermediate 7 Delay × reverb”.',
  steps:[
-  {t:'Pre-delay in note values',hot:['pre'],
+  {why:"Setting pre-delay by note value ties the start of the reverb to the rhythm. For slower songs 41 ms (1/64) to 82 ms (1/32) is a good range.",judge:{"rev:pre": [41, 18, "Pre-delay", "ms"]},t:'Pre-delay in note values',hot:['pre'],
    touch:'Set Pre-delay to 0 → 41 → 82 ms',val:'41 ms (1/64); 82 ms (1/32) for slow songs',
    see:'In the close-up at top right, the end of ① the blue bar (pre-delay) sits exactly on ② the 1/64 or 1/32 tick below (the tick turns green when it does)',hear:'A gap in time with the song lets the reverb ride the groove without getting in the way',
    state:ST({rev:{pre:0}},{lead:{rev:-12}})},
-  {t:'Damping: tail brightness',hot:['damp'],
+  {why:"Damping controls how bright the tail is. Rolling off above 5–7 kHz removes the metallic ring and sounds more natural.",judge:{"rev:damp": [6000, 1500, "Damping", "Hz"]},t:'Damping: tail brightness',hot:['damp'],
    touch:'Lower Damping from 16 kHz to 4 kHz',val:'5–7 kHz',
    see:'(the reverb highs die away sooner) the red in ① the lower lane sits a little lower',look:[{n:1,k:'lower'}],hear:'Bright tails sound metallic and showy; damped ones sound like a natural room',
    state:ST({rev:{pre:41,damp:16000,hc:16000}},{lead:{rev:-12}})},
-  {t:'Set Decay by bars',hot:['decay'],
+  {why:"Deciding Decay in bars keeps the tail out of the next chord: 1.3 s is half a bar here, 2.6 s a full bar for a ballad.",judge:{"rev:decay": [1.3, 0.3, "Decay", "s"]},t:'Set Decay by bars',hot:['decay'],
    touch:'Compare Decay 0.8 → 1.3 → 2.6 s',val:'1.3 s (half a bar); 2.6 s (one bar) for ballads',
    see:'① the end of the red slope lines up with ② a beat line (half bar, bar)',look:[{n:1,k:'decay'},{n:2,k:'beats'}],hear:'When the tail ends in time, even a long reverb stays clean',
    state:ST({rev:{pre:41,damp:6000,decay:0.8}},{lead:{rev:-12}})},
-  {t:'Depth by send amount',hot:['send'],
+  {why:"Send amounts set front and back: the lead stays near, the keys sit a little deeper, giving depth within one room.",judge:{"rev:send": [-8, 4, "Send", "dB"]},t:'Depth by send amount',hot:['send'],
    touch:'Switch to “Keys” and send more than the lead',val:'Keys −8 dB, Lead −16 dB',
    see:'In ① the lower lane, the keys’ red tail is long and big',look:[{n:1,k:'lower'}],hear:'More reverb pushes the keys back; less keeps the lead in front. One reverb, two distances',
    state:ST({rev:{pre:41,damp:6000,decay:1.3}},{lead:{rev:-16},keys:{rev:-20}},{target:'keys'})}

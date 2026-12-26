@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Mastering basic 1: how to read Short-term, Integrated, LRA, PLR and true peak.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"en",course:"mbasic",slug:"1-measure",panel:"strip",devices:["li
  note:"Tip: Live has no LUFS meter. Put a loudness-meter plug-in (for example the free version of Youlean Loudness Meter) at the end of the master and measure with that.",
  after:"Next: find out what LUFS the streaming services aim for.",
  steps:[
-  {t:"Read Short-term",hot:[],
+  {why:"Short-term LUFS is perceived loudness over the last 3 seconds. The unit is LUFS because it weights frequencies by ear sensitivity.",t:"Read Short-term",hot:[],
    touch:"Press play and read Short-term (loudness over the last 3 seconds)",val:"Unit: LUFS, the unit of loudness",
-   see:"① black line = loudness, ② grey line = peak. The peak is far higher",look:[{n:1,k:'loud'},{n:2,k:'pkline'}],hear:"A high peak does not mean it sounds loud",
+   see:"① cyan line = loudness, ② grey line = peak. The peak is far higher",look:[{n:1,k:'loud'},{n:2,k:'pkline'}],hear:"A high peak does not mean it sounds loud",
    state:ST('lim')},
-  {t:"Same peak, different loudness",hot:["lgain"],
+  {why:"Two files with the same peak can differ a lot in loudness: peak measures the highest point, LUFS the perceived level.",judge:{"lim.gain": [4, 1, "Gain", "dB"], "lim.ceil": [-1, 0.3, "Ceiling", "dB"]},t:"Same peak, different loudness",hot:["lgain"],
    touch:"Raise Gain from 0 to +4 dB (Ceiling stays −1 dB) and compare how Peak and LUFS change",val:"Gain +4, Ceiling −1 dB",
    see:"① LUFS rises by about 4 while ② Peak never passes the ceiling (−1). ③ PLR (peak − loudness) gets smaller",look:[{n:1,k:'st'},{n:2,k:'peak'},{n:3,k:'plr'}],hear:"With the same peak, the one with the higher average sounds louder",
    state:ST('lim',{lim:{gain:4,ceil:-1}})},
-  {t:"Integrated and LRA",hot:[],
+  {why:"Integrated is the whole-song average and LRA the spread of loudness; both mean something only after measuring the full track.",t:"Integrated and LRA",hot:[],
    touch:"Play for at least one loop and read Integrated and LRA",val:"Integrated = loudness of the whole track. LRA = how much the loudness varies (LU)",
    see:"① settles within a few seconds. ② LRA is small on this loop, about 1 LU. Restarting playback starts a new measurement",look:[{n:1,k:'int'},{n:2,k:'lra'}],hear:"The more a song swells in the chorus, the larger the LRA. Streaming aims at Integrated",
    state:ST('lim')},
-  {t:"True peak",hot:["ceil"],
+  {why:"True peak finds peaks hidden between samples. Even if Peak shows below 0, the reconstructed analogue signal can exceed it.",t:"True peak",hot:["ceil"],
    touch:"Set Gain +6, Ceiling 0 and read True peak on the right",val:"True peak can read higher than Peak",
    see:"① Peak stops at 0.0 but ② True peak goes over 0 (peaks between the samples)",look:[{n:1,k:'peak'},{n:2,k:'tp'}],hear:"After MP3/AAC conversion this can cause clipping, so the ceiling is set at −1 dBTP",
    state:ST('lim',{lim:{gain:6,ceil:0}})}

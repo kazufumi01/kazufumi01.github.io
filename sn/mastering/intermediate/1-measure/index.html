@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング中級 1：Momentary・Short-term・Integrated、ゲート、PLR、LRA の読み方。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -33,19 +33,19 @@ window.SN={lang:"ja",course:"mint",slug:"1-measure",panel:"strip",devices:["lim"
  note:"Tips：測定の決まりは ITU-R BS.1770（K 特性の重み付けとゲート）です。メーターのプラグインはどれもこの規格で測るので、値はほぼ一致します。",
  after:"配信サービスごとの扱いは「中級 2 配信サービス別」へ。計算の中身は上級 1 で。",
  steps:[
-  {t:"Momentary と Short-term",hot:[],
-   touch:"再生し、青い線（0.4 秒）と黒い線（3 秒）の動きを比べます",val:"Momentary 0.4 s・Short-term 3 s・Integrated 全体",
-   see:"①の青は細かく上下し、②の黒はなめらか",look:[{n:1,k:'mom'},{n:2,k:'loud',at:'tr'}],hear:"判断に使うのは Short-term（場面ごと）と Integrated（曲全体）",
+  {why:"Momentary は 0.4 秒、Short-term は 3 秒、Integrated は全体の平均です。窓が長いほど、動きがゆっくりになります。",t:"Momentary と Short-term",hot:[],
+   touch:"再生し、青い線（0.4 秒）と水色の線（3 秒）の動きを比べます",val:"Momentary 0.4 s・Short-term 3 s・Integrated 全体",
+   see:"①の青は細かく上下し、②の水色はなめらか",look:[{n:1,k:'mom'},{n:2,k:'loud',at:'tr'}],hear:"判断に使うのは Short-term（場面ごと）と Integrated（曲全体）",
    state:ST('lim')},
-  {t:"ゲート：静かな部分は数えない",hot:[],
+  {why:"ゲートは、静かすぎる部分を数えない仕組みです。−70 LUFS 以下と、平均より 10 LU 以上小さい部分を除いて計算します。",t:"ゲート：静かな部分は数えない",hot:[],
    touch:"そのまま再生を続け、Integrated が落ち着くのを待ちます",val:"−70 LUFS 以下と、平均より 10 LU 以上小さい部分は計算から外す",
    see:"このループには無音がないので、①の Integrated は ②の Short-term の平均に近い",look:[{n:1,k:'int'},{n:2,k:'st'}],hear:"曲の無音やフェードで、Integrated が下がりすぎないための仕組み",
    state:ST('lim')},
-  {t:"PLR：ピークと大きさの差",hot:["lgain"],
+  {why:"PLR は、ピークと大きさ（LUFS）の差です。差が小さいほど潰れています。13 dB 前後が 10 dB 前後になるほど処理した、と読みます。",t:"PLR：ピークと大きさの差",hot:["lgain"],
    touch:"Gain を 0 → +6 dB（Ceiling −1 dB）にして、PLR を比べます",val:"PLR 13 dB 前後 → 10 dB 前後",
    see:"①のラウドネスは上がり、②のピークは天井で止まるので、③の差（PLR）が縮む",look:[{n:1,k:'st'},{n:2,k:'peak'},{n:3,k:'plr'}],hear:"PLR が小さいほど、ピーク（アタック）の余裕がない＝潰れている",
    state:ST('lim',{lim:{gain:6,ceil:-1}})},
-  {t:"LRA：大きさの変動幅",hot:[],
+  {why:"LRA は大きさの変動幅です。曲やジャンルで大きく違うので、数字そのものより変化を見ます。",t:"LRA：大きさの変動幅",hot:[],
    touch:"もう一度 Gain を 0 にして、LRA を読みます",val:"このループは約 1 LU。曲やジャンルによって大きく違う",
    see:"Gain を上げても、①の LRA はほとんど変わらない（ループの中の変化が小さい）",look:[{n:1,k:'lra'}],hear:"Aメロとサビの差が大きい曲ほど LRA が大きい。リミッターをかけすぎると小さくなる",
    state:ST('lim')}
