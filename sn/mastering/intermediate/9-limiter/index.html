@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング中級 9：リミッターの Release、Lookahead、コンプとのゲイン配分、−1 と −2 dBTP の使い分け。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -38,7 +38,7 @@ window.SN={lang:"ja",course:"mint",slug:"9-limiter",panel:"strip",devices:["comp
    see:"10 ms では ①の GR がすぐ戻り、300 ms では下がったまま長く残る",look:[{n:1,k:'gr'}],hear:"速いと低域がひずみやすく、遅いとドラムのあとで全体が沈む",
    state:ST('lim',{lim:{gain:6,ceil:-1,rel:10}})},
   {t:"Lookahead：先読みでひずみを減らす",hot:["la"],
-   touch:"Lookahead を 0 → 1.5 ms にして、拡大図の黒い線を比べます",val:"1.5 ms 以上",
+   touch:"Lookahead を 0 → 1.5 ms にして、拡大図の水色の線を比べます",val:"1.5 ms 以上",
    see:"①の拡大図で、0 ms はピークの所で急に曲がり、1.5 ms は手前からなめらかに下がる",look:[{n:1,k:'scope'}],hear:"先読みすると、同じ GR でもひずみが少ない",
    state:ST('lim',{lim:{gain:6,ceil:-1,la:0}})},
   {t:"コンプと分けて上げる",hot:["lgain"],

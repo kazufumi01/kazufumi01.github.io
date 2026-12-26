@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="上級コース 4：静的カーブ（Threshold・Ratio・Knee）、dB で動くアタック・リリース、Peak と RMS の検出、フィードフォワードとフィードバック。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -34,7 +34,7 @@ window.SN={lang:'ja',course:'advanced',slug:'4-comp',panel:'dyn',mode:'comp',too
    state:{src:'drums',thr:-20,ratio:4,knee:0,att:10,rel:120}},
   {t:'アタック・リリース',hot:['att'],
    touch:'Attack を 0.1 ms と 30 ms で比べます',val:'Attack 0.1 ms → 30 ms・Release 120 ms',
-   see:'0.1 ms は ①の赤い線が一瞬で落ち、②の黒い出力の頭も削れる。30 ms は落ちるのが遅く、頭が残る',look:[{n:1,k:'lower'},{n:2,k:'upper'}],hear:'速いとアタックが丸く、遅いとパンチが残る。GR は dB の上でなめらかに動く',
+   see:'0.1 ms は ①の赤い線が一瞬で落ち、②の水色の出力の頭も削れる。30 ms は落ちるのが遅く、頭が残る',look:[{n:1,k:'lower'},{n:2,k:'upper'}],hear:'速いとアタックが丸く、遅いとパンチが残る。GR は dB の上でなめらかに動く',
    state:{src:'drums',thr:-20,ratio:4,knee:6,att:0.1,rel:120}},
   {t:'Peak と RMS',hot:['det'],
    touch:'検出を Peak と RMS で比べ、赤い線の動き方を見ます',val:'Peak → RMS（窓 20 ms）',

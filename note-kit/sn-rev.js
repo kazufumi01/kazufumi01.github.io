@@ -40,7 +40,7 @@ function mount(root,C,L){
   const IDS=['pre','size','er','decay','damp','diff','mod','mix'];
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
-  function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,Rr=22,l=(a-a0)>Math.PI?1:0;
+  function knobSVG(r){if(self.SN_KNOB)return SN_KNOB(r);const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,Rr=22,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+Rr*Math.cos(a0)} ${26+Rr*Math.sin(a0)} A${Rr} ${Rr} 0 ${l} 1 ${26+Rr*Math.cos(a)} ${26+Rr*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function ui(){$('#v-k').innerHTML=IDS.map(id=>{const d=KD[id],v=S[id];return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
     root.querySelectorAll('.sn-knob svg').forEach(el=>{const id=el.parentNode.dataset.k;el.setAttribute('aria-label',KD[id].lab);el.setAttribute('aria-valuetext',KD[id].fmt(S[id]));});
@@ -70,7 +70,7 @@ function mount(root,C,L){
     // top left: first 250 ms, linear
     LC.clear(W);LC.set('early',XA,t1,XB-XA,b1-t1);LC.set('whole',XC,t1,XD-XC,b1-t1);
     const mid=(t1+b1)/2;h+=`<rect x="${XA}" y="${t1}" width="${XB-XA}" height="${b1-t1}" fill="#ffffff" stroke="#d2c6af"/><line x1="${XA}" x2="${XB}" y1="${mid}" y2="${mid}" stroke="#e2d9c6"/>`;
-    h+=lab(XA+6,t1+13,T('最初の 250 ms（青＝初期反射、黒＝テール）','First 250 ms (blue = early reflections, dark = tail)'));
+    h+=lab(XA+6,t1+13,T('最初の 250 ms（青＝初期反射、水色＝テール）','First 250 ms (blue = early reflections, dark = tail)'));
     if(R){const fs=R.fs,n=Math.round(fs*0.25),tx=i=>XA+i/n*(XB-XA),A=(b1-t1)/2-18,px=Math.max(1,Math.floor(n/(XB-XA)));
       let pk=1e-6;for(let i=1;i<n;i++)pk=Math.max(pk,Math.abs(R.all[i]));const sc=A/pk;
       for(const [arr,col,w] of [[R.all,'#2b2722',1],[R.erOnly,'#2f5d8a',1.4]]){let p='';for(let i=0;i<n;i+=px){let mx=0,mn=0;for(let j=i;j<Math.min(n,i+px);j++){const v=arr[j]||0;if(v>mx)mx=v;if(v<mn)mn=v;}const x=tx(i).toFixed(1);p+=`M${x} ${(mid-mx*sc).toFixed(1)}L${x} ${(mid-mn*sc+0.01).toFixed(1)}`;}h+=`<path d="${p}" stroke="${col}" stroke-width="${w}" fill="none"/>`;}

@@ -76,7 +76,7 @@ function mount(root,C,L){
   let LOC={};function locate(m){const r=LOC[m.k];return r?{svg,W,x:r[0],y:r[1],w:r[2],h:r[3]}:null;}
   function draw(){W=Math.max(300,svg.clientWidth||800);H=Math.max(180,svg.clientHeight||300);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);LOC={};svg.innerHTML=view==='bridge'?bridge():stage();}
   // ---------- channel strips ----------
-  const knob=(r)=>{const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=17,l=(a-a0)>Math.PI?1:0;
+  const knob=(r)=>{if(self.SN_KNOB)return SN_KNOB(r,40);const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=17,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 40 40" tabindex="0" role="slider"><path d="M${20+R*Math.cos(a0)} ${20+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${20+R*Math.cos(a)} ${20+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="2.6" opacity=".7"/><circle class="face" cx="20" cy="20" r="12" fill="#efe8d8" stroke="#c4ad82"/><line x1="20" y1="20" x2="${20+10*Math.cos(a)}" y2="${20+10*Math.sin(a)}" stroke="#2b2722" stroke-width="2.2" stroke-linecap="round"/></svg>`;};
   const KD={gain:{lab:'Gain',min:-24,max:24,get:n=>M.trim[n]||0,set:(n,v)=>M.trim[n]=Math.round(v*2)/2,fmt:sdB},
     pan:{lab:'Pan',min:-1,max:1,get:n=>M.pan[n]||0,set:(n,v)=>M.pan[n]=Math.abs(v)<0.03?0:Math.round(v*100)/100,fmt:pfmt},

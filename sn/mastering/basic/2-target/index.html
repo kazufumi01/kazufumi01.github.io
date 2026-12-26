@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング初級 2：−14 LUFS・−1 dBTP、ラウドネス正規化、大きく作っても下げられること。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -34,7 +34,7 @@ window.SN={lang:"ja",course:"mbasic",slug:"2-target",panel:"strip",devices:["lim
  after:"次は、ヨコ（周波数）・タテ（ダイナミクス）・立体（幅）の順に、2MIX の中身を整えます。",
  steps:[
   {t:"基準は −14 LUFS 前後",hot:[],
-   touch:"緑の点線（−14 LUFS）と黒い線を比べます",val:"Spotify の基準：−14 LUFS（公式）。他社は −14〜−16 前後の目安",
+   touch:"緑の点線（−14 LUFS）と水色の線を比べます",val:"Spotify の基準：−14 LUFS（公式）。他社は −14〜−16 前後の目安",
    see:"①の数字は −16 LUFS 前後で、②の目安（緑の線 −14）より少し小さい",look:[{n:1,k:'int'},{n:2,k:'target'}],hear:"まだ何も処理していない。ここから「何 dB 上げるか」が決まる",
    state:ST('lim')},
   {t:"大きく作っても下げられる",hot:["lgain"],

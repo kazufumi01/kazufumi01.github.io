@@ -1,5 +1,5 @@
 // Study Note — dynamics panel (Advanced 4 comp internals, 5 sidechain, 6 multiband, 7 transient shaper).
-// Display, left: a 4-second history (grey = input peak, black = output, red = gain reduction or gain, blue = key).
+// Display, left: a 4-second history (grey = input peak, cyan = output, red = gain reduction or gain, blue = key).
 // Right: the static curve (comp / sidechain), the band layout (multiband) or the gain meter (transient shaper).
 (function(){
 const fHz=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
@@ -44,7 +44,7 @@ function mount(root,C,L){
     sust:{lab:'Sustain',min:-12,max:12,fmt:sdB,get:()=>S.sust,set:v=>S.sust=Math.round(v)}};
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min);};
-  function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
+  function knobSVG(r){if(self.SN_KNOB)return SN_KNOB(r);const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   const bt=(m,k,on,lab,hot)=>`<button type="button" class="sn-btn ${hot?'hot':''}" data-${m}="${k}" aria-pressed="${on}">${lab}</button>`;
   function ui(){$('#d-k').innerHTML=KN.map(id=>{const d=KD[id],v=d.get();return `<div class="sn-knob ${S.hot.includes(id)?'hot':''}" data-k="${id}">${knobSVG(norm(d,v))}<label>${d.lab}</label><span class="val">${d.fmt(v)}</span></div>`;}).join('');
@@ -81,7 +81,7 @@ function mount(root,C,L){
     h+=`<rect x="${X0}" y="${g0}" width="${X1-X0}" height="${bot-g0}" fill="none" stroke="#e2d8c4"/>`;
     if(MODE==='ts'){h+=`<line x1="${X0}" x2="${X1}" y1="${ty(0)}" y2="${ty(0)}" stroke="#a5472a" stroke-dasharray="2 4"/>`;for(const v of [12,0,-12])h+=`<text x="${X0-6}" y="${ty(v)+3}" font-size="10" text-anchor="end" fill="#a5472a" font-family="IBM Plex Mono,monospace">${v>0?'+':''}${v}</text>`;h+=`<text x="${X0+4}" y="${g0-4}" font-size="10" fill="#a5472a">${T('ゲイン（dB）','Gain (dB)')}</text>`;}
     else{for(const v of [0,-12,-24])h+=`<text x="${X0-6}" y="${gy(v)+3}" font-size="10" text-anchor="end" fill="#a5472a" font-family="IBM Plex Mono,monospace">${v}</text>`;h+=`<text x="${X0+4}" y="${g0-4}" font-size="10" fill="#a5472a">${T('ゲインリダクション（dB）','Gain reduction (dB)')}</text>`;}
-    const leg={comp:T('灰＝入力のピーク　黒＝出力　赤＝ゲインリダクション（下の段）','Grey = input peak   black = output   red = gain reduction (lower lane)'),sc:T('灰＝ベースの入力　青＝キック（検出に使う音）　黒＝出力　赤＝ゲインリダクション（下の段）','Grey = bass input   blue = kick (key)   black = output   red = gain reduction (lower lane)'),mb:T('灰＝入力　黒＝出力　茶・青・緑＝Low／Mid／High のゲインリダクション（下の段）','Grey = input   black = output   brown/blue/green = Low/Mid/High gain reduction (lower lane)'),ts:T('灰＝入力　黒＝出力　赤＝かけているゲイン（下の段。点線より上＝持ち上げ、下＝下げ）','Grey = input   black = output   red = applied gain (lower lane; above dotted = boost, below = cut)')}[MODE];
+    const leg={comp:T('灰＝入力のピーク　水色＝出力　赤＝ゲインリダクション（下の段）','Grey = input peak   cyan = output   red = gain reduction (lower lane)'),sc:T('灰＝ベースの入力　青＝キック（検出に使う音）　水色＝出力　赤＝ゲインリダクション（下の段）','Grey = bass input   blue = kick (key)   cyan = output   red = gain reduction (lower lane)'),mb:T('灰＝入力　水色＝出力　茶・青・緑＝Low／Mid／High のゲインリダクション（下の段）','Grey = input   cyan = output   brown/blue/green = Low/Mid/High gain reduction (lower lane)'),ts:T('灰＝入力　水色＝出力　赤＝かけているゲイン（下の段。点線より上＝持ち上げ、下＝下げ）','Grey = input   cyan = output   red = applied gain (lower lane; above dotted = boost, below = cut)')}[MODE];
     h+=`<text x="${X0}" y="${top-10}" font-size="10.5" fill="#776d60">${leg}　${T('（約 4 秒）','(about 4 s)')}</text>`;
     // right panel
     const RX=W-side-24,RY=top+10;

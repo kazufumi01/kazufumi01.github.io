@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング初級 6：リミッターの Ceiling −1 dB、Gain で −14 LUFS、上げすぎの見分け方、True Peak。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -39,7 +39,7 @@ window.SN={lang:"ja",course:"mbasic",slug:"6-limiter",panel:"strip",devices:["li
    state:ST('lim',{lim:{gain:0,ceil:-1}})},
   {t:"−14 LUFS まで上げる",hot:["lgain"],
    touch:"Gain を上げ、Short-term が −14 LUFS 付近になる所で止めます",val:"Gain +1.5〜2 dB 前後・Ceiling −1 dB・GR 3 dB 以内",
-   see:"①の黒い線が、②の緑の線（−14）に届く。ピークは −1 で止まる",look:[{n:1,k:'loud'},{n:2,k:'target'}],hear:"大きくなっても、キックやスネアの頭がつぶれていない所まで",
+   see:"①の水色の線が、②の緑の線（−14）に届く。ピークは −1 で止まる",look:[{n:1,k:'loud'},{n:2,k:'target'}],hear:"大きくなっても、キックやスネアの頭がつぶれていない所まで",
    state:ST('lim',{lim:{gain:1.5,ceil:-1}})},
   {t:"上げすぎを聴く",hot:["lgain"],
    touch:"Gain を +8 dB にして、GR と音を確かめます",val:"GR が 3 dB を越えたら上げすぎ",

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="マスタリング初級 7：Bypass との比較、音量そろえ（ラウドネスマッチ）、処理ごとの ON/OFF、モノ確認。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/note-kit/sn.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/note-kit/sn.css"><link rel="stylesheet" href="/note-kit/sn-flat.css"><link rel="icon" href="data:,">
 </head>
 <body><script src="/assets/site/bar.js"></script>
 <noscript>このページは JavaScript を使います。</noscript>
@@ -35,15 +35,15 @@ window.SN={lang:"ja",course:"mbasic",slug:"7-match",panel:"strip",devices:["eq",
  steps:[
   {t:"そろえずに比べる",hot:[],
    touch:"Bypass を押して、処理前と聴き比べます",val:"EQ ±1 dB・コンプ GR 1〜2 dB・リミッター Gain +2.5 dB",
-   see:"Bypass で、①の黒い線（ラウドネス）が数 dB 下がる",look:[{n:1,k:'loud'}],hear:"処理後のほうが「良く」聴こえる。でもその大半は、大きいから",
+   see:"Bypass で、①の水色の線（ラウドネス）が数 dB 下がる",look:[{n:1,k:'loud'}],hear:"処理後のほうが「良く」聴こえる。でもその大半は、大きいから",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5}})},
   {t:"そろえて比べる",hot:[],
    touch:"「音量そろえ」を押し、Bypass と比べます。両方の状態を数秒ずつ再生すると補正が決まります",val:"そろえ用ゲイン（緑）が表示される",
-   see:"Bypass でも、①の黒い線の高さがほぼ同じになる",look:[{n:1,k:'loud'}],hear:"同じ大きさでも「良くなった」と言えるか。差は思ったより小さい",
+   see:"Bypass でも、①の水色の線の高さがほぼ同じになる",look:[{n:1,k:'loud'}],hear:"同じ大きさでも「良くなった」と言えるか。差は思ったより小さい",
    state:ST('lim',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true})},
   {t:"処理を1つずつ確かめる",hot:[],
    touch:"上のスロットで EQ・コンプ・リミッターを選び、それぞれ ON のチェックを外して比べます",val:"効いていない処理は外す",
-   see:"②でリミッターを選んで OFF にすると、①の黒い線（ラウドネス）が下がる（そろえ用ゲインは Bypass のときだけ）",look:[{n:1,k:'loud',dev:'lim'},{n:2,sel:'[data-dev="lim"]'}],hear:"EQ とコンプは「少し」、リミッターは「大きさ」の担当",
+   see:"②でリミッターを選んで OFF にすると、①の水色の線（ラウドネス）が下がる（そろえ用ゲインは Bypass のときだけ）",look:[{n:1,k:'loud',dev:'lim'},{n:2,sel:'[data-dev="lim"]'}],hear:"EQ とコンプは「少し」、リミッターは「大きさ」の担当",
    state:ST('eq',{eq:{ls:1,hs:1},comp:{thr:-17,ratio:2,att:30,rel:100},lim:{gain:2.5,ceil:-1,la:1.5},match:true})},
   {t:"モノラルで確認",hot:[],
    touch:"Mono を押して、Bypass と比べます",val:"処理の前後で、モノのバランスが変わらない",

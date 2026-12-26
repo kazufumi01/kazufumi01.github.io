@@ -27,7 +27,7 @@ function mount(root,C,L){
   const KD={bias:{lab:'Bias',min:-0.5,max:0.5,fmt:v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2),set:v=>Math.round(v*20)/20},mix:{lab:'Mix',min:0,max:1,fmt:v=>Math.round(v*100)+'%',set:v=>Math.round(v*20)/20},f:{lab:'Freq',min:100,max:12000,log:1,fmt:fHz,set:v=>Math.round(v/10)*10},drive:{lab:'Drive',min:0,max:30,fmt:v=>'+'+v+' dB',set:v=>Math.round(v)},vol:{lab:'Volume',min:-40,max:0,fmt:v=>'−'+Math.abs(v)+' dB',set:v=>Math.round(v)}};
   const norm=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min);
   const denorm=(d,r)=>{r=Math.max(0,Math.min(1,r));return d.set(d.log?d.min*Math.pow(d.max/d.min,r):d.min+r*(d.max-d.min));};
-  function knobSVG(r){const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
+  function knobSVG(r){if(self.SN_KNOB)return SN_KNOB(r);const a=(-225+270*r)*Math.PI/180,a0=-225*Math.PI/180,R=22,l=(a-a0)>Math.PI?1:0;
     return `<svg viewBox="0 0 52 52" tabindex="0" role="slider"><path d="M${26+R*Math.cos(a0)} ${26+R*Math.sin(a0)} A${R} ${R} 0 ${l} 1 ${26+R*Math.cos(a)} ${26+R*Math.sin(a)}" fill="none" stroke="#a5472a" stroke-width="3" opacity=".7"/><circle class="face" cx="26" cy="26" r="16" fill="#efe8d8" stroke="#c4ad82"/><line x1="26" y1="26" x2="${26+13*Math.cos(a)}" y2="${26+13*Math.sin(a)}" stroke="#2b2722" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
   function ui(){
     $('#a-k1').innerHTML=(SAT?['drive','bias','mix','vol']:['f','drive','vol']).map(id=>{const d=KD[id];return `<div class="sn-knob ${S.hot.includes(id)?'hot':''} ${id==='f'&&S.sweep?'dim':''}" data-k="${id}">${knobSVG(norm(d,S[id]))}<label>${d.lab}</label><span class="val">${d.fmt(S[id])}</span></div>`;}).join('');
@@ -91,7 +91,7 @@ function mount(root,C,L){
       if(!S.sweep&&S.shape!=='none'){const {H,A}=lines(f0,fs),pw=x=>{const b=Math.round(x/bw);let s=0;for(let j=b-3;j<=b+3;j++)if(j>0&&j<fd.length)s+=Math.pow(10,fd[j]/10);return s;};
         let ph=0,pa=0;for(const x of H)ph+=pw(x);for(const x of A)if(H.every(y=>Math.abs(y-x)>5*bw)&&x>20)pa+=pw(x);
         meas={alias:10*Math.log10(pa/ph+1e-15)};h+=`<text x="${X0+8}" y="${top+26}" font-size="12" fill="#a5472a">${T('折り返し（エイリアス）の合計','Aliases, total')} ${meas.alias.toFixed(0)} dB ${T('（倍音に対して）','(vs. harmonics)')}</text>`;}}
-    h+=`<text x="${X0}" y="${top-12}" font-size="10.5" fill="#776d60">${S.sweep?T('スペクトログラム（濃いほど大きい）','Spectrogram (darker = louder)'):S.shape==='none'?T('黒＝いまのスペクトラム','Black = spectrum now'):T('黒＝いまのスペクトラム　青（長い印）＝本来の倍音　赤（短い印）＝ナイキストを越えて折り返す位置','Black = spectrum now   blue (long ticks) = true harmonics   red (short ticks) = where harmonics above Nyquist fold back')}</text>`;
+    h+=`<text x="${X0}" y="${top-12}" font-size="10.5" fill="#776d60">${S.sweep?T('スペクトログラム（濃いほど大きい）','Spectrogram (darker = louder)'):S.shape==='none'?T('水色＝いまのスペクトラム','Cyan = spectrum now'):T('水色＝いまのスペクトラム　青（長い印）＝本来の倍音　赤（短い印）＝ナイキストを越えて折り返す位置','Cyan = spectrum now   blue (long ticks) = true harmonics   red (short ticks) = where harmonics above Nyquist fold back')}</text>`;
     svg.innerHTML=h;}
 
   // ---- Advanced 8: transfer curve (left) and harmonics or spectrum (right) ----

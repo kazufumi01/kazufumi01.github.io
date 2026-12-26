@@ -49,8 +49,8 @@ html.flat .sn-related em.rec{background:var(--ink);color:var(--paper)}
 html.flat .sn-foot{color:var(--muted)}
 /* plugin panel */
 html.flat .sn-plug{padding:0}
-html.flat #sn-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--page)}
-html.flat #sn-panel:has(.sn-side){grid-template-columns:minmax(0,1fr) 312px;grid-template-areas:"bar bar" "hint side" "disp side" "strip side"}
+html.flat #sn-panel{background:var(--page)}
+html.flat #sn-panel:has(.sn-side){display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) 312px;grid-template-areas:"bar bar" "hint side" "disp side" "strip side"}
 html.flat #sn-panel>.sn-bar{grid-area:bar}html.flat #sn-panel>.sn-hint{grid-area:hint}html.flat #sn-panel>.sn-disp{grid-area:disp}html.flat #sn-panel>.sn-strip{grid-area:strip}html.flat #sn-panel>.sn-side{grid-area:side}
 html.flat .sn-bar{background:#2b3542;border:0;padding:6px 8px;gap:2px}
 html.flat .sn-bar h2{font:700 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;margin:0 12px 0 6px;color:var(--muted)}
@@ -103,3 +103,22 @@ html.flat .sn-jres tr.ok td{color:var(--ink)}html.flat .sn-jres tr.ng td:nth-chi
 html.flat .sn-jres td:nth-child(2){color:var(--amber)}
 @media (max-width:1099px){html.flat #sn-panel:has(.sn-side){grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "hint" "disp" "strip" "side"}}
 html.flat .sn-disp{grid-template-columns:minmax(0,1fr) 84px}html.flat .sn-meter{gap:10px}
+/* mixer, channel strips, misc */
+html.flat .sn-mix{background:var(--page);border-top:1px solid var(--rule)}
+html.flat .sn-ch{border-right:1px solid var(--rule)}
+html.flat .sn-ch.bus{background:#1a212a}html.flat .sn-ch.sol{background:var(--raised)}
+html.flat .sn-chsep{background:var(--paper)}
+html.flat .sn-fad::before{background:var(--line)}
+html.flat .sn-fad i{background:var(--ink);box-shadow:none}
+html.flat .sn-fad u{border-top-color:var(--muted)}
+html.flat .sn-ch select.ok{background:rgba(139,233,255,.14);border:0;box-shadow:inset 0 0 0 1px var(--blue)}
+html.flat .sn-ch select.ng{background:rgba(255,107,94,.14);border:0;box-shadow:inset 0 0 0 1px var(--red)}
+html.flat .sn-ms .sn-btn{height:24px;padding:0 8px}
+html.flat .sn-ms .sn-btn.on{background:var(--sel)}html.flat .sn-ms .sn-btn.solo.on{background:var(--amber);color:var(--paper)}
+html.flat .sn-ch .sn-fad.hot,html.flat .sn-ch select.hot,html.flat .sn-ch .sn-ms.hot,html.flat .sn-ch button.hot{outline-color:var(--amber)}
+html.flat .sn-bands .sn-btn{text-align:left}
+html.flat .sn-bands .sn-btn[aria-pressed=true],html.flat .sn-bands [data-st][aria-pressed=true],html.flat .sn-slots .sn-btn[aria-pressed=true]{background:var(--sel);color:var(--ink)}
+html.flat .sn-slots i{color:var(--muted)}
+html.flat .sn-disp.mx,html.flat .sn-plug input[type=range]{accent-color:var(--ink)}
+html.flat .sn-plug input[type=checkbox]{accent-color:var(--ink)}
+html.flat ::selection{background:var(--sel)}
