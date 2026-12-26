@@ -240,7 +240,7 @@ function demoNotes(fn){
 // ---- 音色：合唱はやわらかい母音、弦は弓の立ち上がり
 const PAN={M:.3,A:.1,T:-.1,B:-.3};
 function playNote(ctx,dest,t,dur,x){
- const ens=x.ens===undefined?st.ens:x.ens,f=mtof(x.midi),amp=(x.hand==='M'?.058:.046)*(x.d===undefined?DYNF[st.dyn[Math.max(0,secOf_(Math.min(NB-1,Math.floor((x.start||0)/4)+V.a)))]]:x.d);
+ const ens=x.ens===undefined?st.ens:x.ens,f=mtof(x.midi),eq=!EQON?1:Math.pow(10,-Math.max(-6,Math.min(6,(ens?.21:.35)*(x.midi-70)))/20),amp=eq*(x.hand==='M'?.058:.046)*(x.d===undefined?DYNF[st.dyn[Math.max(0,secOf_(Math.min(NB-1,Math.floor((x.start||0)/4)+V.a)))]]:x.d);
  const g=ctx.createGain(),lp=ctx.createBiquadFilter(),pan=ctx.createStereoPanner?ctx.createStereoPanner():null,lfo=ctx.createOscillator(),lg=ctx.createGain();
  lp.type='lowpass';lp.frequency.value=ens?Math.min(5200,f*7+1200):Math.min(3200,f*4+700);lp.Q.value=.6;
  const o1=ctx.createOscillator(),o2=ctx.createOscillator();
@@ -248,7 +248,7 @@ function playNote(ctx,dest,t,dur,x){
  o1.frequency.value=f;if(ens)o2.frequency.value=f;
  const g2=ctx.createGain();g2.gain.value=ens?.8:.3;o2.connect(g2);g2.connect(g);o1.connect(g);
  lfo.frequency.value=ens?5.2:5.8;lg.gain.value=ens?7:11;lfo.connect(lg);lg.connect(o1.detune);lg.connect(o2.detune);
- const at=ens?.09:.06,rel=.14;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*(ens?1.1:1.2),t+at);g.gain.setValueAtTime(amp*(ens?1.1:1.2),Math.max(t+at,t+dur-.02));g.gain.linearRampToValueAtTime(0,t+dur+rel);
+ const at=ens?.09:.06,rel=.14;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp*(ens?1.1:1.05),t+at);g.gain.setValueAtTime(amp*(ens?1.1:1.05),Math.max(t+at,t+dur-.02));g.gain.linearRampToValueAtTime(0,t+dur+rel);
  g.connect(lp);if(pan){pan.pan.value=PAN[x.hand]||0;lp.connect(pan);pan.connect(dest)}else lp.connect(dest);
  [o1,o2,lfo].forEach(o=>{o.start(t);o.stop(t+dur+rel+.05)});
 }

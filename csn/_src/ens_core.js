@@ -65,6 +65,9 @@ $('#prev').onclick=()=>{const i=cur();if(i>0)setStep(PATH[i-1].k,PATH[i-1].v);el
 $('#newq').onclick=()=>{const i=cur();if(i>=0&&i<PATH.length-1)setStep(PATH[i+1].k,PATH[i+1].v);else if(i<0&&step<STEPS.length-1)setStep(step+1)};
 $('#song').onchange=e=>{e.target.blur();const v=[...SV,ALLV][+e.target.value];setStep(step,v)};
 $('#gen').onclick=()=>{stop();resetStep(P());$('#alt').textContent='このSTEPの選択を最初に戻しました';dirty()};
+// ---- 音高ごとの音量補正：高い音ほど大きく聞こえる差を打ち消す。比較用に ON/OFF できる
+let EQON=true;
+(()=>{const a=$('#alt');if(!a)return;const l=document.createElement('label');l.style.cssText='display:block;font-size:12px;color:var(--sub);margin:6px 0';l.innerHTML='<input type="checkbox" checked> 高さによる音量差を補正（OFF にすると前の音と聴き比べられます）';l.firstChild.onchange=e=>{EQON=e.target.checked};a.parentNode.insertBefore(l,a)})();
 // ---- 段階採点（ピアノ版 songapp.js と同じ仕様）：項目ごとに★1〜5、合計は★の平均×20の100点
 const STAR=x=>x.grade==='o'?5:x.grade==='d'?(x.n<=1?4:3):(x.n<=2?2:1);
 const STARW=['','ここを直そう','もう一息','あと少し','いい感じ','とても良い'];

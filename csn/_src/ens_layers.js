@@ -270,7 +270,7 @@ const TIMB={ // type, 倍音, フィルター(周波数=f*a+b)、立ち上がり
  sax:{w:'sawtooth',a:.05,lp:[5,700],g:.5,vib:5,pan:-.25,bp:2},asax:{w:'sawtooth',a:.05,lp:[5,700],g:.5,vib:5,pan:-.2,bp:2},tsax:{w:'sawtooth',a:.05,lp:[4.5,500],g:.5,vib:5,pan:-.15,bp:2}};
 const AMP={vn:.9,vns:.8,vc:1.1,fl:1.1,ob:.9,cl:1,fg:1.2,hn:1.1,tpt:.7,tbn:.8,tuba:1.6,sax:.85,asax:.85,tsax:.9,pizz:2,harp:1.6,timp:3,pno:1.4,ubass:2,ride:.8};
 function playNote(ctx,dest,t,dur,x){
- const ins=x.ins||'vn',base=(x.hand==='M'?.07:.045)*(AMP[ins]||1)*(x.d===undefined?1:x.d)*(BB?2.6:1.9);
+ const ins=x.ins||'vn',SUS=!['timp','pizz','harp','pno','ubass','ride'].includes(ins),eq=SUS&&EQON?Math.pow(10,-Math.max(-6,Math.min(6,(ins==='fl'?.4:.22)*(x.midi-70)))/20):1,base=eq*(x.hand==='M'?.07:.045)*(AMP[ins]||1)*(x.d===undefined?1:x.d)*(BB?2.6:1.9);
  if(ins==='timp'||ins==='pizz'||ins==='harp'||ins==='pno'||ins==='ubass'||ins==='ride'){
   const g=ctx.createGain(),f=mtof(x.midi);g.connect(dest);
   if(ins==='ride'){const n=ctx.createBufferSource();n.buffer=noise(ctx);const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=x.k?120:6500;const lp2=ctx.createBiquadFilter();if(x.k){lp2.type='lowpass';lp2.frequency.value=160}else{lp2.type='allpass'}n.connect(hp);hp.connect(lp2);lp2.connect(g);g.gain.setValueAtTime(base*(x.k?.9:.5),t);g.gain.exponentialRampToValueAtTime(.0001,t+(x.k?.12:.3));n.start(t);n.stop(t+.35);return}
