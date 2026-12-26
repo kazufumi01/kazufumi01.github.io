@@ -8,7 +8,9 @@ const tm=b=>typeof TMAP==='function'?TMAP(b):b; // スイングなどの時間�
 const secOf=i=>SEC.findIndex(s=>i>=s.a&&i<s.b);
 const DYNF=[.55,.78,1],DYNL=['p','mf','f'];
 let step=0,V=null;
-const ALLV={a:0,b:NB,all:true,n:'ALL（通し）'},SV=SEC.filter(s=>!s.skip).flatMap(s=>{const n=s.b-s.a,k=Math.ceil(n/8),w=n/k;return Array.from({length:k},(_,j)=>({a:s.a+j*w,b:s.a+(j+1)*w,n:k>1?`${s.n} ${j+1}/${k}`:s.n}))});
+const ALLV={a:0,b:NB,all:true,n:'ALL（通し）'},SV0=SEC.filter(s=>!s.skip).flatMap(s=>{const n=s.b-s.a,k=Math.ceil(n/8),w=n/k;return Array.from({length:k},(_,j)=>({a:s.a+j*w,b:s.a+(j+1)*w,n:k>1?`${s.n} ${j+1}/${k}`:s.n}))});
+// 最初に開く区間（サビ／テーマ）を先頭にして、残りは曲の順。前から順番に作る必要はない
+const SV=(()=>{const i=SV0.findIndex(v=>secOf(v.a)===START);return i<=0?SV0:[SV0[i],...SV0.filter((_,k)=>k!==i)]})();
 const PATH=[];STEPS.forEach((S,k)=>{SV.forEach(v=>PATH.push({k,v}));if(k===STEPS.length-1)PATH.push({k,v:ALLV})});
 const P=()=>STEPS[step];
 let asked=null;
@@ -36,15 +38,15 @@ const _exp=exportMidi;exportMidi=async()=>{const k=V;V=ALLV;try{await _exp()}fin
 // 次の1手：いま見ている区間で、判定がいちばんよくなる1か所を教える（REVEALと同じ「選べるもの」から探す）
 function nudge(){
  const kp=JSON.stringify(st),base0=score();let best=null;if(allOk())return null;
- for(const wide of [false,true]){ // 見ている区間で見つからなければ、曲全体から探す
-  for(const [f,vals,lab,inv] of nudgeVars(P())){if(!wide&&!inv())continue;
+ for(const wide of [false]){ // 見ている区間の中だけで探す
+  for(const [f,vals,lab,inv] of nudgeVars(P())){if(!inv())continue;
    for(const v of vals){st=JSON.parse(kp);f(v);const sc=score();if(sc<base0&&(!best||sc<best.sc)&&JSON.stringify(st)!==kp)best={sc,f,v,text:lab(v),wide}}}
   if(best)break}
  st=JSON.parse(kp);return best;
 }
 function showNudge(){
  stop();const m=nudge();
- if(!m){$('#alt').innerHTML=allOk()?'このSTEPの判定はすべて ○ です。CHECK を押して確かめましょう':'この区間では、1か所の変更でよくなる所が見つかりませんでした。ほかの区間を見るか、REVEAL で解答例を見ます';return}
+ if(!m){$('#alt').innerHTML=allOk()?'このSTEPの判定はすべて ○ です。CHECK を押して確かめましょう':'この区間では、1か所の変更でよくなる所が見つかりませんでした。CHECK で確かめるか、REVEAL で解答例を見ます';return}
  $('#alt').innerHTML=`次の1手：${m.wide?'（この区間ではなく）':''}<b>${m.text}</b>　<button id="nudgego">この1手を入れる</button>`;
  $('#nudgego').onclick=()=>{m.f(m.v);dirty();$('#alt').textContent=`入れました：${m.text}。聴いてみましょう`}}
 function header(){
@@ -64,7 +66,7 @@ $('#newq').onclick=()=>{const i=cur();if(i>=0&&i<PATH.length-1)setStep(PATH[i+1]
 $('#song').onchange=e=>{e.target.blur();const v=[...SV,ALLV][+e.target.value];setStep(step,v)};
 $('#gen').onclick=()=>{stop();resetStep(P());$('#alt').textContent='このSTEPの選択を最初に戻しました';dirty()};
 $('#check').onclick=()=>{stop();const r=results();showRes(r,['how',...P().tags.slice(0,1)]);
- if(step===STEPS.length-1&&r.every(x=>x.grade==='o'))$('#alt').textContent=finishText};
+ if(step===STEPS.length-1&&r.every(x=>x.grade==='o'))$('#alt').textContent=V.all?finishText:'この区間が完成！ 上の「区間」から別の区間を選んで広げましょう（順番は自由）。全部できたら ALL で通して聴きます'};
 $('#reveal').onclick=()=>{stop();const keep=JSON.parse(JSON.stringify(st)),found=solve();if(!found)st=keep;render();record();save();$('#check').click();$('#alt').textContent=found?'解答例を入れました':'全項目○の解答例は見つかりませんでした'};
 bindCommon();
 setStep(0);

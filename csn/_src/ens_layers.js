@@ -5,8 +5,8 @@ const SHIFT=SRC.id==='ode'?(BB?-2:2):(SRC.shift||0),KEYN=SRC.id==='ode'?(BB?'Bb'
 const USE={bouquet:['Verse1','Pre1','Chorus1']}[SRC.id]||null;
 const SEC=[],BR=[];let SF=0,SP=0;
 SRC.sections.forEach((s,k)=>{if(USE&&!USE.includes(s.n))return;if(k===SRC.first)SF=SEC.length;if(k===SRC.peak)SP=SEC.length;SEC.push({n:s.n,a:BR.length,b:BR.length+s.b-s.a,intro:s.intro,skip:s.intro});for(let i=s.a;i<s.b;i++)BR.push(SRC.bars[i])});
-if(USE)SP=SEC.length-1;
-const NB=BR.length,NS=SEC.length;
+if(USE){SF=0;SP=SEC.length-1}
+const NB=BR.length,NS=SEC.length,START=USE?SP:SF;
 const NOBARS=true;
 window.HCOL=BB?{X:'rgba(255,184,77,.85)',Y:'rgba(255,128,96,.9)',P:'rgba(176,139,255,.85)',B:'rgba(120,220,160,.85)',D:'rgba(150,160,175,.7)'}:{P:'rgba(255,184,77,.85)',B:'rgba(120,220,160,.85)',R:'rgba(176,139,255,.85)'};
 const RT={C:0,'C#':1,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
@@ -73,8 +73,9 @@ function gen(i,role,o,k){
 function barNotes(i){const k=secOf_(i),out=[];ROLES.forEach(r=>{const o=opt(r.k,k);out.push(...gen(i,r.k,o,k))});return out}
 const allNotes=()=>{setOff();return [...Array(NB).keys()].flatMap(i=>barNotes(i))};
 // ---- 判定
-const bars_=f=>[...Array(NB).keys()].filter(f).map(i=>i+1);
-const activeSecs=()=>SEC.map((s,k)=>k).filter(k=>!SEC[k].intro);
+const inV=i=>typeof V==='undefined'||!V||V.all||(i>=V.a&&i<V.b); // 判定の範囲：いま開いている区間だけ（ALLのときは曲全体）
+const bars_=f=>[...Array(NB).keys()].filter(i=>inV(i)&&f(i)).map(i=>i+1);
+const activeSecs=()=>SEC.map((s,k)=>k).filter(k=>!SEC[k].intro&&(typeof V==='undefined'||!V||V.all||(SEC[k].a<V.b&&SEC[k].b>V.a)));
 const secBars=k=>[...Array(SEC[k].b-SEC[k].a).keys()].map(j=>SEC[k].a+j);
 function mud(ns){return ns.some(a=>ns.some(b=>a.start<b.start+b.dur&&b.start<a.start+a.dur&&a.midi<48&&b.midi<48&&b.midi>a.midi&&b.midi-a.midi<5&&!a.drum&&!b.drum))}
 const melBusy=i=>BR[i].m.length>=5;
@@ -92,7 +93,7 @@ function judge(){
  add('balance','BALANCE',bad.length?'m':'o',bad.length?`${bad.join('・')}：伴奏が大きすぎて、メロディーが埋もれます（メロディーの楽器を強いものにするか、伴奏を弱く）`:'メロディーが伴奏の上に聞こえます',bad.length);
  // COLOR
  const used=new Set(activeSecs().map(k=>opt('M',k).n));
- add('color','COLOR',used.size>=2?'o':'d',used.size>=2?`メロディーに ${used.size} 種類の楽器を使っています`:'メロディーが同じ楽器のままです。区間で楽器を変えると色が変わります');
+ if(V.all)add('color','COLOR',used.size>=2?'o':'d',used.size>=2?`メロディーに ${used.size} 種類の楽器を使っています`:'メロディーが同じ楽器のままです。区間で楽器を変えると色が変わります');
  // LOW END
  const nob=activeSecs().filter(k=>opt('B',k).gen==='none').map(k=>SEC[k].n),mu=bars_(i=>mud(all[i]));
  add('low','LOW END',nob.length||mu.length?'m':'o',nob.length?`${nob.join('・')}：低音の楽器がありません`:mu.length?`${mu.join('・')}小節：低い音が近すぎて濁ります`:'低音が支えていて、濁りもありません',nob.length+mu.length);
@@ -103,20 +104,20 @@ function judge(){
  const bz=bars_(i=>{const k=secOf_(i);return melBusy(i)&&ROLES.some(r=>{const q=opt(r.k,k);return (q.gen==='fig'&&q.sty==='arp')||(BB&&q.gen==='soli'&&q.short&&false)})});
  add('dense','DENSITY',bz.length>TOLB?'d':'o',bz.length?`${bz.join('・')}小節：メロディーが細かいのに、伴奏も細かく動いています`:'メロディーと伴奏の動きの量が合っています',bz.length);
  // CONTRAST
- const d=power(SP)-power(SF);
+ if(V.all){const d=power(SP)-power(SF);
  add('contrast','CONTRAST',d>=3?'o':d>0?'d':'m',d>=3?`盛り上がり（${SEC[SP].n}）が最初（${SEC[SF].n}）より厚く、強くなっています`:`盛り上がり（${SEC[SP].n}）に楽器や強さを足して、最初（${SEC[SF].n}）より厚くしましょう`,Math.max(0,3-d));
  const dd=st.dyn[SP]-st.dyn[SF];
  add('dyn','DYNAMICS',dd>0?'o':dd===0?'d':'m',dd>0?`${SEC[SF].n} は ${DYNL[st.dyn[SF]]}、${SEC[SP].n} は ${DYNL[st.dyn[SP]]}`:dd===0?`${SEC[SF].n} と ${SEC[SP].n} が同じ強さです`:`${SEC[SF].n} より ${SEC[SP].n} が弱くなっています`);
  // ENDING
  const L=NS-1,ok=opt('M',L).gen!=='none'&&opt('B',L).gen!=='none';
- add('ending','ENDING',ok?'o':'d',ok?'最後の区間にメロディーと低音がそろっています':'最後の区間に低音がないと、終わった感じが出ません');
+ add('ending','ENDING',ok?'o':'d',ok?'最後の区間にメロディーと低音がそろっています':'最後の区間に低音がないと、終わった感じが出ません')}
  if(BB){
   const sw=ROLES.some(r=>activeSecs().some(k=>['walk','ride','kick'].includes(opt(r.k,k).sty)));
   add('feel','SWING',!sw||st.swing?'o':'d',!sw||st.swing?(st.swing?'スイング（3連の跳ねる8分音符）で演奏します':'ストレートの8分音符です'):'ウォーキング・ライドは、スイングの跳ねで演奏すると本来の感じが出ます（Swing を ON に）');
   const rh=activeSecs().filter(k=>opt('B',k).gen==='none'||opt('D',k).gen==='none').map(k=>SEC[k].n);
   add('rhythm','RHYTHM SECTION',rh.length?'d':'o',rh.length?`${rh.join('・')}：ベースかドラムがいません。ビッグバンドの土台はリズム隊です`:'リズム隊（ベース・ドラム）が全区間にそろっています',rh.length);
  }
- if(SHIFT){const ok2=st.tr===SHIFT;add('key','KEY',ok2?'o':'d',ok2?`${BB?'ビッグバンドで定番の':'原曲に近い'}キー（${KEYN}）で仕上がっています`:`ここまでは C で作りました。最後に ${KEYN} へ移して仕上げます（楽器の音域が変わります）`)}
+ if(SHIFT&&V.all){const ok2=st.tr===SHIFT;add('key','KEY',ok2?'o':'d',ok2?`${BB?'ビッグバンドで定番の':'原曲に近い'}キー（${KEYN}）で仕上がっています`:`ここまでは C で作りました。最後に ${KEYN} へ移して仕上げます（楽器の音域が変わります）`)}
  return out;
 }
 // ---- STEP
@@ -221,7 +222,7 @@ const score=()=>results().reduce((a,x)=>a+(x.grade==='o'?0:(x.grade==='d'?1000:2
 const results=()=>judge().filter(x=>P().tags.includes(x.tag));
 const allOk=()=>results().every(x=>x.grade==='o');
 function solve(){
- const S=P(),cv=S.ctl||[],bv=S.bar,R=a=>a[Math.floor(Math.random()*a.length)],dsecs=SEC.map((s,k)=>k);
+ const S=P(),cv=S.ctl||[],bv=S.bar,R=a=>a[Math.floor(Math.random()*a.length)],dsecs=activeSecs();
  if(cv.includes('tr')&&SHIFT)st.tr=SHIFT;
  if(cv.includes('swing'))st.swing=1;
  const mk=(roles,dyn,oct)=>{const vars=[];
