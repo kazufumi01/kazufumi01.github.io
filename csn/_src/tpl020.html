@@ -64,6 +64,8 @@ canvas{width:100%;height:380px;display:block;background:var(--bg);touch-action:m
 .bar.lock button{opacity:.3;cursor:default}.bar.lock button.sel{opacity:1;background:var(--sel);color:var(--text)}.bar.lock button.sel i{color:var(--sub)}.bar.lock .sev{opacity:1;cursor:pointer}.bar.lock .sev.on{background:var(--target);color:var(--bg)}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"task" "roll" "result" "hint"}.main .hnt{margin-top:12px}}
 .note{color:var(--sub);font-size:12px;padding:8px 16px}
+/* 何をするかの指示は画面で一番読ませる */
+.task{background:var(--raised);border-left:6px solid var(--target);padding:16px}#task{font-size:19px;font-weight:700;line-height:1.55}@media(max-width:600px){#task{font-size:17px}}
 /*NAVCSS*/
 .row.act{display:flex;gap:6px;align-items:stretch}.act .sp{flex:1}.act button{height:48px}.act #play,.act #check,.act #newq{min-width:120px;font-size:14px}.act #play{min-width:140px;display:flex;align-items:center;justify-content:center;font-size:18px}.act #play small{font:700 12px sans-serif;letter-spacing:.12em;margin-left:8px}.act #loop{min-width:64px}.act .help{align-items:stretch}@media (max-width:600px){.row.act{flex-wrap:wrap}.act .sp{display:none}.act #play,.act #check,.act #newq{min-width:0;flex:2;order:-1}.act #loop{min-width:0;flex:1;order:-1}.act #prev{margin-right:auto}.act::before{content:"";flex-basis:100%;order:0}.act #prev,.act .help{order:1}.mine .act .help{margin-left:auto}}
 </style></head><body><script src="/assets/site/bar.js"></script>
