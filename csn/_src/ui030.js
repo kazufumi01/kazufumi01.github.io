@@ -28,7 +28,7 @@ function draw(pos){
  g.strokeStyle='#2B3542';g.lineWidth=1;for(let b=0;b<=n;b++){g.beginPath();g.moveTo(KW+b*BL*bw,0);g.lineTo(KW+b*BL*bw,H);g.stroke()}
  g.textAlign='left';g.textBaseline='middle';
  const color={M:'#8BE9FF',R:'rgba(255,184,77,.75)',L:'rgba(176,139,255,.85)',G:'rgba(255,255,255,.2)'};
- all.sort((a,b)=>(a.hand==='M')-(b.hand==='M')).forEach(x=>{const px=KW+x.start*bw+1,w=x.dur*bw-2;const bad=x.hand==='M'&&BAD[x.start+':'+x.midi];g.fillStyle=bad?(bad==='out'?'#FF5C7A':'#FFE45C'):color[x.hand];g.fillRect(px,y(x.midi),w,ph-1);if(bad){g.strokeStyle='#FFF';g.lineWidth=1.5;g.strokeRect(px,y(x.midi),w,ph-1)}g.font=`700 ${Math.min(10,ph)}px sans-serif`;const t=(bad?(bad==='out'?'×':'!'):'')+nn(x.midi);if(x.hand!=='G'&&g.measureText(t).width+3<=w){g.fillStyle='#0E1115';g.fillText(t,px+2,y(x.midi)+ph/2)}});
+ all.sort((a,b)=>((a.hand==='M')-(b.hand==='M'))||((a.hand==='G')-(b.hand==='G'))).forEach(x=>{const px=KW+x.start*bw+1,w=x.dur*bw-2;if(x.hand==='G'){/* お手本：自分の音の上に、白い枠線で重ねる（重なっても見える） */g.fillStyle='rgba(255,255,255,.14)';g.fillRect(px,y(x.midi),w,ph-1);g.strokeStyle='#FFFFFF';g.lineWidth=1.5;g.strokeRect(px+.5,y(x.midi)+.5,w-1,ph-2);return}const bad=x.hand==='M'&&BAD[x.start+':'+x.midi];g.fillStyle=bad?(bad==='out'?'#FF5C7A':'#FFE45C'):color[x.hand];g.fillRect(px,y(x.midi),w,ph-1);if(bad){g.strokeStyle='#FFF';g.lineWidth=1.5;g.strokeRect(px,y(x.midi),w,ph-1)}g.font=`700 ${Math.min(10,ph)}px sans-serif`;const t=(bad?(bad==='out'?'×':'!'):'')+nn(x.midi);if(x.hand!=='G'&&g.measureText(t).width+3<=w){g.fillStyle='#0E1115';g.fillText(t,px+2,y(x.midi)+ph/2)}});
  if(pos!=null){g.fillStyle='#E8EAED';g.fillRect(KW+pos*bw,0,1,H)}
 }
 // ---- 音（CSN020 と同じ鳴らし方。旋律0.22、伴奏は同時発音数で分ける）
