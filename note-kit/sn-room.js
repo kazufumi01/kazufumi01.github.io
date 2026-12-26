@@ -140,7 +140,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>draw());
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__rm={get st(){return S},changed,get M(){return M},get ctx(){return ctx}};
-  return {apply,toggle,locate:LC.locate};
+  return {read:()=>({...S}),apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.room={mount};
 })();

@@ -122,3 +122,9 @@ html.flat .sn-slots i{color:var(--muted)}
 html.flat .sn-disp.mx,html.flat .sn-plug input[type=range]{accent-color:var(--ink)}
 html.flat .sn-plug input[type=checkbox]{accent-color:var(--ink)}
 html.flat ::selection{background:var(--sel)}
+/* generic JUDGE inside a step (left column) */
+html.flat .sn-jg{margin:10px 0 2px}
+html.flat .sn-jg .sn-btn{height:28px}
+html.flat .sn-step .sn-jres{background:var(--raised);padding:8px 10px}
+html.flat .sn-step .sn-jres:empty{display:none}
+html.flat .sn-step .sn-score{font-size:13px}html.flat .sn-step .sn-score b{font-size:20px}

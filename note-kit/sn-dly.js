@@ -101,7 +101,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__dl={get st(){return S},changed,get resp(){return resp},get cur(){return cur}};
-  return {apply,toggle,locate:LC.locate};
+  return {read:()=>({...S}),apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.dly={mount};
 })();

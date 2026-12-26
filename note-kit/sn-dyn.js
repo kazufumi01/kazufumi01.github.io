@@ -122,7 +122,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S=JSON.parse(JSON.stringify({...DEF,...(st.state||{}),hot:st.hot||[]}));if(st.state&&st.state.bands)S.bands=JSON.parse(JSON.stringify(st.state.bands));changed();}
   self.__dy={get st(){return S},changed,get hist(){return hist},get gr(){return grHold},get ts(){return tsHold}};
-  return {apply,toggle,locate};
+  return {read:()=>({...S,'l.thr':S.bands[0].thr,'m.thr':S.bands[1].thr,'h.thr':S.bands[2].thr,'l.ratio':S.bands[0].ratio,'m.ratio':S.bands[1].ratio,'h.ratio':S.bands[2].ratio}),apply,toggle,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.dyn={mount};
 })();

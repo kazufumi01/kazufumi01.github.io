@@ -113,7 +113,7 @@ function mount(root,C,L){
   addEventListener('resize',()=>{if(!playing)draw();});
   function apply(st){step=st;S=JSON.parse(JSON.stringify({...DEF,...(st.state||{}),hot:st.hot||[]}));changed();}
   self.__ms={get st(){return S},changed,get side(){return ratio},band:f=>{const a=new Float32Array([f]),m=new Float32Array(1),p=new Float32Array(1);return [mM,mS];}};
-  return {apply,toggle,locate};
+  return {read:()=>({tgt:S.tgt,lis:S.lis,type:S.band.type,f:S.band.f,g:S.band.g,q:S.band.q,sgain:S.sgain}),apply,toggle,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.ms={mount};
 })();

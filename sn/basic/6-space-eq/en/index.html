@@ -30,15 +30,15 @@ window.SN={lang:'en',course:'basic',slug:'6-space-eq',panel:'eq',tool:'EQ 3',tar
  zones:[[40,90,'キックとベース','kick & bass'],[1800,3500,'歌の明瞭さ','vocal clarity']],
  plug:{"name": "MSN030 Unmasking", "img": "/assets/msn030-main.png", "url": "https://github.com/kazufumi01/MSN030Unmasking/releases/latest", "desc": "Free VST3 / AU (Mac / Windows). Find where two tracks overlap in frequency and clear it with an EQ, with judging; also works on your own mix."},
  steps:[
-  {t:'Cut the keys to make room for the vocal',hot:['gain'],
+  {why:"When two parts clash, cut a little from the supporting one to make room for the other. About −2 to −4 dB is typical.",judge:{"b1.g": [-3, 1.5, "Gain", "dB"], "b1.q": [1.4, 0.8, "Q", "n"]},t:'Cut the keys to make room for the vocal',hot:['gain'],
    touch:'Track: Keys. With Solo off, lower the Gain of bell 2 (2.5 kHz)',val:'−3 dB, Q 1.4',
    see:'A dip appears at ① 2.5 kHz on the keys',look:[{n:1,f:2500}],hear:'the lead’s outline comes forward. Compare with Bypass',
    state:{target:'keys',solo:false,sel:1,tracks:W({keys:[BELL(2500,0,1.4)]})}},
-  {t:'Add a little lead into that space',hot:['gain'],
+  {why:"Adding a little of the lead into the hole you cut gives it exactly that space. Boost no more than the amount you cut.",judge:{"b1.g": [2, 1, "Gain", "dB"], "b1.q": [1, 0.6, "Q", "n"]},t:'Add a little lead into that space',hot:['gain'],
    touch:'Switch to Lead and raise the Gain of bell 2 (2.5 kHz)',val:'+2 dB, Q 1.0',
    see:'A gentle bump appears at ① 2.5 kHz on the lead',look:[{n:1,f:2500}],hear:'the lead sits in the space you opened. At +4 dB or more it turns harsh, so come back',
    state:{target:'lead',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,0,1)]})}},
-  {t:'Cut the bass to make room for the kick',hot:['freq','gain'],
+  {why:"Kick and bass overlap in the lows. A small cut around 60 Hz in the bass lets the kick thump come through while the bass keeps its pitch above 100 Hz.",judge:{"b1.f": [60, 25, "Freq", "Hz"], "b1.g": [-3, 1.5, "Gain", "dB"], "b1.q": [2, 1, "Q", "n"]},t:'Cut the bass to make room for the kick',hot:['freq','gain'],
    touch:'Switch to Bass, put bell 2 at 60 Hz and lower its Gain',val:'60 Hz, −3 dB, Q 2',
    see:'A narrowish dip appears at ① 60 Hz on the bass',look:[{n:1,f:60}],hear:'the kick’s thump is easier to hear; the bass notes stay clear',
    state:{target:'bass',solo:false,sel:1,tracks:W({keys:[BELL(2500,-3,1.4)],lead:[BELL(2500,2,1)],bass:[BELL(90,0,2)]})}}

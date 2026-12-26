@@ -27,14 +27,14 @@ window.SN={lang:'ja',course:'basic',slug:'4-cleaning',panel:'eq',tool:'EQ ②',t
  zones:[[150,350,'ローミッド','low mids'],[2500,6000,'刺さり','harsh']],
  plug:{"name": "MSN020 Cleanup", "img": "/assets/msn020-main.png", "url": "https://github.com/kazufumi01/CleanupLab/releases/latest", "desc": "無料 VST3 / AU（Mac / Windows）。フィルター・EQ・ノッチによる整理を、判定つきの課題で練習。自分の曲でも使えます。"},
  steps:[
-  {t:'ローミッドの膨らみを削る',hot:['freq'],
+  {why:"200〜400 Hz はローミッドと呼ばれ、楽器が重なると「こもり」になりやすい帯域です。細めのカットで「箱に入ったような」音が抜けるか確かめます。",t:'ローミッドの膨らみを削る',hot:['freq'],
    touch:'トラックは「キーボード」。Solo は OFF のまま再生し、2番のベルの Freq を 150〜350 Hz の間で動かしてください（今は +6 dB で探す状態です）',
    val:'見つけたら Gain −2 dB・Q 1.2',see:'①の山が、広くなだらかな谷に変わる',look:[{n:1,f:[150,350]}],hear:'全体のもやが晴れる所で止める。Solo で聴いて決めない',
    state:{target:'keys',sel:1,solo:false,bands:[LK,{type:'bell',f:150,g:6,q:1.2}]}},
-  {t:'刺さりを抑える',hot:['freq','gain','q'],
+  {why:"2〜5 kHz の刺さりは耳の感度が高い帯域で起きます。−3 dB 程度で十分に和らぎ、それ以上は音がこもります。",judge:{"b1.g": [-3, 1.5, "Gain", "dB"]},t:'刺さりを抑える',hot:['freq','gain','q'],
    touch:'トラックを「リード」に替え、3番のベルで Freq を 3.5 kHz、Q を 3 にします',val:'Gain −3 dB',see:'①の 3.5 kHz に細い谷ができる',look:[{n:1,f:3500}],hear:'強く鳴った音の「耳に痛い」感じが和らぐ',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-3,q:3}]}},
-  {t:'膨らむ瞬間だけ削る（ダイナミックEQ）',hot:['thr'],
+  {why:"ダイナミック EQ は「その帯域が膨らむ瞬間だけ」削ります。常に削ると必要な部分まで失うので、Threshold を深めに設定します。",t:'膨らむ瞬間だけ削る（ダイナミックEQ）',hot:['thr'],
    touch:'3番のベルで Dynamic を ON にし、Threshold を動かします',val:'−25 dB から。下げるほど効く回数が増える',see:'①の谷が、音に合わせて深くなったり戻ったりする（点線が最大の深さ）',look:[{n:1,f:3500}],hear:'普段はそのまま、強く鳴った所だけ痛さが消える',
    state:{target:'lead',sel:2,solo:false,bands:[LC,{type:'bell',f:250,g:-2,q:1.2},{type:'bell',f:3500,g:-6,q:2,dyn:true,thr:-25,spd:1}]}}
  ]};

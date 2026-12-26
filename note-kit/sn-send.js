@@ -130,7 +130,7 @@ function mount(root,C,L){
     if(s.solo!=null){$('#f-solo').setAttribute('aria-pressed',!!s.solo);E.setSolo(!!s.solo);}
     changed();draw();}
   self.__eng={E,S,changed};
-  return {apply,toggle:()=>E.toggle(),engine:E,locate};
+  return {read:()=>{const o={};for(const d of DEVS)for(const k of ['send','toRev','damp','ms','pre','decay','time','fb','lc','hc']){try{const v=get(d+':'+k);if(v!=null&&!isNaN(v))o[d+':'+k]=v;}catch(e){}}return o;},apply,toggle:()=>E.toggle(),engine:E,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.send={mount};
 })();

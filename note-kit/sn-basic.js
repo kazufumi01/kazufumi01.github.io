@@ -42,7 +42,7 @@ self.SNLOC=svg=>{const o={R:{},A:{},W:800,clear(W){o.R={};o.A={};o.W=W;},set(k,x
   locate(m){let r=o.R[m.k];if(!r)return null;const ax=o.A[m.k];
     if(m.x!=null&&ax){const a=[].concat(m.x);let lo,hi;if(a.length>1){lo=ax(a[0]);hi=ax(a[1]);}else{const c=ax(a[0]);lo=c-10;hi=c+10;}if(lo>hi)[lo,hi]=[hi,lo];lo=Math.max(r[0],lo);hi=Math.min(r[0]+r[2],hi);r=[lo,r[1],Math.max(6,hi-lo),r[3]];}
     if(m.y)r=[r[0],r[1]+r[3]*m.y[0],r[2],r[3]*(m.y[1]-m.y[0])];return {svg,W:o.W,x:r[0],y:r[1],w:r[2],h:r[3]};}};return o;};
-const panel=SN_PANELS[C.panel].mount(document.getElementById('sn-panel'),C,L);
+const panel=SN_PANELS[C.panel].mount(document.getElementById('sn-panel'),C,L);window.__snpanel=panel;window.__snC=C;
 const KEY='sn:'+(C.course||'basic')+':'+C.slug;
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
 let cur=0;
@@ -65,10 +65,22 @@ function render(){
   document.getElementById('sn-steps').innerHTML=C.steps.map((s,i)=>`<li class="sn-step ${i===cur?'on':''} ${done.has(i)?'ok':''}">
     <button type="button" data-i="${i}" aria-expanded="${i===cur}"><span class="no">${i+1}</span>${s.t}</button>
     <div class="body">${R(T('触る','Touch'),s.touch)}${R(document.documentElement.classList.contains('flat')&&C.steps.some(x=>x.judge)?T('合格の目安','Pass criteria'):T('値','Value'),s.val,'v')}${R(T('見る','Look'),s.see)}${R(T('聴く','Listen'),s.hear)}${R(T('仕組み','Why'),s.why,'why')}
+    ${s.judge&&panel.read&&(!panel.sideJudge||Object.keys(s.judge).some(k=>k.includes('.')))?`<div class="sn-jg"><div class="sn-jb"><button type="button" class="sn-btn" data-jg="${i}">JUDGE</button><button type="button" class="sn-btn line" data-ja="${i}">ANSWER</button></div><div class="sn-jres" id="jg-${i}"></div></div>`:''}
     <label class="sn-check"><input type="checkbox" data-c="${i}" ${done.has(i)?'checked':''}> ${T('できた','Done')}</label></div></li>`).join('');
 }
 function go(i){cur=i;render();panel.apply(C.steps[i]);marks=C.steps[i].look||[];}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
+// ---- JUDGE (same idea as the plugins): compare the panel's current values with the step's target ± tolerance ----
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+const FMT={dB:v=>sgn(+(+v).toFixed(1))+' dB',Hz:v=>v>=1000?+(v/1000).toFixed(2)+' kHz':Math.round(v)+' Hz',ms:v=>+(+v).toFixed(1)+' ms',s:v=>+(+v).toFixed(2)+' s',pct:v=>Math.round(v*100)+'%',x:v=>(+v)+':1',n:v=>String(+(+v).toFixed(2)),m:v=>(+v).toFixed(1)+' m',txt:v=>String(v)};
+function judgeStep(i,ans){const s=C.steps[i],J=s.judge,box=document.getElementById('jg-'+i);if(!J||!box)return;const cur=panel.read();
+  const rows=Object.keys(J).map(k=>{const [t,tol,name,fm]=J[k],f=FMT[fm||'n'],v=cur[k],cat=typeof t==='string'||typeof t==='boolean';
+    const e=v==null?9:cat?(String(v)===String(t)?0:9):Math.abs(v-t)/tol;return {name,t,tol,v,e,cat,f,ok:e<=1,sc:e<=1?100-20*e:Math.max(0,80-60*(e-1))};});
+  const tab=`<table><tr><th></th><th>${T('目標','Target')}</th><th>${T('あなた','You')}</th><th>${T('許容','Tol.')}</th></tr>${rows.map(r=>`<tr class="${r.ok?'ok':'ng'}"><th>${r.name}</th><td>${r.f(r.t)}</td><td>${r.v==null?'—':r.f(r.v)}</td><td>${r.cat?'':'±'+r.f(r.tol).replace(/^\+/,'')}</td></tr>`).join('')}</table>`;
+  if(ans){box.innerHTML=tab;return;}
+  const sc=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length),pass=rows.every(r=>r.ok);
+  box.innerHTML=`<div class="sn-score ${pass?'pass':'miss'}">${pass?'✓ PASS':'✗ TRY AGAIN'} <b>${sc}</b> / 100</div>${tab}<p>${pass?T('目標の範囲に入りました。耳でも確かめましょう。','Within range. Now confirm it by ear.'):T('赤い行がずれています。値を動かして、もう一度 JUDGE。','Rows in red are off. Adjust and press JUDGE again.')}</p>`;}
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jg]'),a=e.target.closest('[data-ja]');if(j)judgeStep(+j.dataset.jg,false);if(a)judgeStep(+a.dataset.ja,true);});
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c==null)return;const i=+c;
   e.target.checked?done.add(i):done.delete(i);try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(x){}
   if(e.target.checked&&i<C.steps.length-1)go(i+1);else render();});

@@ -120,7 +120,7 @@ function mount(root,C,L){
   function apply(st){step=st;S={...DEF,...(st.state||{}),hot:st.hot||[]};changed();}
   self.__bt={get S(){return S},changed,get hold(){return hold},get ctx(){return ctx}};
   addEventListener('resize',()=>{if(!playing)draw();});
-  return {apply,toggle,locate:LC.locate};
+  return {read:()=>({...S}),apply,toggle,locate:LC.locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.bits={mount};
 })();

@@ -69,7 +69,7 @@ function mount(root,C,L){
     $('#q-judge').onclick=()=>judge(false);$('#q-ans').onclick=()=>judge(true);
   }
   const pct=(a,q)=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.floor(q*b.length))];};
-  function judge(ans){const J=step&&step.judge,o=strip().comp;if(!J){$('#q-jres').textContent=T('このステップは判定がありません。','No judging for this step.');return;}
+  function judge(ans){const J=step&&step.judge,o=strip().comp;if(J&&Object.keys(J).some(k=>k.includes('.'))){const b=document.querySelector('[data-jg="'+(C.steps||[]).indexOf(step)+'"]');if(b)(ans?document.querySelector('[data-ja="'+(C.steps||[]).indexOf(step)+'"]'):b).click();return;}if(!J){$('#q-jres').textContent=T('このステップは判定がありません。','No judging for this step.');return;}
     const NM={thr:['Threshold',v=>KD.cthr.fmt(v)],ratio:['Ratio',v=>v+':1'],att:['Attack',v=>v+' ms'],rel:['Release',v=>v+' ms'],makeup:['Makeup',v=>'+'+v+' dB'],knee:['Knee',v=>v+' dB']};
     const ks=Object.keys(J),rows=ks.map(k=>{const [t,tol]=J[k],v=o[k],e=Math.abs(v-t)/tol;return {k,t,tol,v,e,ok:e<=1,sc:e<=1?100-20*e:Math.max(0,80-60*(e-1))};});
     if(ans){S.ans={thr:J.thr?J.thr[0]:null};draw();}
@@ -350,7 +350,7 @@ set('dif',(mean(co)-mean(ci)).toFixed(1)+' dB');}
     if(m.f!=null&&(m.k==null||m.k==='plot'||m.k==='spec')){const f=Array.isArray(m.f)?m.f:[m.f/1.18,m.f*1.18],x0=fx(Math.max(FMIN,f[0])),x1=fx(Math.min(FMAX,f[1]));r=[x0,r[1],x1-x0,r[3]];}
     if(m.y)r=[r[0],r[1]+r[3]*m.y[0],r[2],r[3]*(m.y[1]-m.y[0])];
     return {svg,W,x:r[0],y:r[1],w:r[2],h:r[3]};}
-  return {apply,toggle:()=>E.toggle(),engine:E,locate};
+  return {sideJudge:FLATC,read:()=>{const o={};S.bands.forEach((x,i)=>{o['b'+(i+1)+'.type']=x.type;o['b'+(i+1)+'.f']=x.f;o['b'+(i+1)+'.g']=x.g||0;o['b'+(i+1)+'.q']=x.q||0.707;o['b'+(i+1)+'.slope']=x.slope||12;});const st=strip();for(const d of ['sat','comp','mod','img','lim'])for(const k in st[d])o[d+'.'+k]=st[d][k];return o;},apply,toggle:()=>E.toggle(),engine:E,locate};
 }
 self.SN_PANELS=self.SN_PANELS||{};self.SN_PANELS.eq=self.SN_PANELS.strip={mount};
 })();
