@@ -89,8 +89,8 @@ class Page:
             f'<small>{self.t("制作者の新曲", "The author’s new single")}</small><span>{LATEST[self.lang]}</span><i></i></a>')
         if song:
             song = (f'<a class="jb-s jb-q" href="https://open.spotify.com/album/6tI04MeJn1tujYB3dR1GPb" target="_blank" rel="noopener" aria-label="{self.t("「明日からの花束」を Spotify で聴く", "Play Bouquet from Tomorrow on Spotify")}">{self.img("bouquet-300", "", 44, lazy=False)}'
-                    f'<small>{self.t("制作者の曲", "The author’s song")}</small><span>{self.t("明日からの花束", "Bouquet from Tomorrow")}</span><i></i></a>') + song
-        more = f'<a href="https://open.spotify.com/album/6tI04MeJn1tujYB3dR1GPb" target="_blank" rel="noopener">▶ {self.t("明日からの花束を聴く", "Play Bouquet from Tomorrow")}</a>' if song else ''
+                    f'<small>{self.t("参考曲", "Reference song")}</small><span>{self.t("明日花", "Bouquet")}</span><i></i></a>') + song
+        more = f'<a href="https://open.spotify.com/album/6tI04MeJn1tujYB3dR1GPb" target="_blank" rel="noopener">▶ {self.t("参考曲 明日花を聴く", "Play Bouquet (reference song)")}</a>' if song else ''
         return (f'<header class="jb"><div class="jb-in"><a class="jb-b" href="{self.own()}">Johan Plus Kei</a>'
                 f'<nav aria-label="{self.t("サイト内", "Site")}">{links}</nav>{song}{lang}<details><summary>Menu</summary><div>{links}{more}</div></details></div></header>')
 
