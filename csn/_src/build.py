@@ -9,7 +9,7 @@ import re,sys
 from pathlib import Path
 D=Path(__file__).resolve().parent; ROOT=D.parent.parent; SITE='https://kazufumi01.github.io'
 sys.path.insert(0,str(D)); sys.dont_write_bytecode=True
-import en_csn,en_csn2,en_kf
+import en_csn,en_csn2,en_csn3,en_kf
 rd=lambda n:(D/n).read_text('utf8')
 JA=re.compile(r'[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]')
 APPS=[('010','Key Finder'),('020','Chord Fit'),('025','Chord Motion'),
@@ -89,6 +89,26 @@ for n,s,p in [('020',s020,en_csn.C020),('025',s025,en_csn.C025)]+EXTRA:
     out(f'csn/{n}/index.html',page(s,n,'ja'))
     used=[q for q in en_csn.COMMON if q[0] in s] if n in ('020','025') else []
     out(f'csn/{n}/en/index.html',page(english(s,used+p,'CSN'+n),n,'en'))
+# CSN020 の4〜7段（8小節の練習と曲）。共通UIは ui030.js、お手本の白枠は CSN045 と同じ描き方
+def swap(s,a,b):
+    assert s.count(a)==1,a; return s.replace(a,b)
+gui=swap(ui,"L:'rgba(176,139,255,.85)'};","L:'rgba(176,139,255,.85)',G:'rgba(255,255,255,.2)'};")
+gui=swap(gui,"all.sort((a,b)=>(a.hand==='M')-(b.hand==='M')).forEach(x=>{const px=KW+x.start*bw+1,w=x.dur*bw-2;","all.sort((a,b)=>((a.hand==='M')-(b.hand==='M'))||((a.hand==='G')-(b.hand==='G'))).forEach(x=>{const px=KW+x.start*bw+1,w=x.dur*bw-2;if(x.hand==='G'){g.fillStyle='rgba(255,255,255,.14)';g.fillRect(px,y(x.midi),w,ph-1);g.strokeStyle='#FFFFFF';g.lineWidth=1.5;g.strokeRect(px+.5,y(x.midi)+.5,w-1,ph-2);return}")
+bcss=css+'\n.m030 .bar select{width:100%;background:var(--sel);color:var(--text);border:0;height:32px;text-align:center}#midiout{display:none}#demo{flex-wrap:wrap}#demo button{text-transform:none}#vsel{background:var(--sel);color:var(--text);border:0;height:32px;padding:0 6px}#vdesc{flex-basis:100%;font-size:12px;line-height:1.6;color:var(--sub);margin:2px 4px 4px}#vdesc b{color:var(--text)}.refc{font-size:11px;text-align:center;color:#fff;border:1px solid #fff;margin-top:3px;white-space:nowrap;overflow:hidden}'
+bjs=rd('song-bouquet.js')+rd('judge.js')+'\n'+gui+rd('bridge020b.js')+rd('app020b.js')
+b=rd('shell030.html').replace('%BRAND%','CSN020').replace('%BODY%','m030').replace('%GEN%','').replace('%RVTIP%','例を1つ入れて、判定まで表示します。正解は複数あり、これは一例です。今の選択は置き換わります。').replace('%HINT0%','まず耳で選んでみて、それから判定しましょう。').replace('/*CSS020*/',bcss).replace('/*SCRIPT*/',bjs)
+BOUQ={'ja':('CSN020 Chord Fit｜8小節から実際の曲「明日花」へ','8小節、7th、分数コードの練習のあと、「明日からの花束」のメロディーにコードを付ける無料の練習アプリ。お手本の聴き比べ付き。'),
+      'en':('CSN020 Chord Fit | From 8 bars to a real song','Practise 8 bars, 7th chords and slash chords, then add chords to the melody of Bouquet from Tomorrow. With model answers to compare.')}
+burl=lambda l:f'/csn/020/{"en/" if l=="en" else ""}bouquet/'
+def bpage(s,l):
+    t,d=BOUQ[l];o='ja' if l=='en' else 'en'
+    h=head('020',l).replace(DESC['020',l][0],t).replace(DESC['020',l][1],d).replace(SITE+url('020','ja'),SITE+burl('ja')).replace(SITE+url('020','en'),SITE+burl('en'))
+    n=swap(nav('020',l),f'class="lg" href="{url("020",o)}"',f'class="lg" href="{burl(o)}"')
+    return s.replace('%HEAD%',h).replace('%NAV%',n).replace('%FOOT%',foot(l)).replace('/*NAVCSS*/',NAVCSS)
+out('csn/020/bouquet/index.html',bpage(b,'ja'))
+pairs=en_csn3.B020+en_csn2.UI
+pairs+=[q for q in en_csn.C020 if q[0] in b and q[0] not in {p[0] for p in pairs}]
+out('csn/020/en/bouquet/index.html',bpage(english(b,pairs,'CSN020B'),'en'))
 kf=(ROOT/'songcraft/key-finder.html').read_text('utf8')
 bar=re.compile(r'<!--csn-nav-->.*?<!--/csn-nav-->',re.S)
 hd=re.compile(r'<!--csn-head-->.*?<!--/csn-head-->',re.S)

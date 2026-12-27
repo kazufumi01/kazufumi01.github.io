@@ -360,6 +360,8 @@ const STEPS12=[{mode:'C',type:'基本'},{mode:'Am',type:'基本'},{mode:'C',type
 // Level 3：off は C・Am からの移調（半音）。mode 'Key' は長調と短調を交互に出す
 const STEPS3=[{mode:'Key',type:'基本',off:-5,label:'G・Em 基本'},{mode:'Key',type:'基本',off:5,label:'F・Dm 基本'},{mode:'Key',type:'歌メロ',off:-5,label:'G・Em 歌メロ'},{mode:'Key',type:'歌メロ',off:5,label:'F・Dm 歌メロ'},{mode:'Mix',type:null,label:'5調 MIX'}];
 const KEYS3=[0,-5,5,2,-2]; // C/Am, G/Em, F/Dm, D/Bm, B♭/Gm
+// Level 1：旧1〜4段を「基本」「歌メロ」にまとめ、C と Am を交互に出す。4〜7段は bouquet/ のページ
+const STEPS1=[{mode:'Key',type:'基本',off:0,label:'基本'},{mode:'Key',type:'歌メロ',off:0,label:'歌メロ'},{mode:'Mix',type:null}];
 let STEPS=STEPS12;
 const stepName=s=>s.label||(s.mode==='Mix'?'MIX':`${s.mode} ${s.type}`);
 let mine=false,level=1,step=0,startIdx=0,tail=[],gens=[],hist=[],done={},sev=[];
@@ -367,11 +369,14 @@ let mine=false,level=1,step=0,startIdx=0,tail=[],gens=[],hist=[],done={},sev=[];
 const KEY=()=>level===1?'csn020-progress':'csn020-progress-'+level;
 const mem=[0,1,2,3,4,5,6,7].map(()=>({tail:[],gens:STEPS12.map(()=>[])}));
 function load(){
- STEPS=level===3?STEPS3:STEPS12;step=0;startIdx=0;hist=STEPS.map(()=>[]);done={};tail=mem[level].tail;gens=mem[level].gens;
- try{const s=JSON.parse(localStorage.getItem(KEY())||'null');if(s&&s.hist.length===STEPS.length){hist=s.hist;done=s.done;step=s.step;startIdx=s.idx|0}}catch(e){}
+ STEPS=level===1?STEPS1:level===3?STEPS3:STEPS12;step=0;startIdx=0;hist=STEPS.map(()=>[]);done={};tail=mem[level].tail;gens=mem[level].gens;
+ try{const s=JSON.parse(localStorage.getItem(KEY())||'null');// 旧5段の記録を3段に移す
+  if(s&&level===1&&s.hist.length===5){const m=[0,0,1,1,2],d={};for(const k in s.done){const [a,...r]=k.split(':');d[m[a]+':'+r.join(':')]=1}const h=s.hist;s.idx=s.step<4?(s.idx|0)*2+s.step%2:s.idx;s.step=m[s.step];s.hist=[[...h[0],...h[1]].slice(-5),[...h[2],...h[3]].slice(-5),h[4]];s.done=d}
+  if(s&&s.hist.length===STEPS.length){hist=s.hist;done=s.done;step=s.step;startIdx=s.idx|0}}catch(e){}
 }
 try{level=[2,3,4,5,6].includes(+localStorage.getItem('csn020-level'))?+localStorage.getItem('csn020-level'):1}catch(e){}
 load();
+const hm=location.hash.match(/step=([012])/);if(hm){level=1;load();step=+hm[1];startIdx=0}
 const save=()=>{try{localStorage.setItem('csn020-level',level);localStorage.setItem(KEY(),JSON.stringify({hist,done,step,idx:resume.step===step&&resume.idx<fixed(step).length?resume.idx:0}))}catch(e){}};
 // MIX: メジャーとマイナーを交互に並べる
 const MIXED=(()=>{const a=PROBLEMS.filter(p=>p.mode==='C'),b=PROBLEMS.filter(p=>p.mode==='Am'),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(b[i])o.push(b[i]);if(a[i])o.push(a[i])}return o})();
@@ -526,9 +531,9 @@ const passed=i=>hist[i].slice(-5).filter(Boolean).length>=4;
 function setLevel(l){if(l===level)return;if(!mine)save();level=l;load();idx=startIdx;resume={step,idx};init()}
 function showSteps(){
  $('#steps').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" class="${i===step?'sel':''}">${i+1} ${stepName(s)}${passed(i)?' ✓':''}</button>`).join('');
- document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));
+ if(level===1)$('#steps').insertAdjacentHTML('beforeend',['4 8小節','5 7th','6 分数・add9','7 明日花'].map((t,k)=>`<button data-b="${k}">${t}</button>`).join(''));document.querySelectorAll('#steps button[data-s]').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{location.href='bouquet/#s='+b.dataset.b});
  const n=hist[step].slice(-5).filter(Boolean).length;
- $('#prog').innerHTML=passed(step)?(step<STEPS.length-1?`合格です。<button id="next-step" class="hot">STEP ${step+2} へ進む</button>`:(level<6?`全ステップ合格です。<button id="next-level" class="hot">LEVEL ${level+1} へ進む</button>`:`全ステップ合格です。∞生成で続けられます。${level===6?'次は <a href="../025/" style="color:var(--data)">CSN025 Chord Motion</a> へ。':''}`)):`合格まで：直近5問中4問を最初のCHECKで全項目○（いま ${n}/4）`;
+ $('#prog').innerHTML=passed(step)?(step<STEPS.length-1?`合格です。<button id="next-step" class="hot">STEP ${step+2} へ進む</button>`:(level<6?`全ステップ合格です。${level===1?'<a href="bouquet/#s=0" style="color:var(--data);font-weight:700">4 8小節へ</a>　':''}<button id="next-level" class="hot">LEVEL ${level+1} へ進む</button>`:`全ステップ合格です。∞生成で続けられます。${level===6?'次は <a href="../025/" style="color:var(--data)">CSN025 Chord Motion</a> へ。':''}`)):`合格まで：直近5問中4問を最初のCHECKで全項目○（いま ${n}/4）`;
  const nb=$('#next-step');if(nb)nb.onclick=()=>setStep(step+1);
  const nl=$('#next-level');if(nl)nl.onclick=()=>setLevel(level+1);
 }
@@ -536,7 +541,7 @@ function setStep(i,at=0){step=i;idx=at;init()}
 function record(ok){const key=step+':'+(P().seed||PROBLEMS.indexOf(P()));if(done[key])return;done[key]=1;hist[step]=[...hist[step],ok].slice(-5);save();showSteps()}
 function makeProblem(){
  const s=STEPS[step],seed=1000+Math.floor(Math.random()*900000);
- const mode=s.mode==='Mix'||s.mode==='Key'?(seed%2?'C':'Am'):s.mode,type=s.type||(seed%3?'基本':'歌メロ');
+ const mode=level===1&&s.mode==='Key'?view:s.mode==='Mix'||s.mode==='Key'?(seed%2?'C':'Am'):s.mode,type=s.type||(seed%3?'基本':'歌メロ');
  return CSN020.generate(seed,mode,type,level);
 }
 // 今のSTEPの練習問題を作る（本編の位置は変えない）
