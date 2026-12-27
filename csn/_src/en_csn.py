@@ -102,7 +102,7 @@ C020=[
 ('CHECK を押すと判定します。','Press CHECK to judge your answer.'),
 ("t.replace(/最初と最後は (\\w+) に固定しています。/,'最初と最後は $1 にすると落ち着きます。').replace(/固定している/,'')","t.replace(/The first and last bars are fixed to (\\w+)\\./,'It sounds settled if the first and last bars are $1.').replace(/the fixed /,'the ')"),
 ('CHECK を押すと${mine||level===1||level===3?3:4}観点で判定します。','Press CHECK to judge your answer on ${mine||level===1||level===3?3:4} points.'),
-('合格です。<button id="next-step"','Passed. <button id="next-step"'),('STEP ${step+2} へ進む','Go to STEP ${step+2}'),('全ステップ合格です。<button','All steps passed. <button'),('LEVEL ${level+1} へ進む','Go to LEVEL ${level+1}'),
+('合格です。<button id="next-step"','Passed. <button id="next-step"'),('STEP ${step+2} へ進む','Go to STEP ${step+2}'),('全ステップ合格です。${level===1?','All steps passed. ${level===1?'),('4 8小節へ</a>　','Go to 4: 8 bars</a> '),("['4 8小節','5 7th','6 分数・add9','7 明日花']","['4 8 bars','5 7th','6 Slash / add9','7 Bouquet']"),('LEVEL ${level+1} へ進む','Go to LEVEL ${level+1}'),
 ('全ステップ合格です。∞生成で続けられます。','All steps passed. Keep going with ∞ New question. '),('次は <a href="../025/" style="color:var(--data)">CSN025 Chord Motion</a> へ。','Next: <a href="../../025/en/" style="color:var(--data)">CSN025 Chord Motion</a>.'),
 ('`合格まで：直近5問中4問を最初のCHECKで全項目○（いま ${n}/4）`','`To pass: get every item ○ on the first CHECK in 4 of your last 5 questions (now ${n}/4)`'),
 ('aria-label="${i+1}小節 ${T(c)}"','aria-label="Bar ${i+1} ${T(c)}"'),('`${i+1}小節 ${T(c)}`','`Bar ${i+1} ${T(c)}`'),('`${i+1}小節 ${c}`','`Bar ${i+1} ${c}`'),
