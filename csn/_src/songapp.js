@@ -292,14 +292,10 @@ function pn(ctx,dest,t,dur,x,amp){
  snd.note(t,dur,x.midi,Math.min(1,amp*SK*(1+Math.max(0,x.midi-72)/24)),'piano')}
 {const _r=ready;ready=async()=>{await _r();sndInit()};const _s=stop;stop=()=>{_s();if(snd)snd.stopAll()}}
 // ---- お手本（別解）：お手本は1つではなく、弾き方・コードの違う例を選んで聴き比べる
-// orig=もとの演奏／basic=基本に忠実／judge=アプリの判定に忠実（全項目★5）／flow=動きのあるアレンジ／reharm=コードを替えたリハモ版
+// orig=もとの演奏／basic=基本に忠実／judge=アプリの判定に忠実（全項目★5）／flow=動きのあるアレンジ（リハモ版はCSN020のコード付けへ移した）
 let vcur=SONG.ref?'orig':'basic',refOn=false;const VC={},vkey=()=>vcur+':'+st.tr+':'+st.reg;
-const VARS=()=>[...(SONG.ref?[['orig',SONG.id==='elise'?'原曲どおり（ベートーヴェンの左手）':'作曲者のアレンジ（v3のピアノ）']]:[]),['basic','基本に忠実'],['judge','アプリの判定に忠実'],['flow','動きのあるアレンジ'],['reharm','リハモ（コードを替えた版）']];
+const VARS=()=>[...(SONG.ref?[['orig',SONG.id==='elise'?'原曲どおり（ベートーヴェンの左手）':'作曲者のアレンジ（v3のピアノ）']]:[]),['basic','基本に忠実'],['judge','アプリの判定に忠実'],['flow','動きのあるアレンジ']];
 const PKS=()=>new Set(CHS.map(c=>c.peak));
-const REH={C:['Am7','CM7','Em7'],'C/G':['Em7','Am7'],F:['Dm7','FM7'],Fadd9:['Dm7','FM7'],G7:['Bdim','Gsus4'],G:['Em7','Bdim'],Am7:['C6','FM7'],Am:['C','FM7'],Dm:['F6','Bdim'],Dm7:['F6','FM7'],Em:['C','G'],Em7:['CM7','G'],E7:['Bdim','G#dim'],A7:['C#dim','Dm'],Bb:['Gm7','Dm'],C7:['Gm7','Em7'],Bdim:['G7','Dm']};
-function reharmChords(){ // メロディーの音がなるべく和音に含まれる別のコードを探す（見つからない小節は元のコード）
- return BR.map((b,i)=>b.c.map(([cn,a,d])=>{const m=MS(i).filter(([,s])=>s>=a&&s<a+d),tot=m.reduce((x,y)=>x+y[2],0)||1,fit=n=>{const t=cinfo(n).tones;return m.reduce((x,[p,,du])=>x+(t.includes(p%12)?du:0),0)/tot};
-  const f0=fit(cn);let best=null;for(const c of REH[cn]||[]){const f=fit(c);if(f>=f0-.15&&(!best||f>best.f))best={c,f}}return [best?best.c:cn,a,d]}))}
 function mkState(kind){
  const s=fresh();s.tr=st.tr;s.reg=st.reg;const pk=PKS(),k=st;st=s;
  try{
@@ -311,9 +307,6 @@ function mkState(kind){
    if(ACC){s.inv=bestInv().path.slice();for(let i=0;i<NB;i++){const p=pk.has(secOf(i));s.pat[i]=busy(i)?'off':p?'arp':'beat';s.bass[i]=p?'oct':'rootfifth'}}
    else for(let i=0;i<NB;i++){const p=pk.has(secOf(i));s.lh[i]=!BR[i].c.length?'root':BL===3?(p?'alb':'arp3'):busy(i)?'oct':p?'alb':'broken';s.fill[i]=SONG.rhFixed||!hasM(i)?0:(p?2:1);}
    if(!SONG.rhFixed&&!ACC)CHS.forEach(c=>{if(!SEC[c.peak].intro)s.dbl[c.peak]=1})}
-  if(kind==='reharm'){
-   if(ACC){s.inv=bestInv().path.slice();for(let i=0;i<NB;i++){s.pat[i]=busy(i)?'off':'block';s.bass[i]='root'}}
-   else for(let i=0;i<NB;i++)s.lh[i]=pk.has(secOf(i))?'oct':'fifth'}
  }finally{st=k}
  return s}
 function solveAll(s){ // 判定に忠実：各章の最後のSTEPの解答例（REVEAL）をつなぐ
@@ -329,7 +322,6 @@ async function ensureVar(){
    if(vcur==='judge'){s=solveAll(s);desc='全項目が★5になる組み合わせ（REVEALの解答例と同じ考え方）です。機械的に選ぶので、音楽的に最高とは限りません'}
    if(vcur==='basic')desc=ACC?'全音符を、メロディーの下で動きが小さい転回形で。根音のベースだけの、いちばん基本の形です':'左手は根音（盛り上がりは根音+5度）だけ。まず基本をおさえたい人向けの形です';
    if(vcur==='flow')desc=ACC?'盛り上がりは8分分散とオクターブのベース、歌が細かい所は裏打ち。動きで起伏をつけた例です':'左手は分散和音、盛り上がりはアルベルティとオクターブ重ね。動きで起伏をつけた例です';
-   if(vcur==='reharm'){chm=reharmChords();const ch=[];BR.forEach((b,i)=>b.c.forEach((c,k)=>{const n=chm[i][k][0];if(n!==c[0]&&ch.length<4&&!ch.some(x=>x.startsWith(c[0]+'→')))ch.push(c[0]+'→'+n)}));desc='コードそのものを替えた例（'+(ch.map(x=>lab(x.split('→')[0])+'→'+lab(x.split('→')[1])).join('、')||'替えられる所がありません')+' など）。メロディーが和音に入る形を選んでいます。アプリの判定はもとのコード前提なので、点は参考です'}
    const notes=withVar(s,chm,()=>BR.map((_,i)=>barNotes(i).map(x=>({...x,hand:'G'}))));
    v={notes,desc,score:varScore(s,chm),chm}}
   VC[key]=v;return v}finally{vbusy=false;$('#alt').textContent=''}}
