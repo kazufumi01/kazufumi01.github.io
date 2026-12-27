@@ -1,6 +1,5 @@
 # songcraft/key-finder.html → 英語版の対応表（長い文字列から順に置き換える）
 P=[
-('<span class="brand">Songcraft</span>\n    <span class="apps"><a class="cur" href="key-finder.html">Key Finder</a>','<span class="brand">Songcraft (in Japanese)</span>\n    <span class="apps">'),
 ('← Audio Anatomy Labs 目次','← Audio Anatomy Labs contents'),
 ('aria-label="出題"','aria-label="Questions"'),('aria-label="サンプル問題"','aria-label="Sample melodies"'),
 ('aria-label="難易度"','aria-label="Difficulty"'),('>やさしい<','>Easy<'),('>ふつう<','>Normal<'),('>むずかしい<','>Hard<'),
