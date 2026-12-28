@@ -228,7 +228,7 @@ C040=[
 ('旋律が忙しい所に刻みや分散を重ねると窮屈です。','Repeated chords or arpeggios under a busy melody feel crowded.'),
 ('前の4小節で決めた形を土台に、後半の音域や動きを考えます。','Build on the first four bars, then plan the register and movement of the second half.'),
 # 画面
-('<span class="lbl">聴く</span>','<span class="lbl">Listen</span>'),('id="quiz">？どっち<','id="quiz">Which one?<'),
+('<span class="lbl">聴き比べ</span>','<span class="lbl">Compare</span>'),('id="quiz" title="どちらかをランダムに鳴らします。聞き分けてみましょう">？どっち（クイズ）<','id="quiz" title="Plays one of the two at random. Can you tell which?">Which one? (quiz)<'),
 ('>${d[0][0]}だ<','>It was ${d[0][0]}<'),('>${d[1][0]}だ<','>It was ${d[1][0]}<'),
 ("(+b.dataset.ans===asked?'○ 正解。':'× ちがいます。')+`鳴ったのは「${d[asked][0]}」です。`","(+b.dataset.ans===asked?'○ Correct. ':'× Not quite. ')+`You heard “${d[asked][0]}”.`"),
 ("0:'低',1:'中'","0:'Low',1:'Mid'"),("seg('右手の音域'","seg('R hand register'"),("seg('左手の音域'","seg('L hand register'"),

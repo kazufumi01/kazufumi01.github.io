@@ -313,9 +313,12 @@ function solveAll(s){ // 判定に忠実：各章の最後のSTEPの解答例（
  const k={st,chap,step,V};st=s;try{for(let c=0;c<CHS.length;c++){chap=c;step=STEPS.length-1;V=ALLS[c];solve()}return st}finally{const r=st;st=k.st;chap=k.chap;step=k.step;V=k.V;s=r}}
 function withVar(s,chm,fn){const k=st,kc=BR.map(b=>b.c);st=s;if(chm)chm.forEach((c,i)=>BR[i].c=c);try{return fn()}finally{st=k;BR.forEach((b,i)=>b.c=kc[i])}}
 function varScore(s,chm){return withVar(s,chm,()=>{const k={chap,step,V};let sum=0,n=0;try{for(let c=0;c<CHS.length;c++){chap=c;step=STEPS.length-1;V=ALLS[c];results().forEach(x=>{sum+=STAR(x);n++})}}finally{chap=k.chap;step=k.step;V=k.V}return Math.round(sum/Math.max(1,n)*20)})}
-let vbusy=false;
-async function ensureVar(){
- const key=vkey();if(VC[key])return VC[key];if(vbusy)return null;vbusy=true;$('#alt').textContent='お手本を作っています…';await new Promise(r=>setTimeout(r,30));
+const VP={}; // 作成中のお手本（同じものを二重に作らず、待っている処理にも同じ結果を返す）
+function ensureVar(){const key=vkey();if(VC[key])return Promise.resolve(VC[key]);return VP[key]||(VP[key]=buildVar(key).finally(()=>{delete VP[key]}))}
+// 重ね表示・学習モードで必要なお手本が未作成なら、作ってから描き直す（表示と演奏がずれないように）
+function needVar(){if((showRef||(learnOn&&lsrc==='ref'))&&!VC[vkey()]){const k=vkey();ensureVar().then(()=>{if(k===vkey()){render();if(learnOn)draw(null)}})}}
+async function buildVar(key){
+ $('#alt').textContent='お手本を作っています…';await new Promise(r=>setTimeout(r,30));
  try{let v;
   if(vcur==='orig')v={notes:SONG.ref.map(r=>r.map(([m,s,d])=>({midi:m+st.tr,start:s,dur:d,hand:'G'}))),desc:SONG.id==='elise'?'ベートーヴェンが書いた左手。アプリの判定とは別物なので、判定では△になる小節もあります':'REAPERの「ピアノ弾き語り_v3」のピアノ。作曲者本人の演奏データで、アプリの判定の対象ではありません'};
   else{let s=mkState(vcur==='judge'?'basic':vcur),chm=null,desc='';
@@ -324,30 +327,34 @@ async function ensureVar(){
    if(vcur==='flow')desc=ACC?'盛り上がりは8分分散とオクターブのベース、歌が細かい所は裏打ち。動きで起伏をつけた例です':'左手は分散和音、盛り上がりはアルベルティとオクターブ重ね。動きで起伏をつけた例です';
    const notes=withVar(s,chm,()=>BR.map((_,i)=>barNotes(i).map(x=>({...x,hand:'G'}))));
    v={notes,desc,score:varScore(s,chm),chm}}
-  VC[key]=v;return v}finally{vbusy=false;$('#alt').textContent=''}}
-function refRow(){
+  VC[key]=v;return v}finally{if($('#alt').textContent==='お手本を作っています…')$('#alt').textContent=''}}
+// お手本の操作は、ロールの下の「表示」の行（MELODY／CHORDS）と、その下の「お手本」の行に置く。理由：お手本は編集ではなく見比べる道具なので、編集の行（上）とは分け、CSN020共通の「表示切替はロールの下」に合わせる。
+const RB=document.createElement('div');RB.className='row';RB.id='refbar';RB.style.cssText='align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border:1px solid var(--line,#2B3542)';
+{const row=$('#mel').parentElement;row.after(RB);
+ row.insertAdjacentHTML('beforeend','<button id="refshow" title="お手本の音を白い枠線で、ロールに重ねます">お手本を重ねる</button><button id="learnbtn" title="縦に流れるピアノロールと楽譜で、実際の演奏をイメージします">📖 学習モード</button><span id="reflg" style="font-size:12px;color:var(--sub);align-self:center;margin-left:6px"></span>');
+ $('#refshow').onclick=()=>{showRef=!showRef;render()};$('#learnbtn').onclick=toggleLearn}
+function refBarUpdate(){
  const v=VC[vkey()],sel=VARS().map(([k,t])=>`<option value="${k}" ${k===vcur?'selected':''}>${t}</option>`).join('');
- return `<div class="seg"><span class="lbl">お手本</span><select id="vsel" aria-label="お手本の種類">${sel}</select><button id="refplay">${refOn?'■ 止める':'▶ 聴く'}</button><button id="refshow" class="${showRef?'sel':''}">重ねて表示</button></div>
- <div id="vdesc" style="flex-basis:100%;font-size:12px;line-height:1.6;color:var(--sub);margin:2px 4px 4px">${v?v.desc+(v.score!=null?`。このアプリの判定では <b style="color:var(--text)">${v.score}点</b>`:''):'（「聴く」か「重ねて表示」で作ります）'}<br><b style="color:var(--text)">正解は1つではありません。</b>お手本が正解とは限らず、お手本と違っても判定が★5なら立派な正解です。</div>`}
-function bindRef(){
- $('#vsel').onchange=async e=>{e.target.blur();vcur=e.target.value;if(refOn)stop();await ensureVar();render()};
- $('#refshow').onclick=async()=>{showRef=!showRef;if(showRef)await ensureVar();render()};
- $('#refplay').onclick=()=>refOn?stop():playRef()}
+ RB.innerHTML=`<span class="lbl" style="margin:0 4px">お手本</span><select id="vsel" aria-label="お手本の種類">${sel}</select><button id="refplay">${refOn?'■ 止める':'▶ お手本を聴く'}</button>
+ <div id="vdesc" style="flex-basis:100%;font-size:12px;line-height:1.6;color:var(--sub);margin:2px 2px 0">${v?v.desc+(v.score!=null?`。このアプリの判定では <b style="color:var(--text)">${v.score}点</b>`:''):'（「お手本を聴く」か「お手本を重ねる」を押すと作ります）'}<br><b style="color:var(--text)">正解は1つではありません。</b>お手本が正解とは限らず、お手本と違っても判定が★5なら立派な正解です。</div>`;
+ $('#vsel').onchange=async e=>{e.target.blur();vcur=e.target.value;stop();await ensureVar();render()};
+ $('#refplay').onclick=()=>refOn?stop():playRef();
+ $('#refshow').classList.toggle('sel',showRef);$('#learnbtn').classList.toggle('sel',learnOn);$('#reflg').textContent=showRef?'白い枠＝お手本の音':''}
 async function playRef(){ // お手本を、いま開いている区間だけ聴く。自分のPLAYとは同時に鳴らさない（始める前に止める）
- stop();await ready();const v=await ensureVar();if(!v){return}render();const my=token;bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.1;
+ stop();const my=token;await ready();const v=await ensureVar();if(my!==token)return;render();refOn=true;bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.1;
  for(let i=V.a;i<V.b;i++){const o=(i-V.a)*BL;if(showM)mel(i).forEach(x=>pn(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x,MEL*.9*pcomp(x.midi)));refNotes(i).forEach(x=>pn(ac,bus,t+(o+x.start)*SPB,x.dur*SPB*.92,x,.045*DYNF[st.dyn[secOf(i)]]/ .78))}
- refOn=true;const b=$('#refplay');if(b)b.textContent='■ 止める';$('#alt').textContent=`お手本「${VARS().find(x=>x[0]===vcur)[1]}」を鳴らしています。自分のデータはPLAYで聴いて比べましょう`;
+ const b=$('#refplay');if(b)b.textContent='■ 止める';$('#alt').textContent=`お手本「${VARS().find(x=>x[0]===vcur)[1]}」を鳴らしています。自分のデータはPLAYで聴いて比べましょう`;
  setTimeout(()=>{if(my===token&&refOn)stop()},((V.b-V.a)*BL*SPB+1.2)*1000)}
-{const _s2=stop;stop=()=>{_s2();if(refOn){refOn=false;const b=document.querySelector('#refplay');if(b)b.textContent='▶ 聴く'}};const _p=play;play=()=>{stop();return _p()}}
+{const _s2=stop;stop=()=>{_s2();if(refOn){refOn=false;const b=document.querySelector('#refplay');if(b)b.textContent='▶ お手本を聴く'}};const _p=play;play=()=>{stop();return _p()}}
 // ---- 聴き比べ
 let asked=null;
 function demoNotes(fn){
  const keep=st;st=JSON.parse(JSON.stringify(st));const v=V.all?SV.find(x=>x.a===SEC[CH().first].a):V;fn(st,v);const out=[];
  for(let i=v.a;i<v.b;i++)[...barNotes(i),...mel(i)].forEach(x=>out.push({...x,start:x.start+(i-v.a)*BL,d:DYNF[st.dyn[secOf(i)]]}));st=keep;return out;
 }
-async function sound(k){const ns=demoNotes(P().demo[k][1]);await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
+async function sound(k){const ns=demoNotes(P().demo[k][1]);stop();const my=token;await ready();if(my!==token)return;bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
  ns.forEach(x=>pn(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x,x.hand==='M'?MEL*x.d*pcomp(x.midi):.045*x.d))}
-function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">聴く</span><button data-demo="0">${d[0][0]}</button><button data-demo="1">${d[1][0]}</button><button id="quiz">？どっち</button>${asked===null?'':`<button data-ans="0">${d[0][0]}だ</button><button data-ans="1">${d[1][0]}だ</button>`}`:'';
+function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">聴き比べ</span><button data-demo="0">${d[0][0]}</button><button data-demo="1">${d[1][0]}</button><button id="quiz" title="どちらかをランダムに鳴らします。聞き分けてみましょう">？どっち（クイズ）</button>${asked===null?'':`<button data-ans="0">${d[0][0]}だ</button><button data-ans="1">${d[1][0]}だ</button>`}`:'';
  if(!d)return;document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>sound(+b.dataset.demo));
  $('#quiz').onclick=()=>{if(asked===null)asked=Math.random()<.5?0:1;sound(asked);demoRow()};
  document.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{$('#alt').textContent=(+b.dataset.ans===asked?'○ 正解。':'× ちがいます。')+`鳴ったのは「${d[asked][0]}」です。`;asked=null;demoRow()})}
@@ -365,7 +372,7 @@ const barHTML=i=>{const S=P(),bv=S.bar;if(!BR[i].c.length)return `<div class="ba
 let RNG=[36,76];
 function render(){
  const S=P(),cv=S.ctl||[];let ed='<div class="seg" id="demo"></div>';
- ed+=refRow();ed+=`<div class="seg"><button id="learnbtn" class="${learnOn?'sel':''}" title="縦に流れるピアノロールと楽譜で、実際の演奏をイメージします">📖 ピアノ学習モード</button></div>`;
+ 
  ed+='<div class="seg"><button id="nudge" title="いま見ている区間で、判定がいちばんよくなる1か所を教えます">次の1手</button></div>';
  if(cv.includes('tr'))ed+=seg('曲のキー','tr',0,[[0,'C（練習用）'],[SONG.shift,SONG.keyName+'（原曲）']],st.tr);
  if(cv.includes('reg'))ed+=seg(ACC?'右手の音域':'左手の音域','reg',0,[[0,'低'],[1,'中']],st.reg);
@@ -374,7 +381,7 @@ function render(){
   if(cv.includes('dyn'))ed+=seg(`強さ（${SEC[k0].n}）`,'dyn',k0,[[0,'p'],[1,'mf'],[2,'f']],st.dyn[k0]);
   if(cv.includes('dbl')&&!SEC[k0].intro)ed+=seg(`オクターブ重ね（${SEC[k0].n}）`,'dbl',k0,[[0,'なし'],[1,'あり']],st.dbl[k0])}
  $('#ed').innerHTML=ed;demoRow();
- bindRef();$('#learnbtn').onclick=toggleLearn;if(learnOn)learnBuild();
+ refBarUpdate();if(learnOn)learnBuild();needVar();
  $('#nudge').onclick=showNudge;
  const n=V.b-V.a;$('#bars').style.display=V.all?'none':'';
  if(!V.all){$('#bars').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;$('#bars').innerHTML=Array.from({length:n},(_,k)=>barHTML(V.a+k)).join('')}
@@ -433,7 +440,7 @@ let learnOn=false,lsrc='mine',LD=null,LG=null;const HC={M:'#8BE9FF',R:'#FFB84D',
 const LP=document.createElement('div');LP.id='learnp';LP.style.cssText='display:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#2B3542)';
 LP.innerHTML=`<div class="row" style="align-items:center;gap:8px;margin-bottom:8px"><div class="lbl">PIANO LEARNING</div><select id="lsrc" aria-label="表示する演奏"><option value="mine">自分のデータ</option><option value="ref">お手本（上で選んだ種類）</option></select><button id="lplay">▶ PLAY</button><span style="font-size:12px;color:var(--sub)">上から落ちてくる音が下の鍵盤に着いた瞬間に弾きます（青＝メロディー、橙＝右手、紫＝左手）。右は同じ音の楽譜です（休符は省略）</span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><canvas id="lroll" style="width:440px;height:400px;flex:none;background:#0B0E12"></canvas><div id="lscorew" style="flex:1;min-width:380px;height:400px;overflow:auto;background:#F6F3EC;border-radius:2px"><svg id="lscore" xmlns="http://www.w3.org/2000/svg"></svg></div></div>`;
 document.querySelector('.rol').append(LP);
-LP.querySelector('#lsrc').onchange=async e=>{e.target.blur();lsrc=e.target.value;if(lsrc==='ref')await ensureVar();learnBuild();draw(null)};
+LP.querySelector('#lsrc').onchange=async e=>{e.target.blur();lsrc=e.target.value;if(lsrc==='ref')await ensureVar();learnBuild();draw(null);refBarUpdate()};
 LP.querySelector('#lplay').onclick=()=>{$('#play').click()};
 function toggleLearn(){learnOn=!learnOn;LP.style.display=learnOn?'':'none';$('#learnbtn').classList.toggle('sel',learnOn);if(learnOn){learnBuild();draw(null);LP.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 const SIGN=()=>SONG.shift&&st.tr===SONG.shift?4:0,SHL=['F','C','G','D'],LET7=['C','D','E','F','G','A','B'];
