@@ -243,6 +243,10 @@ function bindCommon(){
 }
 
 const C={C:[0,4,7],Dm:[2,5,9],Em:[4,7,11],E:[4,8,11],F:[5,9,0],G:[7,11,2],Am:[9,0,4]};
+
+const C7={C:[0,4,7,11],Dm:[2,5,9,0],Em:[4,7,11,2],E:[4,8,11,2],F:[5,9,0,4],G:[7,11,2,5],Am:[9,0,4,7]};
+const NAME7={C:'Cmaj7',Dm:'Dm7',Em:'Em7',E:'E7',F:'Fmaj7',G:'G7',Am:'Am7'};
+let TONES=C;
 const STEPNAME=['1 Chord tones','2 Passing notes','3 Minor','4 Pentatonic','5 Motif and ending'];
 const BOOK=[['C C G C','C F C C','C G C C','C F G C','C Am F C','C Am G C'],
  ['C F G C','C Am F C','C G F C','C Am Dm C','C Em F C','C F G C Am F G C'],
@@ -258,7 +262,7 @@ const scale=()=>step===3?(minor()?PMIN:PMAJ):minor()?MIN:MAJ;
 const scaleName=()=>step===3?(minor()?'A minor pentatonic':'C major pentatonic'):minor()?'A minor':'C major';
 
 const allowed=(m,i)=>minor()&&song().ch[i]==='E'?(pc(m)===8||(scale().includes(pc(m))&&pc(m)!==7)):scale().includes(pc(m));
-const inChord=(m,i)=>C[song().ch[i]].includes(pc(m)),barOf=n=>Math.floor(n.start/4);
+const inChord=(m,i)=>TONES[song().ch[i]].includes(pc(m)),barOf=n=>Math.floor(n.start/4);
 const HINTSET=[
  {how:'Use only the notes of the chord shown above each bar: C, E and G for C. Start with half notes on beats 1 and 3.',chord:'Press the button above a bar to hear the three notes of its chord.',end:'End on the root of the last chord (C for C) to sound finished.',range:'For a voice, stay within an octave and a half (19 semitones) and rest at least once every four bars.'},
  {how:'Keep chord notes on beats 1 and 3 and join them with neighbouring notes. Use “Listen” to compare.',pass:'A passing note steps from one chord note through its neighbour to the next. A neighbour note steps away and comes back. Neither is reached or left by a leap.',chord:'Put a note of the chord on beats 1 and 3.',scale:'Use the seven notes of C major, marked with blue dots on the keyboard.',end:'End on the root of the last chord.'},
@@ -304,6 +308,22 @@ function wrong(){
   if(!allowed(x.midi,b))m[key(x)]='out'});
  const last=ns[ns.length-1];if(last&&!inChord(last.midi,n-1)&&!m[key(last)])m[key(last)]='fit';
  return m;
+}
+
+function judge7(){TONES=C7;try{return judge()}finally{TONES=C}}
+let play7=0;
+async function listen7(){if(play7){stop();return}await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
+ song().ch.forEach((c,i)=>C7[c].forEach(p=>note(ac,bus,t+i*4*SPB,3.7*SPB,48+p,.04)));notes.forEach(x=>note(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x.midi,MEL));
+ play7=setTimeout(()=>stop(),(n_()*4*SPB+.5)*1000);const b=$('#listen7');if(b)b.textContent='■ Stop'}
+{const _s=stop;stop=()=>{_s();if(play7){clearTimeout(play7);play7=0;const b=document.querySelector('#listen7');if(b)b.textContent='▶ Listen with 7th chords'}}}
+function show7(){
+ const r=judge7().filter(x=>['chord','pass','end'].includes(x.tag)),mk={o:'○',d:'△',m:'×'},ns=[...notes].sort((a,b)=>a.start-b.start),at=x=>song().ch[barOf(x)];
+ const sev=ns.filter(x=>pc(x.midi)===C7[at(x)][3]).map(x=>`${nn(x.midi)} in bar ${barOf(x)+1} (${NAME7[at(x)]})`),
+  rub=[...new Set(ns.filter(x=>/maj7/.test(NAME7[at(x)])&&pc(x.midi)===C[at(x)][0]&&x.dur>1.5).map(x=>`${nn(x.midi)} in bar ${barOf(x)+1}`))];
+ $('#res').insertAdjacentHTML('beforeend',`<div style="grid-column:1/-1;width:100%;flex-basis:100%;margin-top:10px;border-top:1px solid var(--sel);padding-top:10px"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>With 7th chords</b><span style="color:var(--sub);font-size:12px">${song().ch.map(c=>NAME7[c]).join(' | ')}</span><button id="listen7" style="text-transform:none">▶ Listen with 7th chords</button></div></div>`
+  +r.map(x=>`<div class="card ${x.g==='o'?'':x.g}"><b>${x.title} ${mk[x.g]}</b><small>${x.t}</small></div>`).join('')
+  +`<div style="grid-column:1/-1;width:100%;flex-basis:100%;font-size:12px;line-height:1.7;color:var(--sub)">${sev.length?`Notes that are a 7th: ${[...new Set(sev)].join(', ')}`:'No 7th used yet (for example, a B in a C bar gives the sound of Cmaj7)'}${rub.length?`<br>${rub.join(', ')}: held long, this can clash with the maj7 by a semitone, so check it by ear`:''}</div>`);
+ $('#listen7').onclick=listen7;
 }
 
 function example(){
@@ -354,7 +374,7 @@ function load(i){stop();histReset();si=(i+list.length)%list.length;try{notes=JSO
  $('#task').textContent=`STEP ${step+1} | ${TASKS[step]} (${scaleName()}, ${n_()} bars)`;terms(TERMS[step]);$('#alt').textContent='';dirty();draw()}
 function setStep(s,at=0){step=s;list=BOOK[s].map(x=>mkSong(x,s));setHints(HINTSET[s]);document.querySelector('#hints .hint').classList.add('on');load(at)}
 const UI={get:()=>notes,set:v=>{notes=v;store();clearRes(judge().length);draw()},bars:n_,range:()=>[48,84],dot:m=>scale().includes(pc(m))||(minor()&&step!==3&&pc(m)===8),notes:i=>[...C[song().ch[i]].map(p=>({midi:48+p,start:0,dur:4,hand:'R'})),...notes.filter(n=>n.start>=i*4&&n.start<i*4+4).map(n=>({midi:n.midi,start:n.start-i*4,dur:n.dur,hand:'M'}))]};
-$('#check').onclick=()=>{stop();showRes(judge().map(x=>({tag:x.tag,title:x.title,grade:x.g,text:x.t})),[['chord','end'],['pass','chord'],['lead','scale'],['scale','leap'],['motif','climax']][step]);flagNotes(wrong())};
+$('#check').onclick=()=>{stop();showRes(judge().map(x=>({tag:x.tag,title:x.title,grade:x.g,text:x.t})),[['chord','end'],['pass','chord'],['lead','scale'],['scale','leap'],['motif','climax']][step]);flagNotes(wrong());show7()};
 $('#reveal').onclick=()=>{stop();$('#alt').textContent='';if(example()){store();record();draw();$('#check').click()}else $('#res').innerHTML='<span style="color:var(--target)">No example could be made for this progression. Press again.</span>'};
 $('#ed').innerHTML='<div class="seg" id="demo"></div><div class="seg" id="types"><span class="lbl">Judge as</span><button data-type="vocal" class="sel">Voice</button><button data-type="inst">Instrument</button></div><div class="seg"><span class="lbl">Note length</span><button data-len="0.5">1/8</button><button data-len="1">1/4</button><button data-len="2">1/2</button><button data-len="4">1/1</button></div><label class="btn">Load melody (MIDI)<input type="file" id="mfile" accept=".mid,.midi" hidden></label><button id="clear">Clear</button><span class="lbl" style="margin-left:auto">Click to add or remove, drag to move, drag the right edge for length</span>';
 document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('sel',x===b));dirty()});
@@ -417,6 +437,6 @@ roll.addEventListener('pointerup',()=>{if(!drag)return;const {n,kind,moved,befor
   store();dirty();draw()};
  if(moved)commit();else pending={commit,undo:()=>{notes=before;draw()},timer:setTimeout(()=>{pending=null;commit()},300)}});
 roll.addEventListener('pointercancel',()=>{if(!drag)return;notes=drag.before;drag=null;dirty();draw()});
-bindCommon();setStep(0);
+bindCommon();$('#play').addEventListener('click',()=>{if(play7)stop()},true);setStep(0);
 
 </script></body></html>
