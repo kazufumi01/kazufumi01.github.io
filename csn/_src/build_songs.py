@@ -26,7 +26,9 @@ def nav(n):
 def build(n,t,mode,song,jp,standalone=False,extra='',pub=False):
     songs=rd('songs.js')+extra
     snd=''
-    if os.environ.get('CSN_SND'): # 非公開プレビュー用：音源とMIDI書出の共通モジュール＋ピアノ実サンプルを埋め込む（リポジトリには入れない）
+    if os.environ.get('CSN_SND_BASE'): # 公開版：音源モジュールだけ埋め込み、ピアノの音は別ファイルを後から読み込む
+        snd=(D/'snd_module/csn-sound.js').read_text('utf8')+'\n'+(D/'snd_module/csn-midi.js').read_text('utf8')+f"\nconst CSN_SND_BASE='{os.environ['CSN_SND_BASE']}';\n"
+    elif os.environ.get('CSN_SND'): # 非公開プレビュー用：音源とMIDI書出の共通モジュール＋ピアノ実サンプルを埋め込む（リポジトリには入れない）
         d=Path(os.environ['CSN_SND']);snd=(d/'csn-sound.js').read_text('utf8')+'\n'+(d/'csn-midi.js').read_text('utf8')+'\n'+Path(os.environ['CSN_SND_EMB']).read_text('utf8')+'\n'
     js=snd+f"const APP='CSN{n}',MODE='{mode}';\n"+songs+(f"\nconst SONG=BOUQUET;\n" if song=='bouquet' else f"\nconst SONG=SONGS['{song}'];\n")+rd('judge.js')+'\n'+rd('ui030.js')+rd('songapp.js').replace('/*COMMON*/',rd('common.js')).replace('%SK%',os.environ.get('CSN_SK','1'))
     s=shell.replace('%BRAND%','CSN'+n).replace('%BODY%','song arr m030').replace('%GEN%','↺ このSTEPをやり直す').replace('%RVTIP%','このSTEPで選べるものの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて、一度自分で選んでみましょう。').replace('/*SCRIPT*/',js).replace('/*CSS020*/',css).replace('/*NAVCSS*/',EXTRA)
@@ -34,7 +36,7 @@ def build(n,t,mode,song,jp,standalone=False,extra='',pub=False):
     head=f'<title>{title}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0E1115"><link rel="icon" href="data:,">'
     if pub: # 公開サイト用：head・nav・footer は build.py が言語ごとに入れる（ここでは目印のまま）
         return s.replace('%NAV%','%NAV%'+f'<div id="standin">{BANNER[song]}</div>'+HOWTO)
-    s=s.replace('%HEAD%',head).replace('%NAV%',nav(n)+f'<div id="standin">{BANNER[song]}</div>'+HOWTO).replace('%FOOT%','<footer class="csn-foot">by <a href="/ja/#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida'+('<br>ピアノ音源：Salamander Grand Piano（Alexander Holm、CC BY 3.0）。MIDI書出・音源モジュール：CSN共通' if os.environ.get('CSN_SND') else '')+'</footer>')
+    s=s.replace('%HEAD%',head).replace('%NAV%',nav(n)+f'<div id="standin">{BANNER[song]}</div>'+HOWTO).replace('%FOOT%','<footer class="csn-foot">by <a href="/ja/#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida'+('<br>ピアノ音源：Salamander Grand Piano（Alexander Holm、CC BY 3.0）。MIDI書出・音源モジュール：CSN共通' if (os.environ.get('CSN_SND') or os.environ.get('CSN_SND_BASE')) else '')+'</footer>')
     if standalone:
         s=s.replace('<script src="/assets/site/bar.js"></script>','').replace('<meta name="robots" content="noindex">','<meta name="claude:search" content="ピアノの伴奏やソロを、STEPを進めながら自分で選んで曲を完成させる練習アプリ。ピアノロールの画面で転回形・伴奏パターン・左手の形・右手の厚み・強弱を選び、音で聴いて判定し、最後にMIDIで書き出せる。暗い青黒の楽器風の画面。">')
     return s

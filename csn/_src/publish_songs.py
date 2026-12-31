@@ -25,6 +25,13 @@ for l,f in (('ja','ja/learn/index.html'),('en','learn/index.html')):
         m=re.search(r'    <div class="csn"><a class="im" href="[^"]*/csn/%s/.*?</ul></div>\n'%after,s,re.S);assert m,(f,after)
         s=s[:m.end()]+card(l,n)+s[m.end():]
     p.write_text(s,'utf8')
+import json,shutil # ピアノ音源（Salamander Grand Piano、CC BY 3.0）：csn/snd/ に置く。曲データは含まない
+A=Path('/mnt/project-files/compose-apps/sound/assets')
+if A.exists():
+    man=json.loads((A/'manifest.json').read_text('utf8'));d=ROOT/'csn/snd';(d/'piano').mkdir(parents=True,exist_ok=True)
+    pm=man['piano'];(d/'manifest.json').write_text(json.dumps({'piano':pm},ensure_ascii=False),'utf8')
+    for f in pm['notes'].values(): shutil.copy(A/pm['dir']/f,d/pm['dir']/f)
+    (d/'NOTICE.txt').write_text('Piano samples: Salamander Grand Piano by Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Converted to mp3 for the web.\n','utf8')
 sm=ROOT/'sitemap.xml';s=sm.read_text('utf8')
 for n,after in (('045','040'),('055','050')):
     if f'/csn/{n}/' in s: continue

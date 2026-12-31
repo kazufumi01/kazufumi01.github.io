@@ -285,7 +285,9 @@ const PC=[...Array(128).keys()].map(m=>{const d=Math.max(-6,Math.min(3,LA(60)-LA
 let snd=null,proxy=null,pdest=null;
 const SK=%SK%; // 合成音とサンプルの音量（RMS）をそろえる係数（実測）
 function sndInit(){if(snd||typeof CSNSound==='undefined'||!ac)return;proxy=ac.createGain();
- const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:'snd/'};snd=CSNSound.create(ac,proxy,o);snd.use(['piano'])}
+ const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:typeof CSN_SND_BASE!=='undefined'?CSN_SND_BASE:'snd/'};snd=CSNSound.create(ac,proxy,o);snd.use(['piano'])}
+// 公開版：画面が出てから、ピアノ音源（約2MB）を先に取り寄せて保存しておく（読み込み中は合成音で鳴る）。通信量を抑える設定のときは取り寄せない
+if(typeof CSN_SND_BASE!=='undefined'&&typeof CSNSound!=='undefined'&&!(navigator.connection&&navigator.connection.saveData))addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(async()=>{try{const m=(await(await fetch(CSN_SND_BASE+'manifest.json')).json()).piano;await Promise.all(Object.values(m.notes).map(f=>fetch(CSN_SND_BASE+m.dir+'/'+f)))}catch(e){}}))
 function pn(ctx,dest,t,dur,x,amp){
  if(x.hand==='M'||!snd||ctx!==ac||snd.mode==='synth'){note(ctx,dest,t,dur,x.midi,amp);return}
  const st_=snd.status().piano;if(!st_||st_.state!=='ready'){note(ctx,dest,t,dur,x.midi,amp);return}

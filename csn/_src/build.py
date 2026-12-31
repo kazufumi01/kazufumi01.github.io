@@ -109,9 +109,10 @@ if SONGS_PUB: # 045/055：曲データ（非公開）が要る。BOUQUET=/path/t
     bq=os.environ.get('BOUQUET')
     if not bq: sys.exit('songs_published があるので BOUQUET=（bouquet.jsのパス）が必要です')
     ex=Path(bq).read_text('utf8')
+    os.environ.setdefault('CSN_SND_BASE','/csn/snd/');os.environ.setdefault('CSN_SK','7') # 公開版は実サンプル（別ファイルで後読み）
     for a,t,mode,song,jp in BS.APPS[:2]:
         h=BS.build(a,t,mode,'bouquet',jp,False,ex,pub=True)
-        if os.environ.get('CSN_SND'): foot_extra={'ja':'<br>ピアノ音源：Salamander Grand Piano（Alexander Holm、CC BY 3.0）','en':'<br>Piano samples: Salamander Grand Piano (Alexander Holm, CC BY 3.0)'}
+        if os.environ.get('CSN_SND_BASE'): foot_extra={'ja':'<br>ピアノ音源：Salamander Grand Piano（Alexander Holm、CC BY 3.0）','en':'<br>Piano samples: Salamander Grand Piano (Alexander Holm, CC BY 3.0)'}
         else: foot_extra={'ja':'','en':''}
         h=h.replace('<script src="/assets/site/bar.js"></script>','<script src="/assets/site/bar.js"></script>') 
         eh,_=BE.english(h,'CSN'+a)
