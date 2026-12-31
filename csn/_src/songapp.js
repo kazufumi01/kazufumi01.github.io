@@ -284,8 +284,9 @@ const PC=[...Array(128).keys()].map(m=>{const d=Math.max(-6,Math.min(3,LA(60)-LA
 // 読み込み中・サンプルなしのときは従来の合成音。共通モジュール：compose-apps/sound/module/
 let snd=null,proxy=null,pdest=null;
 const SK=%SK%; // 合成音とサンプルの音量（RMS）をそろえる係数（実測）
+let sndP=null;
 function sndInit(){if(snd||typeof CSNSound==='undefined'||!ac)return;proxy=ac.createGain();
- const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:typeof CSN_SND_BASE!=='undefined'?CSN_SND_BASE:'snd/'};snd=CSNSound.create(ac,proxy,o);snd.use(['piano'])}
+ const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:typeof CSN_SND_BASE!=='undefined'?CSN_SND_BASE:'snd/'};snd=CSNSound.create(ac,proxy,o);sndP=snd.use(['piano'])}
 // 公開版：画面が出てから、ピアノ音源（約2MB）を先に取り寄せて保存しておく（読み込み中は合成音で鳴る）。通信量を抑える設定のときは取り寄せない
 if(typeof CSN_SND_BASE!=='undefined'&&typeof CSNSound!=='undefined'&&!(navigator.connection&&navigator.connection.saveData))addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(async()=>{try{const m=(await(await fetch(CSN_SND_BASE+'manifest.json')).json()).piano;await Promise.all(Object.values(m.notes).map(f=>fetch(CSN_SND_BASE+m.dir+'/'+f)))}catch(e){}}))
 function pn(ctx,dest,t,dur,x,amp){
@@ -293,7 +294,7 @@ function pn(ctx,dest,t,dur,x,amp){
  const st_=snd.status().piano;if(!st_||st_.state!=='ready'){note(ctx,dest,t,dur,x.midi,amp);return}
  if(dest!==pdest){try{proxy.disconnect()}catch(e){}proxy.connect(dest);pdest=dest}
  snd.note(t,dur,x.midi,Math.min(1,amp*SK*(1+Math.max(0,x.midi-72)/24)),'piano')}
-{const _r=ready;ready=async()=>{await _r();sndInit()};const _s=stop;stop=()=>{_s();if(snd)snd.stopAll()}}
+{const _r=ready;ready=async()=>{await _r();sndInit();if(sndP){await Promise.race([sndP,new Promise(r=>setTimeout(r,4000))])}};const _s=stop;stop=()=>{_s();if(snd)snd.stopAll()}}
 // ---- お手本（別解）：お手本は1つではなく、弾き方・コードの違う例を選んで聴き比べる
 // orig=もとの演奏／basic=基本に忠実／judge=アプリの判定に忠実（全項目★5）／flow=動きのあるアレンジ（リハモ版はCSN020のコード付けへ移した）
 let vcur=SONG.ref?'orig':'basic',refOn=false;const VC={},vkey=()=>vcur+':'+st.tr+':'+st.reg;
