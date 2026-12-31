@@ -68,6 +68,15 @@ function render(){
     ${s.judge&&panel.read&&(!panel.sideJudge||Object.keys(s.judge).some(k=>k.includes('.')))?`<div class="sn-jg"><div class="sn-jb"><button type="button" class="sn-btn" data-jg="${i}">JUDGE</button><button type="button" class="sn-btn line" data-ja="${i}">ANSWER</button></div><div class="sn-jres" id="jg-${i}"></div></div>`:''}
     <label class="sn-check"><input type="checkbox" data-c="${i}" ${done.has(i)?'checked':''}> ${T('できた','Done')}</label></div></li>`).join('');
 }
+// completion card: shown when every step is ticked, with the next note
+function doneCard(){const st=document.getElementById('sn-steps');if(!st)return;let c=document.getElementById('sn-finish');
+  const all=C.steps.length&&done.size>=C.steps.length;
+  if(!all){if(c)c.remove();return;}
+  if(!c){c=document.createElement('div');c.id='sn-finish';c.setAttribute('role','status');
+    c.style.cssText='margin:14px 0;padding:14px 16px;border-left:6px solid #6fe0a0;background:rgba(111,224,160,.1);font-size:15px;line-height:1.7';st.insertAdjacentElement('afterend',c);}
+  const nx=next&&next.ready?`<a href="${course.root+next.slug}/${L==='en'?'en/':''}" style="display:inline-block;margin-top:8px;padding:8px 18px;background:#e8eaed;color:#0e1115;font-weight:700;text-decoration:none">${T('次のノート','Next note')}：${lb(next,idx+1)} →</a>`:'';
+  c.innerHTML=`<b>✓ ${T('このノートを完了しました','You finished this note')}</b><br>${T('耳で確かめて、自分の曲でも1か所だけ試してみましょう。','Check it by ear, then try it on one spot in your own song.')}<br>${nx}`;}
+const _render=render;render=function(){_render();doneCard();};
 function go(i){cur=i;render();panel.apply(C.steps[i]);marks=C.steps[i].look||[];}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
 // ---- JUDGE (same idea as the plugins): compare the panel's current values with the step's target ± tolerance ----
@@ -87,5 +96,9 @@ document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.datase
 // Space plays / stops anywhere (not while typing)
 const typing=el=>el&&(el.isContentEditable||(el.tagName==='INPUT'&&!['range','button','checkbox','radio'].includes(el.type))||el.tagName==='TEXTAREA'||el.tagName==='SELECT');
 document.addEventListener('keydown',e=>{if((e.code==='Space'||e.key===' ')&&!typing(e.target)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();if(!e.repeat){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();panel.toggle();}}},true);
+// remember the last note and its progress so that the lesson index can offer "continue"
+function saveLast(){try{const nx=next&&next.ready?course.root+next.slug+'/'+(L==='en'?'en/':''):'';
+  localStorage.setItem('sn:last',JSON.stringify({url:location.pathname,title:String(C.title).replace(/<[^>]*>/g,''),label:course.label[L],done:done.size,total:C.steps.length,next:nx,t:Date.now()}));}catch(x){}}
+saveLast();document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.c!=null)saveLast();});
 go(0);
 })();
