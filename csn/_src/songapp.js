@@ -81,6 +81,7 @@ function bestInv0(){ // 旋律より下で、移動量が最小の転回形（�
  const b=dp.sort((a,b)=>a.c-b.c)[0];return {cost:b.mv,path:b.path};
 }
 const WL={rep16:2,arp3:1.5,root:1,fifth:1.5,oct:2,third:1.5,broken:2.5,alb:3},WP={block:1,off:2,beat:3,arp:3};
+const hot=i=>{const k=secOf(i),c=CHS[SEC[k].ch||0];return !!c&&c.first!==c.peak&&c.peak===k}; // 盛り上がりの区間：動きが多い・厚くても減点しない
 const wBar=i=>ACC?WP[st.pat[i]]:WL[st.lh[i]]+st.fill[i]*.7+(st.dbl[secOf(i)]?2:0);
 const wSec=s=>{let t=0;for(let i=SEC[s].a;i<SEC[s].b;i++)t+=wBar(i);return t/(SEC[s].b-SEC[s].a)};
 function judge(){
@@ -91,14 +92,14 @@ function judge(){
   add('lead','VOICE LEADING',cost<=min*1.25+2?'o':cost<=min*1.8+4?'d':'m',`右手の移動は合計 ${cost} 半音（最小 ${min}）`,Math.max(0,cost-min*1.25-2));
   const cross=bars_(i=>hasM(i)&&Math.max(...barNotes(i).filter(x=>x.hand==='R').map(x=>x.midi))>melMin(i));
   add('space','VOCAL SPACE',cross.length<=TOL()?'o':cross.length<=NB/4?'d':'m',cross.length?`${cross.join('・')}小節：右手の和音が歌のメロディーより上に出ます`:'歌のメロディーが一番上で聞こえます',cross.length);
-  const bz=bars_(i=>busy(i)&&(st.pat[i]==='arp'||st.pat[i]==='beat'));
+  const bz=bars_(i=>!hot(i)&&busy(i)&&(st.pat[i]==='arp'||st.pat[i]==='beat'));
   add('dense','DENSITY',bz.length>TOL()?'d':'o',bz.length?`${bz.join('・')}小節：歌が細かいので、伴奏は全音符か裏打ちが合います`:'歌と伴奏の動きの量が合っています',bz.length);
  }else{
   const hit=bars_(i=>{const ns=[...barNotes(i),...mel(i)],r=ns.filter(x=>x.hand!=='L'),l=ns.filter(x=>x.hand==='L');return l.some(a=>r.some(b=>a.start<b.start+b.dur&&b.start<a.start+a.dur&&a.midi>=b.midi))});
   add('hands','HANDS',hit.length?'m':'o',hit.length?`${hit.join('・')}小節：左手と右手の音域がぶつかります`:'左手と右手は分かれています',hit.length);
-  const mb=[...Array(NB).keys()].filter(i=>hasM(i)&&i>=SC().a&&i<SC().b),thick=mb.filter(i=>st.fill[i]===2).length/Math.max(1,mb.length),none=mb.every(i=>!st.fill[i]);
+  const mb=[...Array(NB).keys()].filter(i=>hasM(i)&&i>=SC().a&&i<SC().b),nh=mb.filter(i=>!hot(i)),thick=nh.filter(i=>st.fill[i]===2).length/Math.max(1,nh.length),none=mb.every(i=>!st.fill[i]);
   add('fill','MELODY',thick>.7||(none&&mb.length)?'d':'o',thick>.7?'ほとんどの小節が厚く、旋律が埋もれがちです':(none&&mb.length)?'右手が単音だけです。節目の小節に音を足してみましょう':'厚みに差があり、旋律が聞こえます');
-  const bz=bars_(i=>busy(i)&&(st.lh[i]==='alb'||st.lh[i]==='broken'));
+  const bz=bars_(i=>!hot(i)&&busy(i)&&(st.lh[i]==='alb'||st.lh[i]==='broken'));
   add('dense','DENSITY',bz.length>TOL()?'d':'o',bz.length?`${bz.join('・')}小節：旋律が細かいので、左手は伸ばす形が合います`:'旋律と左手の動きの量が合っています',bz.length);
  }
  if(SONG.rhFixed){const bad=bars_(i=>{const r=SONG.ref[i].filter(x=>x[1]===0&&x[0]<60);if(!r.length||!(BR[i].c&&BR[i].c.length))return false;const lo=Math.min(...r.map(x=>x[0]));if(((lo+st.tr-cinfo(BR[i].c[0][0]).root)%12+12)%12!==0)return false;/* 原曲の最低音が根音でない小節は対象外 */const mine=barNotes(i).filter(x=>x.hand==='L'&&x.start===0);return !(mine.length&&((Math.min(...mine.map(x=>x.midi))-lo-st.tr)%12+12)%12===0)});
