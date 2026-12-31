@@ -35,6 +35,15 @@ NOTE=[
 ]
 
 C030=NOTE+[
+("'■ 止める'", "'■ Stop'"),
+("'▶ 7th のコードで聴く'", "'▶ Listen with 7th chords'"),
+('>▶ 7th のコードで聴く<', '>▶ Listen with 7th chords<'),
+('`${barOf(x)+1}小節の ${nn(x.midi)}（${NAME7[at(x)]}）`', '`${nn(x.midi)} in bar ${barOf(x)+1} (${NAME7[at(x)]})`'),
+('`${barOf(x)+1}小節の ${nn(x.midi)}`', '`${nn(x.midi)} in bar ${barOf(x)+1}`'),
+('7th まで広げた場合', 'With 7th chords'),
+("`7th の音になっている所：${[...new Set(sev)].join('・')}`:'7th の音はまだ使っていません（例：C の小節に B を置くと Cmaj7 の響きになります）'", "`Notes that are a 7th: ${[...new Set(sev)].join(', ')}`:'No 7th used yet (for example, a B in a C bar gives the sound of Cmaj7)'"),
+("`<br>${rub.join('・')}：長く伸ばすと maj7 の音と半音でぶつかりやすいので、耳で確かめてください`", "`<br>${rub.join(', ')}: held long, this can clash with the maj7 by a semitone, so check it by ear`"),
+
 ("'1 コードトーン','2 経過音','3 マイナー','4 ペンタ','5 モチーフと終止'","'1 Chord tones','2 Passing notes','3 Minor','4 Pentatonic','5 Motif and ending'"),
 ("'A マイナーペンタ':'C メジャーペンタ'","'A minor pentatonic':'C major pentatonic'"),("'A マイナー':'C メジャー'","'A minor':'C major'"),
 # ヒント

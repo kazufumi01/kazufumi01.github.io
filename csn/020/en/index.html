@@ -80,7 +80,7 @@ canvas{width:100%;height:380px;display:block;background:var(--bg);touch-action:m
 .csn-foot{padding:14px 12px 20px;font-size:12px;color:var(--sub)}.csn-foot a{color:var(--sub)}
 .row.act{display:flex;gap:6px;align-items:stretch}.act .sp{flex:1}.act button{height:48px}.act #play,.act #check,.act #newq{min-width:120px;font-size:14px}.act #play{min-width:140px;display:flex;align-items:center;justify-content:center;font-size:18px}.act #play small{font:700 12px sans-serif;letter-spacing:.12em;margin-left:8px}.act #loop{min-width:64px}.act .help{align-items:stretch}@media (max-width:600px){.row.act{flex-wrap:wrap}.act .sp{display:none}.act #play,.act #check,.act #newq{min-width:0;flex:2;order:-1}.act #loop{min-width:0;flex:1;order:-1}.act #prev{margin-right:auto}.act::before{content:"";flex-basis:100%;order:0}.act #prev,.act .help{order:1}.mine .act .help{margin-left:auto}}
 </style></head><body><script src="/assets/site/bar.js"></script>
-<nav class="csn-nav" aria-label="CSN"><a href="/#compose">← Composing &amp; arranging</a><a href="/songcraft/key-finder-en.html">CSN010 Key Finder</a><a href="/csn/020/en/" aria-current="page">CSN020 Chord Fit</a><a href="/csn/025/en/">CSN025 Chord Motion</a><a href="/csn/030/en/">CSN030 Melody Maker</a><a href="/csn/035/en/">CSN035 Scale Shift</a><a href="/csn/040/en/">CSN040 Piano Backing</a><a href="/csn/045/en/">CSN045 Song Backing</a><a href="/csn/050/en/">CSN050 Piano Solo</a><a href="/csn/055/en/">CSN055 Song Solo</a><a class="lg" href="/csn/020/" hreflang="ja" lang="ja">日本語</a></nav>
+<nav class="csn-nav" aria-label="CSN"><a href="/#compose">← Composing &amp; arranging</a><a href="/songcraft/key-finder-en.html">CSN010 Key Finder</a><a href="/csn/020/en/" aria-current="page">CSN020 Chord Fit</a><a href="/csn/025/en/">CSN025 Chord Motion</a><a href="/csn/030/en/">CSN030 Melody Maker</a><a href="/csn/035/en/">CSN035 Scale Shift</a><a href="/csn/040/en/">CSN040 Piano Backing</a><a href="/csn/045/en/">CSN045 Song Backing</a><a href="/csn/050/en/">CSN050 Piano Solo</a><a href="/csn/055/en/">CSN055 Song Solo</a><a href="/csn/chord-book/en/">CSN Chord Book</a><a class="lg" href="/csn/020/" hreflang="ja" lang="ja">日本語</a></nav>
 <div class="top"><div class="brand"><b>CSN020</b><button id="lv1" title="Level 1: I, IV, V, vi">1</button><button id="lv2" title="Level 2: Dm, Em, 7ths">2</button><button id="lv3" title="Level 3: other keys">3</button><button id="lv4" title="Level 4: secondary dominants and modal interchange">4</button><button id="lv5" title="Level 5: slash chords and bass">5</button><button id="lv6" title="Level 6: tensions">6</button><button id="my" title="Add chords to your own melody">MY</button></div><span id="steps"></span><span style="flex:1"></span><select id="qsel" aria-label="Choose a question"></select><button id="gen">∞ New question for this step</button><span class="lbl" style="margin:0 0 0 8px" id="qno"></span></div>
 <div class="main">
 <div class="task"><span class="chip">1</span><b style="letter-spacing:.12em;font-size:12px">TASK</b><span id="task"></span></div>
@@ -360,6 +360,8 @@ const STEPS12=[{mode:'C',type:'Basic'},{mode:'Am',type:'Basic'},{mode:'C',type:'
 
 const STEPS3=[{mode:'Key',type:'Basic',off:-5,label:'G / Em Basic'},{mode:'Key',type:'Basic',off:5,label:'F / Dm Basic'},{mode:'Key',type:'Vocal',off:-5,label:'G / Em Vocal'},{mode:'Key',type:'Vocal',off:5,label:'F / Dm Vocal'},{mode:'Mix',type:null,label:'5-key MIX'}];
 const KEYS3=[0,-5,5,2,-2]; // C/Am, G/Em, F/Dm, D/Bm, B♭/Gm
+
+const STEPS1=[{mode:'Key',type:'Basic',off:0,label:'Basic'},{mode:'Key',type:'Vocal',off:0,label:'Vocal'},{mode:'Mix',type:null}];
 let STEPS=STEPS12;
 const stepName=s=>s.label||(s.mode==='Mix'?'MIX':`${s.mode} ${s.type}`);
 let mine=false,level=1,step=0,startIdx=0,tail=[],gens=[],hist=[],done={},sev=[];
@@ -367,11 +369,14 @@ let mine=false,level=1,step=0,startIdx=0,tail=[],gens=[],hist=[],done={},sev=[];
 const KEY=()=>level===1?'csn020-progress':'csn020-progress-'+level;
 const mem=[0,1,2,3,4,5,6,7].map(()=>({tail:[],gens:STEPS12.map(()=>[])}));
 function load(){
- STEPS=level===3?STEPS3:STEPS12;step=0;startIdx=0;hist=STEPS.map(()=>[]);done={};tail=mem[level].tail;gens=mem[level].gens;
- try{const s=JSON.parse(localStorage.getItem(KEY())||'null');if(s&&s.hist.length===STEPS.length){hist=s.hist;done=s.done;step=s.step;startIdx=s.idx|0}}catch(e){}
+ STEPS=level===1?STEPS1:level===3?STEPS3:STEPS12;step=0;startIdx=0;hist=STEPS.map(()=>[]);done={};tail=mem[level].tail;gens=mem[level].gens;
+ try{const s=JSON.parse(localStorage.getItem(KEY())||'null');
+  if(s&&level===1&&s.hist.length===5){const m=[0,0,1,1,2],d={};for(const k in s.done){const [a,...r]=k.split(':');d[m[a]+':'+r.join(':')]=1}const h=s.hist;s.idx=s.step<4?(s.idx|0)*2+s.step%2:s.idx;s.step=m[s.step];s.hist=[[...h[0],...h[1]].slice(-5),[...h[2],...h[3]].slice(-5),h[4]];s.done=d}
+  if(s&&s.hist.length===STEPS.length){hist=s.hist;done=s.done;step=s.step;startIdx=s.idx|0}}catch(e){}
 }
 try{level=[2,3,4,5,6].includes(+localStorage.getItem('csn020-level'))?+localStorage.getItem('csn020-level'):1}catch(e){}
 load();
+const hm=location.hash.match(/step=([012])/);if(hm){level=1;load();step=+hm[1];startIdx=0}
 const save=()=>{try{localStorage.setItem('csn020-level',level);localStorage.setItem(KEY(),JSON.stringify({hist,done,step,idx:resume.step===step&&resume.idx<fixed(step).length?resume.idx:0}))}catch(e){}};
 
 const MIXED=(()=>{const a=PROBLEMS.filter(p=>p.mode==='C'),b=PROBLEMS.filter(p=>p.mode==='Am'),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(b[i])o.push(b[i]);if(a[i])o.push(a[i])}return o})();
@@ -526,9 +531,9 @@ const passed=i=>hist[i].slice(-5).filter(Boolean).length>=4;
 function setLevel(l){if(l===level)return;if(!mine)save();level=l;load();idx=startIdx;resume={step,idx};init()}
 function showSteps(){
  $('#steps').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" class="${i===step?'sel':''}">${i+1} ${stepName(s)}${passed(i)?' ✓':''}</button>`).join('');
- document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));
+ if(level===1)$('#steps').insertAdjacentHTML('beforeend',['4 8 bars','5 7th','6 Slash / add9','7 Bouquet'].map((t,k)=>`<button data-b="${k}">${t}</button>`).join(''));document.querySelectorAll('#steps button[data-s]').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{location.href='bouquet/#s='+b.dataset.b});
  const n=hist[step].slice(-5).filter(Boolean).length;
- $('#prog').innerHTML=passed(step)?(step<STEPS.length-1?`Passed. <button id="next-step" class="hot">Go to STEP ${step+2}</button>`:(level<6?`All steps passed. <button id="next-level" class="hot">Go to LEVEL ${level+1}</button>`:`All steps passed. Keep going with ∞ New question. ${level===6?'Next: <a href="../../025/en/" style="color:var(--data)">CSN025 Chord Motion</a>.':''}`)):`To pass: get every item ○ on the first CHECK in 4 of your last 5 questions (now ${n}/4)`;
+ $('#prog').innerHTML=passed(step)?(step<STEPS.length-1?`Passed. <button id="next-step" class="hot">Go to STEP ${step+2}</button>`:(level<6?`All steps passed. ${level===1?'<a href="bouquet/#s=0" style="color:var(--data);font-weight:700">Go to 4: 8 bars</a> ':''}<button id="next-level" class="hot">Go to LEVEL ${level+1}</button>`:`All steps passed. Keep going with ∞ New question. ${level===6?'Next: <a href="../../025/en/" style="color:var(--data)">CSN025 Chord Motion</a>.':''}`)):`To pass: get every item ○ on the first CHECK in 4 of your last 5 questions (now ${n}/4)`;
  const nb=$('#next-step');if(nb)nb.onclick=()=>setStep(step+1);
  const nl=$('#next-level');if(nl)nl.onclick=()=>setLevel(level+1);
 }
@@ -536,7 +541,7 @@ function setStep(i,at=0){step=i;idx=at;init()}
 function record(ok){const key=step+':'+(P().seed||PROBLEMS.indexOf(P()));if(done[key])return;done[key]=1;hist[step]=[...hist[step],ok].slice(-5);save();showSteps()}
 function makeProblem(){
  const s=STEPS[step],seed=1000+Math.floor(Math.random()*900000);
- const mode=s.mode==='Mix'||s.mode==='Key'?(seed%2?'C':'Am'):s.mode,type=s.type||(seed%3?'Basic':'Vocal');
+ const mode=level===1&&s.mode==='Key'?view:s.mode==='Mix'||s.mode==='Key'?(seed%2?'C':'Am'):s.mode,type=s.type||(seed%3?'Basic':'Vocal');
  return CSN020.generate(seed,mode,type,level);
 }
 

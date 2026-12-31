@@ -30,15 +30,17 @@
     'details{display:none;position:relative}summary{list-style:none;cursor:pointer;display:flex;align-items:center;height:44px;padding:0 14px;background:#1C242E}' +
     'summary::-webkit-details-marker{display:none}details div{position:absolute;right:0;top:44px;width:min(260px,calc(100vw - 32px));background:#1C242E;border:1px solid #4B5A6E}' +
     'details a{display:flex;align-items:center;gap:8px;padding:14px 16px;font-size:16px;border-top:1px solid #2B3542}details a:first-child{border-top:0}' +
-    '@media(max-width:760px){.b{gap:8px;padding-right:0}nav,.s small{display:none}.h{flex:1}details{display:block}}' +
+    '@media(max-width:1100px){.s small{display:none}}@media(max-width:760px){.q{display:none}.b{gap:8px;padding-right:0}nav,.s small{display:none}.h{flex:1}details{display:block}}' +
     '@media print{:host{display:none}}';
   var host = document.createElement('div');
   host.id = 'jpk-bar';
   host.attachShadow({ mode: 'open' }).innerHTML = '<style>' + css + '</style><header class="b"><a class="h" href="' + own + '">Johan Plus Kei</a>' +
     '<nav aria-label="' + (ja ? 'サイト内' : 'Site') + '">' + links + '</nav>' +
+    '<a class="s q" href="https://open.spotify.com/album/6tI04MeJn1tujYB3dR1GPb" target="_blank" rel="noopener" aria-label="' + (ja ? '「明日からの花束」を Spotify で聴く' : 'Play Bouquet from Tomorrow on Spotify') + '">' +
+    '<img src="' + root + 'assets/site/bouquet-300.jpg" alt="" width="44" height="44"><small>' + (ja ? '参考曲' : 'Reference song') + '</small><span>' + (ja ? '明日花' : 'Bouquet') + '</span><i></i></a>' +
     '<a class="s" href="' + LATEST.url + '" target="_blank" rel="noopener" aria-label="' + (ja ? '新曲「' + song + '」を Spotify で聴く' : 'Play the new single ' + song + ' on Spotify') + '">' +
     '<img src="' + root + 'assets/site/' + LATEST.cover + '-88.jpg" alt="" width="44" height="44"><small>' + (ja ? '制作者の新曲' : 'The author’s new single') + '</small><span>' + song + '</span><i></i></a>' +
-    '<details><summary>Menu</summary><div>' + links + '</div></details></header>';
+    '<details><summary>Menu</summary><div>' + links + '<a href="https://open.spotify.com/album/6tI04MeJn1tujYB3dR1GPb" target="_blank" rel="noopener">▶ ' + (ja ? '参考曲 明日花を聴く' : 'Play Bouquet (reference song)') + '</a></div></details></header>';
   // Lessons use the space bar to play and stop; keys pressed on the bar stay here.
   host.addEventListener('keydown', function (ev) { ev.stopPropagation(); });
   function put() {
