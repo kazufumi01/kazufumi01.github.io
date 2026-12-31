@@ -613,6 +613,16 @@
   let padMode = 'auto';                           // auto | major | minor | dorian | phrygian | lydian | mixolydian
   const MODE_IV = { major:[0,2,4,5,7,9,11], minor:[0,2,3,5,7,8,10], dorian:[0,2,3,5,7,9,10], phrygian:[0,1,3,5,7,8,10], lydian:[0,2,4,6,7,9,11], mixolydian:[0,2,4,5,7,9,10] };
   const MODE_NAME = m => ({ major: 'メジャー', minor: 'マイナー', dorian: 'ドリアン', phrygian: 'フリジアン', lydian: 'リディアン', mixolydian: 'ミクソリディアン' })[m];
+  // spell a 7-note mode with each letter name once (Db phrygian-like double accidentals fall back to the enharmonic tonic)
+  const LETTER_PC = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }, LETTERS = 'CDEFGAB', ENH = { Db:'C#', Eb:'D#', Gb:'F#', Ab:'G#', Bb:'A#', 'C#':'Db', 'D#':'Eb', 'F#':'Gb', 'G#':'Ab', 'A#':'Bb' };
+  function spellMode(key, mode) {
+    const iv = MODE_IV[mode] || MODE_IV.major, tp = { C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11 };
+    const tryKey = k => { const li = LETTERS.indexOf(k[0]), out = []; let ok = true;
+      for (let d = 0; d < 7; d++) { const L = LETTERS[(li + d) % 7], diff = ((((tp[k] + iv[d]) % 12) - LETTER_PC[L] + 18) % 12) - 6; if (Math.abs(diff) > 1) ok = false; out.push(L + (diff === 1 ? '#' : diff === -1 ? 'b' : diff === 2 ? '##' : diff === -2 ? 'bb' : '')); }
+      return { ok, out }; };
+    const a = tryKey(key); if (a.ok || !ENH[key]) return a.out;
+    const b = tryKey(ENH[key]); return b.ok ? b.out : a.out;
+  }
   const MODE_ORDER = ['major','mixolydian','minor','dorian','phrygian','lydian'];
   const MODE_PENTA = m => (['minor','dorian','phrygian'].includes(m) ? [0,3,5,7,10] : [0,2,4,7,9]);
   // auto: start from the progression's own mode (ties keep it); switch to another 7-note mode on the same tonic only if that covers more chord tones. 'Modal Interchange' has no own mode (starts from major)
@@ -642,11 +652,12 @@
   function buildPads() {
     lastPadSig = padSig();
     const pc = FLAT_PC[state.key] ?? 0, tonic = (pc <= 6 ? 60 + pc : 48 + pc) + 12 * kOct;
-    const iv = padScale === 'penta' ? MODE_PENTA(state.mode) : (MODE_IV[state.mode] || MODE_IV.major);
-    const n = iv.length, mk = i => { const q = ((i % n) + n) % n, o = Math.floor(i / n); return { m: tonic + iv[q] + 12 * o, deg: q + 1, tonic: q === 0 }; };
+    const MV = MODE_IV[state.mode] || MODE_IV.major, minorish = ['minor','dorian','phrygian'].includes(state.mode);
+    const degIdx = padScale === 'penta' ? (minorish ? [0,2,3,4,6] : [0,1,2,4,5]) : [0,1,2,3,4,5,6], iv = degIdx.map(i => MV[i]), spell = spellMode(state.key, state.mode);
+    const n = iv.length, mk = i => { const q = ((i % n) + n) % n, o = Math.floor(i / n); return { m: tonic + iv[q] + 12 * o, deg: q + 1, tonic: q === 0, nm: spell[degIdx[q]] }; };
     let start = -3;                                   // default: the tonic is the 4th pad from the left
     if (padLayout !== 'tonic4') { start = -3; while (mk(start).m >= VOICE_LOW[padLayout]) start--; while (mk(start).m < VOICE_LOW[padLayout]) start++; }   // lowest scale note at/above the voice's low note
-    const pad = x => `<div class="pad ${x.tonic ? 'tonic' : ''}" data-n="${x.m}">${NAMES[((x.m % 12) + 12) % 12]}<small>${padScale === 'penta' ? x.deg : x.deg}</small></div>`;
+    const pad = x => `<div class="pad ${x.tonic ? 'tonic' : ''}" data-n="${x.m}">${x.nm}<small>${padScale === 'penta' ? x.deg : x.deg}</small></div>`;
     const lo = [], hi = []; for (let c = 0; c < 8; c++) { lo.push(mk(start + c)); hi.push(mk(start + 8 + c)); }   // bottom row first, the top row continues it (no repeated notes)
     const grid = $('padGrid'); grid.innerHTML = hi.map(pad).join('') + lo.map(pad).join('');
     bindKeys(grid);
