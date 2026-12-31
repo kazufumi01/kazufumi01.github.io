@@ -144,9 +144,9 @@ function phrase(set){
  if(set.inv==='best')st.inv=bestInv().path.slice();else if(set.inv)st.inv=set.inv.slice();
  const out=song.bars.map((_,i)=>[...barNotes(i),...mel(i)].map(x=>({...x,start:x.start+i*4})));[song,st,off]=keep;return out.flat();
 }
-async function sound(k){const ns=phrase(P().demo[k][1]);await ready();stop();bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
+async function sound(k){const ns=phrase(P().demo[k][1]);stop();const my=token;await ready();if(my!==token)return;bus=ac.createGain();bus.connect(ac.destination);const t=ac.currentTime+.08;
  ns.forEach(x=>note(ac,bus,t+x.start*SPB,x.dur*SPB*.92,x.midi,x.hand==='M'?MEL:.045))}
-function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">聴く</span><button data-demo="0">${d[0][0]}</button><button data-demo="1">${d[1][0]}</button><button id="quiz">？どっち</button>${asked===null?'':`<button data-ans="0">${d[0][0]}だ</button><button data-ans="1">${d[1][0]}だ</button>`}`:'';
+function demoRow(){const d=P().demo;$('#demo').innerHTML=d?`<span class="lbl">聴き比べ</span><button data-demo="0">${d[0][0]}</button><button data-demo="1">${d[1][0]}</button><button id="quiz" title="どちらかをランダムに鳴らします。聞き分けてみましょう">？どっち（クイズ）</button>${asked===null?'':`<button data-ans="0">${d[0][0]}だ</button><button data-ans="1">${d[1][0]}だ</button>`}`:'';
  if(!d)return;document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>sound(+b.dataset.demo));
  $('#quiz').onclick=()=>{if(asked===null)asked=Math.random()<.5?0:1;sound(asked);demoRow()};
  document.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{$('#alt').textContent=(+b.dataset.ans===asked?'○ 正解。':'× ちがいます。')+`鳴ったのは「${d[asked][0]}」です。`;asked=null;demoRow()})}
