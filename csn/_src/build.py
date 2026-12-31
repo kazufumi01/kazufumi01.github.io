@@ -12,8 +12,9 @@ sys.path.insert(0,str(D)); sys.dont_write_bytecode=True
 import en_csn,en_csn2,en_kf
 rd=lambda n:(D/n).read_text('utf8')
 JA=re.compile(r'[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]')
+SONGS_PUB=(D/'songs_published').exists() # 曲を完成させるCSN（045/055）。公開の返事後に目印ファイルを置くと、メニューとページが出る
 APPS=[('010','Key Finder'),('020','Chord Fit'),('025','Chord Motion'),
-      ('030','Melody Maker'),('035','Scale Shift'),('040','Piano Backing'),('050','Piano Solo')]
+      ('030','Melody Maker'),('035','Scale Shift'),('040','Piano Backing')]+([('045','Song Backing')] if SONGS_PUB else [])+[('050','Piano Solo')]+([('055','Song Solo')] if SONGS_PUB else [])
 DESC={
  ('010','ja'):('CSN010 Key Finder｜メロディーのキーを見つける','メロディーを聴いてキーを答える無料の練習アプリ。終わりの音・ドローン・使われている音・3度など、6つのヒントで判別の考え方を学ぶ。'),
  ('010','en'):('CSN010 Key Finder | Find the key of a melody','A free exercise: listen to a melody and name its key. Six hints teach the method, from the last note and a drone test to the scale and the 3rd.'),
@@ -26,6 +27,10 @@ DESC={
  ('035','en'):('CSN035 Scale Shift | Change scales with the chords','A free exercise: write melodies over secondary dominants, modal interchange, church modes, blues, and the Japanese Miyako-bushi and Ryukyu scales.'),
  ('040','ja'):('CSN040 Piano Backing｜ピアノ伴奏を作る','転回形、右手の音域、伴奏パターンを選び、音で確かめて判定する無料の練習アプリ。5段階。MIDIで書き出し。'),
  ('040','en'):('CSN040 Piano Backing | Arrange a piano accompaniment','A free exercise: choose inversions, register and patterns, hear the result and check it. Five steps, with MIDI export.'),
+ ('045','ja'):('CSN045 Song Backing｜「明日からの花束」の弾き語り伴奏を完成させる','サビから順に、転回形・伴奏パターン・ベース・強弱を選んで、「明日からの花束」の弾き語り伴奏を完成させる無料の練習アプリ。お手本との聴き比べ、ピアノ学習モード、MIDI書き出し付き。'),
+ ('045','en'):('CSN045 Song Backing | Finish a piano accompaniment for "Bouquet from Tomorrow"','A free exercise: starting from the chorus, choose inversions, patterns, bass and dynamics to finish a piano-and-vocal accompaniment for "Bouquet from Tomorrow". With Reference versions, a piano learning mode and MIDI export.'),
+ ('055','ja'):('CSN055 Song Solo｜「明日からの花束」のピアノソロを完成させる','サビから順に、左手の形・右手の厚み・盛り上げ・強弱を選んで、「明日からの花束」のピアノソロを完成させる無料の練習アプリ。お手本との聴き比べ、ピアノ学習モード、MIDI書き出し付き。'),
+ ('055','en'):('CSN055 Song Solo | Finish a piano solo of "Bouquet from Tomorrow"','A free exercise: starting from the chorus, choose LH shapes, RH thickness, the climax and dynamics to finish a piano solo of "Bouquet from Tomorrow". With Reference versions, a piano learning mode and MIDI export.'),
  ('050','ja'):('CSN050 Piano Solo｜ピアノソロに編曲する','左手の形と右手の厚みを選んで、メロディーをピアノソロにする無料の練習アプリ。5段階。MIDIで書き出し。'),
  ('050','en'):('CSN050 Piano Solo | Turn a melody into a piano solo','A free exercise: choose the left-hand shape and right-hand thickness to arrange a melody for solo piano. Five steps, with MIDI export.'),
  ('025','en'):('CSN025 Chord Motion | Learn chord colours and make them move','A free exercise: tell sus4, add9, aug and dim apart by ear, then rework progressions with ii–V, secondary dominants and passing chords.')}
@@ -98,3 +103,19 @@ wrap=lambda l:'<!--csn-nav--><style>'+NAVCSS.replace('var(--sub)','#A3B1C2').rep
 kf2=hd.sub(lambda m:H('ja'),bar.sub(lambda m:wrap('ja'),kf))
 if kf2!=kf: out('songcraft/key-finder.html',kf2)
 out('songcraft/key-finder-en.html',hd.sub(lambda m:H('en'),bar.sub(lambda m:wrap('en'),english(hd.sub('<!--csn-head--><!--/csn-head-->',bar.sub('<!--csn-nav--><!--/csn-nav-->',kf2)),[p for p in en_kf.P if p[0]!='← Audio Anatomy Labs 目次'],'KF'))))
+
+if SONGS_PUB: # 045/055：曲データ（非公開）が要る。BOUQUET=/path/to/bouquet.js python3 csn/_src/build.py
+    import os,build_songs as BS,build_songs_en as BE
+    bq=os.environ.get('BOUQUET')
+    if not bq: sys.exit('songs_published があるので BOUQUET=（bouquet.jsのパス）が必要です')
+    ex=Path(bq).read_text('utf8')
+    for a,t,mode,song,jp in BS.APPS[:2]:
+        h=BS.build(a,t,mode,'bouquet',jp,False,ex,pub=True)
+        if os.environ.get('CSN_SND'): foot_extra={'ja':'<br>ピアノ音源：Salamander Grand Piano（Alexander Holm、CC BY 3.0）','en':'<br>Piano samples: Salamander Grand Piano (Alexander Holm, CC BY 3.0)'}
+        else: foot_extra={'ja':'','en':''}
+        h=h.replace('<script src="/assets/site/bar.js"></script>','<script src="/assets/site/bar.js"></script>') 
+        eh,_=BE.english(h,'CSN'+a)
+        ja=page(h,a,'ja').replace('</footer>',foot_extra['ja']+'</footer>')
+        en=page(eh,a,'en').replace('</footer>',foot_extra['en']+'</footer>')
+        if JA.search(en.replace('>日本語</a>','')): sys.exit('英語版に日本語が残っています：'+a)
+        out(f'csn/{a}/index.html',ja);out(f'csn/{a}/en/index.html',en)

@@ -12,7 +12,7 @@ EXTRA='''#res .score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;ma
 .csn-nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--sub)}.csn-nav a{color:var(--sub);text-decoration:none}.csn-nav a:hover{color:var(--text);text-decoration:underline}.csn-nav a[aria-current]{color:var(--text);font-weight:700}.task .chip{flex:none}
 .csn-foot{padding:14px 12px 20px;font-size:12px;color:var(--sub)}.csn-foot a{color:var(--sub)}'''
 APPS=[('045','Song Backing','acc','practice','弾き語り伴奏'),('055','Song Solo','solo','practice','ピアノソロ'),('057','Classic Solo','solo','ode','クラシックのピアノソロ（編曲）'),('058','Classic Original','solo','elise','クラシックのピアノソロ（原曲）')]
-BANNER={'elise':'曲：<b>エリーゼのために</b>（ベートーヴェン WoO 59、1810年。作曲者の著作権は消滅）の全曲。まず「1 テーマ」の章で1回完成させ、続きは上の章の選択で進みます（全6章）。右手のメロディーは原曲どおりで、左手を自分で作ります。音符はMutopia Project版（パブリックドメイン）。灰色の「お手本」は原曲の左手です。','bouquet':'曲：<b>明日からの花束</b>（Emi Uruha／Johan Plus Kei）。非公開の試作です。原曲のホ長調を、はじめは弾きやすい C に移して作り、最後の STEP でホ長調に戻します。メロディーは8分音符に丸めています。','practice':'曲：<b>Practice Song</b>（学習用のオリジナル8小節・仮）。『明日からの花束』の曲データが入るまでの練習用で、完成した仕組みはそのまま差し替えられます。',
+BANNER={'elise':'曲：<b>エリーゼのために</b>（ベートーヴェン WoO 59、1810年。作曲者の著作権は消滅）の全曲。まず「1 テーマ」の章で1回完成させ、続きは上の章の選択で進みます（全6章）。右手のメロディーは原曲どおりで、左手を自分で作ります。音符はMutopia Project版（パブリックドメイン）。灰色の「お手本」は原曲の左手です。','bouquet':'曲：<b>明日からの花束</b>（Emi Uruha／Johan Plus Kei）。原曲のホ長調を、はじめは弾きやすい C に移して作り、最後の STEP でホ長調に戻します。メロディーは8分音符に丸めています。','practice':'曲：<b>Practice Song</b>（学習用のオリジナル8小節・仮）。『明日からの花束』の曲データが入るまでの練習用で、完成した仕組みはそのまま差し替えられます。',
  'ode':'曲：<b>歓喜の歌</b>（ベートーヴェン 交響曲第9番 第4楽章の主題、1824年。作曲者の著作権は消滅）。原曲のニ長調をハ長調にした学習用の独自編曲で、メロディーは原曲、伴奏はこのアプリで自分で作ります。'}
 HOWTO='''<details id="standin" open style="margin-top:0"><summary style="cursor:pointer;font-weight:700;color:var(--text)">はじめての人へ：使い方（30秒）</summary><ol style="margin:6px 0 0 18px;padding:0">
 <li><b>PLAY</b>（またはスペースキー）で曲を聴きます。上の「聴く」を押すと、2つの弾き方を聞き比べられます。</li>
@@ -23,7 +23,7 @@ HOWTO='''<details id="standin" open style="margin-top:0"><summary style="cursor:
 <li>作る順番は自由です。上の「章」はサビ（または主題）から始まります。区間の選択で、好きな8小節から作ってかまいません。</li></ol></details>'''
 def nav(n):
     return '<nav class="csn-nav"><a href="/ja/#compose">← 作曲・編曲の目次</a>'+''.join(f'<a href="/csn/{a}/"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t}</a>' for a,t,*_ in APPS)+'</nav>'
-def build(n,t,mode,song,jp,standalone=False,extra=''):
+def build(n,t,mode,song,jp,standalone=False,extra='',pub=False):
     songs=rd('songs.js')+extra
     snd=''
     if os.environ.get('CSN_SND'): # 非公開プレビュー用：音源とMIDI書出の共通モジュール＋ピアノ実サンプルを埋め込む（リポジトリには入れない）
@@ -32,6 +32,8 @@ def build(n,t,mode,song,jp,standalone=False,extra=''):
     s=shell.replace('%BRAND%','CSN'+n).replace('%BODY%','song arr m030').replace('%GEN%','↺ このSTEPをやり直す').replace('%RVTIP%','このSTEPで選べるものの解答例を入れて、判定まで表示します。今の選択は置き換わります。').replace('%HINT0%','まず聴いて、一度自分で選んでみましょう。').replace('/*SCRIPT*/',js).replace('/*CSS020*/',css).replace('/*NAVCSS*/',EXTRA)
     title=f'CSN{n} {t}｜{jp}'
     head=f'<title>{title}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0E1115"><link rel="icon" href="data:,">'
+    if pub: # 公開サイト用：head・nav・footer は build.py が言語ごとに入れる（ここでは目印のまま）
+        return s.replace('%NAV%','%NAV%'+f'<div id="standin">{BANNER[song]}</div>'+HOWTO)
     s=s.replace('%HEAD%',head).replace('%NAV%',nav(n)+f'<div id="standin">{BANNER[song]}</div>'+HOWTO).replace('%FOOT%','<footer class="csn-foot">by <a href="/ja/#after">Johan Plus Kei</a> · © Johan Plus Kei, Kazufumi Nishida'+('<br>ピアノ音源：Salamander Grand Piano（Alexander Holm、CC BY 3.0）。MIDI書出・音源モジュール：CSN共通' if os.environ.get('CSN_SND') else '')+'</footer>')
     if standalone:
         s=s.replace('<script src="/assets/site/bar.js"></script>','').replace('<meta name="robots" content="noindex">','<meta name="claude:search" content="ピアノの伴奏やソロを、STEPを進めながら自分で選んで曲を完成させる練習アプリ。ピアノロールの画面で転回形・伴奏パターン・左手の形・右手の厚み・強弱を選び、音で聴いて判定し、最後にMIDIで書き出せる。暗い青黒の楽器風の画面。">')

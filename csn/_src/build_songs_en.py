@@ -25,7 +25,7 @@ EXTRA=[('CSN045 Song Backing｜弾き語り伴奏','CSN045 Song Backing | Piano 
 ('CSN057 Classic Solo｜クラシックのピアノソロ（編曲）','CSN057 Classic Solo | Classical piano solo (arrangement)'),('CSN058 Classic Original｜クラシックのピアノソロ（原曲）','CSN058 Classic Original | Classical piano solo (original)'),
 ('ピアノの伴奏やソロを、STEPを進めながら自分で選んで曲を完成させる練習アプリ。ピアノロールの画面で転回形・伴奏パターン・左手の形・右手の厚み・強弱を選び、音で聴いて判定し、最後にMIDIで書き出せる。暗い青黒の楽器風の画面。','A practice app for finishing a song: choose piano accompaniment or solo parts STEP by STEP on a piano roll (inversions, patterns, LH shapes, RH thickness, dynamics), listen, get judged, and export MIDI.'),
 ('← 作曲・編曲の目次','← Composition & arrangement index'),('曲：','Song: '),
-('（Emi Uruha／Johan Plus Kei）。非公開の試作です。原曲のホ長調を、はじめは弾きやすい C に移して作り、最後の STEP でホ長調に戻します。メロディーは8分音符に丸めています。',' (Emi Uruha / Johan Plus Kei). A private prototype. We build in the easy key of C first and return to the original E major in the last STEP. The melody is rounded to eighth notes.'),
+('（Emi Uruha／Johan Plus Kei）。原曲のホ長調を、はじめは弾きやすい C に移して作り、最後の STEP でホ長調に戻します。メロディーは8分音符に丸めています。',' (Emi Uruha / Johan Plus Kei). We build in the easy key of C first and return to the original E major in the last STEP. The melody is rounded to eighth notes.'),
 ('はじめての人へ：使い方（30秒）','New here? How to use (30 sec)'),
 ('（またはスペースキー）で曲を聴きます。上の「聴く」を押すと、2つの弾き方を聞き比べられます。',' (or the space bar) to hear the song. Press "Compare" above to hear two ways of playing side by side.'),
 ('画面の下のボタンで、小節ごとに弾き方を選びます。選ぶたびに音と画面が変わります。迷ったら「','Use the buttons below the roll to choose how to play each bar. The sound and screen change each time. If unsure, press "'),
