@@ -13,7 +13,7 @@ import en_csn,en_csn2,en_csn3,en_kf
 rd=lambda n:(D/n).read_text('utf8')
 JA=re.compile(r'[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]')
 APPS=[('010','Key Finder'),('020','Chord Fit'),('025','Chord Motion'),
-      ('030','Melody Maker'),('035','Scale Shift'),('040','Piano Backing'),('050','Piano Solo')]
+      ('030','Melody Maker'),('035','Scale Shift'),('040','Piano Backing'),('050','Piano Solo'),('chord-book','Chord Book')]
 DESC={
  ('010','ja'):('CSN010 Key Finder｜メロディーのキーを見つける','メロディーを聴いてキーを答える無料の練習アプリ。終わりの音・ドローン・使われている音・3度など、6つのヒントで判別の考え方を学ぶ。'),
  ('010','en'):('CSN010 Key Finder | Find the key of a melody','A free exercise: listen to a melody and name its key. Six hints teach the method, from the last note and a drone test to the scale and the 3rd.'),
@@ -37,7 +37,7 @@ def url(n,l):
 def nav(n,l):
     home,t=('/#compose','← Composing &amp; arranging') if l=='en' else ('/ja/#compose','← 作曲・編曲の目次')
     o='ja' if l=='en' else 'en'
-    links=''.join(f'<a href="{url(a,l)}"{" aria-current=\"page\"" if a==n else ""}>CSN{a} {t2}</a>' for a,t2 in APPS)
+    links=''.join(f'<a href="{url(a,l)}"{" aria-current=\"page\"" if a==n else ""}>{"CSN"+a if a[0].isdigit() else "CSN"} {t2}</a>' for a,t2 in APPS)
     return f'<nav class="csn-nav" aria-label="CSN"><a href="{home}">{t}</a>{links}<a class="lg" href="{url(n,o)}" hreflang="{o}" lang="{o}">{"日本語" if o=="ja" else "English"}</a></nav>'
 def head(n,l):
     t,d=DESC[n,l]
