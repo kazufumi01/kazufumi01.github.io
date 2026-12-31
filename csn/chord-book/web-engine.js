@@ -446,5 +446,6 @@
     addEventListener(name, fn) { (listeners[name] = listeners[name] || []).push(fn); }
   } };
   window.__CSN_WEB__ = true;
+  window.CSN_parseChord = parseChord;
   window.__CSN_TEST__ = { parseChord, transcribe, S, total, tap() { ctx(); const a = ac.createAnalyser(); a.fftSize = 2048; ceil.connect(a); return a; } };
 })();
