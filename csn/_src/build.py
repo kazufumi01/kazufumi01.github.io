@@ -38,7 +38,9 @@ def nav(n,l):
     home,t=('/#compose','← Composing &amp; arranging') if l=='en' else ('/ja/#compose','← 作曲・編曲の目次')
     o='ja' if l=='en' else 'en'
     links=''.join(f'<a href="{url(a,l)}"{" aria-current=\"page\"" if a==n else ""}>{"CSN"+a if a[0].isdigit() else "CSN"} {t2}</a>' for a,t2 in APPS)
-    return f'<nav class="csn-nav" aria-label="CSN"><a href="{home}">{t}</a>{links}<a class="lg" href="{url(n,o)}" hreflang="{o}" lang="{o}">{"日本語" if o=="ja" else "English"}</a></nav>'
+    name=dict(APPS)[n]; label=('CSN'+n if n[0].isdigit() else 'CSN')+' '+name
+    rec=f'<script>try{{localStorage.setItem("csn:last",JSON.stringify({{url:"{url(n,l)}",name:"{label}",t:Date.now()}}))}}catch(e){{}}</script>'
+    return f'<nav class="csn-nav" aria-label="CSN"><a href="{home}">{t}</a>{links}<a class="lg" href="{url(n,o)}" hreflang="{o}" lang="{o}">{"日本語" if o=="ja" else "English"}</a></nav>{rec}'
 def head(n,l):
     t,d=DESC[n,l]
     return f'''<title>{t}</title>
