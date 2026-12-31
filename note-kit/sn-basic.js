@@ -87,5 +87,9 @@ document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.datase
 // Space plays / stops anywhere (not while typing)
 const typing=el=>el&&(el.isContentEditable||(el.tagName==='INPUT'&&!['range','button','checkbox','radio'].includes(el.type))||el.tagName==='TEXTAREA'||el.tagName==='SELECT');
 document.addEventListener('keydown',e=>{if((e.code==='Space'||e.key===' ')&&!typing(e.target)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();if(!e.repeat){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();panel.toggle();}}},true);
+// remember the last note and its progress so that the lesson index can offer "continue"
+function saveLast(){try{const nx=next&&next.ready?course.root+next.slug+'/'+(L==='en'?'en/':''):'';
+  localStorage.setItem('sn:last',JSON.stringify({url:location.pathname,title:String(C.title).replace(/<[^>]*>/g,''),label:course.label[L],done:done.size,total:C.steps.length,next:nx,t:Date.now()}));}catch(x){}}
+saveLast();document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.c!=null)saveLast();});
 go(0);
 })();
