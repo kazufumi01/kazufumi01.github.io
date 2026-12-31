@@ -170,6 +170,10 @@ button.sn-sw{height:10px;cursor:pointer}
 .sn-flow li:has(a:hover)::before{border-color:var(--blue);color:var(--blue)}
 /* Long courses on a narrow screen: numbers only, with the current name, so the page does not scroll sideways. */
 @media (max-width:1099px){.sn-flow.many{min-width:0}.sn-flow.many li{font-size:0}.sn-flow.many li.cur{font-size:10.5px}}
+/* 6+ items: put the flow on its own full-width row so labels stay on 1-2 lines (desktop); numbers + current name only on narrow screens */
+.sn-head:has(.sn-flow.many){flex-wrap:wrap}
+@media (min-width:1100px){.sn-flow.many{flex-basis:100%;order:3;min-width:0;margin-top:6px}.sn-flow.many li{font-size:10.5px;letter-spacing:0;line-height:1.25;padding:20px 4px 0}.sn-flow.many li.cur{font-size:11px;flex:1.2}}
+@media (max-width:1099px){.sn-flow.many li,.sn-flow.many li.cur{white-space:nowrap}.sn-flow.many li{font-size:0!important;padding:18px 0 0}.sn-flow.many li.cur{font-size:11px!important;flex:3;overflow:visible}}
 
 /* language switch (JA | EN) at the head of every Study Note */
 .sn-langsw{display:inline-flex;margin-left:auto;border:1.5px solid #2b2722;border-radius:999px;overflow:hidden;font:700 12px var(--ui)}
