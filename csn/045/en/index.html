@@ -945,8 +945,9 @@ const PC=[...Array(128).keys()].map(m=>{const d=Math.max(-6,Math.min(3,LA(60)-LA
 
 let snd=null,proxy=null,pdest=null;
 const SK=7; 
+let sndP=null;
 function sndInit(){if(snd||typeof CSNSound==='undefined'||!ac)return;proxy=ac.createGain();
- const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:typeof CSN_SND_BASE!=='undefined'?CSN_SND_BASE:'snd/'};snd=CSNSound.create(ac,proxy,o);snd.use(['piano'])}
+ const o=typeof CSN_SND_MAN!=='undefined'?{manifest:CSN_SND_MAN,embedded:CSN_SND_EMB}:{base:typeof CSN_SND_BASE!=='undefined'?CSN_SND_BASE:'snd/'};snd=CSNSound.create(ac,proxy,o);sndP=snd.use(['piano'])}
 
 if(typeof CSN_SND_BASE!=='undefined'&&typeof CSNSound!=='undefined'&&!(navigator.connection&&navigator.connection.saveData))addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(async()=>{try{const m=(await(await fetch(CSN_SND_BASE+'manifest.json')).json()).piano;await Promise.all(Object.values(m.notes).map(f=>fetch(CSN_SND_BASE+m.dir+'/'+f)))}catch(e){}}))
 function pn(ctx,dest,t,dur,x,amp){
@@ -954,7 +955,7 @@ function pn(ctx,dest,t,dur,x,amp){
  const st_=snd.status().piano;if(!st_||st_.state!=='ready'){note(ctx,dest,t,dur,x.midi,amp);return}
  if(dest!==pdest){try{proxy.disconnect()}catch(e){}proxy.connect(dest);pdest=dest}
  snd.note(t,dur,x.midi,Math.min(1,amp*SK*(1+Math.max(0,x.midi-72)/24)),'piano')}
-{const _r=ready;ready=async()=>{await _r();sndInit()};const _s=stop;stop=()=>{_s();if(snd)snd.stopAll()}}
+{const _r=ready;ready=async()=>{await _r();sndInit();if(sndP){await Promise.race([sndP,new Promise(r=>setTimeout(r,4000))])}};const _s=stop;stop=()=>{_s();if(snd)snd.stopAll()}}
 
 
 let vcur=SONG.ref?'orig':'basic',refOn=false;const VC={},vkey=()=>vcur+':'+st.tr+':'+st.reg;
